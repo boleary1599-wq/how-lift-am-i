@@ -6,7 +6,7 @@ const artistField=document.querySelector('#artist');artistField.value='';artistF
 function findRecordings(title,artist){
  return new Promise((resolve,reject)=>{
   const callback='hlami_'+Date.now()+'_'+Math.random().toString(36).slice(2);
-  const params=new URLSearchParams({term:[title,artist].filter(Boolean).join(' '),media:'music',entity:'song',limit:'50',country:'JP',lang:'ja_jp',callback});
+  const params=new URLSearchParams({term:[title,artist].filter(Boolean).join(' '),media:'music',entity:'song',limit:'50',country:'US',lang:'en_us',callback});
   const script=document.createElement('script');let settled=false;
   const cleanup=()=>{delete window[callback];script.remove();clearTimeout(timer);};
   const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value);};
@@ -26,10 +26,15 @@ function findRecordings(title,artist){
   document.head.append(script);
  });
 }
-function researchLink(label,query){
- const box=document.createElement('div');box.className='research-link';
- const heading=document.createElement('strong');heading.textContent=label;box.append(heading);
- const a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(query);a.target='_blank';a.rel='noopener';a.textContent='Find published evidence ↗';box.append(a);return box;
+function renderResearch(recording){
+ const view=document.querySelector('#researchResults');let panel=document.querySelector('#research-links');if(panel)panel.remove();
+ panel=document.createElement('section');panel.id='research-links';view.append(panel);
+ const h=document.createElement('h3');h.textContent='Recording identified';panel.append(h);
+ const title=document.createElement('p');title.textContent=recording.title+' — '+recording.artist;panel.append(title);
+ if(recording.album){const album=document.createElement('p');album.textContent='Album: '+recording.album;panel.append(album);}
+ if(recording.date){const date=document.createElement('p');date.textContent='Release date: '+recording.date;panel.append(date);}
+ if(recording.url){const link=document.createElement('a');link.href=recording.url;link.target='_blank';link.rel='noopener';link.textContent='Open this recording in Apple Music ↗';panel.append(link);}
+ const note=document.createElement('p');note.className='note';note.textContent='Identity confirmed from catalogue metadata. No musical lift has been detected or verified yet. The research engine is not connected at this stage.';panel.append(note);
 }
 document.querySelector('#search').addEventListener('submit',async event=>{
  event.preventDefault();
