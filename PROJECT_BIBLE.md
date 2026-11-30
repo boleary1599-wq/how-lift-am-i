@@ -167,3 +167,10 @@ Improved layout: candidates are compact editorial entries with smaller song head
 ## Hide classification explainer from public page — 30 November 2026
 
 User asked to hide the large “SAMPLE! / INTERPOLATION! / LIFT!” explanatory block. Removed the full Classification guide section and its now-unused CSS from index.html (commits 3353d6ff02d74d7be1fe93ac8bc7b9bd14ab7ecf and 03c1ba2d23014270a4e46ab0e025bd70d38e1583). Kept the compact footer with the six score labels and pilot limitation. Exact repository readback verified; guide heading and styling no longer present. Public deployment must still be checked.
+
+
+## Recording-recognition repair — 1 December 2026
+
+A live browser screenshot of the title-only query “Sweater Song” showed the wrong result path: Apple catalogue lookup reported “Best guess selected”, but the page displayed the generic Level 1 fallback instead of the researched Weezer calibration (Level 4, Metallica — “Welcome Home (Sanitarium)”, plus the two secondary lift guesses and three lineage entries). Inspection identified the selection-ranking weakness: with artist blank, the ranking used title similarity alone, while the calibration renderer requires the selected artist to be Weezer.
+
+Updated index.html in commit 5cff2f66f8b59391ec0df1f4935c841d867402b2. Added canonical-artist preferences for known calibration titles when artist is omitted: “Sweater Song” / “Undone” → Weezer; “Boom Clap” → Charli XCX. When the user supplies an artist, that explicit artist remains the preferred ranking signal. Exact repository readback confirms the new ranking lines and blob SHA 0249af7a174878f5cd384273843f1d52c45749d5. This is a targeted calibration-ranking fix, not a general recording-recognition solution. GitHub Pages workflow for this commit was queued at last check; deployment and live retest are pending. JavaScript syntax/runtime and actual Apple result ordering still require verification. Do not mark Step 2 passed until the live title-only and artist-supplied tests show the correct original recording and researched case.
