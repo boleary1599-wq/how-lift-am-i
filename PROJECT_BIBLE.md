@@ -204,3 +204,5 @@ Step 1 of seven-step resilience test: visible BUILD 004 marker added to candidat
 Step 1 live build marker confirmed by user. Step 2 isolated Wikidata test created at wikidata-test.html BUILD 005, commit b48ad0d2e434929e011cb81463c9ef60249b29a2. Exact readback passed; live identity test pending. No other provider called by this page.
 
 Step 2 PASS — user screenshot BUILD 005 confirms Wikidata live lookup: Blur, English alternative rock band, Q485820, MusicBrainz artist ID ba853904-ae25-4ebb-89d6-c44cfbd71bd2. Other exact-name entities lacked artist IDs. Wikidata is verified for this case. Next Step 3 Apple recording lookup (already used in main app; isolate and verify target).
+
+Step 3: isolated Apple catalogue test BUILD 006 at apple-test.html, reusing existing findRecordings function verbatim. Commit 1512e6750e94ed562d67d3728c4539bed6732aac. Repository readback verified; live target recording test pending. No changes to main site.
