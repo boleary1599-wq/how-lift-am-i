@@ -61,28 +61,28 @@ async function identifyArtist(name){const get=async p=>{const r=await fetch('htt
 async function api(p){const r=await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({...p,format:'json',origin:'*'}),{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(d.error)throw Error(d.error.info);return d}
 const cue=/\b(influenc\w*|inspir\w*|compar\w*|resembl\w*|recall\w*|borrow\w*|sampled|interpolat\w*|melod\w*|rhythm\w*|riff\w*|chord\w*|drum machine|production|described|reminiscent)\b/i;
 function musicalDimensions(s){
- if(/\\b(millstone|fertili[sz]er|agricultural|protected by law|offence to remove|building materials)\\b/i.test(s))return [];
- if(/\\b(for most of their career|officially formed|during their set|for the tour|joined by|consisted of|categor(?:ized|ised) as an .* band|genre)\\b/i.test(s))return [];
- if(/\\b(influenc\\w*|inspir\\w*|precursor|forerunner|prototype|reminiscent|owed|prefigured)\\b/i.test(s))return [];
- if(/\\b(allmusic said|\\w+ of allmusic said|reviewer said|critic said)\\b/i.test(s)&&/\\b(melod\\w*|rhythm\\w*|feedback|distortion|guitar|bass|drum|harmon\\w*|production)\\b/i.test(s))return ['Critic description'];
+ if(/\b(millstone|fertili[sz]er|agricultural|protected by law|offence to remove|building materials)\b/i.test(s))return [];
+ if(/\b(for most of their career|officially formed|during their set|for the tour|joined by|consisted of|categor(?:ized|ised) as an .* band|genre)\b/i.test(s))return [];
+ if(/\b(influenc\w*|inspir\w*|precursor|forerunner|prototype|reminiscent|owed|prefigured)\b/i.test(s))return [];
+ if(/\b(allmusic said|\w+ of allmusic said|reviewer said|critic said)\b/i.test(s)&&/\b(melod\w*|rhythm\w*|feedback|distortion|guitar|bass|drum|harmon\w*|production)\b/i.test(s))return ['Critic description'];
  const rules={
-  'Song structure':/\\b(fractured song structures|unusual song structure|irregular song structure|repeating structure|verse chorus structure)\\b/i,
-  'Vocal melody':/\\b(vocal (?:melody|line|hook|phrase)|sung melody|lead vocal (?:line|melody))\\b/i,
-  'Melody / riff':/\\b(?:melodic motif|recurring riff|guitar riff|bass riff|melodic phrase|winding melodies)\\b/i,
-  'Harmony':/\\b(?:four.part harmonies|vocal harmonies|chord progression|dissonant harmony|harmonic shift|key change)\\b/i,
-  'Rhythm / tempo':/\\b(?:shambolic rhythms|syncopated rhythm|odd time|time signature|driving beat|tempo change|rhythmic pattern)\\b/i,
-  'Arrangement / instrumentation':/\\b(?:multitracked guitar|two distinct bass guitar lines|horn arrangement|string arrangement|drum machine pattern|instrumental break|layered vocals)\\b/i,
-  'Production':/\\b(?:lo.?fidelity production|production values|feedback|distortion|reverb|overdub(?:bed|ding)?|recording technique|tape saturation)\\b/i
+  'Song structure':/\b(fractured song structures|unusual song structure|irregular song structure|repeating structure|verse chorus structure)\b/i,
+  'Vocal melody':/\b(vocal (?:melody|line|hook|phrase)|sung melody|lead vocal (?:line|melody))\b/i,
+  'Melody / riff':/\b(?:melodic motif|recurring riff|guitar riff|bass riff|melodic phrase|winding melodies)\b/i,
+  'Harmony':/\b(?:four.part harmonies|vocal harmonies|chord progression|dissonant harmony|harmonic shift|key change)\b/i,
+  'Rhythm / tempo':/\b(?:shambolic rhythms|syncopated rhythm|odd time|time signature|driving beat|tempo change|rhythmic pattern)\b/i,
+  'Arrangement / instrumentation':/\b(?:multitracked guitar|two distinct bass guitar lines|horn arrangement|string arrangement|drum machine pattern|instrumental break|layered vocals)\b/i,
+  'Production':/\b(?:lo.?fidelity production|production values|feedback|distortion|reverb|overdub(?:bed|ding)?|recording technique|tape saturation)\b/i
  };
  return Object.keys(rules).filter(k=>rules[k].test(s))
 }
 function classify(s){
- if(/\\b(production budget|production designer|box office|worldwide gross|film director|millstone|fertili[sz]er|agricultural|protected by law|offence to remove)\\b/i.test(s))return '';
- if(/\\b(for most of their career|officially formed|during their set|for the tour|joined by|consisted of|categor(?:ized|ised) as an .* band)\\b/i.test(s))return '';
- if(/\\b(chart\\w*|sales|commercial|number one|copies sold|certified|charting|market share|awards?)\\b/i.test(s)&&! /\\b(melody|riff|chord|rhythm|sampled|interpolated)\\b/i.test(s))return '';
- if(/\\b(sampled|interpolat\\w*|borrow\\w*|riff|melody|chord progression)\\b/i.test(s)&&/\\b(compared|similar|resembl\\w*|borrow\\w*|sampled|interpolat\\w*|identical|based on)\\b/i.test(s))return 'Direct comparison lead';
- if(/\\b(influenc\\w*|inspir\\w*|precursor|forerunner|prototype|reminiscent|stylistic|owed|prefigured|first Gorillaz song)\\b/i.test(s))return 'Lineage lead';
- if(/\\b(allmusic said|\\w+ of allmusic said|reviewer said|critic said)\\b/i.test(s)&&/\\b(melod\\w*|rhythm\\w*|feedback|distortion|guitar|bass|drum|harmon\\w*|production)\\b/i.test(s))return 'Critical description';
+ if(/\b(production budget|production designer|box office|worldwide gross|film director|millstone|fertili[sz]er|agricultural|protected by law|offence to remove)\b/i.test(s))return '';
+ if(/\b(for most of their career|officially formed|during their set|for the tour|joined by|consisted of|categor(?:ized|ised) as an .* band)\b/i.test(s))return '';
+ if(/\b(chart\w*|sales|commercial|number one|copies sold|certified|charting|market share|awards?)\b/i.test(s)&&!/\b(melody|riff|chord|rhythm|sampled|interpolated)\b/i.test(s))return '';
+ if(/\b(sampled|interpolat\w*|borrow\w*|riff|melody|chord progression)\b/i.test(s)&&/\b(compared|similar|resembl\w*|borrow\w*|sampled|interpolat\w*|identical|based on)\b/i.test(s))return 'Direct comparison lead';
+ if(/\b(influenc\w*|inspir\w*|precursor|forerunner|prototype|reminiscent|stylistic|owed|prefigured|first Gorillaz song)\b/i.test(s))return 'Lineage lead';
+ if(/\b(allmusic said|\w+ of allmusic said|reviewer said|critic said)\b/i.test(s)&&/\b(melod\w*|rhythm\w*|feedback|distortion|guitar|bass|drum|harmon\w*|production)\b/i.test(s))return 'Critical description';
  if(musicalDimensions(s).length)return 'Musical characteristic';
  return ''
 }
