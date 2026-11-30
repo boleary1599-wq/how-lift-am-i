@@ -18,3 +18,6 @@ Any song and artist must be accepted, not merely archive matches. Resolve record
 
 ## Universal input pilot
 Unknown songs now generate an external ChatGPT research prompt with the approved taxonomy. This is a user-mediated handoff, not an integrated engine; query URL behavior and browser flow require testing. Existing archive preserved. Next: validate handoff and research three calibration cases.
+
+## Structured results pilot
+Research handoff requests JSON: title, artist, verdict, primary, secondary, lineage; lift entries include title, artist, type, rating, explanation, confidence, source. Paste into website importer; rendered as text with HTTP(S) evidence links. Repository readback verified; browser end-to-end test pending. Manual transfer only, no automatic backend, no independent evidence verification. Next: test real research result and improve hierarchy.
