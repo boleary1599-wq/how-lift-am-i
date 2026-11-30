@@ -182,3 +182,7 @@ User screenshot confirms Sweater Song with Weezer entered displays Level 4, thre
 
 ## Ranked visual hierarchy — 1 December
 User clarified primary lift must be larger than lifts 2 and 3, which share equal typography; musical lineage must have a distinct design. Musical science leads, documentary/anecdotal evidence follows. Commit 8167958e708a63c7230371af5b1b79dc4234642d adds ranked lift styling and a separate three-column lineage card layout (stacked on narrow screens), removes duplicate closing style tag. Exact source readback verified. Live visual test and scientific evidence implementation remain outstanding.
+
+
+## Expanded editorial depth — 1 December
+User requests substantially more information in all six entries, including lineage. Proposed working targets: primary lift 200–250 words; secondary lifts 120–150 words each; lineage 100–125 words each. These are targets, not permission to pad or fabricate. Each lift must lead with specific musical analysis, then differences, documentary evidence, magnitude rationale and separate confidence. Each lineage entry must explain musical characteristics, historical context, documented influence versus inferred affinity, and why the named recording matters. Preserve primary/secondary visual hierarchy and distinct lineage design. Expand the Sweater Song calibration first; verify musical claims before publication. General research engine remains unfinished.
