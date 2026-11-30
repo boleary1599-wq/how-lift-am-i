@@ -293,3 +293,7 @@ User's live screenshot showed the documentary evidence output followed by raw Ja
 
 
 BUILD 021H repaired live partial pass: user output for Here/Pavement contains no leaked JS, but captured at expansion 1/4, not completion. 10/10 affinity titles resolved; later recordings remain affinity only. 021H.1 filters explicit genre links (post-punk, indie rock, rock music) before catalogue expansion; commit 6fb5604102c825ba90745c19189280df3eabb76d. Exact source readback passed. Live completion and Fall catalogue resolution remain unverified. No musical lift established.
+
+
+## 021H.1 live acceptance — 1 December
+User supplied completed Here/Pavement output: seven classified passages, ten catalogue leads, ten resolved affinity recordings, no leaked JavaScript. Documentary retrieval passes this smoke test only. Fall catalogue omission and track-specific relevance remain unresolved. Next gate 022: investigate permitted browser-readable audio sources and decoding before acoustic comparison; do not assume commercial promotional previews permit analytical reuse.
