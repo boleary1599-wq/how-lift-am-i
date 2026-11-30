@@ -186,3 +186,7 @@ User clarified primary lift must be larger than lifts 2 and 3, which share equal
 
 ## Expanded editorial depth — 1 December
 User requests substantially more information in all six entries, including lineage. Proposed working targets: primary lift 200–250 words; secondary lifts 120–150 words each; lineage 100–125 words each. These are targets, not permission to pad or fabricate. Each lift must lead with specific musical analysis, then differences, documentary evidence, magnitude rationale and separate confidence. Each lineage entry must explain musical characteristics, historical context, documented influence versus inferred affinity, and why the named recording matters. Preserve primary/secondary visual hierarchy and distinct lineage design. Expand the Sweater Song calibration first; verify musical claims before publication. General research engine remains unfinished.
+
+
+## Blind test failure — On Your Own (Blur)
+User live screenshot confirms arbitrary-song search returns an empty fallback and unsupported Level 1 verdict. Universal investigation acceptance FAILED. Prioritize independent candidate discovery over further visual polish or adding isolated calibration cases. Catalogue identity is not musical evidence. No arbitrary-song verdict may be represented as measured without comparison. Next engineering task: evaluate free integrated candidate retrieval and evidence extraction, then test against this same unseen song.
