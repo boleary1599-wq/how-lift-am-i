@@ -21,3 +21,6 @@ Unknown songs now generate an external ChatGPT research prompt with the approved
 
 ## Structured results pilot
 Research handoff requests JSON: title, artist, verdict, primary, secondary, lineage; lift entries include title, artist, type, rating, explanation, confidence, source. Paste into website importer; rendered as text with HTTP(S) evidence links. Repository readback verified; browser end-to-end test pending. Manual transfer only, no automatic backend, no independent evidence verification. Next: test real research result and improve hierarchy.
+
+## Failed handoff replaced
+User rejected beige design and manual JSON workflow. Removed both external handoff and importer. In-page Wikipedia search experiment retrieves candidate source snippets only, not verified lifts. No acoustic engine. Simplified interim styling, not approved final design. Repository readback verified; browser/API test pending.
