@@ -24,3 +24,6 @@ Research handoff requests JSON: title, artist, verdict, primary, secondary, line
 
 ## Failed handoff replaced
 User rejected beige design and manual JSON workflow. Removed both external handoff and importer. In-page Wikipedia search experiment retrieves candidate source snippets only, not verified lifts. No acoustic engine. Simplified interim styling, not approved final design. Repository readback verified; browser/API test pending.
+
+## Search interface
+Separate song title (required) and artist (optional) fields. Combine nonempty values for public research search.
