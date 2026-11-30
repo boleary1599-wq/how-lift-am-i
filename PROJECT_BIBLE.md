@@ -27,3 +27,6 @@ User rejected beige design and manual JSON workflow. Removed both external hando
 
 ## Search interface
 Separate song title (required) and artist (optional) fields. Combine nonempty values for public research search.
+
+## Fool’s Day calibration
+2010 review https://misspeakmusic.wordpress.com/2010/04/21/blur-fools-day/ suggests Cutting Crew harmonic resemblance. Owner suggests Squeeze rhythmic comparison. Neither verified acoustically; no score or lineage established. In-page searchable case added; generic public search remains leads only. Script syntax checked, browser untested.
