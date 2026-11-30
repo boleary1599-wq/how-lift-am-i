@@ -190,3 +190,7 @@ User requests substantially more information in all six entries, including linea
 
 ## Blind test failure — On Your Own (Blur)
 User live screenshot confirms arbitrary-song search returns an empty fallback and unsupported Level 1 verdict. Universal investigation acceptance FAILED. Prioritize independent candidate discovery over further visual polish or adding isolated calibration cases. Catalogue identity is not musical evidence. No arbitrary-song verdict may be represented as measured without comparison. Next engineering task: evaluate free integrated candidate retrieval and evidence extraction, then test against this same unseen song.
+
+
+## Independent candidate discovery lab — 1 December
+Created isolated candidate-lab.html in commit 81f2491a9bc7f14b454ae84f77365f26af70c596; exact repository readback passed. Main index untouched. Prototype resolves an exact MusicBrainz artist, queries public ListenBrainz artist radio, excludes seed artist, deduplicates and selects up to ten recording IDs, then requests batch recording metadata and displays named results. Song input is not yet used in ranking; this is artist-level listening affinity only. Live API/CORS, metadata response schema, deployment, and ten named results for Blur remain unverified. No tokens, paid API, lift ratings or invented candidate names. Next: live test and repair endpoint/schema failures before integration.
