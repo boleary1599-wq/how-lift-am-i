@@ -232,3 +232,5 @@ Step 5C BUILD 011 live screenshot: 11 classified passages; Pavement correctly la
 Step 5D1 BUILD 012 artist-catalogue-test.html: isolated Apple artistTerm search, exact artist filter, up to 20 displayed recordings. Commit bd063492b2cef93f18cc1e14612ad46d6498ceec. Readback verified. Live test pending; chronology/dedup and automatic documentary connection not yet implemented. No audio processing; Apple promotional preview terms restrict use.
 
 Step 5D1 live PASS: BUILD 012 user tested Built to Spill rather than Pavement; screenshot confirms named tracks, album, dates and Apple IDs, including 1993, 1999, 2006 and 2015 recordings. General artist retrieval demonstrated; next 5D2 chronological filtering and deduplication. Catalogue dates are provisional, not proof of original release or musical resemblance.
+
+Step 5D2a BUILD 013 date-filter-test.html committed f73d05a5aba441e0630cd6426a061021f5afaf07. Editable cutoff; earlier/later/same-day or missing date counts; displays earlier tracks only. Readback checked; live test pending. Deduplication deferred. Catalogue dates provisional.
