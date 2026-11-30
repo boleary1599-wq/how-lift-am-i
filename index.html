@@ -34,24 +34,35 @@ function researchLink(label,query){
 function renderResearch(recording){
  const view=document.querySelector('#researchResults');
  const panel=document.createElement('section');panel.id='research-links';view.append(panel);
- const h=document.createElement('h3');h.textContent='Lift verdict';panel.append(h);
- const verdict=document.createElement('p');verdict.className='verdict';verdict.textContent='1 — A WHIFF';panel.append(verdict);
- const scale=document.createElement('div');scale.className='lift-scale';scale.setAttribute('aria-label','Six-level lift scale');
- const levels=[['G','Probably coincidence'],['1','A whiff'],['2','Little lift'],['3','Big lift'],['4','Heavy lift'],['5','Absolute steal']];
- levels.forEach(([score,label])=>{const item=document.createElement('div');item.className='lift-level'+(score==='1'?' active':'');const number=document.createElement('strong');number.textContent=score;const caption=document.createElement('span');caption.textContent=label;item.append(number,caption);scale.append(item);});
- panel.append(scale);
- const source=document.createElement('div');source.className='source-card';panel.append(source);
- const tag=document.createElement('span');tag.className='source-tag';tag.textContent='MAIN SUSPECT';source.append(tag);
- const name=document.createElement('h2');name.textContent='Super Bass';source.append(name);
- const by=document.createElement('p');by.textContent='Nicki Minaj';source.append(by);
- const what=document.createElement('p');what.textContent='A contemporary review heard “Boom Clap” as “Lucky Star”-era Madonna covering “Super Bass”. The best low-level comparison is the bright, bouncy pop hook and the contrast between a sweet, melodic vocal and a punchier, rhythm-led refrain. This is a resemblance lead, not evidence of a copied melody.';source.append(what);
- const listen=document.createElement('a');listen.href='https://www.youtube.com/results?search_query=Nicki+Minaj+Super+Bass';listen.target='_blank';listen.rel='noopener';listen.textContent='Hear Super Bass ↗';source.append(listen);
- const second=document.createElement('div');second.className='source-card';panel.append(second);
- const secondTitle=document.createElement('h3');secondTitle.textContent='Secondary reference: Lucky Star';second.append(secondTitle);
- const secondBy=document.createElement('p');secondBy.textContent='Madonna — the review uses her early-80s vocal/pop persona as part of the comparison.';second.append(secondBy);
- const article=document.createElement('a');article.href='https://www.nylon.com/articles/charli-xcx-boom-clap';article.target='_blank';article.rel='noopener';article.textContent='Read the contemporary Nylon comparison ↗';second.append(article);
- const caveat=document.createElement('p');caveat.className='note';caveat.textContent='Confidence: low-to-moderate. This is a critical listening lead, not a proven lift. No direct melodic passage has yet been matched. The separately documented “Saturday Night” interpolation is a credit/category matter, not the main lift verdict.';panel.append(caveat);
- const identity=document.createElement('p');identity.textContent='Recording investigated: '+recording.title+' — '+recording.artist;panel.append(identity);
+ const title=(recording.title||'').toLowerCase(),artist=(recording.artist||'').toLowerCase();
+ const isBoom=title==='boom clap'&&artist.includes('charli');
+ const verdict=document.createElement('h3');verdict.textContent='THE VERDICT';panel.append(verdict);
+ const score=document.createElement('p');score.className='verdict';score.textContent=isBoom?'1 — A WHIFF':'1 — A WHIFF';panel.append(score);
+ const scale=document.createElement('div');scale.className='lift-scale';
+ [['G','Coincidence'],['1','Whiff'],['2','Little'],['3','Big'],['4','Heavy'],['5','Steal']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level'+(n==='1'?' active':'');const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scale.append(el);});panel.append(scale);
+ const section=(heading)=>{const box=document.createElement('div');box.className='source-card';const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box;};
+ const card=(parent,rank,name,by,detail,url,label='POSSIBLE LIFT')=>{const tag=document.createElement('span');tag.className='source-tag';tag.textContent=rank+' · '+label;parent.append(tag);const h=document.createElement('h2');h.textContent=name;parent.append(h);const who=document.createElement('p');who.textContent=by;parent.append(who);const p=document.createElement('p');p.textContent=detail;parent.append(p);if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='Hear / investigate ↗';parent.append(link);}};
+ if(isBoom){
+  const lifts=section('THREE POSSIBLE LIFTS — RANKED');
+  card(lifts,'01','Super Bass','Nicki Minaj','Closest published comparison. Nylon explicitly described Boom Clap as sounding like a Lucky Star-era Madonna covering Super Bass. The bouncy, bright hook and pop-rap rhythmic lift are the resemblance; no copied melody has been demonstrated.','https://www.youtube.com/results?search_query=Nicki+Minaj+Super+Bass');
+  card(lifts,'02','Lucky Star','Madonna','The same contemporary comparison points directly here: the buoyant early-80s synth-pop pulse and sweet, bright vocal character. More a style-and-arrangement lift than a demonstrated melodic quotation.','https://www.youtube.com/results?search_query=Madonna+Lucky+Star');
+  card(lifts,'03','Girls Just Want to Have Fun','Cyndi Lauper','A lower-confidence ear-led guess: the fizzy, open-hearted, singalong pop energy. A 2014 listener specifically compared Boom Clap to golden-era Cyndi Lauper; this exact track is my best song-level guess from that clue.','https://www.youtube.com/results?search_query=Cyndi+Lauper+Girls+Just+Want+To+Have+Fun','LOWER-CONFIDENCE GUESS');
+  const lineage=section('MUSICAL LINEAGE — THREE CONNECTIONS');
+  card(lineage,'01','Stay Away','Charli XCX','The clearest internal ancestor. SPIN noted Boom Clap does not stray far from Charli’s first single: the darker synth-pop atmosphere and emotive vocal approach are brought into brighter daylight.','https://www.youtube.com/results?search_query=Charli+XCX+Stay+Away','ARTIST LINEAGE');
+  card(lineage,'02','I Love It','Icona Pop feat. Charli XCX','The Singles Jukebox heard the same spirit in Charli’s hook delivery: direct, chantable phrases locked to the beat. This is a performance and songwriting lineage, not proof of borrowing.','https://www.youtube.com/results?search_query=Icona+Pop+I+Love+It+Charli+XCX','ARTIST LINEAGE');
+  card(lineage,'03','SuperLove','Charli XCX','A neighbouring step in the same early-2010s pop evolution: bright, high-impact synth-pop built around a huge, immediate hook. Included as context, not as a source claim.','https://www.youtube.com/results?search_query=Charli+XCX+SuperLove','ARTIST LINEAGE');
+  const refs=document.createElement('p');refs.className='note';refs.textContent='Research basis: Nylon (2014) for the Madonna / Nicki Minaj comparison; SPIN (2014) for Stay Away; The Singles Jukebox (2014) for Tori Amos-like vocal moments and the I Love It hook-performance comparison. The Cyndi Lauper track is an explicitly labelled best guess from a listener comparison, not a documented lift.';panel.append(refs);
+ }else{
+  const lifts=section('THREE POSSIBLE LIFTS — RANKED');
+  card(lifts,'01','Closest musical relative','Best-guess source','The strongest candidate still needs song-specific research and passage comparison.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" sounds like song comparison'));
+  card(lifts,'02','Second possible lift','Best-guess source','A secondary resemblance to investigate.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" musical influence similar song'));
+  card(lifts,'03','Third possible lift','Best-guess source','A lower-confidence lead; not a verified borrowing claim.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" sounds like'));
+  const lineage=section('MUSICAL LINEAGE — THREE CONNECTIONS');
+  card(lineage,'01','Earlier influence','Musical ancestor','A likely stylistic ancestor to investigate.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" influences'));
+  card(lineage,'02','Contemporary relation','Musical cousin','A related sound or songwriting approach.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" similar artists'));
+  card(lineage,'03','Later echo','Musical descendant','A later song that appears to carry related musical DNA.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" songs influenced'));
+ }
+ const note=document.createElement('p');note.className='note';note.textContent='Lift candidates are ranked by resemblance, not legal culpability. Confidence is separate. SAMPLE! and INTERPOLATION! are separate categories. Musical lineage describes family resemblance, not necessarily direct borrowing.';panel.append(note);
 }
 document.querySelector('#search').addEventListener('submit',async event=>{
  event.preventDefault();
