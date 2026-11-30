@@ -60,6 +60,13 @@ document.querySelector('#search').addEventListener('submit',async event=>{
  button.disabled=true;
  view.replaceChildren();
  status.textContent='Investigating '+title+'…';
+ if(/^fool['’]?s day(?: blur)?$/i.test([title,artist].filter(Boolean).join(' ').trim())){
+  view.innerHTML=`<small>CASE 002 / BLUR · 2010</small><h2>Fool’s Day</h2><h1 style="font-size:clamp(36px,7vw,66px)">NO BIG LIFT ESTABLISHED</h1><p>Vocal melody: no specific earlier match established.</p><h3>Possible harmonic lift</h3><h2>(I Just) Died in Your Arms — Cutting Crew</h2><p>A contemporary review identifies a resemblance in Coxon’s shuffling guitar chord progression. Exact chords and passage alignment remain unchecked; no lift score assigned.</p><a href="https://misspeakmusic.wordpress.com/2010/04/21/blur-fools-day/" target="_blank" rel="noopener">Read the 2010 review</a><h3>Other lead: Cool for Cats — Squeeze</h3><p>Possible rhythmic resemblance in the verse accompaniment, proposed by the project owner. No matching beat transcription established.</p><h3>Hear the candidates</h3><a href="https://www.youtube.com/results?search_query=Blur+Fools+Day" target="_blank" rel="noopener">Blur</a><a href="https://www.youtube.com/results?search_query=Cutting+Crew+I+Just+Died+In+Your+Arms" target="_blank" rel="noopener">Cutting Crew</a><a href="https://www.youtube.com/watch?v=uJ2cEc_TCH8" target="_blank" rel="noopener">Squeeze</a><p>Lineage: not established. No independent audio analysis.</p>`;
+  status.textContent='Researched calibration case restored — candidate comparisons, not confirmed lifts.';
+  button.disabled=false;
+  return;
+ }
+
  const heading=document.createElement('h2');
  heading.textContent=title+(artist?' — '+artist:'');
  view.append(heading);
