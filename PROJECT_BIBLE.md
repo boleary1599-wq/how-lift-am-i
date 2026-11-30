@@ -1,0 +1,14 @@
+# HOW LIFT AM I? — Project Bible checkpoint
+30 November 2026
+
+## Approved editorial rules
+SAMPLE! = reuse of recorded audio; INTERPOLATION! = deliberate acknowledged recreation; neither receives a lift score. LIFT! = specific musical resemblance worth investigating, not proof of copying. Retrospective credits do not disqualify a lift. Investigate vocal melody first, instrumental melody second, chord progression third, then rhythm, structure, arrangement, production. Identify exact passages, notes/intervals, contour, rhythm, voicings, bass movement and differences as appropriate. Distinctiveness matters. Multiple lift types may have separate scores.
+G coincidence?; 1 whiff; 2 little lift; 3 big lift; 4 heavy lift; 5 absolute steal (editorial magnitude, not legal finding). Confidence separate. CAUGHT! only for documented dispute outcomes, ADMITTED! for documented acknowledgment, SUSPECTED! for unconfirmed borrowing. Cite evidence; do not infer intent.
+## Display
+Investigated song big; strongest verdict biggest; source big; precise explanation prominent; secondary lifts smaller; lineage compact. Dotted links unverified; thickness magnitude. Propeller-inspired collage direction preferred but final aesthetic not approved. Avoid fake aging.
+## Listening
+Target one-click A/B passage playback, optional independent pitch and tempo matching, no paid subscriptions or manual uploads. Not implemented.
+## Calibration
+Prioritize M.O.R., Whatever, Shakermaker, Connection, My Sweet Lord, Ghostbusters. Samples such as Ice Ice Baby and Bitter Sweet Symphony are separate classification examples. All unverified case ratings provisional; no invented measurements or citations.
+## Current checkpoint
+Static archive only; automatic research and matched audio unavailable. Master index lookup returned no Lift entry; this repository checkpoint is a new record, not a recovered original Bible.
