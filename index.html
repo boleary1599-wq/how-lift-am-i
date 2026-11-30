@@ -11,11 +11,11 @@ function findRecordings(title,artist){
   const cleanup=()=>{delete window[callback];script.remove();clearTimeout(timer);};
   const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value);};
   window[callback]=data=>{
-   const norm=x=>x.toLocaleLowerCase().normalize('NFKD').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+   const norm=x=>x.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
    const wanted=norm(title),artistWanted=norm(artist);
-   const tokens=wanted.split(/\\s+/).filter(Boolean);
+   const tokens=wanted.split(/\s+/).filter(Boolean);
    const rows=(data.results||[]).filter(r=>r.trackName&&r.artistName&&r.trackId).map(r=>({...r,_title:norm(r.trackName),_artist:norm(r.artistName)}));
-   const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(artistWanted?(r._artist===artistWanted?250:r._artist.includes(artistWanted)?100:0):0)};
+   const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(artistWanted?(r._artist===artistWanted?250:r._artist.includes(artistWanted)?100:0):0)};
    rows.sort((x,y)=>score(y)-score(x));
    const plausible=rows;
    finish(resolve,rows.map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
@@ -44,12 +44,12 @@ document.querySelector('#search').addEventListener('submit',async event=>{
  const heading=document.createElement('h2');heading.textContent=title+(artist?' — '+artist:'');view.append(heading);
  try{
   const matches=await findRecordings(title,artist);if(run!==searchRun)return;
-  const h=document.createElement('h3');h.textContent='Recording identity';view.append(h);
+  const h=document.createElement('h3');h.textContent='Best recording guess';view.append(h);
   if(!matches.length){const guessed={id:'',title:title,artist:artist||'Artist unconfirmed',date:'',album:'',url:'https://music.apple.com/search?term='+encodeURIComponent(title+(artist?' '+artist:''))};renderResearch(guessed);const p=document.createElement('p');p.textContent='No catalogue result came back. Best fallback guess: the song you entered; artist and recording version remain unconfirmed.';view.append(p);}
   else{
    const row=document.createElement('div');row.className='candidate';const select=document.createElement('select');select.setAttribute('aria-label','Choose the correct recording');
-   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose the correct recording…';placeholder.selected=false;select.append(placeholder);matches.forEach((m)=>{const option=document.createElement('option');option.value=m.id;option.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date+')':'')+(m.album?' · '+m.album:'');select.append(option);});select.selectedIndex=1;
-   row.append(select);const go=document.createElement('button');go.type='button';go.textContent='Use this recording';row.append(go);view.append(row);
+   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Other possible recordings…';placeholder.selected=false;select.append(placeholder);matches.forEach((m)=>{const option=document.createElement('option');option.value=m.id;option.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date+')':'')+(m.album?' · '+m.album:'');select.append(option);});select.selectedIndex=1;
+   row.append(select);const go=document.createElement('button');go.type='button';go.textContent='Use selected alternative';row.append(go);view.append(row);
    const details=document.createElement('p');details.className='note';details.textContent='Apple catalogue metadata identifies possible recordings. It does not establish musical similarity or a lift.';view.append(details);
    go.textContent='Use suggested recording';go.onclick=()=>{const m=matches.find(x=>x.id===select.value);if(!m)return;renderResearch(m);};renderResearch(matches[0]);
    
