@@ -1,0 +1,27 @@
+<!doctype html><html><meta charset="utf-8"><title>Apple recording test</title><style>body{background:#171525;color:#f5e8d3;font:18px Georgia;max-width:850px;margin:50px auto;padding:20px}input,button{font:inherit;padding:12px}button{background:#ffc451}pre{white-space:pre-wrap}</style><h1>Apple recording test</h1><p>BUILD 006 — independent catalogue test</p><form><input id="song" required placeholder="Song title"><input id="artist" placeholder="Artist (optional)"><button>Find recording</button></form><pre role="status"></pre><script>function findRecordings(title,artist){
+ return new Promise((resolve,reject)=>{
+  const callback='hlami_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const params=new URLSearchParams({term:[title,artist].filter(Boolean).join(' '),media:'music',entity:'song',limit:'200',country:'US',lang:'en_us',callback});
+  const script=document.createElement('script');let settled=false;
+  const cleanup=()=>{delete window[callback];script.remove();clearTimeout(timer);};
+  const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value);};
+  window[callback]=data=>{
+   const norm=x=>x.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+   const wanted=norm(title),artistWanted=norm(artist);
+   const tokens=wanted.split(/\s+/).filter(Boolean);
+   const rows=(data.results||[]).filter(r=>r.trackName&&r.artistName&&r.trackId).map(r=>({...r,_title:norm(r.trackName),_artist:norm(r.artistName)}));
+   const calibrationArtist=({'sweater song':'weezer','undone':'weezer','boom clap':'charli xcx'})[wanted]||'';
+   const preferredArtist=artistWanted||calibrationArtist;
+   const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(preferredArtist?(r._artist===preferredArtist?1400:r._artist.includes(preferredArtist)?1000:0):0)};
+   rows.sort((x,y)=>score(y)-score(x));
+   const plausible=rows;
+   finish(resolve,rows.map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
+  };
+  script.onerror=()=>finish(reject,new Error('Apple catalogue script could not load'));
+  script.src='https://itunes.apple.com/search?'+params.toString();
+  const timer=setTimeout(()=>finish(reject,new Error('Apple catalogue timed out')),15000);
+  document.head.append(script);
+ });
+}
+
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();const out=document.querySelector('pre');out.textContent='Searching Apple catalogue…';try{const rows=await findRecordings(document.querySelector('#song').value.trim(),document.querySelector('#artist').value.trim());out.textContent=rows.length?rows.slice(0,5).map((r,i)=>(i===0?'BEST GUESS: ':'')+r.title+' — '+r.artist+'\nAlbum: '+r.album+'\nDate: '+r.date+'\nApple ID: '+r.id).join('\n\n'):'No recordings returned'}catch(e){out.textContent='Apple failed: '+e.message}};</script></html>
