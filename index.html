@@ -48,10 +48,10 @@ document.querySelector('#search').addEventListener('submit',async event=>{
   if(!matches.length){const p=document.createElement('p');p.textContent='No catalogue match for that search. You can still investigate the title as entered.';view.append(p);}
   else{
    const row=document.createElement('div');row.className='candidate';const select=document.createElement('select');select.setAttribute('aria-label','Choose the correct recording');
-   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose the correct recording…';placeholder.selected=true;select.append(placeholder);matches.forEach((m)=>{const option=document.createElement('option');option.value=m.id;option.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date+')':'')+(m.album?' · '+m.album:'');select.append(option);});
+   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose the correct recording…';placeholder.selected=false;select.append(placeholder);matches.forEach((m)=>{const option=document.createElement('option');option.value=m.id;option.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date+')':'')+(m.album?' · '+m.album:'');select.append(option);});select.selectedIndex=1;
    row.append(select);const go=document.createElement('button');go.type='button';go.textContent='Use this recording';row.append(go);view.append(row);
    const details=document.createElement('p');details.className='note';details.textContent='Apple catalogue metadata identifies possible recordings. It does not establish musical similarity or a lift.';view.append(details);
-   go.onclick=()=>{const m=matches.find(x=>x.id===select.value);if(!m){select.focus();return;}renderResearch(m);};
+   go.textContent='Use suggested recording';go.onclick=()=>{const m=matches.find(x=>x.id===select.value);if(!m)return;renderResearch(m);};renderResearch(matches[0]);
    
   }
   status.textContent=matches.length?'Recording candidates found. Choose the correct version before investigating.':'No identity match; research leads only.';
