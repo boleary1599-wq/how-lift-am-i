@@ -26,54 +26,25 @@ function findRecordings(title,artist){
   document.head.append(script);
  });
 }
-function renderResearch(recording){
- const view=document.querySelector('#researchResults');let panel=document.querySelector('#research-links');if(panel)panel.remove();
- panel=document.createElement('section');panel.id='research-links';view.append(panel);
- const h=document.createElement('h3');h.textContent='Best recording guess';panel.append(h);
- const title=document.createElement('p');title.textContent=recording.title+' — '+recording.artist;panel.append(title);
- if(recording.album){const album=document.createElement('p');album.textContent='Album: '+recording.album;panel.append(album);}
- if(recording.date){const date=document.createElement('p');date.textContent='Release date: '+recording.date;panel.append(date);}
- if(recording.url){const link=document.createElement('a');link.href=recording.url;link.target='_blank';link.rel='noopener';link.textContent='Open this recording in Apple Music ↗';panel.append(link);}
- const note=document.createElement('p');note.className='note';note.textContent='Best-guess recording selection. Catalogue metadata is not proof of musical similarity; no lift has been verified. The research engine is not connected at this stage.';panel.append(note);
+function researchLink(label,query){
+ const box=document.createElement('div');box.className='research-link';
+ const heading=document.createElement('strong');heading.textContent=label;box.append(heading);
+ const link=document.createElement('a');link.href='https://www.google.com/search?q='+encodeURIComponent(query);link.target='_blank';link.rel='noopener';link.textContent='Open source search ↗';box.append(link);return box;
 }
-document.querySelector('#search').addEventListener('submit',async event=>{
- event.preventDefault();
- const title=document.querySelector('#q').value.trim(),artist=document.querySelector('#artist').value.trim(),status=document.querySelector('#status'),view=document.querySelector('#researchResults'),button=event.currentTarget.querySelector('button');
- if(!title)return;
- const run=++searchRun;button.disabled=true;view.replaceChildren();status.textContent='Checking song catalogue…';
- const heading=document.createElement('h2');heading.textContent=title+(artist?' — '+artist:'');view.append(heading);
- try{
-  const matches=await findRecordings(title,artist);if(run!==searchRun)return;
-  const h=document.createElement('h3');h.textContent='Best recording guess';view.append(h);
-  if(!matches.length){const guessed={id:'',title:title,artist:artist||'Artist unconfirmed',date:'',album:'',url:'https://music.apple.com/search?term='+encodeURIComponent(title+(artist?' '+artist:''))};renderResearch(guessed);const p=document.createElement('p');p.textContent='No catalogue result came back. Best fallback guess: the song you entered; artist and recording version remain unconfirmed.';view.append(p);}
-  else{
-   const row=document.createElement('div');row.className='candidate';const select=document.createElement('select');select.setAttribute('aria-label','Choose the correct recording');
-   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Other possible recordings…';placeholder.selected=false;select.append(placeholder);matches.forEach((m)=>{const option=document.createElement('option');option.value=m.id;option.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date+')':'')+(m.album?' · '+m.album:'');select.append(option);});select.selectedIndex=1;
-   row.append(select);const go=document.createElement('button');go.type='button';go.textContent='Use selected alternative';row.append(go);view.append(row);
-   const details=document.createElement('p');details.className='note';details.textContent='Apple catalogue metadata identifies possible recordings. It does not establish musical similarity or a lift.';view.append(details);
-   go.textContent='Use suggested recording';go.onclick=()=>{const m=matches.find(x=>x.id===select.value);if(!m)return;renderResearch(m);};renderResearch(matches[0]);
-   
-  }
-  status.textContent=matches.length?'Recording candidates found. Choose the correct version before investigating.':'No identity match; research leads only.';
- }catch(error){
-  if(run!==searchRun)return;
-  const p=document.createElement('p');p.textContent='Song catalogue lookup failed ('+error.message+'). This is a metadata-service failure, not a finding about the song. Try again later; no generic search results will be presented as lifts.';view.append(p);status.textContent='Recording lookup failed.';
- }finally{if(run===searchRun)button.disabled=false;}
-});
 function renderResearch(recording){
  const view=document.querySelector('#researchResults');let panel=document.querySelector('#research-links');if(panel)panel.remove();
  panel=document.createElement('section');panel.id='research-links';view.append(panel);
- const h=document.createElement('h3');h.textContent='Research this recording';panel.append(h);
- const identity=recording.title+' '+recording.artist;
+ const h=document.createElement('h3');h.textContent='Investigation';panel.append(h);
+ const identity='"'+recording.title+'" "'+recording.artist+'"';
  const searches=[
-  ['Published comparisons and borrowing claims','"'+identity+'" (lift OR borrowed OR plagiarism OR similarity OR "sounds like")'],
-  ['Vocal melody comparisons','"'+identity+'" vocal melody comparison'],
-  ['Instrumental riffs and melodies','"'+identity+'" riff melody influenced by'],
-  ['Chord and harmonic comparisons','"'+identity+'" chord progression resembles'],
-  ['Documented samples and interpolations','"'+identity+'" sample interpolation songwriting credits']
+  ['Published comparisons and borrowing claims',identity+' lift borrowed plagiarism influence musical similarity'],
+  ['Vocal melody',identity+' vocal melody sounds like'],
+  ['Instrumental riff or melody',identity+' guitar riff melody influence'],
+  ['Chord progression and harmony',identity+' chord progression harmonic similarity'],
+  ['Samples, interpolation and songwriting credits',identity+' sample interpolation songwriting credits']
  ];
  searches.forEach(([label,q])=>panel.append(researchLink(label,q)));
- if(recording.url){const mb=document.createElement('a');mb.href=recording.url;mb.target='_blank';mb.rel='noopener';mb.textContent='Open recording in Apple Music ↗';panel.append(mb);}
- const note=document.createElement('p');note.className='note';note.textContent='These are research routes, not detected lifts. Each claim needs a source and musical verification. No lift score is assigned automatically.';panel.append(note);
+ if(recording.url){const link=document.createElement('a');link.href=recording.url;link.target='_blank';link.rel='noopener';link.textContent='Listen to selected recording ↗';panel.append(link);}
+ const note=document.createElement('p');note.className='note';note.textContent='Best recording guess selected automatically. These searches locate possible evidence; they are not themselves proof of a lift. The site does not yet perform acoustic comparison.';panel.append(note);
 }
 </script></html>
