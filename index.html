@@ -54,7 +54,7 @@ function renderResearch(recording){
  const view=document.querySelector('#researchResults');
  const panel=document.createElement('section');panel.id='research-links';view.append(panel);
  const title=(recording.title||'').toLowerCase(),artist=(recording.artist||'').toLowerCase();
- const isBoom=title==='boom clap'&&artist.includes('charli');
+ const isBoom=title==='boom clap'&&(!artist||artist.includes('charli'));
  const verdict=document.createElement('h3');verdict.textContent='THE VERDICT';panel.append(verdict);
  const score=document.createElement('p');score.className='verdict level-1';score.textContent=isBoom?'1 — A WHIFF':'1 — A WHIFF';panel.append(score);
  const scale=document.createElement('div');scale.className='lift-scale';
@@ -72,14 +72,15 @@ function renderResearch(recording){
   card(lineage,'03','SuperLove','Charli XCX','A neighbouring step in the same early-2010s pop evolution: bright, high-impact synth-pop built around a huge, immediate hook. Included as context, not as a source claim.','https://www.youtube.com/results?search_query=Charli+XCX+SuperLove','ARTIST LINEAGE');
   const refs=document.createElement('p');refs.className='note';refs.textContent='Research basis: Nylon (2014) for the Madonna / Nicki Minaj comparison; SPIN (2014) for Stay Away; The Singles Jukebox (2014) for Tori Amos-like vocal moments and the I Love It hook-performance comparison. The Cyndi Lauper track is an explicitly labelled best guess from a listener comparison, not a documented lift.';panel.append(refs);
  }else{
-  const lifts=section('THREE LIFT GUESSES — RANKED BY RESEMBLANCE');
-  card(lifts,'01','Closest musical relative','Best-guess source','Best available sound-alike guess; confidence and musical evidence need further checking.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" sounds like song comparison'),'LEVEL 1 — A WHIFF · GUESS');
-  card(lifts,'02','Second strongest sound-alike','Best-guess source','Second-best resemblance guess; confidence and musical evidence need further checking.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" musical influence similar song'),'LEVEL 1 — A WHIFF · GUESS');
-  card(lifts,'03','Third sound-alike guess','Best-guess source','Third-ranked, lower-confidence resemblance guess; not a verified borrowing claim.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" sounds like'),'LEVEL 1 — A WHIFF · LOWER-CONFIDENCE GUESS');
-  const lineage=section('MUSICAL LINEAGE — THREE CONNECTIONS');
-  card(lineage,'01','Earlier influence','Musical ancestor','A likely stylistic ancestor to investigate.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" influences'));
-  card(lineage,'02','Contemporary relation','Musical cousin','A related sound or songwriting approach.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" similar artists'));
-  card(lineage,'03','Later echo','Musical descendant','A later song that appears to carry related musical DNA.','https://www.google.com/search?q='+encodeURIComponent('"'+recording.title+'" songs influenced'));
+  const research=section('MUSICAL COMPARISON — RESEARCH REQUIRED');
+  const msg=document.createElement('p');msg.textContent='I will not invent three source songs. This title needs a real comparison pass before I can name and rank three sound-alikes.';research.append(msg);
+  const q=(label,query)=>{const p=document.createElement('p');const a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(query);a.target='_blank';a.rel='noopener';a.textContent=label+' ↗';p.append(a);research.append(p);};
+  const identity='"'+recording.title+'" '+(recording.artist||'');
+  q('Find published sound-alike comparisons',identity+' sounds like similar song review');
+  q('Find reported influences and musical relatives',identity+' musical influences similar songs');
+  q('Check samples, interpolations and credits',identity+' sample interpolation credits');
+  const nofill=document.createElement('p');nofill.className='note';nofill.textContent='No source-song guesses are shown until the research returns identifiable songs. The three-guess rule remains mandatory; invented titles and “best-guess source” filler are not acceptable.';research.append(nofill);
+
  }
  const note=document.createElement('p');note.className='note';note.textContent='Lift candidates are ranked by resemblance, not legal culpability. Confidence is separate. SAMPLE! and INTERPOLATION! are separate categories. Musical lineage describes family resemblance, not necessarily direct borrowing.';panel.append(note);
 }
