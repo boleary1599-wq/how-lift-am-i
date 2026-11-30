@@ -35,14 +35,14 @@ function renderResearch(recording){
  const view=document.querySelector('#researchResults');
  const panel=document.createElement('section');panel.id='research-links';view.append(panel);
  const h=document.createElement('h3');h.textContent='Lift verdict';panel.append(h);
- const verdict=document.createElement('p');verdict.className='verdict';verdict.textContent='NOT YET RATED — musical comparison required';panel.append(verdict);
+ const verdict=document.createElement('p');verdict.className='verdict';verdict.textContent='MINIMUM EXPECTATION: 1 — A WHIFF';panel.append(verdict);
  const scale=document.createElement('div');scale.className='lift-scale';scale.setAttribute('aria-label','Six-level lift scale');
  const levels=[['G','Probably coincidence'],['1','A whiff'],['2','Little lift'],['3','Big lift'],['4','Heavy lift'],['5','Absolute steal']];
  levels.forEach(([score,label])=>{const item=document.createElement('div');item.className='lift-level';const number=document.createElement('strong');number.textContent=score;const caption=document.createElement('span');caption.textContent=label;item.append(number,caption);scale.append(item);});
  panel.append(scale);
  const confidence=document.createElement('p');confidence.className='note';confidence.textContent='Confidence is assessed separately from resemblance. SAMPLE! and INTERPOLATION! are separate categories, not lift scores. CAUGHT! and ADMITTED! require documented evidence.';panel.append(confidence);
  const identity=document.createElement('p');identity.textContent='Recording selected: '+recording.title+' — '+recording.artist;panel.append(identity);
- const note=document.createElement('p');note.className='note';note.textContent='A score is only assigned after a specific musical resemblance has been identified and compared. Catalogue matches and general research leads are not musical evidence.';panel.append(note);
+ const note=document.createElement('p');note.className='note';note.textContent='Every investigation must name at least one closest musical relative and make a best-effort lift judgement. The weakest plausible resemblance starts at 1 — A whiff, not G. G is reserved for a specific comparison judged probably coincidental. State the strongest source and what resembles it; confidence is separate.';panel.append(note);
  if(recording.url){const link=document.createElement('a');link.href=recording.url;link.target='_blank';link.rel='noopener';link.textContent='Listen to selected recording ↗';panel.append(link);}
 }
 
