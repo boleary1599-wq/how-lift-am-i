@@ -13,11 +13,11 @@ function findRecordings(title,artist){
   window[callback]=data=>{
    const norm=x=>x.toLocaleLowerCase().normalize('NFKD').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
    const wanted=norm(title),artistWanted=norm(artist);
+   const tokens=wanted.split(/\\s+/).filter(Boolean);
    const rows=(data.results||[]).filter(r=>r.trackName&&r.artistName&&r.trackId).map(r=>({...r,_title:norm(r.trackName),_artist:norm(r.artistName)}));
-   const exact=rows.filter(r=>r._title===wanted);
-   const prefix=rows.filter(r=>r._title.startsWith(wanted+' '));
-   const plausible=exact.length?exact:prefix;
-   plausible.sort((a,b)=>{const score=r=>artistWanted?(r._artist===artistWanted?100:r._artist.includes(artistWanted)?50:0):0;return score(b)-score(a);});
+   const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(artistWanted?(r._artist===artistWanted?250:r._artist.includes(artistWanted)?100:0):0)};
+   rows.sort((x,y)=>score(y)-score(x));
+   const plausible=rows;
    finish(resolve,rows.map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
   };
   script.onerror=()=>finish(reject,new Error('Apple catalogue script could not load'));
@@ -29,12 +29,12 @@ function findRecordings(title,artist){
 function renderResearch(recording){
  const view=document.querySelector('#researchResults');let panel=document.querySelector('#research-links');if(panel)panel.remove();
  panel=document.createElement('section');panel.id='research-links';view.append(panel);
- const h=document.createElement('h3');h.textContent='Recording identified';panel.append(h);
+ const h=document.createElement('h3');h.textContent='Best recording guess';panel.append(h);
  const title=document.createElement('p');title.textContent=recording.title+' — '+recording.artist;panel.append(title);
  if(recording.album){const album=document.createElement('p');album.textContent='Album: '+recording.album;panel.append(album);}
  if(recording.date){const date=document.createElement('p');date.textContent='Release date: '+recording.date;panel.append(date);}
  if(recording.url){const link=document.createElement('a');link.href=recording.url;link.target='_blank';link.rel='noopener';link.textContent='Open this recording in Apple Music ↗';panel.append(link);}
- const note=document.createElement('p');note.className='note';note.textContent='Identity confirmed from catalogue metadata. No musical lift has been detected or verified yet. The research engine is not connected at this stage.';panel.append(note);
+ const note=document.createElement('p');note.className='note';note.textContent='Best-guess recording selection. Catalogue metadata is not proof of musical similarity; no lift has been verified. The research engine is not connected at this stage.';panel.append(note);
 }
 document.querySelector('#search').addEventListener('submit',async event=>{
  event.preventDefault();
@@ -45,7 +45,7 @@ document.querySelector('#search').addEventListener('submit',async event=>{
  try{
   const matches=await findRecordings(title,artist);if(run!==searchRun)return;
   const h=document.createElement('h3');h.textContent='Recording identity';view.append(h);
-  if(!matches.length){const p=document.createElement('p');p.textContent='No exact song-title match in the catalogue. I will not substitute an unrelated track. Try adding the artist or a more specific title.';view.append(p);}
+  if(!matches.length){const guessed={id:'',title:title,artist:artist||'Artist unconfirmed',date:'',album:'',url:'https://music.apple.com/search?term='+encodeURIComponent(title+(artist?' '+artist:''))};renderResearch(guessed);const p=document.createElement('p');p.textContent='No catalogue result came back. Best fallback guess: the song you entered; artist and recording version remain unconfirmed.';view.append(p);}
   else{
    const row=document.createElement('div');row.className='candidate';const select=document.createElement('select');select.setAttribute('aria-label','Choose the correct recording');
    const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose the correct recording…';placeholder.selected=false;select.append(placeholder);matches.forEach((m)=>{const option=document.createElement('option');option.value=m.id;option.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date+')':'')+(m.album?' · '+m.album:'');select.append(option);});select.selectedIndex=1;
