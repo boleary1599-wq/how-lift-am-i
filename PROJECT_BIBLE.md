@@ -200,3 +200,5 @@ Live browser test: candidate lab deployed, but Blur artist lookup returned Music
 Resilience requirement: independent sources must fail gracefully; always aim for three named lift guesses and three lineage connections, with honest confidence and no invented measurements. Added Wikidata artist identity fallback via exact label search and P434 MusicBrainz artist ID, commit 0758feb5a2b39267bbc971853cbe6b0af6cf9904. Readback verified: true. Live retest pending; downstream ListenBrainz remains a single dependency, next add independent discovery provider.
 
 Step 1 of seven-step resilience test: visible BUILD 004 marker added to candidate lab. Commit a816a0762c2e6b1eccb99bdf56f44a590003a43b. Repository readback verified; browser deployment check pending. Prior screenshot showed 503 after retries, possibly stale deployment. Next isolate Wikidata test.
+
+Step 1 live build marker confirmed by user. Step 2 isolated Wikidata test created at wikidata-test.html BUILD 005, commit b48ad0d2e434929e011cb81463c9ef60249b29a2. Exact readback passed; live identity test pending. No other provider called by this page.
