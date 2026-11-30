@@ -194,3 +194,5 @@ User live screenshot confirms arbitrary-song search returns an empty fallback an
 
 ## Independent candidate discovery lab — 1 December
 Created isolated candidate-lab.html in commit 81f2491a9bc7f14b454ae84f77365f26af70c596; exact repository readback passed. Main index untouched. Prototype resolves an exact MusicBrainz artist, queries public ListenBrainz artist radio, excludes seed artist, deduplicates and selects up to ten recording IDs, then requests batch recording metadata and displays named results. Song input is not yet used in ranking; this is artist-level listening affinity only. Live API/CORS, metadata response schema, deployment, and ten named results for Blur remain unverified. No tokens, paid API, lift ratings or invented candidate names. Next: live test and repair endpoint/schema failures before integration.
+
+Live browser test: candidate lab deployed, but Blur artist lookup returned MusicBrainz HTTP 503. Added up to three attempts with 3/6-second backoff for 429/502/503/504, commit 1cdfa12a2107d37798c1ee645db51070911fc7c4. Repository readback passed. Live retest pending; persistent service failure requires alternative identity provider.
