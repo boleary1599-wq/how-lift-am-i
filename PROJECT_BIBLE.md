@@ -12,3 +12,6 @@ Target one-click A/B passage playback, optional independent pitch and tempo matc
 Prioritize M.O.R., Whatever, Shakermaker, Connection, My Sweet Lord, Ghostbusters. Samples such as Ice Ice Baby and Bitter Sweet Symphony are separate classification examples. All unverified case ratings provisional; no invented measurements or citations.
 ## Current checkpoint
 Static archive only; automatic research and matched audio unavailable. Master index lookup returned no Lift entry; this repository checkpoint is a new record, not a recovered original Bible.
+
+## Universal song investigation — mandatory
+Any song and artist must be accepted, not merely archive matches. Resolve recording identity, research candidate sources, apply melody-first taxonomy, cite evidence, show primary/secondary lifts and lineage, or report insufficient evidence. Archive is a cache/calibration set, not the engine. Never fabricate matches. Next calibration: M.O.R., Whatever, Shakermaker. Automatic research requires a real backend or user-mediated research workflow; no paid subscriptions.
