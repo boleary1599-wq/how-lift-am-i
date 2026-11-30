@@ -208,3 +208,5 @@ Step 2 PASS — user screenshot BUILD 005 confirms Wikidata live lookup: Blur, E
 Step 3: isolated Apple catalogue test BUILD 006 at apple-test.html, reusing existing findRecordings function verbatim. Commit 1512e6750e94ed562d67d3728c4539bed6732aac. Repository readback verified; live target recording test pending. No changes to main site.
 
 Step 3 PASS — user screenshot BUILD 006 confirms Apple selected On Your Own — Blur, Blur (2012 Remaster), catalogue date 1997-02-10, Apple ID 787069927. Alternative versions also returned. Next isolate ListenBrainz using the verified artist ID from Step 2. No acoustic evidence yet.
+
+Step 4a: BUILD 007 isolated ListenBrainz radio test at listenbrainz-test.html, commit dad9e9d92239a9e3f3114799f3185b7cc33f8b84. Prefilled verified Blur ID solely as test fixture; editable. Returns up to ten unique non-seed recording IDs and artist names. No MusicBrainz lookup, title metadata or acoustic comparison in this subtest. Live test pending; Step 4b resolve titles independently after radio passes.
