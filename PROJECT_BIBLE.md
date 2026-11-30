@@ -163,3 +163,7 @@ User flagged that the fallback page contained filler copy and poor formatting. T
 **Three musical-lineage connections:** Velvet Underground — “Heroin” (Cuomo said he set out to write a Velvet Underground-type song; stylistic lineage only, not a specific copied track); Sonic Youth — “Teen Age Riot”; Pixies — “Debaser” (Cuomo named Sonic Youth and Pixies among the music he was absorbing while writing the riff; these are contextual listening lineage, not claimed direct lifts).
 
 Improved layout: candidates are compact editorial entries with smaller song headings, artist attribution, specific explanation, score/confidence label and a listening link; no huge generic “Closest musical relative” headings, no empty search-link list, no apologetic filler. Added alias recognition for title “Sweater Song” / “Undone” with artist optional. JS syntax and exact repository readback verified. This is a manually researched calibration case; do not claim general automatic arbitrary-song research is complete.
+
+## Hide classification explainer from public page — 30 November 2026
+
+User asked to hide the large “SAMPLE! / INTERPOLATION! / LIFT!” explanatory block. Removed the full Classification guide section and its now-unused CSS from index.html (commits 3353d6ff02d74d7be1fe93ac8bc7b9bd14ab7ecf and 03c1ba2d23014270a4e46ab0e025bd70d38e1583). Kept the compact footer with the six score labels and pilot limitation. Exact repository readback verified; guide heading and styling no longer present. Public deployment must still be checked.
