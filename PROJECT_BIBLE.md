@@ -15,3 +15,6 @@ Static archive only; automatic research and matched audio unavailable. Master in
 
 ## Universal song investigation — mandatory
 Any song and artist must be accepted, not merely archive matches. Resolve recording identity, research candidate sources, apply melody-first taxonomy, cite evidence, show primary/secondary lifts and lineage, or report insufficient evidence. Archive is a cache/calibration set, not the engine. Never fabricate matches. Next calibration: M.O.R., Whatever, Shakermaker. Automatic research requires a real backend or user-mediated research workflow; no paid subscriptions.
+
+## Universal input pilot
+Unknown songs now generate an external ChatGPT research prompt with the approved taxonomy. This is a user-mediated handoff, not an integrated engine; query URL behavior and browser flow require testing. Existing archive preserved. Next: validate handoff and research three calibration cases.
