@@ -33,7 +33,19 @@
 #research-links .source-tag{font-size:10px;padding:5px 8px}
 #research-links .note{font:11px/1.45 'Courier New',monospace;margin-top:14px}
 @media(max-width:650px){.candidate h2{font-size:32px}.candidate-detail{font-size:15px}}
-</style></style><main><header><small>THE MUSICAL DETECTIVE AGENCY</small><h1>HOW LIFT<br><em>AM I?</em></h1><p>Original masterpiece or musical magpie?</p><form id="search" autocomplete="new-password" autocapitalize="off" spellcheck="false"><input id="q" name="song-title" placeholder="Song title" aria-label="Song title" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><input id="artist" name="hlami-optional-artist" readonly placeholder="Artist (optional)" aria-label="Artist (optional)" autocomplete="off"><button>Find the lifts</button></form><p id="status" role="status" class="muted">Enter a song title. Artist is optional.</p></header><section id="researchResults" aria-live="polite"></section><footer>G — Coincidence · 1 — Whiff · 2 — Little lift · 3 — Big lift · 4 — Heavy · 5 — Absolute steal<br>Pilot · Public source discovery only. Musical comparison and matched audio not connected.</footer></main><script>
+
+/* Ranked lifts and distinct lineage treatment */
+#research-links .lift-candidates .candidate h2{font-size:clamp(27px,3.8vw,40px)}
+#research-links .lift-candidates .candidate:first-of-type h2{font-size:clamp(38px,6vw,66px)}
+#research-links .lift-candidates .candidate:first-of-type{padding:20px 0 24px;border-bottom:2px solid #ffc451}
+#research-links .lineage-candidates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#research-links .lineage-candidates>h3{grid-column:1/-1}
+#research-links .lineage-candidates .candidate{background:#242034;border:1px solid #776b86;border-left:4px solid #ffc451;padding:14px;min-width:0}
+#research-links .lineage-candidates .candidate h2{font:700 22px/1.1 Georgia,serif;letter-spacing:0}
+#research-links .lineage-candidates .candidate-detail{font-size:14px}
+#research-links .lineage-candidates .source-tag{background:transparent;color:#ffc451;padding:0}
+@media(max-width:760px){#research-links .lineage-candidates{grid-template-columns:1fr}}
+</style><main><header><small>THE MUSICAL DETECTIVE AGENCY</small><h1>HOW LIFT<br><em>AM I?</em></h1><p>Original masterpiece or musical magpie?</p><form id="search" autocomplete="new-password" autocapitalize="off" spellcheck="false"><input id="q" name="song-title" placeholder="Song title" aria-label="Song title" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><input id="artist" name="hlami-optional-artist" readonly placeholder="Artist (optional)" aria-label="Artist (optional)" autocomplete="off"><button>Find the lifts</button></form><p id="status" role="status" class="muted">Enter a song title. Artist is optional.</p></header><section id="researchResults" aria-live="polite"></section><footer>G — Coincidence · 1 — Whiff · 2 — Little lift · 3 — Big lift · 4 — Heavy · 5 — Absolute steal<br>Pilot · Public source discovery only. Musical comparison and matched audio not connected.</footer></main><script>
 let lastMBRequest=0,searchRun=0;
 const artistField=document.querySelector('#artist');artistField.value='';artistField.addEventListener('focus',()=>artistField.removeAttribute('readonly'),{once:true});
 function findRecordings(title,artist){
@@ -75,7 +87,7 @@ function renderResearch(recording){
  const score=document.createElement('p');score.className='verdict level-1';score.textContent='1 — A WHIFF';panel.append(score);
  const scale=document.createElement('div');scale.className='lift-scale';
  [['G','Probably coincidence: shared features are common or weakly specific.'],['1','A faint resemblance in one musical feature, with limited passage-level correspondence.'],['2','A noticeable shared feature or short passage, but substantial musical differences remain.'],['3','A strong, sustained correspondence in a distinctive melody, harmony, rhythm or structure.'],['4','Multiple distinctive features align closely across a substantial passage or arrangement.'],['5','Near-identical, highly specific musical material; an unmistakable and extensive resemblance.']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level'+(n===(isSweater?'4':'1')?' active':'');const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scale.append(el)});panel.append(scale);
- const section=(heading)=>{const box=document.createElement('div');box.className='source-card';const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box};
+ const section=(heading)=>{const box=document.createElement('div');box.className='source-card'+(heading==='THREE LIFT GUESSES'?' lift-candidates':heading==='MUSICAL LINEAGE'?' lineage-candidates':'');const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box};
  const card=(parent,rank,name,by,detail,url,label)=>{const row=document.createElement('article');row.className='candidate';const top=document.createElement('div');top.className='candidate-top';const tag=document.createElement('span');tag.className='source-tag';tag.textContent=rank+' · '+label;top.append(tag);row.append(top);const h=document.createElement('h2');h.textContent=name;row.append(h);const who=document.createElement('p');who.className='candidate-artist';who.textContent=by;row.append(who);const p=document.createElement('p');p.className='candidate-detail';p.textContent=detail;row.append(p);const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='LISTEN / COMPARE ↗';row.append(link);parent.append(row)};
  if(isBoom){
   score.textContent='1 — A WHIFF';
