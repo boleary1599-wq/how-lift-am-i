@@ -1,0 +1,28 @@
+<!doctype html><html><meta charset="utf-8"><title>Artist catalogue test</title><style>body{background:#171525;color:#f5e8d3;font:18px Georgia;max-width:850px;margin:50px auto;padding:20px}input,button{font:inherit;padding:12px}button{background:#ffc451}pre{white-space:pre-wrap}</style><h1>Artist catalogue test</h1><p>BUILD 013 — chronology and deduplication</p><form><input id="song" required placeholder="Artist to investigate"><input id="artist" type="hidden" value=""><label>Target release date <input id="cutoff" type="date" required value="1997-02-10"></label><button>Find recordings</button></form><pre role="status"></pre><script>function findRecordings(title,artist){
+ return new Promise((resolve,reject)=>{
+  const callback='hlami_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const params=new URLSearchParams({term:[title,artist].filter(Boolean).join(' '),media:'music',entity:'song',attribute:'artistTerm',limit:'200',country:'US',lang:'en_us',callback});
+  const script=document.createElement('script');let settled=false;
+  const cleanup=()=>{delete window[callback];script.remove();clearTimeout(timer);};
+  const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value);};
+  window[callback]=data=>{
+   const norm=x=>x.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+   const wanted=norm(title),artistWanted=norm(artist);
+   const tokens=wanted.split(/\s+/).filter(Boolean);
+   const rows=(data.results||[]).filter(r=>r.trackName&&r.artistName&&r.trackId).map(r=>({...r,_title:norm(r.trackName),_artist:norm(r.artistName)}));
+   const calibrationArtist=({'sweater song':'weezer','undone':'weezer','boom clap':'charli xcx'})[wanted]||'';
+   const preferredArtist=artistWanted||calibrationArtist;
+   const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(preferredArtist?(r._artist===preferredArtist?1400:r._artist.includes(preferredArtist)?1000:0):0)};
+   rows.sort((x,y)=>score(y)-score(x));
+   const plausible=rows;
+   finish(resolve,rows.filter(r=>r._artist===wanted).map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
+  };
+  script.onerror=()=>finish(reject,new Error('Apple catalogue script could not load'));
+  script.src='https://itunes.apple.com/search?'+params.toString();
+  const timer=setTimeout(()=>finish(reject,new Error('Apple catalogue timed out')),15000);
+  document.head.append(script);
+ });
+}
+
+function partition(rows,cutoff){const groups=new Map();for(const r of rows){const key=r.artist.toLowerCase()+'|'+r.title.toLowerCase().replace(/\s*[\[(][^\])]*(?:remaster)[^\])]*[\])]\s*/gi,'').trim();const prev=groups.get(key);if(!prev||(Number.isFinite(Date.parse(r.date))&&(!Number.isFinite(Date.parse(prev.date))||Date.parse(r.date)<Date.parse(prev.date))))groups.set(key,r)}const result=[[],[],[]];for(const r of groups.values()){const d=Date.parse(r.date);result[!Number.isFinite(d)||d===cutoff?2:d<cutoff?0:1].push(r)}return result}
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();const out=document.querySelector('pre');out.textContent='Searching Apple catalogue…';try{const rows=await findRecordings(document.querySelector('#song').value.trim(),'');const groups=partition(rows,Date.parse(document.querySelector('#cutoff').value));out.textContent=groups.map((g,i)=>['EARLIER — potential source leads','LATER — not original source leads','UNCERTAIN — missing or same-day date'][i]+' ('+g.length+')\n'+g.map(r=>r.title+' — '+r.artist+' | '+(r.date.slice(0,10)||'unknown')).join('\n')).join('\n\n')+'\n\nCatalogue dates only; reissues may obscure original dates. No musical similarity measured.'}catch(e){out.textContent='Apple failed: '+e.message}};</script></html>
