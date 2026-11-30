@@ -206,3 +206,5 @@ Step 1 live build marker confirmed by user. Step 2 isolated Wikidata test create
 Step 2 PASS — user screenshot BUILD 005 confirms Wikidata live lookup: Blur, English alternative rock band, Q485820, MusicBrainz artist ID ba853904-ae25-4ebb-89d6-c44cfbd71bd2. Other exact-name entities lacked artist IDs. Wikidata is verified for this case. Next Step 3 Apple recording lookup (already used in main app; isolate and verify target).
 
 Step 3: isolated Apple catalogue test BUILD 006 at apple-test.html, reusing existing findRecordings function verbatim. Commit 1512e6750e94ed562d67d3728c4539bed6732aac. Repository readback verified; live target recording test pending. No changes to main site.
+
+Step 3 PASS — user screenshot BUILD 006 confirms Apple selected On Your Own — Blur, Blur (2012 Remaster), catalogue date 1997-02-10, Apple ID 787069927. Alternative versions also returned. Next isolate ListenBrainz using the verified artist ID from Step 2. No acoustic evidence yet.
