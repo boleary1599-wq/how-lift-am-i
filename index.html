@@ -47,4 +47,51 @@ function renderResearch(recording){
  if(recording.url){const link=document.createElement('a');link.href=recording.url;link.target='_blank';link.rel='noopener';link.textContent='Listen to selected recording ↗';panel.append(link);}
  const note=document.createElement('p');note.className='note';note.textContent='Best recording guess selected automatically. These searches locate possible evidence; they are not themselves proof of a lift. The site does not yet perform acoustic comparison.';panel.append(note);
 }
+
+document.querySelector('#search').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const title=document.querySelector('#q').value.trim();
+ const artist=document.querySelector('#artist').value.trim();
+ const status=document.querySelector('#status');
+ const view=document.querySelector('#researchResults');
+ const button=event.currentTarget.querySelector('button');
+ if(!title)return;
+ const run=++searchRun;
+ button.disabled=true;
+ view.replaceChildren();
+ status.textContent='Investigating '+title+'…';
+ const heading=document.createElement('h2');
+ heading.textContent=title+(artist?' — '+artist:'');
+ view.append(heading);
+ try{
+  const matches=await findRecordings(title,artist);
+  if(run!==searchRun)return;
+  if(matches.length){
+   const chosen=matches[0];
+   renderResearch(chosen);
+   status.textContent='Best guess selected. Investigation started.';
+   if(matches.length>1){
+    const details=document.createElement('details');
+    const summary=document.createElement('summary');
+    summary.textContent='Other possible recordings';
+    details.append(summary);
+    const list=document.createElement('ul');
+    matches.slice(1,8).forEach(m=>{const item=document.createElement('li');item.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date.slice(0,4)+')':'');list.append(item);});
+    details.append(list);view.append(details);
+   }
+  }else{
+   const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
+   renderResearch(guess);
+   const p=document.createElement('p');p.textContent='No catalogue matches returned. Best fallback guess: the song title you entered; artist/version uncertain.';view.append(p);
+   status.textContent='Catalogue empty. Fallback investigation started.';
+  }
+ }catch(error){
+  if(run!==searchRun)return;
+  const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
+  renderResearch(guess);
+  const p=document.createElement('p');p.textContent='Catalogue unavailable ('+error.message+'). Continuing with the best guess from your entry.';view.append(p);
+  status.textContent='Catalogue unavailable. Fallback investigation started.';
+ }finally{if(run===searchRun)button.disabled=false;}
+});
+
 </script></html>
