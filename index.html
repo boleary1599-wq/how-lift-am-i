@@ -81,6 +81,11 @@ function researchLink(label,query){
 function renderResearch(recording){
  const view=document.querySelector('#researchResults');const panel=document.createElement('section');panel.id='research-links';view.append(panel);
  const title=(recording.title||'').toLowerCase(),artist=(recording.artist||'').toLowerCase();
+ const evidence=document.createElement('p');evidence.className='note';evidence.textContent='Audio evidence: no recording-specific analysis available. Lift guesses below are research hypotheses, not measured matches.';panel.append(evidence);
+ if(artist.includes('beethoven')&&/moonlight|sonata.*14|op\.?\s*27/.test(title)&&/allegretto|second movement|2nd movement|ii\./.test(title)){
+ evidence.textContent='Audio evidence available for this composition, not necessarily this recording: Pitman versus Krueger, 33 frames each; same movement distance 0.667, different movement 0.833. Lower is closer; not a lift score.';
+ const log=document.createElement('a');log.href='https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/46656944944';log.textContent='View verified comparison';log.target='_blank';log.rel='noopener';panel.append(log);
+ }
  const isBoom=title==='boom clap'&&(!artist||artist.includes('charli'));
  const isSweater=(title.includes('sweater song')||title==='undone')&&(!artist||artist.includes('weezer'));
  const verdict=document.createElement('h3');verdict.textContent='THE VERDICT';panel.append(verdict);
