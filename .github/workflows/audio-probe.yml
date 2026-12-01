@@ -39,3 +39,8 @@ jobs:
           }
           console.log('REAL_AUDIO_EXECUTION_PASS');
           JS
+          for movement in 2nd 1st; do
+            curl --fail --location --max-time 60 --user-agent 'HowLiftAmI/0.1 public-domain research (github.com/boleary1599-wq/how-lift-am-i)' "https://commons.wikimedia.org/wiki/Special:FilePath/Beethoven_Moonlight_${movement}_movement.ogg" -o "${movement}.ogg"
+            ffmpeg -v error -i "${movement}.ogg" -t 10 -ac 1 -ar 16000 -f s16le "${movement}.raw"
+          done
+          node lab/compare.mjs sample.raw 2nd.raw 1st.raw
