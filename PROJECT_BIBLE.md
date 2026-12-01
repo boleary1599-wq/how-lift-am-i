@@ -301,3 +301,5 @@ User supplied completed Here/Pavement output: seven classified passages, ten cat
 
 ## 022A rights gate
 Apple Search API official terms (https://performance-partners.apple.com/search-api) restrict preview use to promotion and streaming; do not use Apple previews as independent analysis inputs. Next isolate Web Audio decoding with original synthetic fixtures or explicitly licensed recordings. Commercial catalogue coverage remains an unsolved dependency; no audio access test passed yet.
+
+BUILD 022A audio-decoding-test.html: original synthetic WAV fixtures, pitch extraction and transposition interval checks. JS syntax and PCM extraction verified against three known sequences; browser decodeAudioData live test pending. No commercial audio rights or polyphonic melody extraction established. Commit 7edd429b7a568151db7ccd78c95a0fbbfb124913.
