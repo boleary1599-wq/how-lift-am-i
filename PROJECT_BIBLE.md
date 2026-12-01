@@ -311,3 +311,5 @@ BUILD 022C: audio-passage-test.html exact sliding interval search locates transp
 022C live acceptance: user screenshot shows deployed audio-passage-test.html, all three expected note sequences, match starts at note 3, control match -1, 5/5 checks passed. Synthetic browser decoding and exact transposed motif detection verified. Next 022D approximate matching; commercial audio access and polyphony unresolved.
 
 022D audio-imperfect-test.html: synthetic eight-note sliding transposition agreement, exact 100%, one changed note 87.5%, control 37.5%. PCM and syntax checks passed; source readback verified. Equal-length windows only; no insertion/deletion or calibrated lift probability. Live browser pending. Commit e9938716cb36f781efe36c4f6932311e35b60c02.
+
+022D live acceptance: user screenshot confirms 7/7 checks, exact 100%, modified 87.5%, control 37.5%, expected locations. Synthetic equal-length approximate matching signed off. Next 022E insertion/deletion alignment. Commercial audio and polyphony remain unresolved.
