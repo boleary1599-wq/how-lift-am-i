@@ -1,0 +1,10 @@
+import {writeFileSync} from 'node:fs';
+const query=process.argv.slice(2).join(' ').trim();
+if(!query)throw Error('Supply a title or artist');
+const u=new URL('https://commons.wikimedia.org/w/api.php');
+u.search=new URLSearchParams({action:'query',generator:'search',gsrsearch:query+' filetype:audio',gsrnamespace:'6',gsrlimit:'10',prop:'imageinfo',iiprop:'url|mime|extmetadata',format:'json'});
+const r=await fetch(u,{headers:{'User-Agent':'HowLiftAmI/0.1 (github.com/boleary1599-wq/how-lift-am-i)'}});
+if(!r.ok)throw Error('Catalogue HTTP '+r.status);
+const j=await r.json();if(j.error)throw Error(j.error.info);
+const results=Object.values(j.query?.pages??{}).flatMap(p=>{const i=p.imageinfo?.[0];if(!i?.mime?.startsWith('audio/'))return [];const m=i.extmetadata??{};return [{title:p.title,url:i.url,source:i.descriptionurl,license:m.LicenseShortName?.value??null,licenseUrl:m.LicenseUrl?.value??null,artist:m.Artist?.value??null}];});
+writeFileSync('catalogue-results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));if(!results.length)throw Error('No audio catalogue matches');
