@@ -1,0 +1,38 @@
+name: Audio catalogue discovery probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/catalogue-probe.yml'
+      - 'lab/catalogue.mjs'
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover known licensed recording
+        run: node lab/catalogue.mjs "Moonlight Sonata Allegretto"
+      - name: Match reviewed source and decode
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const rows=JSON.parse(readFileSync('catalogue-results.json'));
+          const row=rows.find(r=>r.title.replaceAll('_',' ').toLowerCase()==='file:moonlight sonata allegretto.ogg');
+          if(!row || !row.license || !row.url.startsWith('https://upload.wikimedia.org/'))throw Error('Reviewed source missing');
+          writeFileSync('approved-url.txt',row.url);
+          console.log('CATALOGUE_MATCH',row.title,row.license);
+          JS
+          curl --fail --location --max-time 60 --user-agent 'HowLiftAmI/0.1 (github.com/boleary1599-wq/how-lift-am-i)' "$(cat approved-url.txt)" -o discovered.ogg
+          ffmpeg -v error -i discovered.ogg -t 10 -ac 1 -ar 16000 -f s16le discovered.raw
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {detect} from './lab/engine.mjs';
+          const raw=readFileSync('discovered.raw');
+          if(raw.length!==320000)throw Error('Unexpected PCM length');
+          const result=detect(Float64Array.from({length:1920},(_,i)=>raw.readInt16LE(i*2)/32768));
+          if(!result||!Number.isFinite(result.residual))throw Error('Invalid pitch result');
+          console.log('CATALOGUE_TO_ENGINE_PASS',JSON.stringify(result));
+          JS
