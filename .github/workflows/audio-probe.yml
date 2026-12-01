@@ -1,0 +1,21 @@
+name: Isolated public domain audio probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/audio-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve and decode public domain recording
+        run: |
+          set -euxo pipefail
+          curl --fail --location --max-time 60 --user-agent 'HowLiftAmI/0.1 public-domain research (github.com/boleary1599-wq/how-lift-am-i)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Moonlight_Sonata_Allegretto.ogg' -o source.ogg
+          test -s source.ogg
+          ffprobe -v error -show_format -show_streams source.ogg
+          ffmpeg -v error -i source.ogg -t 10 -ac 1 -ar 16000 -c:a pcm_s16le sample.wav
+          python3 -c 'import wave; w=wave.open("sample.wav"); assert w.getnframes()==160000 and w.getframerate()==16000 and w.getnchannels()==1; print("DECODE_PASS",w.getnframes())'
