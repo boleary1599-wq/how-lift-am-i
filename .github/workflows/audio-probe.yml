@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/audio-probe.yml'
+      - 'lab/compare.mjs'
 permissions:
   contents: read
 jobs:
