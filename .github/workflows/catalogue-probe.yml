@@ -10,7 +10,7 @@ permissions:
 jobs:
   catalogue:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Discover known licensed recording
@@ -36,3 +36,11 @@ jobs:
           if(!result||!Number.isFinite(result.residual))throw Error('Invalid pitch result');
           console.log('CATALOGUE_TO_ENGINE_PASS',JSON.stringify(result));
           JS
+
+      - name: Compare discovered recording against reviewed controls
+        run: |
+          for movement in 2nd 1st; do
+            curl --fail --location --max-time 60 --user-agent 'HowLiftAmI/0.1 (github.com/boleary1599-wq/how-lift-am-i)' "https://commons.wikimedia.org/wiki/Special:FilePath/Beethoven_Moonlight_${movement}_movement.ogg" -o "${movement}.ogg"
+            ffmpeg -v error -i "${movement}.ogg" -t 10 -ac 1 -ar 16000 -f s16le "${movement}.raw"
+          done
+          node lab/compare.mjs discovered.raw 2nd.raw 1st.raw
