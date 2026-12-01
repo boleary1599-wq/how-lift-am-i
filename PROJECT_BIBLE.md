@@ -297,3 +297,7 @@ BUILD 021H repaired live partial pass: user output for Here/Pavement contains no
 
 ## 021H.1 live acceptance — 1 December
 User supplied completed Here/Pavement output: seven classified passages, ten catalogue leads, ten resolved affinity recordings, no leaked JavaScript. Documentary retrieval passes this smoke test only. Fall catalogue omission and track-specific relevance remain unresolved. Next gate 022: investigate permitted browser-readable audio sources and decoding before acoustic comparison; do not assume commercial promotional previews permit analytical reuse.
+
+
+## 022A rights gate
+Apple Search API official terms (https://performance-partners.apple.com/search-api) restrict preview use to promotion and streaming; do not use Apple previews as independent analysis inputs. Next isolate Web Audio decoding with original synthetic fixtures or explicitly licensed recordings. Commercial catalogue coverage remains an unsolved dependency; no audio access test passed yet.
