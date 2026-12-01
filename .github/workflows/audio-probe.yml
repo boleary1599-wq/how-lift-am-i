@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Install FFmpeg
         run: |
           sudo apt-get update
@@ -24,3 +25,17 @@ jobs:
           ffprobe -v error -show_format -show_streams source.ogg
           ffmpeg -v error -i source.ogg -t 10 -ac 1 -ar 16000 -c:a pcm_s16le sample.wav
           python3 -c 'import wave; w=wave.open("sample.wav"); assert w.getnframes()==160000 and w.getframerate()==16000 and w.getnchannels()==1; print("DECODE_PASS",w.getnframes())'
+          ffmpeg -v error -i sample.wav -f s16le sample.raw
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {detect} from './lab/engine.mjs';
+          const raw=readFileSync('sample.raw');
+          for(let second=0;second<10;second++){
+            const offset=second*16000;
+            const samples=Float64Array.from({length:1920},(_,i)=>raw.readInt16LE(2*(offset+i))/32768);
+            const result=detect(samples);
+            if(result && (!Number.isFinite(result.residual)||result.notes.length!==2)) throw Error('Invalid detector output');
+            console.log(JSON.stringify({second,result}));
+          }
+          console.log('REAL_AUDIO_EXECUTION_PASS');
+          JS
