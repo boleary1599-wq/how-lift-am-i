@@ -438,3 +438,5 @@ Automatic source investigation: MusicBrainz recording API (https://musicbrainz.o
 Live recording-source-test screenshot: Under the Westway / Blur resolved MBID 0583d58a-b222-4eb0-8075-3def9a917bae; AcousticBrainz failed to fetch (cause undetermined). YouTube remains viable for recording discovery and authorized playback, not silent PCM access. Next investigate permitted automated analysis sources; do not equate playback with audio access.
 
 Added youtube-discovery-test.html: exact MusicBrainz title/artist match, recording URL relationships, YouTube hostname validation and explicitly unverified search fallback. No API key, no audio extraction, no automatic playback yet. Source verified true; browser and relationship coverage pending. Automatic melody access remains blocker.
+
+Live YouTube discovery screenshot: Under the Westway / Blur resolved, zero linked YouTube URLs, fallback search displayed. Automatic video discovery acceptance failed. Next evaluate official YouTube Data API search with restricted project key and quota; no scraping or implication of PCM access. Existing source unchanged.
