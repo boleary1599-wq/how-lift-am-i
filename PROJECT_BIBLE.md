@@ -428,3 +428,5 @@ Step 2: identified explicit CC0 recording Bach Cello Suite 1 Prelude (BWV 1007) 
 2026-12-02 roadmap refinement: shortlist three candidates using catalogue/documentary discovery, then compare target and candidates using user-authorized browser tab audio capture where service terms permit. First test Chrome tabCapture on unrestricted audio; no downloading, DRM circumvention or retained recordings. Capture feasibility does not establish YouTube authorization. Next build local capture smoke test.
 
 User requires public website, no extension installation. Added browser-listen-test.html using getDisplayMedia with explicit tab/audio consent, local RMS only, no storage/transmission. Source readback true. Live browser verification pending. Browser support and service terms remain constraints; no automatic capture or commercial permission implied.
+
+2026-12-02 live browser capture verified by user screenshot: Chrome sharing www.youtube.com tab, browser-listen-test.html displays LIVE RMS 0.0029. This confirms nonzero audio signal, not melody accuracy or authorization for arbitrary recordings. Next test live pitch extraction on permitted audio. No extension required.
