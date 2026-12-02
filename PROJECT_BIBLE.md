@@ -440,3 +440,5 @@ Live recording-source-test screenshot: Under the Westway / Blur resolved MBID 05
 Added youtube-discovery-test.html: exact MusicBrainz title/artist match, recording URL relationships, YouTube hostname validation and explicitly unverified search fallback. No API key, no audio extraction, no automatic playback yet. Source verified true; browser and relationship coverage pending. Automatic melody access remains blocker.
 
 Live YouTube discovery screenshot: Under the Westway / Blur resolved, zero linked YouTube URLs, fallback search displayed. Automatic video discovery acceptance failed. Next evaluate official YouTube Data API search with restricted project key and quota; no scraping or implication of PCM access. Existing source unchanged.
+
+Official YouTube API prototype youtube-api-test.html added: restricted key entered temporarily for developer test, search.list embeddable videos, title/channel heuristic ranking, official iframe playback. Syntax and source readback true. No verified channel badge claim, no PCM access. Live API test blocked by missing configured key; public deployment needs project-owned quota/key strategy, not visitor keys.
