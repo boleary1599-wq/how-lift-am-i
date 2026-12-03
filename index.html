@@ -151,7 +151,13 @@ async function populateLive(recording,guesses,lineage,run){
    body:JSON.stringify({title:recording.title,artist:recording.artist}),
    signal:AbortSignal.timeout(45000)
   });
-  if(!response.ok)throw Error('Research service HTTP '+response.status);
+  if(!response.ok){
+   let failure={};
+   try{failure=await response.json()}catch{}
+   const failures=failure.routeDiagnostics||{};
+   const diagnostic=[failures.musical&&'musical: '+failures.musical,failures.documentary&&'documentary: '+failures.documentary].filter(Boolean).join('; ');
+   throw Error('Research service HTTP '+response.status+(diagnostic?' ('+diagnostic+')':failure.error?' ('+failure.error+')':''));
+  }
   const data=await response.json();
   if(!Array.isArray(data.lifts)||!Array.isArray(data.lineage))throw Error('Invalid investigation data');
   if(!current())return;
@@ -328,7 +334,7 @@ document.querySelector('#search').addEventListener('submit',async event=>{
    const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
    if(artist){renderResearch(guess);status.textContent='Investigating '+title+' — '+artist+'; catalogue identification not required.';}
    else status.textContent='No exact recording identified. Add the artist to narrow the search.';
-   const p=document.createElement('p');p.textContent=artist?'No exact catalogue match; investigating your supplied song and artist.':'The catalogue did not identify this title. Enter an artist to avoid misleading results.';view.append(p);
+   const p=document.createElement('p');p.textContent=artist?'Catalogue does not confirm this recording; investigation uses the resolved song and artist.':'The catalogue did not identify this title. Enter an artist to avoid misleading results.';view.append(p);
   }
  }catch(error){
   if(run!==searchRun)return;
