@@ -113,16 +113,70 @@ function classify(s){
 
 async function populateLive(recording,guesses,lineage,run){
  const current=()=>run===searchRun;
- const norm=x=>x.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- const add=(parent,title,artist,detail,url,label,source)=>{
-  if(!current())return;const a=document.createElement('article');a.className='candidate';const tag=document.createElement('span');tag.className='source-tag';tag.textContent=label;const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.className='candidate-artist';p.textContent=artist;const d=document.createElement('p');d.className='candidate-detail';d.textContent=detail;const l=document.createElement('a');l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(artist+' '+title);l.target='_blank';l.rel='noopener';l.textContent='LISTEN / COMPARE';const ref=document.createElement('a');ref.href=url;ref.target='_blank';ref.rel='noopener';ref.textContent=source;a.append(tag,h,p,d,l,ref);parent.append(a);
+ const norm=x=>String(x||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const note=(parent,message)=>{const p=document.createElement('p');p.className='note';p.textContent=message;parent.append(p)};
+ const link=(url,caption)=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=caption;return a};
+ const show=(parent,item,srcs,isLineage=false)=>{
+  const card=document.createElement('article');card.className='candidate';
+  const tag=document.createElement('span');tag.className='source-tag';
+  tag.textContent=srcs.length?'REPORTED COMPARISON · UNRATED':isLineage?'PROPOSED LINEAGE · UNVERIFIED':'SPECULATIVE GUESS · UNRATED';
+  const h=document.createElement('h2');h.textContent=item.title;
+  const artist=document.createElement('p');artist.className='candidate-artist';artist.textContent=item.artist;
+  const detail=document.createElement('p');detail.className='candidate-detail';
+  detail.textContent=(srcs.length?'Reported in a source; not an audio measurement. ':'Unverified musical hypothesis. ')+item.explanation;
+  card.append(tag,h,artist,detail);
+  const listen=document.createElement('p');listen.append(link('https://www.youtube.com/results?search_query='+encodeURIComponent(item.artist+' '+item.title),'LISTEN / COMPARE'));card.append(listen);
+  for(const src of srcs){const row=document.createElement('p');row.append(link(src.url,'SOURCE: '+String(src.title||src.url)));card.append(row)}
+  parent.append(card);
  };
- const directTask=(async()=>{let n=0;const seen=new Set();const q=await api({action:'query',list:'search',srsearch:'"'+recording.title.replace(/"/g,'')+'" "'+recording.artist.replace(/"/g,'')+'"',srlimit:'5'});for(const row of q.query.search){if(!current()||n>=3)break;const title=norm(row.title),key=norm(recording.title);if(title!==key&&title!==key+' song'&&title!==key+' single'&&title!==key+' '+norm(recording.artist)+' song')continue;const data=await api({action:'parse',pageid:String(row.pageid),prop:'text'});const doc=new DOMParser().parseFromString(data.parse.text['*'],'text/html');doc.querySelectorAll('table,.navbox,.reference,.reflist').forEach(x=>x.remove());if(!norm([...doc.querySelectorAll('p')].slice(0,3).map(p=>p.textContent).join(' ')).includes(norm(recording.artist)))continue;for(const p of doc.querySelectorAll('p')){if(n>=3||!current())break;for(const sentence of p.textContent.split(/(?<=[.!?])\s+/)){if(n>=3||!current())break;if(classify(sentence)!=='Direct comparison lead'&&!/\b(riff|melody|chord|rhythm|plagiari\w*|lawsuit|settlement|settled|copyright|credit\w*)\b/i.test(sentence))continue;if(!/\b(similar|resembl\w*|borrow\w*|lift\w*|copied|identical|based on|taken from|derived from|inspir\w*|rip.off|compared|plagiari\w*|lawsuit|settlement|settled|songwriting credit|writing credit|copyright infringement|credited)\b/i.test(sentence))continue;const names=[...p.querySelectorAll('a[href^="/wiki/"]')].map(a=>a.textContent.trim()).filter(name=>sentence.includes(name));for(const m of sentence.matchAll(/["“]([^"”]{2,100})["”]/g))names.push(m[1]);for(const name of new Set(names)){if(n>=3||!current())break;if(!sentence.includes(name)||norm(name)===key||seen.has(norm(name)))continue;seen.add(norm(name));const tracks=await findRecordings(name,'');const match=tracks.find(x=>norm(x.title)===norm(name)&&x.date&&recording.date&&x.date<recording.date);if(!match)continue;add(guesses,match.title,match.artist,'Source-linked title; recording identity and musical resemblance remain unverified. '+sentence,'https://en.wikipedia.org/?curid='+row.pageid,'DOCUMENTARY LEAD · UNRATED','SOURCE');n++;}}}}return n;})();
- const lineageTask=(async()=>{const id=await identifyArtist(recording.artist);const named=await resolveTitles(await relatedRecordings(id.mbid));const seen=new Set();let n=0;for(const x of named){if(!current()||n>=3)break;if(!x.title||!x.artist||norm(x.artist)===norm(recording.artist)||seen.has(norm(x.artist)))continue;seen.add(norm(x.artist));add(lineage,x.title,x.artist,'Related listening pattern from ListenBrainz. This is a listening-affinity suggestion, not established influence or a measured melodic match. Release chronology unverified.','https://musicbrainz.org/recording/'+encodeURIComponent(x.recording_mbid),'LISTENING AFFINITY','RECORDING');n++;}return n;})();
- const aiTask=(async()=>{const r=await fetch('https://how-lift-am-i.boleary1599.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:recording.title,artist:recording.artist}),signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('AI HTTP '+r.status);const d=await r.json();if(!Array.isArray(d.lifts)||!Array.isArray(d.lineage))throw Error('Invalid AI response');return d;})();
- const results=await Promise.allSettled([directTask,lineageTask,aiTask]);if(!current())return;const featureRank=x=>{const f=String(x?.feature||'').toLowerCase();return /vocal melody/.test(f)?0:/melody|riff/.test(f)?1:/vocal delivery/.test(f)?2:/harmony|chord/.test(f)?3:/instrument/.test(f)?4:/rhythm/.test(f)?5:6;};const ai=results[2];if(ai.status==='fulfilled'){const evidence=item=>Array.isArray(item?.sources)?item.sources.filter(x=>{try{return ['https:','http:'].includes(new URL(x.url).protocol)}catch{return false}}):[];for(const [parent,items] of [[guesses,ai.value.lifts],[lineage,ai.value.lineage]]){const ordered=[...items].sort((a,b)=>Number(!!evidence(b).length)-Number(!!evidence(a).length)||featureRank(a)-featureRank(b));for(const item of ordered){if(typeof item?.title!=='string'||typeof item.artist!=='string'||typeof item.explanation!=='string'||norm(item.title)===norm(recording.title))continue;const refs=evidence(item);const existing=[...parent.querySelectorAll('.candidate')].find(c=>norm(c.querySelector('h2')?.textContent||'')===norm(item.title));if(existing&&!refs.length)continue;if(!existing&&!refs.length&&parent.querySelectorAll('.candidate').length>=3)continue;const a=document.createElement('article');a.className='candidate';const tag=document.createElement('span');tag.className='source-tag';tag.textContent=refs.length?'RESEARCH LEAD · UNRATED':'AI HYPOTHESIS · UNRATED';const h=document.createElement('h2');h.textContent=item.title;const p=document.createElement('p');p.className='candidate-artist';p.textContent=item.artist;const d=document.createElement('p');d.className='candidate-detail';d.textContent=(refs.length?'Reported comparison; check supporting sources. ':'Unverified AI suggestion. ')+item.explanation;const l=document.createElement('a');l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(item.artist+' '+item.title);l.target='_blank';l.rel='noopener';l.textContent='LISTEN / COMPARE';a.append(tag,h,p,d,l);for(const ref of refs){const line=document.createElement('p');const link=document.createElement('a');link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='SOURCE: '+String(ref.title||ref.url);line.append(link);a.append(line);}if(existing){if(refs.length){for(const node of [...a.querySelectorAll('p')].slice(2))existing.append(node);}}else if(refs.length){const first=[...parent.querySelectorAll('.candidate')].find(c=>c.querySelector('.source-tag')?.textContent==='AI HYPOTHESIS · UNRATED');if(first)parent.insertBefore(a,first);else parent.append(a);const cards=[...parent.querySelectorAll('.candidate')];if(cards.length>3){const last=[...cards].reverse().find(c=>c.querySelector('.source-tag')?.textContent==='AI HYPOTHESIS · UNRATED')||cards[cards.length-1];last.remove();}}else parent.append(a);}}const note=document.createElement('p');note.className='note';note.textContent='Web research: '+String(ai.value.researchStatus||'status unavailable')+'; sources are research leads, not proof.';guesses.append(note);}else{const p=document.createElement('p');p.className='note';p.textContent='AI investigation unavailable; existing research leads retained.';guesses.append(p);}for(const [i,parent] of [guesses,lineage].entries()){const p=document.createElement('p');p.className='note';const r=results[i];p.textContent=r.status==='fulfilled'?r.value+'/3 leads found. No independent melody analysis.':'Discovery unavailable: '+r.reason.message;parent.append(p);}document.querySelector('#status').textContent='Investigation finished — evidence and listening leads, not measured lifts.';
+ note(guesses,'Investigating musical comparisons…');
+ try{
+  const response=await fetch('https://how-lift-am-i.boleary1599.workers.dev/',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({title:recording.title,artist:recording.artist}),
+   signal:AbortSignal.timeout(45000)
+  });
+  if(!response.ok)throw Error('Research service HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.lifts)||!Array.isArray(data.lineage))throw Error('Invalid investigation data');
+  if(!current())return;
+  guesses.replaceChildren();
+  const sources=Array.isArray(data.sources)?data.sources:[];
+  const lookup=new Map(sources.filter(x=>x&&typeof x.url==='string').map(x=>[x.url,x]));
+  const validItems=items=>{
+   const seen=new Set();
+   return items.filter(x=>{
+    if(!x||typeof x.title!=='string'||typeof x.artist!=='string'||typeof x.explanation!=='string')return false;
+    const k=norm(x.title)+'|'+norm(x.artist);
+    if(!norm(x.title)||!norm(x.artist)||norm(x.title)===norm(recording.title)||seen.has(k))return false;
+    seen.add(k);return true;
+   });
+  };
+  const refs=item=>(Array.isArray(item.sources)?item.sources:[])
+   .map(x=>lookup.get(x.url)).filter(src=>{
+    if(!src)return false;
+    try{
+     if(!['https:','http:'].includes(new URL(src.url).protocol))return false;
+     return norm(String(src.title||'')+' '+String(src.content||'')).includes(norm(item.title));
+    }catch{return false}
+   });
+  const score=item=>Number(refs(item).length>0)*10+(/vocal melody/i.test(item.feature)?3:/melody|riff/i.test(item.feature)?2:0);
+  const lifts=validItems(data.lifts).sort((a,b)=>score(b)-score(a)).slice(0,3);
+  const lineageItems=validItems(data.lineage).filter(x=>refs(x).length).slice(0,3);
+  for(const item of lifts)show(guesses,item,refs(item));
+  for(const item of lineageItems)show(lineage,item,refs(item),true);
+  if(!lifts.length)note(guesses,'No credible song-to-song lead returned. No comparison invented.');
+  if(!lineageItems.length)note(lineage,'No supported lineage returned. Unrelated listening recommendations have been removed.');
+  note(guesses,'Research: '+String(data.researchStatus||'status unavailable')+'. Sources are leads, not measured audio evidence.');
+  document.querySelector('#status').textContent='Investigation complete — '+lifts.length+' lift lead(s), '+lineageItems.length+' supported lineage examples.';
+ }catch(e){
+  if(!current())return;
+  guesses.replaceChildren();
+  note(guesses,'Research unavailable: '+e.message+'. No unrelated filler added.');
+  note(lineage,'No supported lineage available.');
+  document.querySelector('#status').textContent='Investigation unavailable; please try again.';
+ }
 }
-
 function renderResearch(recording){
  const view=document.querySelector('#researchResults');const panel=document.createElement('section');panel.id='research-links';view.append(panel);
  const title=(recording.title||'').toLowerCase(),artist=(recording.artist||'').toLowerCase();
@@ -135,9 +189,9 @@ function renderResearch(recording){
  const isSweater=(title.includes('sweater song')||title==='undone')&&(!artist||artist.includes('weezer'));
  const verdict=document.createElement('h3');verdict.textContent='THE VERDICT';panel.append(verdict);
  const score=document.createElement('p');score.className='verdict level-1';score.textContent='UNRATED';score.className='verdict';panel.append(score);
- const scale=document.createElement('div');scale.className='lift-scale';
+ const scale=document.createElement('details');scale.className='lift-scale';const scaleHeading=document.createElement('summary');scaleHeading.textContent='G–5 rating guide (not yet measured)';scale.append(scaleHeading);
  [['G','Probably coincidence: shared features are common or weakly specific.'],['1','A faint resemblance in one musical feature, with limited passage-level correspondence.'],['2','A noticeable shared feature or short passage, but substantial musical differences remain.'],['3','A strong, sustained correspondence in a distinctive melody, harmony, rhythm or structure.'],['4','Multiple distinctive features align closely across a substantial passage or arrangement.'],['5','Near-identical, highly specific musical material; an unmistakable and extensive resemblance.']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level'+(n===(isSweater?'4':isBoom?'1':'')?' active':'');const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scale.append(el)});panel.append(scale);
- const section=(heading)=>{const box=document.createElement('div');box.className='source-card'+(heading==='THREE LIFT GUESSES'?' lift-candidates':heading==='MUSICAL LINEAGE'?' lineage-candidates':'');const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box};
+ const section=(heading)=>{const box=document.createElement('div');box.className='source-card'+(heading==='LIFT COMPARISONS'?' lift-candidates':heading==='MUSICAL LINEAGE'?' lineage-candidates':'');const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box};
  const card=(parent,rank,name,by,detail,url,label)=>{const row=document.createElement('article');row.className='candidate';const top=document.createElement('div');top.className='candidate-top';const tag=document.createElement('span');tag.className='source-tag';tag.textContent=rank+' · '+label;top.append(tag);row.append(top);const h=document.createElement('h2');h.textContent=name;row.append(h);const who=document.createElement('p');who.className='candidate-artist';who.textContent=by;row.append(who);const p=document.createElement('p');p.className='candidate-detail';p.textContent=detail;row.append(p);const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='LISTEN / COMPARE ↗';row.append(link);parent.append(row)};
  if(isBoom){
   score.textContent='1 — A WHIFF';score.className='verdict level-1';
