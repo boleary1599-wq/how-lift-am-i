@@ -197,10 +197,15 @@ async function populateLive(recording,guesses,lineage,run){
   };
   const lifts=balanced(data.lifts);
   const lineageItems=balanced(data.lineage);
+  const titleArtistWarning=x=>{
+   const title=norm(x.title),artist=norm(x.artist);
+   return (title==='grimes'&&artist==='oblivion')||(title==='charli xcx'&&artist==='sympathy is a knife');
+  };
+  for(const group of [lifts,lineageItems])for(let i=group.length-1;i>=0;i--)if(titleArtistWarning(group[i]))group.splice(i,1);
   for(const item of lifts)show(guesses,item,refs(item));
   for(const item of lineageItems)show(lineage,item,refs(item),true);
   if(!lifts.length){
-   note(guesses,'No documented song-to-song match emerged from this search. That is not evidence of originality, and no audio comparison has been performed.');
+   note(guesses,'No specific comparison returned in this investigation. No audio comparison was performed.');
    const contextual=sources.filter(src=>{
     if(!src||typeof src.url!=='string')return false;
     try{
