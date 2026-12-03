@@ -134,7 +134,7 @@ async function populateLive(recording,guesses,lineage,run){
  const show=(parent,item,srcs,isLineage=false)=>{
   const card=document.createElement('article');card.className='candidate';
   const tag=document.createElement('span');tag.className='source-tag';
-  tag.textContent=srcs.length?'REPORTED COMPARISON · UNRATED':isLineage?'PROPOSED LINEAGE · UNVERIFIED':'SPECULATIVE GUESS · UNRATED';
+  tag.textContent=(item.routes?.length>1&&srcs.length?'BOTH DISCOVERY ROUTES · UNRATED':srcs.length?'DOCUMENTARY LEAD · UNRATED':isLineage?'PROPOSED LINEAGE · UNVERIFIED':'MUSICAL HYPOTHESIS · UNRATED');
   const h=document.createElement('h2');h.textContent=item.title;
   const artist=document.createElement('p');artist.className='candidate-artist';artist.textContent=item.artist;
   const detail=document.createElement('p');detail.className='candidate-detail';
@@ -174,12 +174,23 @@ async function populateLive(recording,guesses,lineage,run){
      if(!['https:','http:'].includes(new URL(src.url).protocol))return false;
      const host=new URL(src.url).hostname.toLowerCase();
      if(/(^|\.)(quora\.com|reddit\.com|plagiarismchecker\.net)$/.test(host))return false;
-     return norm(String(src.title||'')+' '+String(src.content||'')).includes(norm(item.title));
+     return norm(String(src.title||'')+' '+String(src.content||src.snippet||'')).includes(norm(item.title));
     }catch{return false}
    }).sort((a,b)=>{const quality=u=>{const host=new URL(u.url).hostname;return /npr\.org|theconversation\.com|bbc\.com|rollingstone\.com|theguardian\.com/.test(host)?3:/archive\.org/.test(host)?1:2};return quality(b)-quality(a)}).slice(0,2);
   const score=item=>Number(refs(item).length>0)*10+(/vocal melody/i.test(item.feature)?3:/melody|riff/i.test(item.feature)?2:0);
-  const lifts=validItems(data.lifts).sort((a,b)=>score(b)-score(a)).slice(0,3);
-  const lineageItems=validItems(data.lineage).filter(x=>refs(x).length).slice(0,3);
+  const balanced=items=>{
+   const all=validItems(items);
+   if(!all.some(x=>Array.isArray(x.routes)))return all.sort((a,b)=>score(b)-score(a)).slice(0,3);
+   const rank=x=>Number(x.routes?.length>1)*10+(/vocal melody/i.test(x.feature)?3:/melody|riff/i.test(x.feature)?2:0);
+   const ranked=all.sort((a,b)=>rank(b)-rank(a)),out=[];
+   for(const route of ['musical','documentary']){
+    const x=ranked.find(x=>x.routes?.includes(route)&&!out.includes(x));if(x)out.push(x);
+   }
+   for(const x of ranked)if(!out.includes(x)&&out.length<3)out.push(x);
+   return out.sort((a,b)=>rank(b)-rank(a)).slice(0,3);
+  };
+  const lifts=balanced(data.lifts);
+  const lineageItems=balanced(data.lineage);
   for(const item of lifts)show(guesses,item,refs(item));
   for(const item of lineageItems)show(lineage,item,refs(item),true);
   if(!lifts.length){
