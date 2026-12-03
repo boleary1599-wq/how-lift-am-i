@@ -520,3 +520,6 @@ User screenshot confirms deployment 3ad351f4 Active/Latest, zero editor errors. 
 
 ## 026G — Backend source sync and frontend integration
 Verified GitHub readback of reconstructed working ai-worker.js (commit bf9ac8d1d0131a157222cf31711db5fdc802d53e; equivalent logic to deployed replacement, formatting differs). Patched index.html (afdc407710671523be03da7fe76f650705dce619; verified readback) to call production Worker for general searches alongside existing documentary and listening-affinity discovery, fill vacant candidate slots up to three per section, label AI hypotheses unrated, retain existing evidence and fallback on failure. Existing curated cases unchanged. Live Pages deployment and browser behavior not yet verified. AI accuracy remains below acceptance; next test Whatever/Oasis and inspect candidate display, then improve documented evidence and melody-first ranking. No Cloudflare changes or paid upgrades.
+
+### 026G live acceptance
+User screenshot confirms production Pages renders AI hypothesis cards for Whatever/Oasis. Transport and rendering pass; musical accuracy fails: first visible result is Beatles rather than expected Neil Innes comparison. Earlier API response also conflated Slade and songwriting credits. Next: general evidence retrieval and melody-first ranking, not hardcoded benchmark answers. No deployment changes in this checkpoint.
