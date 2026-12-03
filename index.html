@@ -140,7 +140,7 @@ async function populateLive(recording,guesses,lineage,run){
   const data=await response.json();
   if(!Array.isArray(data.lifts)||!Array.isArray(data.lineage))throw Error('Invalid investigation data');
   if(!current())return;
-  guesses.replaceChildren();
+  guesses.replaceChildren(guesses.firstElementChild);
   const sources=Array.isArray(data.sources)?data.sources:[];
   const lookup=new Map(sources.filter(x=>x&&typeof x.url==='string').map(x=>[x.url,x]));
   const validItems=items=>{
@@ -171,7 +171,7 @@ async function populateLive(recording,guesses,lineage,run){
   document.querySelector('#status').textContent='Investigation complete — '+lifts.length+' lift lead(s), '+lineageItems.length+' supported lineage examples.';
  }catch(e){
   if(!current())return;
-  guesses.replaceChildren();
+  guesses.replaceChildren(guesses.firstElementChild);
   note(guesses,'Research unavailable: '+e.message+'. No unrelated filler added.');
   note(lineage,'No supported lineage available.');
   document.querySelector('#status').textContent='Investigation unavailable; please try again.';
