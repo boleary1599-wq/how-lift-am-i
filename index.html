@@ -44,6 +44,11 @@
 #research-links .lineage-candidates .candidate h2{font:700 22px/1.1 Georgia,serif;letter-spacing:0}
 #research-links .lineage-candidates .candidate-detail{font-size:14px}
 #research-links .lineage-candidates .source-tag{background:transparent;color:#ffc451;padding:0}
+.lift-scale{display:block!important;border:0!important;margin:10px 0 18px!important}
+.lift-scale>summary{cursor:pointer;color:#ffc451;font:700 12px 'Courier New',monospace;padding:9px 0}
+.lift-scale-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid #776b86;border-bottom:1px solid #776b86}
+.evidence-links{margin-top:6px}.evidence-links>summary{cursor:pointer;color:#ffc451;font:700 12px 'Courier New',monospace}.evidence-links p{margin:4px 0!important}
+@media(max-width:680px){.lift-scale-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#research-links .lineage-candidates{grid-template-columns:1fr}}
 </style><main><header><small>THE MUSICAL DETECTIVE AGENCY</small><h1>HOW LIFT<br><em>AM I?</em></h1><p>Original masterpiece or musical magpie?</p><form id="search" autocomplete="new-password" autocapitalize="off" spellcheck="false"><input id="q" name="song-title" placeholder="Song title" aria-label="Song title" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><input id="artist" name="hlami-optional-artist" readonly placeholder="Artist (optional)" aria-label="Artist (optional)" autocomplete="off"><button>Find the lifts</button></form><p id="status" role="status" class="muted">Enter a song title. Artist is optional.</p></header><section id="researchResults" aria-live="polite"></section><footer>G — Coincidence · 1 — Whiff · 2 — Little lift · 3 — Big lift · 4 — Heavy · 5 — Absolute steal<br>Pilot · Song-specific audio analysis not yet connected.<details><summary>Audio engine — verified experimental evidence</summary><p>Beethoven, Moonlight Sonata, second movement: two independent renditions compared using 33 pitch-pair frames each. Identical recording distance 0; same movement 0.667; different movement 0.833. Lower is closer. These are experimental distances, not lift ratings or probabilities.</p><p>Commercial audio access and automatic candidate comparison remain unavailable. Key-shift test pending.</p><a href="https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/46656944944">Verified experiment log</a></details></footer></main><script>
 let lastMBRequest=0,searchRun=0;
@@ -126,7 +131,7 @@ async function populateLive(recording,guesses,lineage,run){
   detail.textContent=(srcs.length?'Reported in a source; not an audio measurement. ':'Unverified musical hypothesis. ')+item.explanation;
   card.append(tag,h,artist,detail);
   const listen=document.createElement('p');listen.append(link('https://www.youtube.com/results?search_query='+encodeURIComponent(item.artist+' '+item.title),'LISTEN / COMPARE'));card.append(listen);
-  for(const src of srcs){const row=document.createElement('p');row.append(link(src.url,'SOURCE: '+String(src.title||src.url)));card.append(row)}
+  if(srcs.length){const details=document.createElement('details');details.className='evidence-links';const summary=document.createElement('summary');summary.textContent='READ SOURCES ('+srcs.length+')';details.append(summary);for(const src of srcs){const row=document.createElement('p');row.append(link(src.url,String(src.title||src.url)));details.append(row)}card.append(details)}
   parent.append(card);
  };
  note(guesses,'Investigating musical comparisons…');
@@ -157,9 +162,11 @@ async function populateLive(recording,guesses,lineage,run){
     if(!src)return false;
     try{
      if(!['https:','http:'].includes(new URL(src.url).protocol))return false;
+     const host=new URL(src.url).hostname.toLowerCase();
+     if(/(^|\.)(quora\.com|reddit\.com|plagiarismchecker\.net)$/.test(host))return false;
      return norm(String(src.title||'')+' '+String(src.content||'')).includes(norm(item.title));
     }catch{return false}
-   });
+   }).sort((a,b)=>{const quality=u=>{const host=new URL(u.url).hostname;return /npr\.org|theconversation\.com|bbc\.com|rollingstone\.com|theguardian\.com/.test(host)?3:/archive\.org/.test(host)?1:2};return quality(b)-quality(a)}).slice(0,2);
   const score=item=>Number(refs(item).length>0)*10+(/vocal melody/i.test(item.feature)?3:/melody|riff/i.test(item.feature)?2:0);
   const lifts=validItems(data.lifts).sort((a,b)=>score(b)-score(a)).slice(0,3);
   const lineageItems=validItems(data.lineage).filter(x=>refs(x).length).slice(0,3);
@@ -168,7 +175,7 @@ async function populateLive(recording,guesses,lineage,run){
   if(!lifts.length)note(guesses,'No credible song-to-song lead returned. No comparison invented.');
   if(!lineageItems.length)note(lineage,'No supported lineage returned. Unrelated listening recommendations have been removed.');
   note(guesses,'Research: '+String(data.researchStatus||'status unavailable')+'. Sources are leads, not measured audio evidence.');
-  document.querySelector('#status').textContent='Investigation complete — '+lifts.length+' lift lead(s), '+lineageItems.length+' supported lineage examples.';
+  document.querySelector('#status').textContent='Investigation complete — '+lifts.length+' lift '+(lifts.length===1?'lead':'leads')+'; '+lineageItems.length+' sourced lineage '+(lineageItems.length===1?'example':'examples')+'.';
  }catch(e){
   if(!current())return;
   guesses.replaceChildren(guesses.firstElementChild);
@@ -189,13 +196,13 @@ function renderResearch(recording){
  const isSweater=(title.includes('sweater song')||title==='undone')&&(!artist||artist.includes('weezer'));
  const verdict=document.createElement('h3');verdict.textContent='THE VERDICT';panel.append(verdict);
  const score=document.createElement('p');score.className='verdict level-1';score.textContent='UNRATED';score.className='verdict';panel.append(score);
- const scale=document.createElement('details');scale.className='lift-scale';const scaleHeading=document.createElement('summary');scaleHeading.textContent='G–5 rating guide (not yet measured)';scale.append(scaleHeading);
- [['G','Probably coincidence: shared features are common or weakly specific.'],['1','A faint resemblance in one musical feature, with limited passage-level correspondence.'],['2','A noticeable shared feature or short passage, but substantial musical differences remain.'],['3','A strong, sustained correspondence in a distinctive melody, harmony, rhythm or structure.'],['4','Multiple distinctive features align closely across a substantial passage or arrangement.'],['5','Near-identical, highly specific musical material; an unmistakable and extensive resemblance.']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level'+(n===(isSweater?'4':isBoom?'1':'')?' active':'');const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scale.append(el)});panel.append(scale);
+ const scale=document.createElement('details');scale.className='lift-scale';const scaleHeading=document.createElement('summary');scaleHeading.textContent='G–5 rating guide (not yet measured)';scale.append(scaleHeading);const scaleGrid=document.createElement('div');scaleGrid.className='lift-scale-grid';scale.append(scaleGrid);
+ [['G','Probably coincidence: shared features are common or weakly specific.'],['1','A faint resemblance in one musical feature, with limited passage-level correspondence.'],['2','A noticeable shared feature or short passage, but substantial musical differences remain.'],['3','A strong, sustained correspondence in a distinctive melody, harmony, rhythm or structure.'],['4','Multiple distinctive features align closely across a substantial passage or arrangement.'],['5','Near-identical, highly specific musical material; an unmistakable and extensive resemblance.']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level'+(n===(isSweater?'4':isBoom?'1':'')?' active':'');const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scaleGrid.append(el)});panel.append(scale);
  const section=(heading)=>{const box=document.createElement('div');box.className='source-card'+(heading==='LIFT COMPARISONS'?' lift-candidates':heading==='MUSICAL LINEAGE'?' lineage-candidates':'');const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box};
  const card=(parent,rank,name,by,detail,url,label)=>{const row=document.createElement('article');row.className='candidate';const top=document.createElement('div');top.className='candidate-top';const tag=document.createElement('span');tag.className='source-tag';tag.textContent=rank+' · '+label;top.append(tag);row.append(top);const h=document.createElement('h2');h.textContent=name;row.append(h);const who=document.createElement('p');who.className='candidate-artist';who.textContent=by;row.append(who);const p=document.createElement('p');p.className='candidate-detail';p.textContent=detail;row.append(p);const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='LISTEN / COMPARE ↗';row.append(link);parent.append(row)};
  if(isBoom){
   score.textContent='1 — A WHIFF';score.className='verdict level-1';
-  const lifts=section('THREE LIFT GUESSES');
+  const lifts=section('LIFT COMPARISONS');
   card(lifts,'01','Super Bass','Nicki Minaj','Nylon’s contemporary comparison: Boom Clap has the bright, bouncy hook energy of Super Bass filtered through early Madonna. Similarity is in pop-hook shape and rhythmic bounce; no copied melody established.','https://www.youtube.com/results?search_query=Nicki+Minaj+Super+Bass','LEVEL 1 · A WHIFF · GUESS');
   card(lifts,'02','Lucky Star','Madonna','The same review names the Lucky Star-era vocal and synth-pop feel. A stylistic/arrangement resemblance rather than a demonstrated passage match.','https://www.youtube.com/results?search_query=Madonna+Lucky+Star','LEVEL 1 · A WHIFF · GUESS');
   card(lifts,'03','Girls Just Want to Have Fun','Cyndi Lauper','Lower-confidence ear-led guess: bright, buoyant, open-throated 80s pop energy. This is a best-fit song guess, not a sourced borrowing claim.','https://www.youtube.com/results?search_query=Cyndi+Lauper+Girls+Just+Want+To+Have+Fun','LEVEL 1 · LOWER-CONFIDENCE GUESS');
@@ -205,7 +212,7 @@ function renderResearch(recording){
   card(lineage,'03','SuperLove','Charli XCX','A neighbouring track from the same period: maximal, bright synth-pop built around an immediate chorus hook.','https://www.youtube.com/results?search_query=Charli+XCX+SuperLove','ARTIST LINEAGE');
  }else if(isSweater){
   score.textContent='4 — HEAVY LIFT';score.className='verdict level-4';
-  const lifts=section('THREE LIFT GUESSES');
+  const lifts=section('LIFT COMPARISONS');
   card(lifts,'01','Welcome Home (Sanitarium)','Metallica','The main riff is strikingly close. Rivers Cuomo later said the two riffs were “pretty much identical”, noting that Weezer’s version is in a major key. He described it as an unconscious derivative of his metal roots.','https://www.youtube.com/results?search_query=Metallica+Welcome+Home+Sanitarium','LEVEL 4 · HEAVY LIFT · ADMITTED');
   card(lifts,'02','I Bleed','Pixies','A published side-by-side comparison identifies a similar loping beat, off-kilter melody and chord progression. Strong musical parallel, but the progression is not unique enough to establish borrowing.','https://www.youtube.com/results?search_query=Pixies+I+Bleed','LEVEL 2 · LITTLE LIFT · GUESS');
   card(lifts,'03','Wild Thing','The Troggs','Also cited in the same comparison as sharing the underlying chord movement. The resemblance is broad and largely harmonic; much weaker than the Metallica riff match.','https://www.youtube.com/results?search_query=The+Troggs+Wild+Thing','LEVEL 1 · A WHIFF · GUESS');
@@ -217,7 +224,7 @@ function renderResearch(recording){
   const p=document.createElement('p');p.className='candidate-detail';p.textContent='The Metallica comparison is unusually well documented: Cuomo described the riff similarity in a 2022 interview and had discussed the “almost complete rip-off” in a 2009 Rolling Stone interview. The Pixies and Wild Thing comparisons are published musical parallels, not admissions.';evidence.append(p);
   const refs=document.createElement('p');refs.className='note';refs.innerHTML='<a href="https://www.revolvermag.com/music/rivers-cuomo-reveals-metallica-riff-inspired-weezers-sweater-song" target="_blank" rel="noopener">Revolver · Cuomo explains the Sanitarium riff ↗</a>　<a href="https://diffuser.fm/pixies-weezer-song-parallels/" target="_blank" rel="noopener">Diffuser · Pixies / Weezer parallels ↗</a>　<a href="https://shop.gigwise.com/news/52258/Weezer-Admit-To-Ripping-Off-Metallica-Song/" target="_blank" rel="noopener">Gigwise · 2009 admission ↗</a>';panel.append(refs);
  }else{
-  const guesses=section('THREE LIFT GUESSES');
+  const guesses=section('LIFT COMPARISONS');
   const lineage=section('MUSICAL LINEAGE');populateLive(recording,guesses,lineage,searchRun);
  }
  const note=document.createElement('p');note.className='note';note.textContent='Lift scores describe musical resemblance, not legal culpability. Confidence is separate. SAMPLE! and INTERPOLATION! are separate classifications.';panel.append(note);
@@ -251,13 +258,14 @@ document.querySelector('#search').addEventListener('submit',async event=>{
    const chosen=matches[0];
    renderResearch(chosen);
    status.textContent='Best guess selected. Investigation started.';
-   if(matches.length>1){
+   const otherMatches=matches.slice(1,8).filter(m=>String(m.title||'').trim()&&String(m.artist||'').trim()&&!(m.title===chosen.title&&m.artist===chosen.artist));
+   if(otherMatches.length){
     const details=document.createElement('details');
     const summary=document.createElement('summary');
     summary.textContent='Other possible recordings';
     details.append(summary);
     const list=document.createElement('ul');
-    matches.slice(1,8).forEach(m=>{const item=document.createElement('li');item.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date.slice(0,4)+')':'');list.append(item);});
+    otherMatches.forEach(m=>{const item=document.createElement('li');item.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date.slice(0,4)+')':'');list.append(item);});
     details.append(list);view.append(details);
    }
   }else{
