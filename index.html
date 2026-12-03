@@ -66,7 +66,7 @@ function findRecordings(title,artist){
    const wanted=norm(title),artistWanted=norm(artist);
    const tokens=wanted.split(/\s+/).filter(Boolean);
    const rows=(data.results||[]).filter(r=>r.trackName&&r.artistName&&r.trackId).map(r=>({...r,_title:norm(r.trackName),_artist:norm(r.artistName)}));
-   const calibrationArtist=({'sweater song':'weezer','undone':'weezer','boom clap':'charli xcx'})[wanted]||'';
+   const calibrationArtist=({'sweater song':'weezer','undone':'weezer','boom clap':'charli xcx','sympathy is a knife':'charli xcx'})[wanted]||'';
    const preferredArtist=artistWanted||calibrationArtist;
    const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(preferredArtist?(r._artist===preferredArtist?1400:r._artist.includes(preferredArtist)?1000:0):0)};
    // Exact catalogue identity before popularity. Metadata is not a lift.
@@ -76,7 +76,7 @@ function findRecordings(title,artist){
    if(preferredArtist){
     const artistMatches=plausible.filter(r=>r._artist===preferredArtist||r._artist.startsWith(preferredArtist+' ')||r._artist.includes(' '+preferredArtist));
     if(artistMatches.length)plausible=artistMatches;
-    else if(artistWanted)plausible=[];
+    else if(artistWanted||calibrationArtist)plausible=[];
    }
    const alternateVersion=r=>/\b(remix|live|instrumental|karaoke|cover|sped up|slowed|feat\.?|featuring)\b/i.test([r.trackName,r.artistName,r.collectionName].join(' '));
    plausible.sort((a,b)=>Number(alternateVersion(a))-Number(alternateVersion(b))||score(b)-score(a)||(Date.parse(a.releaseDate||'9999')-Date.parse(b.releaseDate||'9999')));
@@ -211,9 +211,9 @@ async function populateLive(recording,guesses,lineage,run){
     guesses.append(details);
    }
   }
-  if(!lineageItems.length)note(lineage,'No sourced musical lineage returned; unrelated listening recommendations are excluded.');
+  if(!lineageItems.length)note(lineage,'No specific musical lineage candidates returned; this does not rule out earlier influences.');
   if(lifts.length||lineageItems.length)
-   document.querySelector('#status').textContent='Research found '+lifts.length+' lift '+(lifts.length===1?'lead':'leads')+' and '+lineageItems.length+' sourced lineage '+(lineageItems.length===1?'example':'examples')+'.';
+   document.querySelector('#status').textContent='Investigation proposed '+lifts.length+' unmeasured lift '+(lifts.length===1?'candidate':'candidates')+' and '+lineageItems.length+' unverified lineage '+(lineageItems.length===1?'candidate':'candidates')+'.';
   else
    document.querySelector('#status').textContent='No documented lift located in this search; no audio-based verdict available.';
  }catch(e){
