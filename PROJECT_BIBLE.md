@@ -523,3 +523,6 @@ Verified GitHub readback of reconstructed working ai-worker.js (commit bf9ac8d1d
 
 ### 026G live acceptance
 User screenshot confirms production Pages renders AI hypothesis cards for Whatever/Oasis. Transport and rendering pass; musical accuracy fails: first visible result is Beatles rather than expected Neil Innes comparison. Earlier API response also conflated Slade and songwriting credits. Next: general evidence retrieval and melody-first ranking, not hardcoded benchmark answers. No deployment changes in this checkpoint.
+
+## 027A — Discovery and ranking patch
+Index commit 8530350d04c4c511c98b9404377b4743521b4722: accept artist-qualified Wikipedia song page titles; expand comparison cues to plagiarism, lawsuits, settlements and writing credits; sort AI lift hypotheses vocal melody, instrumental melody/riff, vocal delivery, harmony, instrumentation, rhythm, other. Script syntax and exact readback verified. No hardcoded answers or Worker changes. Existing documentary extraction still has title/recording ambiguity and date filters; AI factual errors remain possible. Live deployment and benchmark retest pending. No measured ratings introduced.
