@@ -182,10 +182,29 @@ async function populateLive(recording,guesses,lineage,run){
   const lineageItems=validItems(data.lineage).filter(x=>refs(x).length).slice(0,3);
   for(const item of lifts)show(guesses,item,refs(item));
   for(const item of lineageItems)show(lineage,item,refs(item),true);
-  if(!lifts.length)note(guesses,'No credible song-to-song lead returned. No comparison invented.');
-  if(!lineageItems.length)note(lineage,'No supported lineage returned. Unrelated listening recommendations have been removed.');
-  note(guesses,'Research: '+String(data.researchStatus||'status unavailable')+'. Sources are leads, not measured audio evidence.');
-  document.querySelector('#status').textContent='Investigation complete — '+lifts.length+' lift '+(lifts.length===1?'lead':'leads')+'; '+lineageItems.length+' sourced lineage '+(lineageItems.length===1?'example':'examples')+'.';
+  if(!lifts.length){
+   note(guesses,'No documented song-to-song match emerged from this search. That is not evidence of originality, and no audio comparison has been performed.');
+   const contextual=sources.filter(src=>{
+    if(!src||typeof src.url!=='string')return false;
+    try{
+     const url=new URL(src.url);if(!['https:','http:'].includes(url.protocol))return false;
+     if(/(^|\.)(quora\.com|reddit\.com|plagiarismchecker\.net)$/.test(url.hostname))return false;
+     return norm(String(src.title||'')+' '+String(src.content||'')).includes(norm(recording.title));
+    }catch{return false}
+   }).slice(0,2);
+   if(contextual.length){
+    const details=document.createElement('details');details.className='evidence-links';
+    const summary=document.createElement('summary');summary.textContent='RELATED SONG RESEARCH (NOT LIFT EVIDENCE)';
+    details.append(summary);
+    for(const src of contextual){const p=document.createElement('p');p.append(link(src.url,String(src.title||src.url)));details.append(p)}
+    guesses.append(details);
+   }
+  }
+  if(!lineageItems.length)note(lineage,'No sourced musical lineage returned; unrelated listening recommendations are excluded.');
+  if(lifts.length||lineageItems.length)
+   document.querySelector('#status').textContent='Research found '+lifts.length+' lift '+(lifts.length===1?'lead':'leads')+' and '+lineageItems.length+' sourced lineage '+(lineageItems.length===1?'example':'examples')+'.';
+  else
+   document.querySelector('#status').textContent='No documented lift located in this search; no audio-based verdict available.';
  }catch(e){
   if(!current())return;
   guesses.replaceChildren(guesses.firstElementChild);
