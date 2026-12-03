@@ -50,9 +50,10 @@
 .evidence-links{margin-top:6px}.evidence-links>summary{cursor:pointer;color:#ffc451;font:700 12px 'Courier New',monospace}.evidence-links p{margin:4px 0!important}
 @media(max-width:680px){.lift-scale-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#research-links .lineage-candidates{grid-template-columns:1fr}}
-</style><main><header><small>THE MUSICAL DETECTIVE AGENCY</small><h1>HOW LIFT<br><em>AM I?</em></h1><p>Original masterpiece or musical magpie?</p><form id="search" autocomplete="new-password" autocapitalize="off" spellcheck="false"><input id="q" name="song-title" placeholder="Song title" aria-label="Song title" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><input id="artist" name="hlami-optional-artist" readonly placeholder="Artist (optional)" aria-label="Artist (optional)" autocomplete="off"><button>Find the lifts</button></form><p id="status" role="status" class="muted">Enter a song title. Artist is optional.</p></header><section id="researchResults" aria-live="polite"></section><footer>G — Coincidence · 1 — Whiff · 2 — Little lift · 3 — Big lift · 4 — Heavy · 5 — Absolute steal<br>Pilot · Song-specific audio analysis not yet connected.<details><summary>Audio engine — verified experimental evidence</summary><p>Beethoven, Moonlight Sonata, second movement: two independent renditions compared using 33 pitch-pair frames each. Identical recording distance 0; same movement 0.667; different movement 0.833. Lower is closer. These are experimental distances, not lift ratings or probabilities.</p><p>Commercial audio access and automatic candidate comparison remain unavailable. Key-shift test pending.</p><a href="https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/46656944944">Verified experiment log</a></details></footer></main><script>
+.recording-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.recording-choice{background:#242034;color:#ffc451;border:1px solid #776b86;box-shadow:none;font:12px Georgia,serif;padding:7px 9px;max-width:320px;text-align:left}
+</style><main><header><small>THE MUSICAL DETECTIVE AGENCY</small><h1>HOW LIFT<br><em>AM I?</em></h1><p>Original masterpiece or musical magpie?</p><form id="search" autocomplete="new-password" autocapitalize="off" spellcheck="false"><input id="q" name="song-title" placeholder="Song title" aria-label="Song title" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><input id="artist" name="hlami-optional-artist" placeholder="Artist (optional)" aria-label="Artist (optional)" autocomplete="off"><button>Find the lifts</button></form><p id="status" role="status" class="muted">Enter a song title. Artist is optional.</p></header><section id="researchResults" aria-live="polite"></section><footer>G — Coincidence · 1 — Whiff · 2 — Little lift · 3 — Big lift · 4 — Heavy · 5 — Absolute steal<br>Pilot · Song-specific audio analysis not yet connected.<details><summary>Audio engine — verified experimental evidence</summary><p>Beethoven, Moonlight Sonata, second movement: two independent renditions compared using 33 pitch-pair frames each. Identical recording distance 0; same movement 0.667; different movement 0.833. Lower is closer. These are experimental distances, not lift ratings or probabilities.</p><p>Commercial audio access and automatic candidate comparison remain unavailable. Key-shift test pending.</p><a href="https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/46656944944">Verified experiment log</a></details></footer></main><script>
 let lastMBRequest=0,searchRun=0;
-const artistField=document.querySelector('#artist');artistField.value='';artistField.addEventListener('focus',()=>artistField.removeAttribute('readonly'),{once:true});
+const artistField=document.querySelector('#artist');artistField.value='';
 function findRecordings(title,artist){
  return new Promise((resolve,reject)=>{
   const callback='hlami_'+Date.now()+'_'+Math.random().toString(36).slice(2);
@@ -68,9 +69,18 @@ function findRecordings(title,artist){
    const calibrationArtist=({'sweater song':'weezer','undone':'weezer','boom clap':'charli xcx'})[wanted]||'';
    const preferredArtist=artistWanted||calibrationArtist;
    const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(preferredArtist?(r._artist===preferredArtist?1400:r._artist.includes(preferredArtist)?1000:0):0)};
-   rows.sort((x,y)=>score(y)-score(x));
-   const plausible=rows;
-   finish(resolve,rows.map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
+   // Exact catalogue identity before popularity. Metadata is not a lift.
+   const exact=rows.filter(r=>r._title===wanted);
+   const versions=rows.filter(r=>r._title.startsWith(wanted+' ')&&/\b(remix|version|edit|live|feat|featuring|acoustic|instrumental)\b/i.test(r.trackName));
+   let plausible=exact.length?exact:versions;
+   if(preferredArtist){
+    const artistMatches=plausible.filter(r=>r._artist===preferredArtist||r._artist.startsWith(preferredArtist+' ')||r._artist.includes(' '+preferredArtist));
+    if(artistMatches.length)plausible=artistMatches;
+    else if(artistWanted)plausible=[];
+   }
+   const alternateVersion=r=>/\b(remix|live|instrumental|karaoke|cover|sped up|slowed|feat\.?|featuring)\b/i.test([r.trackName,r.artistName,r.collectionName].join(' '));
+   plausible.sort((a,b)=>Number(alternateVersion(a))-Number(alternateVersion(b))||score(b)-score(a)||(Date.parse(a.releaseDate||'9999')-Date.parse(b.releaseDate||'9999')));
+   finish(resolve,plausible.slice(0,15).map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
   };
   script.onerror=()=>finish(reject,new Error('Apple catalogue script could not load'));
   script.src='https://itunes.apple.com/search?'+params.toString();
@@ -256,30 +266,43 @@ document.querySelector('#search').addEventListener('submit',async event=>{
   if(run!==searchRun)return;
   if(matches.length){
    const chosen=matches[0];
+   heading.textContent=chosen.title+' — '+chosen.artist;
    renderResearch(chosen);
-   status.textContent='Best guess selected. Investigation started.';
-   const otherMatches=matches.slice(1,8).filter(m=>String(m.title||'').trim()&&String(m.artist||'').trim()&&!(m.title===chosen.title&&m.artist===chosen.artist));
+   status.textContent='Investigating '+chosen.title+' — '+chosen.artist+'.';
+   const unique=new Set([chosen.title.toLowerCase()+'|'+chosen.artist.toLowerCase()]);
+   const otherMatches=matches.slice(1).filter(m=>{
+    const k=(m.title+'|'+m.artist).toLowerCase();if(unique.has(k))return false;unique.add(k);return true;
+   }).slice(0,5);
    if(otherMatches.length){
     const details=document.createElement('details');
     const summary=document.createElement('summary');
-    summary.textContent='Other possible recordings';
+    summary.textContent='Wrong recording? Choose another';
     details.append(summary);
-    const list=document.createElement('ul');
-    otherMatches.forEach(m=>{const item=document.createElement('li');item.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date.slice(0,4)+')':'');list.append(item);});
-    details.append(list);view.append(details);
+    const options=document.createElement('div');options.className='recording-options';
+    for(const m of otherMatches){
+     const choice=document.createElement('button');choice.type='button';choice.className='recording-choice';
+     choice.textContent=m.title+' — '+m.artist+(m.date?' ('+m.date.slice(0,4)+')':'');
+     choice.addEventListener('click',()=>{
+      ++searchRun;artistField.value=m.artist;heading.textContent=m.title+' — '+m.artist;
+      view.querySelector('#research-links')?.remove();
+      renderResearch(m);status.textContent='Investigating '+m.title+' — '+m.artist+'.';
+     });
+     options.append(choice);
+    }
+    details.append(options);view.append(details);
    }
   }else{
    const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
-   renderResearch(guess);
-   const p=document.createElement('p');p.textContent='No catalogue matches returned. Best fallback guess: the song title you entered; artist/version uncertain.';view.append(p);
-   status.textContent='Catalogue empty. Fallback investigation started.';
+   if(artist){renderResearch(guess);status.textContent='No exact catalogue match; researching the supplied artist and song.';}
+   else status.textContent='No exact recording identified. Add the artist to narrow the search.';
+   const p=document.createElement('p');p.textContent=artist?'No exact catalogue match; investigating your supplied song and artist.':'The catalogue did not identify this title. Enter an artist to avoid misleading results.';view.append(p);
   }
  }catch(error){
   if(run!==searchRun)return;
   const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
-  renderResearch(guess);
-  const p=document.createElement('p');p.textContent='Catalogue unavailable ('+error.message+'). Continuing with the best guess from your entry.';view.append(p);
-  status.textContent='Catalogue unavailable. Fallback investigation started.';
+  if(artist){renderResearch(guess);status.textContent='Catalogue unavailable. Investigating the supplied artist and song.';}
+  else status.textContent='Catalogue unavailable. Please enter an artist.';
+  const p=document.createElement('p');p.textContent='Catalogue unavailable ('+error.message+'). '+(artist?'Researching the supplied song and artist.':'Enter an artist to avoid a mistaken identification.');view.append(p);
  }finally{if(run===searchRun)button.disabled=false;}
 });
 
