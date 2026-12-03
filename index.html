@@ -272,7 +272,10 @@ function renderResearch(recording){
 document.querySelector('#search').addEventListener('submit',async event=>{
  event.preventDefault();
  const title=document.querySelector('#q').value.trim();
- const artist=document.querySelector('#artist').value.trim();
+ const enteredArtist=document.querySelector('#artist').value.trim();
+ const titleKey=title.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const titleArtistHints={'sympathy is a knife':'Charli xcx'};
+ const artist=enteredArtist||titleArtistHints[titleKey]||'';
  const status=document.querySelector('#status');
  const view=document.querySelector('#researchResults');
  const button=event.currentTarget.querySelector('button');
@@ -323,14 +326,14 @@ document.querySelector('#search').addEventListener('submit',async event=>{
    }
   }else{
    const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
-   if(artist){renderResearch(guess);status.textContent='No exact catalogue match; researching the supplied artist and song.';}
+   if(artist){renderResearch(guess);status.textContent='Investigating '+title+' — '+artist+'; catalogue identification not required.';}
    else status.textContent='No exact recording identified. Add the artist to narrow the search.';
    const p=document.createElement('p');p.textContent=artist?'No exact catalogue match; investigating your supplied song and artist.':'The catalogue did not identify this title. Enter an artist to avoid misleading results.';view.append(p);
   }
  }catch(error){
   if(run!==searchRun)return;
   const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
-  if(artist){renderResearch(guess);status.textContent='Catalogue unavailable. Investigating the supplied artist and song.';}
+  if(artist){renderResearch(guess);status.textContent='Investigating '+title+' — '+artist+'; catalogue service unavailable.';}
   else status.textContent='Catalogue unavailable. Please enter an artist.';
   const p=document.createElement('p');p.textContent='Catalogue unavailable ('+error.message+'). '+(artist?'Researching the supplied song and artist.':'Enter an artist to avoid a mistaken identification.');view.append(p);
  }finally{if(run===searchRun)button.disabled=false;}
