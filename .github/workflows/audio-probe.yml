@@ -56,4 +56,4 @@ jobs:
           ffmpeg -v error -i sample.wav -af 'atempo=1.2' -f s16le faster.raw
           ffmpeg -v error -i sample.wav -af 'atempo=0.8' -f s16le slower.raw
           ffmpeg -v error -i sample.wav -af 'asetrate=13454.3426,aresample=16000,atempo=1.18920712' -f s16le down.raw
-          node lab/compare.mjs sample.raw 2nd.raw 1st.raw shifted.raw faster:0:faster.raw slower:0:slower.raw down:3:down.raw
+          ROBUSTNESS_029F=1 node lab/compare.mjs sample.raw 2nd.raw 1st.raw shifted.raw faster:0:faster.raw slower:0:slower.raw down:3:down.raw
