@@ -628,3 +628,7 @@ Run #24 47332415303 completed, actual realLocal029I JSON inspected: query [3,23)
 
 ## 029J verified / 029K fundamental support repair
 Run #25 47333051889 job 145041337698 actual noteAudit029J logs: 16/24 exact; all eight pure sine octave cases failed, all harmonic-style and non-octave cases passed. E.g. expected [48,60] actual [45,48], residual zero. Model permits unsupported candidate fundamental with octave energy attributed to harmonic. 029K engine commit 07116bf90236a1b04327a1e38726c514f955febd adds experimental unsupported-fundamental penalty (minimum amplitude <3% maximum; penalty 1% frame energy) to candidate sorting and final selection. Exact engine readback verified. Workflow trigger includes engine.mjs via 65979fb77b8131b055f5349a1471bf877c19668a. Thresholds heuristic, may penalize legitimate quiet fundamentals; rerun audit and all earlier controls before accepting. No production changes. Results pending.
+
+
+## 029K — Diagnostic repair verified; real audio gate still failed
+Run #26 47334182907 completed successfully; actual logs inspected. Note audit 24/24 exact vs 16/24 before, all eight octave errors repaired. Hidden motif B distance 0, shift -5, start 4 end 15; C .125, A .5; gate true. Real local positive .58 shift 0, negative .6212121212121212 shift -10, margin .041212121212121255, pass false (worse than .08667). Repair meets narrow diagnostic standard, not product standard. Next prioritize real score-aligned ground truth and melody-specific extraction rather than further tuning synthetic dyads. No production changes.
