@@ -566,3 +566,6 @@ Added optional fourth PCM input to lab/compare.mjs (commit f9b4cad5c3c205796afc7
 
 ## 029C — Runner installation timeout repair
 User supplied run #11 logs: cancelled during FFmpeg apt installation after 15m10s; waveform experiment never executed. Workflow pinned to ubuntu-24.04 and checks existing ffmpeg/ffprobe before installing minimal dependencies. Commit e720157ec4ea358fcbfa1d6285dd6b91fab5c97d; exact workflow readback verified. New execution pending; waveform gate still unverified.
+
+## 029D — Bypass apt installation
+Run #13 user logs confirm Ubuntu 24.04 still cancelled during apt installation after 15m10s. Replaced apt with conditional standalone FFmpeg/ffprobe download from John Van Sickle static release URL, bounded curl timeout and retries, temporary runner PATH. Third-party binary source chosen as alternative; release URL is mutable and checksum not pinned, execution and availability unverified. Commit d48085f72a5790ab2ec2b1b2247bd75f8d994d4a; exact workflow readback verified. No algorithm changes; waveform test pending.
