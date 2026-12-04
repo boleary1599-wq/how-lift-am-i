@@ -25,3 +25,13 @@ if(process.argv.length>6){
  const negative=bestShift(a,c).distance;
  console.log(JSON.stringify({robustness029E:{negativeDistance:negative,independentPerformance:bestShift(a,b),controls:controls.map(x=>({...x,pass:x.shift===x.expectedShift&&x.distance<negative}))}}));
 }
+
+// 029F: deterministic separately synthesized two-voice musical controls.
+if(process.env.ROBUSTNESS_029F==='1'){
+ const base=[60,62,64,67,65,64,62,60,64,67,69,67];
+ function render(seq,style=0){return seq.map((m,i)=>{const bass=48+[0,0,5,5,7,7,0,0,5,5,7,0][i];const x=Float64Array.from({length:1920},(_,j)=>{const t=j/16000;const f=440*2**((m-69)/12),g=440*2**((bass-69)/12);return .45*Math.sin(2*Math.PI*f*t+style*.7)+.28*Math.sin(2*Math.PI*g*t+style*.3)+style*.08*Math.sin(4*Math.PI*f*t)});return detect(x)})}
+ const ref=render(base),other=render(base,1),altered=render(base.map((m,i)=>i===3||i===8?m+2:m),1);
+ const negatives=[[67,65,63,61,63,65,67,69,71,69,65,63],[60,60,67,67,69,69,67,65,65,64,64,62],[72,69,65,62,59,62,65,69,72,71,68,65]].map(s=>bestShift(ref,render(s,1)));
+ const same=bestShift(ref,other),changed=bestShift(ref,altered),minNegative=Math.min(...negatives.map(x=>x.distance));
+ console.log(JSON.stringify({robustness029F:{same,changed,negatives,minNegative,pass:same.shift===0&&same.distance<changed.distance&&changed.distance<minNegative}}));
+}
