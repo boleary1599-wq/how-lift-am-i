@@ -612,3 +612,7 @@ Run #21 https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/47330445516
 
 ## 029I — Real recording local matching acceptance probe
 Commit 632d5aff5a4b4c53212770dfa8c13c9a3e040f0c adds local window DTW on query frames [3,23) against Han and different movement, workflow commit b5d5ec394fe96620f65c688c7316fad87c3f430c enables only on independent comparison. Exact readbacks verified. Exploratory engineering gate margin >=0.15 and shift zero, chosen to exceed 029G weak 0.04545 margin; not calibrated or user-approved product threshold. Logs pass/fail, no hard failure. Both targets still only ten seconds, score alignment unverified, different movement only one negative. Pending execution; no live integration. 029H run 22 was still running at last check; its hard gate may block 029I in new workflow if it fails.
+
+
+## 029H — Hidden motif gate passed, weak margin
+Run #22 47331685312 actual logs inspected: B shift -5 distance 0.5 start 4 end 15; C shift -2 distance 0.5625 start 0 end 8; A shift -7 distance 0.6875 start 1 end 8; expected B shift -5 [4,16); pass true. Correct rank/key/location within tolerance but margin 0.0625 is weak; no product readiness claim. 029I enabled run #24 47332415303 in progress. Next inspect extracted notes against synthetic ground truth and real score, rather than tuning similarity blindly.
