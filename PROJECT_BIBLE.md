@@ -632,3 +632,7 @@ Run #25 47333051889 job 145041337698 actual noteAudit029J logs: 16/24 exact; all
 
 ## 029K — Diagnostic repair verified; real audio gate still failed
 Run #26 47334182907 completed successfully; actual logs inspected. Note audit 24/24 exact vs 16/24 before, all eight octave errors repaired. Hidden motif B distance 0, shift -5, start 4 end 15; C .125, A .5; gate true. Real local positive .58 shift 0, negative .6212121212121212 shift -10, margin .041212121212121255, pass false (worse than .08667). Repair meets narrow diagnostic standard, not product standard. Next prioritize real score-aligned ground truth and melody-specific extraction rather than further tuning synthetic dyads. No production changes.
+
+
+## 029L — Upper-voice melody proxy ablation
+Commit 558b912435c023bb21e0e3730a015007e8a5a63f exact source readback verified. Adds separate upper-note-only local DTW on same 029I query and target frames; capped pitch distance (3 semitone scale), ±12 shift search, same .15 exploratory margin and zero-shift gate. Reports both baseline and proxy; no replacement of existing engine. Upper detected note is not necessarily principal melody; metric changes as well as representation, so not a clean single-variable ablation. Pending run; score-aligned real melody ground truth remains necessary. Free only, no production change.
