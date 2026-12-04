@@ -9,3 +9,13 @@ function bestShift(a,b){return Array.from({length:25},(_,i)=>({shift:i-12,distan
 const shifted=bestShift(a,shift(a,5));
 if(shifted.distance!==0||shifted.shift!==-5)throw Error('Transposition control failed');
 console.log(JSON.stringify({transpositionControl:shifted,sameMovementShift:bestShift(a,b),differentMovementShift:bestShift(a,c)}));
+
+if(process.argv[5]){
+ const p=extract(process.argv[5]);
+ const result=bestShift(a,p);
+ const unshifted=dtw(a,p);
+ const negative=bestShift(a,c);
+ const pass=result.shift===-5 && result.distance<negative.distance && result.distance<unshifted;
+ console.log(JSON.stringify({waveformTransposition:{frames:p.length,expectedShift:-5,...result,unshifted,negativeDistance:negative.distance,pass}}));
+ if(!pass)throw Error('Waveform transposition ranking gate failed');
+}
