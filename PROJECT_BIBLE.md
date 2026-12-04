@@ -624,3 +624,7 @@ Commit c3506f3cce1a190436521b68611a0bce114c9e9c adds 24 labelled synthetic dyad 
 
 ## 029I — Real local matching gate FAILED
 Run #24 47332415303 completed, actual realLocal029I JSON inspected: query [3,23), positive shift 0 distance .58 start 7 end 32; negative shift -3 distance .6666666666666666 start 0 end 33; margin .08666666666666667, pass false. Improved separation vs 029G .04545 but below exploratory .15 gate; different query lengths mean comparison is not controlled ablation. No validated discrimination. 029J run #25 47333051889 in progress. Next inspect note audit before changing extractor; no production integration.
+
+
+## 029J verified / 029K fundamental support repair
+Run #25 47333051889 job 145041337698 actual noteAudit029J logs: 16/24 exact; all eight pure sine octave cases failed, all harmonic-style and non-octave cases passed. E.g. expected [48,60] actual [45,48], residual zero. Model permits unsupported candidate fundamental with octave energy attributed to harmonic. 029K engine commit 07116bf90236a1b04327a1e38726c514f955febd adds experimental unsupported-fundamental penalty (minimum amplitude <3% maximum; penalty 1% frame energy) to candidate sorting and final selection. Exact engine readback verified. Workflow trigger includes engine.mjs via 65979fb77b8131b055f5349a1471bf877c19668a. Thresholds heuristic, may penalize legitimate quiet fundamentals; rerun audit and all earlier controls before accepting. No production changes. Results pending.
