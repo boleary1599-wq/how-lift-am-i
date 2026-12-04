@@ -569,3 +569,14 @@ User supplied run #11 logs: cancelled during FFmpeg apt installation after 15m10
 
 ## 029D — Bypass apt installation
 Run #13 user logs confirm Ubuntu 24.04 still cancelled during apt installation after 15m10s. Replaced apt with conditional standalone FFmpeg/ffprobe download from John Van Sickle static release URL, bounded curl timeout and retries, temporary runner PATH. Third-party binary source chosen as alternative; release URL is mutable and checksum not pinned, execution and availability unverified. Commit d48085f72a5790ab2ec2b1b2247bd75f8d994d4a; exact workflow readback verified. No algorithm changes; waveform test pending.
+
+
+## 4 December 2026 — Checkpoint 029D VERIFIED: real waveform transposition
+
+Evidence: GitHub Actions public-domain audio workflow run #14 (https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/47261190746), head commit d48085f72a5790ab2ec2b1b2247bd75f8d994d4a, job 144800752312, completed successfully. Actual job logs inspected, not inferred from green run status. The standalone FFmpeg step, source decoding, audio detector, and comparison step all succeeded; DECODE_PASS 160000; REAL_AUDIO_EXECUTION_PASS. A 10-second public-domain recording was shifted up five semitones in the waveform using FFmpeg and re-extracted into 33 pitch-feature frames.
+
+Exact logged output: waveformTransposition={frames:33, expectedShift:-5, shift:-5, distance:0.18181818181818182, unshifted:0.8484848484848485, negativeDistance:0.8333333333333334, pass:true}. Prior independent control remained self=0; sameMovement=0.6666666666666666; differentMovement=0.8333333333333334. Feature-level transposition control independently returned shift=-5, distance=0. The ranking gate passed: recovered -5 shift was more similar than either the uncorrected shifted recording or the different-movement negative control. Distances are experimental algorithm distances, not probability or plagiarism scores.
+
+Infrastructure conclusion: apt-installation blockage in run #13 was bypassed; run #14 succeeded. Workflow still uses conditional standalone ffmpeg download with an unpinned/checksum-unverified binary; do not claim supply-chain pinning. Run #15 was in progress when inspected; the completed run #14 alone is sufficient to verify this particular checkpoint.
+
+Next 029E: expand positive/negative waveform and music controls (including independent performances, transposition, tempo differences, deliberate melodic alterations, different pieces), log false positives and robustness. Then obtain authorised commercial-song melody data, join measured music to Gemini/Tavily documentary hypotheses, and calibrate G–5 without invented measurements. Retain free-only constraint and equal evidentiary treatment of musical/documentary investigation.
