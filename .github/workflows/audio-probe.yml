@@ -13,11 +13,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Install FFmpeg
+      - name: Install standalone FFmpeg
         run: |
+          set -euxo pipefail
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
+            mkdir -p "$RUNNER_TEMP/ffmpeg-bin"
+            curl --fail --location --retry 2 --max-time 120 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o "$RUNNER_TEMP/ffmpeg.tar.xz"
+            tar -xJf "$RUNNER_TEMP/ffmpeg.tar.xz" -C "$RUNNER_TEMP/ffmpeg-bin" --strip-components=1
+            echo "$RUNNER_TEMP/ffmpeg-bin" >> "$GITHUB_PATH"
+            export PATH="$RUNNER_TEMP/ffmpeg-bin:$PATH"
           fi
           ffmpeg -version
           ffprobe -version
