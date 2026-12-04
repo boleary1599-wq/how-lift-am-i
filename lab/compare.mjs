@@ -63,3 +63,11 @@ if(process.env.ROBUSTNESS_029F==='1'){
  const actual=detect(x),expected=[lo,hi];cases.push({expected,style,actual:actual?.notes??null,residual:actual?.residual??null,exact:actual?.notes.join(',')===expected.join(',')});}
  console.log(JSON.stringify({noteAudit029J:{total:cases.length,exact:cases.filter(x=>x.exact).length,cases}}));
 }
+
+if(process.env.REAL_LOCAL_029I==='1'){
+ // Exploratory upper-voice proxy, not a validated melody extractor.
+ const upper=xs=>xs.map(x=>x?Math.max(...x.notes):null);
+ function melody(q,t,k){let prev=Array(t.length+1).fill(Infinity);prev[0]=0;for(const x of q){const row=Array(t.length+1).fill(Infinity);for(let j=1;j<=t.length;j++){const y=t[j-1],cost=x===null||y===null?1:Math.min(1,Math.abs(x-y-k)/3);row[j]=cost+Math.min(prev[j],row[j-1],prev[j-1]);}prev=row;}return prev[t.length]/Math.max(q.length,t.length)}
+ function search(q,t){let best={distance:Infinity};for(let start=0;start<t.length;start++)for(let len=Math.ceil(q.length*.75);len<=Math.floor(q.length*1.75)&&start+len<=t.length;len++)for(let k=-12;k<=12;k++){const d=melody(q,t.slice(start,start+len),k);if(d<best.distance)best={distance:d,shift:k,start,end:start+len};}return best}
+ const q=upper(a.slice(3,23)),positive=search(q,upper(b)),negative=search(q,upper(c));console.log(JSON.stringify({upperVoice029L:{query:q,positive,negative,margin:negative.distance-positive.distance,pass:positive.shift===0&&negative.distance-positive.distance>=.15}}));
+}
