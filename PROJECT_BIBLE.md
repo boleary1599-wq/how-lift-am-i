@@ -620,3 +620,7 @@ Run #22 47331685312 actual logs inspected: B shift -5 distance 0.5 start 4 end 1
 
 ## 029J — Exact note extraction audit
 Commit c3506f3cce1a190436521b68611a0bce114c9e9c adds 24 labelled synthetic dyad frames (12 pairs × 2 synthesis styles, including octave, non-octave and semitone cases), reports expected/actual MIDI notes, residual and exact count. Exact readback verified; workflow pending. Synthetic diagnostic only, no real score ground truth yet. Prior 029H octave bass and harmonic ambiguity may explain weak margins; hypothesis not established. Next inspect errors and 029I logs; fix only evidenced extraction failures. No production changes.
+
+
+## 029I — Real local matching gate FAILED
+Run #24 47332415303 completed, actual realLocal029I JSON inspected: query [3,23), positive shift 0 distance .58 start 7 end 32; negative shift -3 distance .6666666666666666 start 0 end 33; margin .08666666666666667, pass false. Improved separation vs 029G .04545 but below exploratory .15 gate; different query lengths mean comparison is not controlled ablation. No validated discrimination. 029J run #25 47333051889 in progress. Next inspect note audit before changing extractor; no production integration.
