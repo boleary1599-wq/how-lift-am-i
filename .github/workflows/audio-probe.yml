@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/audio-probe.yml'
       - 'lab/compare.mjs'
+      - 'lab/engine.mjs'
 permissions:
   contents: read
 jobs:
