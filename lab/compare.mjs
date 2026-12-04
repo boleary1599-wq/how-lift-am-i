@@ -35,3 +35,17 @@ if(process.env.ROBUSTNESS_029F==='1'){
  const same=bestShift(ref,other),changed=bestShift(ref,altered),minNegative=Math.min(...negatives.map(x=>x.distance));
  console.log(JSON.stringify({robustness029F:{same,changed,negatives,minNegative,pass:same.shift===0&&same.distance<changed.distance&&changed.distance<minNegative}}));
 }
+
+if(process.env.ROBUSTNESS_029F==='1'){
+ // Exhaustive local windows with bounded duration ratio and global pitch correction.
+ function local(q,t){let best={distance:Infinity};for(let start=0;start<t.length;start++)for(let len=Math.ceil(q.length*.75);len<=Math.floor(q.length*1.75)&&start+len<=t.length;len++){const s=bestShift(q,t.slice(start,start+len));if(s.distance<best.distance)best={...s,start,end:start+len};}return best}
+ const motif=[60,63,65,62,67,64,69,65];
+ function synth(m,style){const bass=m-12;return detect(Float64Array.from({length:1920},(_,j)=>{const t=j/16000,f=440*2**((m-69)/12),g=440*2**((bass-69)/12);return .45*Math.sin(2*Math.PI*f*t+style*.7)+.28*Math.sin(2*Math.PI*g*t)+style*.07*Math.sin(4*Math.PI*f*t)}))}
+ const query=motif.map(m=>synth(m,0));
+ const embedded=motif.flatMap((m,i)=>Array(i%2?2:1).fill(m+5));
+ const candidates=[{id:'A',notes:[65,67,70,66,68,71,69,72,67,66,70,73,71,68,65,69,67,66]},{id:'B',notes:[72,70,68,71,...embedded,73,70,72]},{id:'C',notes:[62,65,67,64,69,66,70,67,62,65,69,71,68,65,63,66,68,70]}];
+ const ranked=candidates.map(c=>({id:c.id,...local(query,c.notes.map(m=>synth(m,1)))})).sort((a,b)=>a.distance-b.distance);
+ const winner=ranked[0],pass=winner.id==='B'&&winner.shift===-5&&Math.abs(winner.start-4)<=1&&Math.abs(winner.end-16)<=1&&winner.distance<ranked[1].distance;
+ console.log(JSON.stringify({robustness029H:{ranked,expected:{id:'B',shift:-5,start:4,end:16},pass}}));
+ if(!pass)throw Error('029H hidden motif ranking/location gate failed');
+}
