@@ -19,3 +19,9 @@ if(process.argv[5]){
  console.log(JSON.stringify({waveformTransposition:{frames:p.length,expectedShift:-5,...result,unshifted,negativeDistance:negative.distance,pass}}));
  if(!pass)throw Error('Waveform transposition ranking gate failed');
 }
+
+if(process.argv.length>6){
+ const controls=process.argv.slice(6).map(arg=>{const [label,key,path]=arg.split(':');const frames=extract(path);return {label,expectedShift:Number(key),frames:frames.length,...bestShift(a,frames),unshifted:dtw(a,frames)}});
+ const negative=bestShift(a,c).distance;
+ console.log(JSON.stringify({robustness029E:{negativeDistance:negative,independentPerformance:bestShift(a,b),controls:controls.map(x=>({...x,pass:x.shift===x.expectedShift&&x.distance<negative}))}}));
+}
