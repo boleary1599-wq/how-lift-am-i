@@ -60,4 +60,4 @@ jobs:
           # 029G: separately recorded version, CC BY-SA 4.0; attribution in PROJECT_BIBLE.md.
           curl --fail --location --max-time 60 --user-agent 'HowLiftAmI/0.1 research (github.com/boleary1599-wq/how-lift-am-i)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Moonlight_Sonata_(Sharp_c_minor_Sonata)_2nd_Movement_Beethoven_JMC,Han.ogg' -o independent.ogg
           ffmpeg -v error -i independent.ogg -t 10 -ac 1 -ar 16000 -f s16le independent.raw
-          node lab/compare.mjs sample.raw independent.raw 1st.raw
+          REAL_LOCAL_029I=1 node lab/compare.mjs sample.raw independent.raw 1st.raw
