@@ -49,3 +49,10 @@ if(process.env.ROBUSTNESS_029F==='1'){
  console.log(JSON.stringify({robustness029H:{ranked,expected:{id:'B',shift:-5,start:4,end:16},pass}}));
  if(!pass)throw Error('029H hidden motif ranking/location gate failed');
 }
+
+if(process.env.REAL_LOCAL_029I==='1'){
+ function localReal(q,t){let best={distance:Infinity};for(let start=0;start<t.length;start++)for(let len=Math.ceil(q.length*.75);len<=Math.floor(q.length*1.75)&&start+len<=t.length;len++){const s=bestShift(q,t.slice(start,start+len));if(s.distance<best.distance)best={...s,start,end:start+len};}return best}
+ const query=a.slice(3,23),positive=localReal(query,b),negative=localReal(query,c);
+ const margin=negative.distance-positive.distance;
+ console.log(JSON.stringify({realLocal029I:{query:[3,23],positive,negative,margin,pass:margin>=0.15&&positive.shift===0}}));
+}
