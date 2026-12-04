@@ -616,3 +616,7 @@ Commit 632d5aff5a4b4c53212770dfa8c13c9a3e040f0c adds local window DTW on query f
 
 ## 029H — Hidden motif gate passed, weak margin
 Run #22 47331685312 actual logs inspected: B shift -5 distance 0.5 start 4 end 15; C shift -2 distance 0.5625 start 0 end 8; A shift -7 distance 0.6875 start 1 end 8; expected B shift -5 [4,16); pass true. Correct rank/key/location within tolerance but margin 0.0625 is weak; no product readiness claim. 029I enabled run #24 47332415303 in progress. Next inspect extracted notes against synthetic ground truth and real score, rather than tuning similarity blindly.
+
+
+## 029J — Exact note extraction audit
+Commit c3506f3cce1a190436521b68611a0bce114c9e9c adds 24 labelled synthetic dyad frames (12 pairs × 2 synthesis styles, including octave, non-octave and semitone cases), reports expected/actual MIDI notes, residual and exact count. Exact readback verified; workflow pending. Synthetic diagnostic only, no real score ground truth yet. Prior 029H octave bass and harmonic ambiguity may explain weak margins; hypothesis not established. Next inspect errors and 029I logs; fix only evidenced extraction failures. No production changes.
