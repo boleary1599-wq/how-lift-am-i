@@ -56,3 +56,10 @@ if(process.env.REAL_LOCAL_029I==='1'){
  const margin=negative.distance-positive.distance;
  console.log(JSON.stringify({realLocal029I:{query:[3,23],positive,negative,margin,pass:margin>=0.15&&positive.shift===0}}));
 }
+
+if(process.env.ROBUSTNESS_029F==='1'){
+ const cases=[];for(const [lo,hi] of [[48,60],[51,63],[53,65],[50,62],[55,67],[52,64],[57,69],[53,65],[48,67],[55,64],[60,61],[60,67]])for(const style of [0,1]){
+ const x=Float64Array.from({length:1920},(_,j)=>{const t=j/16000,f=440*2**((hi-69)/12),g=440*2**((lo-69)/12);return .45*Math.sin(2*Math.PI*f*t+style*.7)+.28*Math.sin(2*Math.PI*g*t)+style*.07*Math.sin(4*Math.PI*f*t)});
+ const actual=detect(x),expected=[lo,hi];cases.push({expected,style,actual:actual?.notes??null,residual:actual?.residual??null,exact:actual?.notes.join(',')===expected.join(',')});}
+ console.log(JSON.stringify({noteAudit029J:{total:cases.length,exact:cases.filter(x=>x.exact).length,cases}}));
+}
