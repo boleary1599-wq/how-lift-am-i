@@ -561,3 +561,5 @@ GitHub Actions workflow 'Isolated public domain audio probe', run #10 ID 4666099
 
 ## 029B — Waveform transposition experiment (4 Dec 2026)
 Added optional fourth PCM input to lab/compare.mjs (commit f9b4cad5c3c205796afc7fda42e6ce05f842e9c2). Workflow commit 7890c646cfc2442df0431011cf4f17e5c70d7df3 generates +5 semitone waveform from public-domain sample using FFmpeg asetrate/aresample/atempo and passes it to detector. Provisional gate: recover -5 shift, improved distance over unshifted comparison and closer than existing different-movement negative. Same source transformed, not independent performance; tempo preservation approximate. Workflow source readback verified. Execution not yet verified; no production changes or paid services.
+
+029B verification: run #12 47237602829 job 144720596664 logs directly inspected; success but invoked compare.mjs with only three PCM inputs, no waveformTransposition output. Run #11 screenshot shows unsuccessful status and 16m28s duration; exact cause not yet verified. Need #11 run ID and logs before retrying. Waveform gate remains unverified.
