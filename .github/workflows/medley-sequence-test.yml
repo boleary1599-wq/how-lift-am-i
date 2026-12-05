@@ -1,0 +1,26 @@
+name: MedleyDB annotated sequence controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/medley-f0-adapter.py'
+      - 'lab/sequence-match.mjs'
+      - 'lab/test-medley-sequence.mjs'
+      - '.github/workflows/medley-sequence-test.yml'
+jobs:
+  sequence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download MedleyDB sample and build full-track note sequences
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --max-time 600 'https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz?download=1' -o /tmp/medley.tar.gz
+          echo 'dbb5b4ff5122233915d04cab4486ead1  /tmp/medley.tar.gz' | md5sum -c -
+          mkdir /tmp/medley
+          tar -xzf /tmp/medley.tar.gz -C /tmp/medley
+          ROOT=/tmp/medley/MedleyDB_sample
+          python3 lab/medley-f0-adapter.py "$ROOT/Annotations/Melody_Annotations/MELODY1/Phoenix_ScotchMorris_MELODY1.csv" /tmp/phoenix.json 600
+          python3 lab/medley-f0-adapter.py "$ROOT/Annotations/Melody_Annotations/MELODY1/LizNelson_Rainfall_MELODY1.csv" /tmp/liz.json 600
+          node lab/test-medley-sequence.mjs /tmp/phoenix.json /tmp/liz.json
