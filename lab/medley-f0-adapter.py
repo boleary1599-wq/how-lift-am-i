@@ -41,6 +41,6 @@ for a,b,p in segments:
         merged[-1]=(merged[-1][0],b,p)
     else: merged.append((a,b,p))
 notes=[{"start":a,"end":b,"pitch":p} for a,b,p in merged if b-a>=0.14]
-payload={"scoreSource":"MedleyDB "+Path(src).name+" continuous f0 annotation (quantized to nearest MIDI; 5-frame median; >=140ms runs)","recordingSource":"matching MedleyDB mix WAV, first 10 seconds, aligned from t=0","notes":notes}
+payload={"scoreSource":"MedleyDB "+Path(src).name+" continuous f0 annotation (quantized to nearest MIDI; 5-frame median; >=140ms runs)","recordingSource":f"matching MedleyDB mix WAV, annotation timeline from t=0 through {duration:g}s","notes":notes}
 Path(out).write_text(json.dumps(payload))
 print(json.dumps({"annotation":src,"noteIntervals":len(notes),"firstNotes":notes[:12],"rangeSeconds":[notes[0]["start"],notes[-1]["end"]] if notes else None}))
