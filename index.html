@@ -224,9 +224,11 @@ async function populateLive(recording,guesses,lineage,run){
    }
   }
   if(!lineageItems.length)note(lineage,'No specific musical lineage candidates returned; this does not rule out earlier influences.');
-  if(lifts.length||lineageItems.length)
-   document.querySelector('#status').textContent='Investigation proposed '+lifts.length+' unmeasured lift '+(lifts.length===1?'candidate':'candidates')+' and '+lineageItems.length+' unverified lineage '+(lineageItems.length===1?'candidate':'candidates')+'.';
-  else
+  if(lifts.length||lineageItems.length){
+   const documented=[...lifts,...lineageItems].filter(x=>refs(x).length>0).length;
+   const hypotheses=[...lifts,...lineageItems].length-documented;
+   document.querySelector('#status').textContent='Found '+documented+' source-backed documentary leads and '+hypotheses+' unverified musical hypotheses. No audio-based lift verdict.';
+  }else
    document.querySelector('#status').textContent='No documented lift located in this search; no audio-based verdict available.';
  }catch(e){
   if(!current())return;
