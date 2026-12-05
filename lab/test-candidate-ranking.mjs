@@ -7,7 +7,7 @@ const valid=source('How Earlier Song influenced Target Song','Target Artist said
 assert.ok(assessSource(valid,target,candidate),'explicit target/candidate/artist/musical evidence should pass');
 assert.equal(assessSource(source('Target Artist influences','Target Artist makes post-punk music and sounds like many bands.'),target,candidate),null,'artist-only similarity must fail');
 assert.equal(assessSource(source('Target Song and Earlier Song','Target Song by Target Artist and Earlier Song by a different act share a broad genre.'),target,candidate),null,'missing candidate artist and musical cue must fail');
-assert.equal(assessSource(source('Reddit discussion','Target Artist says Target Song sounds like Earlier Song by Earlier Artist; the riff is identical.','https://www.reddit.com/r/music/example'),target,candidate),null,'social forum evidence excluded');
+assert.equal(assessSource(source('Reddit discussion','Target Artist says Target Song sounds like Earlier Song by Earlier Artist; the riff is identical.','https://www.reddit.com/r/music/example'),target,candidate),null,'social forum evidence excluded');\nassert.equal(assessSource(source('Unsafe URL','Target Artist compared Target Song with Earlier Song by Earlier Artist; the melody resembles it.','javascript:alert(1)'),target,candidate),null,'non-web protocols excluded');
 const weaker=source('Target Song comparison','Target Artist compared Target Song with Earlier Song by Earlier Artist; the drum pattern and guitar riff resemble one another.','https://example.com/article');
 const ranked=rankCandidateSources([weaker,valid],target,candidate);
 assert.equal(ranked.length,2);
@@ -15,5 +15,5 @@ assert.ok(ranked[0].assessment.score>=ranked[1].assessment.score);
 const pool=rankCandidatePool([{...candidate,feature:'vocal melody',explanation:'Rising phrase'}, {...candidate,title:'Artist-level guess',artist:'Unknown'}],[valid,weaker],target);
 assert.equal(pool[0].title,'Earlier Song');
 assert.equal(pool[0].evidenceType,'direct-comparison');
-assert.equal(pool[0].sourceUrls.length,2);
-console.log(JSON.stringify({tests:7,status:'PASS',bestEvidence:pool[0].evidenceType,rankedSources:ranked.length},null,2));
+assert.equal(pool[0].sourceUrls.length,2);\nassert.equal(rankCandidatePool([{title:'Target Song',artist:'Target Artist'}],[valid],target).length,0,'target recording cannot be its own candidate');
+console.log(JSON.stringify({tests:9,status:'PASS',bestEvidence:pool[0].evidenceType,rankedSources:ranked.length},null,2));
