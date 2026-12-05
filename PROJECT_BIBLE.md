@@ -636,3 +636,7 @@ Run #26 47334182907 completed successfully; actual logs inspected. Note audit 24
 
 ## 029L — Upper-voice melody proxy ablation
 Commit 558b912435c023bb21e0e3730a015007e8a5a63f exact source readback verified. Adds separate upper-note-only local DTW on same 029I query and target frames; capped pitch distance (3 semitone scale), ±12 shift search, same .15 exploratory margin and zero-shift gate. Reports both baseline and proxy; no replacement of existing engine. Upper detected note is not necessarily principal melody; metric changes as well as representation, so not a clean single-variable ablation. Pending run; score-aligned real melody ground truth remains necessary. Free only, no production change.
+
+
+## 029L — Upper-voice experiment verified, gate FAILED (6 December 2026)
+Run 47337193273, job 145055474414, actual logs inspected. Baseline positive .58 shift 0, negative .6212121212121212 shift -10, margin .041212121212121255. Upper voice positive .4833333333333334 shift -1, negative .5666666666666667 shift -3, margin .08333333333333326, pass false. Note audit remains 24/24 synthetic. Upper voice is not accepted as principal melody; metric and representation both changed. Next 029M: score-aligned real melody ground truth, audit extracted pitches against annotated phrases before modifying extraction. Preserve independent equal documentary and musical routes; no production integration or paid services. No algorithm changes in this verification.
