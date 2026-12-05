@@ -86,14 +86,19 @@ export default {
      const r=await fetch("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+env.TAVILY_API_KEY},body:JSON.stringify({query,search_depth:"advanced",max_results:5,include_answer:false,include_raw_content:false})});
      if(!r.ok)throw Error("Research HTTP "+r.status);
      const d=await r.json();
-     return (d.results||[]).filter(x=>typeof x.url==="string"&&/^https?:\\/\\//i.test(x.url)).map(x=>({title:String(x.title||""),url:x.url,content:String(x.content||"").slice(0,1400),score:Number(x.score)||0,query}));
+     return (d.results||[]).filter(x=>typeof x.url==="string"&&/^https?:\\/\\//i.test(x.url)).map(x=>{
+      const titleText=String(x.title||""),content=String(x.content||"").slice(0,1400);
+      const text=norm([titleText,content].join(" "));
+      const relevance=(text.includes(norm(title))?20:0)+(text.includes(norm(artist))?10:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0);
+      return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query};
+     });
     }));
     const seen=new Set(),merged=[];
     for(const batch of batches)if(batch.status==="fulfilled")for(const item of batch.value){
      const key=item.url.replace(/[?#].*$/,"").replace(/\\/$/,"").toLowerCase();
      if(seen.has(key))continue;seen.add(key);merged.push(item);
     }
-    merged.sort((a,b)=>b.score-a.score);
+    merged.sort((a,b)=>(b.relevance*10+b.score)-(a.relevance*10+a.score));
     return merged.slice(0,12).map((x,i)=>({...x,id:i+1}));
    };
    stage="parallel discovery";
