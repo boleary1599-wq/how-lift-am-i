@@ -6,7 +6,7 @@ const source=JSON.parse(readFileSync(sourcePath,'utf8')).notes;
 const negative=JSON.parse(readFileSync(negativePath,'utf8')).notes;
 if(source.length<12||negative.length<12)throw Error('Need at least 12 voiced notes in each full-track annotation');
 const query=source.slice(2,10);
-const transformed=query.map(n=>({pitch:n.pitch+5,start:(n.start-query[0].start)*1.2,duration:n.end-n.start>0?(n.end-n.start)*1.2:.12}));
+const transformed=query.map(n=>({pitch:n.pitch+5,start:(n.start-query[0].start)*1.2,duration:n.duration*1.2}));
 const prefix=negative.slice(0,3).map((n,i)=>({pitch:n.pitch,start:-2+i*.3,duration:.12}));
 const end=transformed.at(-1).start+transformed.at(-1).duration;
 const suffix=negative.slice(3,6).map((n,i)=>({pitch:n.pitch,start:end+.3+i*.3,duration:.12}));
