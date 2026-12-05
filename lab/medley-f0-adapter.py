@@ -28,12 +28,12 @@ for t,p in smoothed:
         last_t=t
     else:
         if current is not None and start is not None:
-            segments.append((start, (last_t or start)+0.005805, current))
+            segments.append((start, min(duration, (last_t or start)+0.005805), current))
         start=t if p is not None else None
         current=p
         last_t=t if p is not None else None
 if current is not None and start is not None:
-    segments.append((start,(last_t or start)+0.005805,current))
+    segments.append((start,min(duration,(last_t or start)+0.005805),current))
 # Merge adjacent same-pitch segments separated by <= 2 frames.
 merged=[]
 for a,b,p in segments:
