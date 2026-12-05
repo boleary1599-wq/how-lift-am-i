@@ -309,7 +309,7 @@ document.querySelector('#search').addEventListener('submit',async event=>{
   const matches=await findRecordings(title,artist);
   if(run!==searchRun)return;
   if(matches.length){
-   const exactMatches=matches.filter(m=>m.title.toLocaleLowerCase().normalize('NFKD').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim()===titleKey);
+   const exactMatches=matches.filter(m=>m.title.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim()===titleKey);
    const artistChoices=[...new Map(exactMatches.map(m=>[m.artist.toLocaleLowerCase(),m])).values()];
    if(!enteredArtist&&artistChoices.length>1){
     status.textContent='Several recordings share this title. Choose the correct artist before the investigation begins.';
