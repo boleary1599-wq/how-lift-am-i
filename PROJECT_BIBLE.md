@@ -640,3 +640,7 @@ Commit 558b912435c023bb21e0e3730a015007e8a5a63f exact source readback verified. 
 
 ## 029L — Upper-voice experiment verified, gate FAILED (6 December 2026)
 Run 47337193273, job 145055474414, actual logs inspected. Baseline positive .58 shift 0, negative .6212121212121212 shift -10, margin .041212121212121255. Upper voice positive .4833333333333334 shift -1, negative .5666666666666667 shift -3, margin .08333333333333326, pass false. Note audit remains 24/24 synthetic. Upper voice is not accepted as principal melody; metric and representation both changed. Next 029M: score-aligned real melody ground truth, audit extracted pitches against annotated phrases before modifying extraction. Preserve independent equal documentary and musical routes; no production integration or paid services. No algorithm changes in this verification.
+
+
+## 029M — Score audit harness committed (6 December 2026)
+lab/score-audit.mjs commit 40e5e49c5a138bb1600aad8313ba208e3fd5e6f3, exact readback verified. Accepts 16kHz mono signed 16-bit LE PCM and JSON with scoreSource, recordingSource, notes [{start,end,pitch}] (seconds, MIDI). Audits fully contained 120ms windows on existing 300ms stride, reports expected pitch, both detected notes, any-pitch and upper-pitch hits, out-of-range count. Requires independent score and recording alignment; no fabricated reference notes. Existing engine unchanged. Harness execution, licensed annotated recording and real accuracy measurements outstanding. Next obtain verified annotations and run. No production changes or paid services.
