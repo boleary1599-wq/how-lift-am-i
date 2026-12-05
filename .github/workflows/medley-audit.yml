@@ -28,7 +28,14 @@ jobs:
           find "$ROOT/Audio" -name '*_MIX.wav' -type f
           echo "MELODY ANNOTATIONS:"
           find "$ROOT/Annotations/Melody_Annotations" -name '*.csv' -type f
-          command -v ffmpeg
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            mkdir -p "$RUNNER_TEMP/ffmpeg-bin"
+            curl --fail --location --retry 2 --max-time 120 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o "$RUNNER_TEMP/ffmpeg.tar.xz"
+            tar -xJf "$RUNNER_TEMP/ffmpeg.tar.xz" -C "$RUNNER_TEMP/ffmpeg-bin" --strip-components=1
+            echo "$RUNNER_TEMP/ffmpeg-bin" >> "$GITHUB_PATH"
+            export PATH="$RUNNER_TEMP/ffmpeg-bin:$PATH"
+          fi
+          ffmpeg -version
           for TRACK in Phoenix_ScotchMorris LizNelson_Rainfall; do
             MIX="$ROOT/Audio/$TRACK/${TRACK}_MIX.wav"
             for LEVEL in MELODY1 MELODY2; do
