@@ -1,0 +1,19 @@
+name: Candidate evidence ranking controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'candidate-ranking.mjs'
+      - 'lab/test-candidate-ranking.mjs'
+      - '.github/workflows/candidate-ranking-test.yml'
+      - 'ai-worker.js'
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify source-backed candidate ranking and false-positive rejection
+        run: node lab/test-candidate-ranking.mjs
