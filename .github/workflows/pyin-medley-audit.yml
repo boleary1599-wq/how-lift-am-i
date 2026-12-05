@@ -1,0 +1,37 @@
+name: pYIN melody extraction benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/pyin-medley-audit.py'
+      - '.github/workflows/pyin-medley-audit.yml'
+jobs:
+  pyin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio tools and pYIN dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install 'librosa==0.11.0'
+      - name: Download MedleyDB sample and compare pYIN
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --max-time 600 'https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz?download=1' -o /tmp/medley.tar.gz
+          echo 'dbb5b4ff5122233915d04cab4486ead1  /tmp/medley.tar.gz' | md5sum -c -
+          mkdir /tmp/medley
+          tar -xzf /tmp/medley.tar.gz -C /tmp/medley
+          ROOT=/tmp/medley/MedleyDB_sample
+          for TRACK in Phoenix_ScotchMorris LizNelson_Rainfall; do
+            ffmpeg -v error -y -ss 0 -i "$ROOT/Audio/$TRACK/${TRACK}_MIX.wav" -t 30 -ac 1 -ar 16000 "/tmp/${TRACK}.wav"
+            for LEVEL in MELODY1 MELODY2; do
+              echo "pYIN AUDIT: $TRACK $LEVEL"
+              python lab/pyin-medley-audit.py "/tmp/${TRACK}.wav" "$ROOT/Annotations/Melody_Annotations/$LEVEL/${TRACK}_${LEVEL}.csv"
+            done
+          done
