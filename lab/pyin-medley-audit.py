@@ -20,7 +20,9 @@ with open(annotation_path, newline='') as f:
         except ValueError: continue
         if math.isfinite(t) and math.isfinite(hz) and hz>0:
             reference.append((t,hz))
-if not reference: raise SystemExit('NO_VOICED_REFERENCE')
+if not reference:
+    print(json.dumps({"status":"NO_VOICED_REFERENCE","audioSeconds":round(len(y)/sr,3),"pyinVoicedFrames":int(np.isfinite(f0).sum())}))
+    raise SystemExit(0)
 rt=np.array([x[0] for x in reference]); rhz=np.array([x[1] for x in reference])
 valid=[]
 for t,p in zip(times,f0):
@@ -38,7 +40,7 @@ result={
  "status":"SCORED","audio":Path(audio_path).name,"annotation":Path(annotation_path).name,
  "audioSeconds":round(len(y)/sr,3),"referenceVoicedFrames":len(reference),
  "pyinVoicedFrames":int(np.isfinite(f0).sum()),"alignedComparisons":len(valid),
- "referenceCoverage":round(len(valid)/max(1,len(reference)),4),
+ "matchedReferenceSampleRatio":round(len(valid)/max(1,sum(1 for t,_ in reference if t<=len(y)/sr)),4),
  "within50cents":int(np.sum(np.abs(c)<=50)),
  "within100cents":int(np.sum(np.abs(c)<=100)),
  "withinSemitoneRate":round(float(np.mean(np.abs(c)<=100)),4),
