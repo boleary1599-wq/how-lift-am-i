@@ -180,7 +180,8 @@ async function populateLive(recording,guesses,lineage,run){
      if(!['https:','http:'].includes(new URL(src.url).protocol))return false;
      const host=new URL(src.url).hostname.toLowerCase();
      if(/(^|\.)(quora\.com|reddit\.com|plagiarismchecker\.net)$/.test(host))return false;
-     const text=norm(String(src.title||'')+' '+String(src.content||src.snippet||''));\n     return text.includes(norm(recording.title))&&text.includes(norm(recording.artist))&&text.includes(norm(item.title))&&text.includes(norm(item.artist));
+     const text=norm(String(src.title||'')+' '+String(src.content||src.snippet||''));
+     return text.includes(norm(recording.title))&&text.includes(norm(recording.artist))&&text.includes(norm(item.title))&&text.includes(norm(item.artist));
     }catch{return false}
    }).sort((a,b)=>{const quality=u=>{const host=new URL(u.url).hostname;return /npr\.org|theconversation\.com|bbc\.com|rollingstone\.com|theguardian\.com/.test(host)?3:/archive\.org/.test(host)?1:2};return quality(b)-quality(a)}).slice(0,2);
   const score=item=>Number(refs(item).length>0)*10+Number(item.evidenceType==='direct-comparison')*8+Number(item.evidenceType==='influence-lineage')*4+(Number(item.evidenceScore)||0)/20+(/vocal melody/i.test(item.feature)?3:/melody|riff/i.test(item.feature)?2:0);
