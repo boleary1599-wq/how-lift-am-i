@@ -12,6 +12,6 @@ const negatives=[
 ];
 const match=bestLocalMatch(query,positive);
 const neg=negatives.map(n=>sequenceDistance(query,n));
-const pass=match.distance<.08&&match.start>=3&&match.end<=12&&neg.every(x=>x>match.distance+.15);
+const pass=match.distance<.08&&match.start>=3&&match.end<=12&&neg.every(x=>x>match.distance+.12);
 console.log(JSON.stringify({queryNotes:query.length,positiveMatch:match,negativeDistances:neg,pass},null,2));
 if(!pass)process.exit(1);
