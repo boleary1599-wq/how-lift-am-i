@@ -777,3 +777,12 @@ Repaired the real-annotation MedleyDB test harness: the annotation adapter emits
 The independent pYIN benchmark (#47581235393) completed successfully but exposed poor predominant-melody agreement: in sampled 30-second mixes, median absolute errors were frequently around one or more octaves and coverage was low. Added octave-folded pitch-class diagnostics to `lab/pyin-medley-audit.py` so pitch-class agreement can be distinguished from correct register; rerun #47582990094 is pending at this checkpoint. Octave-folded agreement is diagnostic only and must never be presented as exact-pitch accuracy.
 
 Round 3 implementation meets the code-level standard: explicit interpretable features, transposition and tempo invariance, local passage retrieval, input validation, synthetic false-positive controls, and an independent pitch-extraction benchmark. Still outstanding: finish the MedleyDB annotated-motif rerun and pYIN octave-folded rerun; test genuine naturally related recordings and unrelated controls; establish a reliable predominant melody extraction path from full mixes; connect validated audio analysis to the app only after evidence supports it. Do not attach the algorithm to G–5 or claim that the application now measures lifts from arbitrary audio.
+
+
+### pYIN baseline interpretation (prior completed run #47581235393)
+Four 30-second mix/reference comparisons completed:
+- Phoenix_ScotchMorris MELODY1: 1,221 aligned frames; 36.5% sampled reference coverage; 21.95% within one semitone; median absolute error 1,199.8 cents.
+- Phoenix_ScotchMorris MELODY2: 1,334 aligned frames; 34.9% coverage; 22.34% within one semitone; median absolute error 1,200.2 cents.
+- LizNelson_Rainfall MELODY1: 541 aligned frames; 32.67% coverage; 11.83% within one semitone; median absolute error 1,411.2 cents.
+- LizNelson_Rainfall MELODY2: same 541 aligned frames and same measured values as MELODY1 in this run.
+These results show the pYIN mix baseline is not reliably following the annotated melody; the near-1,200-cent median error strongly suggests octave/subharmonic tracking for much of the sample. The new octave-folded metric may clarify pitch-class agreement, but cannot correct register or identify the correct melodic source. Do not use pYIN mix output as a melody truth signal.
