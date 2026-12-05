@@ -644,3 +644,7 @@ Run 47337193273, job 145055474414, actual logs inspected. Baseline positive .58 
 
 ## 029M — Score audit harness committed (6 December 2026)
 lab/score-audit.mjs commit 40e5e49c5a138bb1600aad8313ba208e3fd5e6f3, exact readback verified. Accepts 16kHz mono signed 16-bit LE PCM and JSON with scoreSource, recordingSource, notes [{start,end,pitch}] (seconds, MIDI). Audits fully contained 120ms windows on existing 300ms stride, reports expected pitch, both detected notes, any-pitch and upper-pitch hits, out-of-range count. Requires independent score and recording alignment; no fabricated reference notes. Existing engine unchanged. Harness execution, licensed annotated recording and real accuracy measurements outstanding. Next obtain verified annotations and run. No production changes or paid services.
+
+
+## 029M — MedleyDB sample acquisition (6 December 2026)
+Zenodo https://zenodo.org/records/1438309 provides 415.5 MB sample, melody f0 annotations, record licence CC BY-SA 4.0; individual recording terms still to check. Workflow .github/workflows/medley-audit.yml commit 4852697013508703c1a396c0741c56274849ef1e exact readback verified. Downloads to temporary runner, verifies published MD5, lists archive and inspects annotation headers; no redistribution or production changes. Execution pending, adapter and measured benchmark outstanding. No paid services enabled.
