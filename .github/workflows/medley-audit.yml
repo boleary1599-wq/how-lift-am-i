@@ -14,13 +14,29 @@ jobs:
         run: |
           curl -fL --retry 2 --max-time 600 'https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz?download=1' -o /tmp/medley.tar.gz
           echo 'dbb5b4ff5122233915d04cab4486ead1  /tmp/medley.tar.gz' | md5sum -c -
-          tar -tzf /tmp/medley.tar.gz > /tmp/manifest.txt
-          cat /tmp/manifest.txt
           mkdir /tmp/medley
           tar -xzf /tmp/medley.tar.gz -C /tmp/medley
           python3 - <<'PY'
-          import pathlib
-          for p in pathlib.Path('/tmp/medley').rglob('*'):
-              if p.is_file() and ('melody' in p.name.lower() or 'license' in p.name.lower()) and p.suffix.lower() in ('.csv','.txt','.lab'):
-                  print(p.name, p.read_text(errors='replace')[:300])
+          import csv, pathlib, math
+          root=pathlib.Path('/tmp/medley')
+          print('AUDIO FILES')
+          for p in sorted((root/'Audio').glob('*/*_MIX.wav')):
+              print(p.relative_to(root), p.stat().st_size)
+          print('MELODY ANNOTATION SUMMARY')
+          for p in sorted((root/'Annotations/Melody_Annotations').glob('MELODY*/*.csv')):
+              rows=[]
+              with p.open(newline='') as f:
+                  for row in csv.reader(f):
+                      if not row: continue
+                      try:
+                          vals=[float(x.strip()) for x in row if x.strip()]
+                      except ValueError:
+                          continue
+                      if vals: rows.append(vals)
+              voiced=[r for r in rows if len(r)>1 and r[-1]>0 and math.isfinite(r[-1])]
+              print(f'{p.name}: rows={len(rows)} voiced={len(voiced)}')
+              if voiced:
+                  print('  first voiced:', voiced[:8])
+                  print('  last voiced:', voiced[-3:])
+                  print('  value range:', min(r[-1] for r in voiced), max(r[-1] for r in voiced))
           PY
