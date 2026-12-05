@@ -3,7 +3,7 @@
 export const norm = value => String(value || '').normalize('NFKD').toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
-const directCue = /\b(sampled|interpolat\w*|borrow\w*|lifted|ripped off|copied|same riff|same melody|melodic similarity|similar melody|compared with|compared to|resembles|resemblance|sounds like)\b/i;
+const directCue = /\b(sampled|interpolat\w*|borrow\w*|lifted|ripped off|copied|same riff|same melody|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
 const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|in the style of|reminiscent of|precursor|forerunner)\b/i;
 const featureCue = /\b(vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation)\b/i;
 const weakDomain = /(^|\.)(reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|tiktok\.com|pinterest\.com)$/i;
