@@ -1,0 +1,18 @@
+import {readFileSync} from 'node:fs';
+import {bestLocalMatch} from './sequence-match.mjs';
+const [sourcePath,negativePath]=process.argv.slice(2);
+if(!sourcePath||!negativePath)throw Error('Usage: node test-medley-sequence.mjs source.json negative.json');
+const source=JSON.parse(readFileSync(sourcePath,'utf8')).notes;
+const negative=JSON.parse(readFileSync(negativePath,'utf8')).notes;
+if(source.length<12||negative.length<12)throw Error('Need at least 12 voiced notes in each full-track annotation');
+const query=source.slice(2,10);
+const transformed=query.map(n=>({pitch:n.pitch+5,start:(n.start-query[0].start)*1.2,duration:n.end-n.start>0?(n.end-n.start)*1.2:.12}));
+const prefix=negative.slice(0,3).map((n,i)=>({pitch:n.pitch,start:-2+i*.3,duration:.12}));
+const end=transformed.at(-1).start+transformed.at(-1).duration;
+const suffix=negative.slice(3,6).map((n,i)=>({pitch:n.pitch,start:end+.3+i*.3,duration:.12}));
+const positive=[...prefix,...transformed,...suffix].sort((a,b)=>a.start-b.start);
+const positiveMatch=bestLocalMatch(query,positive);
+const unrelatedMatch=bestLocalMatch(query,negative);
+const pass=positiveMatch.distance<.08&&positiveMatch.distance<unrelatedMatch.distance;
+console.log(JSON.stringify({test:'MedleyDB annotated melody controlled transposition/tempo motif',sourceNotes:source.length,negativeNotes:negative.length,query:query.map(n=>n.pitch),positiveMatch,unrelatedMatch,margin:unrelatedMatch.distance-positiveMatch.distance,pass},null,2));
+if(!pass)process.exit(1);
