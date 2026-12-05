@@ -36,6 +36,9 @@ if not valid:
     print(json.dumps({"status":"NO_ALIGNED_VOICED_FRAMES","audioSeconds":len(y)/sr,"pyinVoicedFrames":int(np.isfinite(f0).sum()),"referenceVoicedFrames":len(reference)}))
     raise SystemExit(0)
 c=np.array([x[3] for x in valid])
+# Fold octave errors to the nearest pitch class for a diagnostic secondary metric.
+# This does not turn a wrong-register pitch into a correct melody note.
+octave_folded=((c+600.0)%1200.0)-600.0
 result={
  "status":"SCORED","audio":Path(audio_path).name,"annotation":Path(annotation_path).name,
  "audioSeconds":round(len(y)/sr,3),"referenceVoicedFrames":len(reference),
@@ -43,6 +46,10 @@ result={
  "matchedReferenceSampleRatio":round(len(valid)/max(1,sum(1 for t,_ in reference if t<=len(y)/sr)),4),
  "within50cents":int(np.sum(np.abs(c)<=50)),
  "within100cents":int(np.sum(np.abs(c)<=100)),
+ "octaveFoldedWithin50cents":int(np.sum(np.abs(octave_folded)<=50)),
+ "octaveFoldedWithin100cents":int(np.sum(np.abs(octave_folded)<=100)),
+ "octaveFoldedSemitoneRate":round(float(np.mean(np.abs(octave_folded)<=100)),4),
+ "medianAbsoluteOctaveFoldedCents":round(float(np.median(np.abs(octave_folded))),1),
  "withinSemitoneRate":round(float(np.mean(np.abs(c)<=100)),4),
  "medianAbsoluteCents":round(float(np.median(np.abs(c))),1),
  "medianSignedCents":round(float(np.median(c)),1),
