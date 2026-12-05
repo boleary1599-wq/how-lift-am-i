@@ -18,7 +18,9 @@ jobs:
           tar -xzf /tmp/medley.tar.gz -C /tmp/medley
           python3 - <<'PY'
           import csv, pathlib, math
-          root=pathlib.Path('/tmp/medley')
+          base=pathlib.Path('/tmp/medley')
+          root=base/'MedleyDB_sample' if (base/'MedleyDB_sample').is_dir() else base
+          print('DATA ROOT', root)
           print('AUDIO FILES')
           for p in sorted((root/'Audio').glob('*/*_MIX.wav')):
               print(p.relative_to(root), p.stat().st_size)
