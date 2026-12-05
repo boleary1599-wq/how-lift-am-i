@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - '.github/workflows/medley-audit.yml'
+      - 'lab/medley-f0-adapter.py'
+      - 'lab/score-audit.mjs'
+      - 'lab/engine.mjs'
 jobs:
   audit:
     runs-on: ubuntu-24.04
@@ -12,33 +15,29 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and inspect sample
         run: |
+          set -e
           curl -fL --retry 2 --max-time 600 'https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz?download=1' -o /tmp/medley.tar.gz
           echo 'dbb5b4ff5122233915d04cab4486ead1  /tmp/medley.tar.gz' | md5sum -c -
           mkdir /tmp/medley
           tar -xzf /tmp/medley.tar.gz -C /tmp/medley
-          python3 - <<'PY'
-          import csv, pathlib, math
-          base=pathlib.Path('/tmp/medley')
-          root=base/'MedleyDB_sample' if (base/'MedleyDB_sample').is_dir() else base
-          print('DATA ROOT', root)
-          print('AUDIO FILES')
-          for p in sorted((root/'Audio').glob('*/*_MIX.wav')):
-              print(p.relative_to(root), p.stat().st_size)
-          print('MELODY ANNOTATION SUMMARY')
-          for p in sorted((root/'Annotations/Melody_Annotations').glob('MELODY*/*.csv')):
-              rows=[]
-              with p.open(newline='') as f:
-                  for row in csv.reader(f):
-                      if not row: continue
-                      try:
-                          vals=[float(x.strip()) for x in row if x.strip()]
-                      except ValueError:
-                          continue
-                      if vals: rows.append(vals)
-              voiced=[r for r in rows if len(r)>1 and r[-1]>0 and math.isfinite(r[-1])]
-              print(f'{p.name}: rows={len(rows)} voiced={len(voiced)}')
-              if voiced:
-                  print('  first voiced:', voiced[:8])
-                  print('  last voiced:', voiced[-3:])
-                  print('  value range:', min(r[-1] for r in voiced), max(r[-1] for r in voiced))
-          PY
+          ROOT=/tmp/medley/MedleyDB_sample
+          test -d "$ROOT/Audio"
+          test -d "$ROOT/Annotations/Melody_Annotations"
+          echo "DATA ROOT: $ROOT"
+          echo "MIXES:"
+          find "$ROOT/Audio" -name '*_MIX.wav' -type f
+          echo "MELODY ANNOTATIONS:"
+          find "$ROOT/Annotations/Melody_Annotations" -name '*.csv' -type f
+          command -v ffmpeg
+          for TRACK in Phoenix_ScotchMorris LizNelson_Rainfall; do
+            MIX="$ROOT/Audio/$TRACK/${TRACK}_MIX.wav"
+            for LEVEL in MELODY1 MELODY2; do
+              ANN="$ROOT/Annotations/Melody_Annotations/$LEVEL/${TRACK}_${LEVEL}.csv"
+              test -s "$MIX"
+              test -s "$ANN"
+              ffmpeg -v error -y -ss 0 -i "$MIX" -t 10 -ac 1 -ar 16000 -f s16le "/tmp/${TRACK}.raw"
+              python3 lab/medley-f0-adapter.py "$ANN" "/tmp/${TRACK}_${LEVEL}.json" 10
+              echo "SCORE AUDIT: $TRACK $LEVEL"
+              node lab/score-audit.mjs "/tmp/${TRACK}.raw" "/tmp/${TRACK}_${LEVEL}.json"
+            done
+          done
