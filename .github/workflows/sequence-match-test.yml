@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'lab/sequence-match.mjs'
+      - 'lab/melodic-analysis.mjs'
+      - 'lab/test-melodic-analysis.mjs'
       - 'lab/test-sequence-match.mjs'
       - '.github/workflows/sequence-match-test.yml'
 jobs:
@@ -16,3 +18,5 @@ jobs:
           node-version: 22
       - name: Test transposition, tempo variation and unrelated negatives
         run: node lab/test-sequence-match.mjs
+      - name: Test interval, contour, rhythm and interpretable metrics
+        run: node lab/test-melodic-analysis.mjs
