@@ -42,6 +42,7 @@ export function bestLocalMatch(query,target){
  for(let start=0;start<target.length-2;start++){
    for(let end=start+3;end<=target.length;end++){
      const candidate=target.slice(start,end);
+     if(candidate.length<query.length*.75||candidate.length>query.length*1.25)continue;
      const duration=candidate.at(-1).start+candidate.at(-1).duration-candidate[0].start;
      const ratio=duration/qDuration;
      if(ratio<.65||ratio>1.55)continue;
