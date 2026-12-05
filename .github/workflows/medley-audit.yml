@@ -1,0 +1,26 @@
+name: MedleyDB melody audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/medley-audit.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and inspect sample
+        run: |
+          curl -fL --retry 2 --max-time 600 'https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz?download=1' -o /tmp/medley.tar.gz
+          echo 'dbb5b4ff5122233915d04cab4486ead1  /tmp/medley.tar.gz' | md5sum -c -
+          tar -tzf /tmp/medley.tar.gz > /tmp/manifest.txt
+          cat /tmp/manifest.txt
+          mkdir /tmp/medley
+          tar -xzf /tmp/medley.tar.gz -C /tmp/medley
+          python3 - <<'PY'
+          import pathlib
+          for p in pathlib.Path('/tmp/medley').rglob('*'):
+              if p.is_file() and ('melody' in p.name.lower() or 'license' in p.name.lower()) and p.suffix.lower() in ('.csv','.txt','.lab'):
+                  print(p.name, p.read_text(errors='replace')[:300])
+          PY
