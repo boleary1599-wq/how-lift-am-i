@@ -855,3 +855,6 @@ Synthetic negative control reproduced false positive in CI 47597049083: unrelate
 
 ## New cycle Round 4 — complete title tokens
 R3 verified CI 47597069407 and Pages 47597102483 success. R4 synthetic regression CI 47597195447 failed as expected: Go/Fire incorrectly matched Goodbye/Fireworks. Complete normalized phrase boundary matching implemented commit 234c64b5ffd182f4240962d402f8b10f9fa0b791. Positive exact-token control added. CI 47597205617 and Pages 47597204991 pending at checkpoint. Ordinary words and longer multiword titles remain ambiguous; this is not catalogue identity verification or audio analysis.
+
+## New cycle Round 5 — source URL safety
+Test first added six cases and failed as expected against old implementation: HTTP source was accepted. Fix commit a2922efbf32fa371c4360c11588c7733f4dba274 now requires HTTPS, rejects embedded credentials, localhost, .local/.internal and IP literals, while allowing public HTTPS. 27 evidence controls pass in CI run 47597342915. Pages run 47597342019 in progress at checkpoint. This is URL hygiene only, not a source-authority assessment; redirects and DNS rebinding are not checked client-side.
