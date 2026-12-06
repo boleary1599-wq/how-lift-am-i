@@ -155,7 +155,7 @@ export default {
   let stage="request";
   try{
    const body=await request.json(),title=String(body.title||"").trim(),artist=String(body.artist||"").trim();
-   if(!title||title.length>200||artist.length>200)return reply({error:"Invalid song"},400);
+   if(!title||title.length>200||!artist||artist.length>200)return reply({error:"Invalid song"},400);
    stage="rate limiter";
    if(!(await env.RATE_LIMITER.limit({key:"global"})).success)return reply({error:"Research quota reached"},429);
    const gemini=async(prompt,input)=>{
