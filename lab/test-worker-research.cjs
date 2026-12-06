@@ -53,3 +53,8 @@ assert.equal(scope.excerptEvidence({...interview,content:'Weezer recorded Undone
 const allTitleVariants=vm.runInContext('attestedTitleForms('+JSON.stringify(interview)+',"Undone")',scope);
 assert.ok(Array.from(allTitleVariants).includes('the sweater song'),'subtitles must be recovered from cited source');
 console.log('R10 worker source-attested alternate-title controls passed');
+
+const secondaryArticle={url:'https://music.example/secondary',title:'Weezer and Metallica riffs',content:"Weezer's The Sweater Song guitar riff resembles Metallica's Sanitarium riff.",targetTitle:'Undone',targetTitleAliases:['the sweater song']};
+assert.ok(scope.excerptEvidence(secondaryArticle,undone,sanitarium),'follow-up article may use independently attested subtitle');
+assert.equal(scope.excerptEvidence({...secondaryArticle,targetTitle:'Different Track'},undone,sanitarium),null,'target-scoped subtitle cannot authorize other title');
+console.log('R10 second-source alias bridge controls passed');
