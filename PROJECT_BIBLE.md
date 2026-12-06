@@ -990,3 +990,6 @@ Fixed partial catalogue fallback: sourceDates now returns a single unambiguous s
 
 ## Live cycle R7 — documentary source ranking
 R6 acceptance 47629976406 verified SUCCESS. R7 ranks all qualifying retrieved source excerpts by musical specificity before deduplicating independent hosts and limiting to three; previously stopped at first three. Code d553bf4c, regression 5d0882da (fourth melodic source outranks earlier structural sources). Live discovery remains blocked; no claim of improved recall. CI pending at checkpoint.
+
+## Live cycle R8 — actionable listening locations
+R7 acceptance 47630691266 SUCCESS. R8 exposes both target and candidate passage fields on unverified hypotheses, explicitly labelled suggested listening locations (unverified), using textContent. Commit 3fd01138 readback verified. No new audio measurements or discovery claims; this is report usability only. CI and live deployment pending.
