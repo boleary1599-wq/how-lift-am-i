@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'ai-worker.js'
       - 'candidate-report.js'
+      - 'verified-comparisons.js'
       - 'local-audio.js'
       - 'local-pitch.js'
       - 'local-compare.js'
@@ -24,12 +25,13 @@ jobs:
           node --check /tmp/frontend.js
           node --check candidate-report.js
           node --check local-audio.js
+          node --check verified-comparisons.js
           node lab/test-local-pitch.cjs
           node lab/test-local-compare.cjs
           node lab/test-calibration-gate.mjs
           node lab/test-local-audio.cjs
           node lab/test-candidate-report.cjs
-          python -c "from pathlib import Path; s=Path('index.html').read_text(); assert '<script src=\"candidate-report.js\"></script>' in s; assert 'selectReportCandidates(data,recording,lookup)' in s"
+          python -c "from pathlib import Path; s=Path('index.html').read_text(); assert '<script src=\"candidate-report.js\"></script>' in s; assert 'selectReportCandidates(combined,recording,lookup)' in s; assert '<script src="verified-comparisons.js"></script>' in s"
           cp ai-worker.js /tmp/worker.mjs
           node --check /tmp/worker.mjs
           node lab/test-source-diversity.mjs
