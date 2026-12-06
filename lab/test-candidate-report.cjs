@@ -209,3 +209,8 @@ assert.equal(findVerified({title:'Undone Again',artist:'Weezer'}).lifts.length,0
 const misleadingUndone={...sweater.sources[0],content:'Weezer released Undone, and Metallica released Sanitarium.'};
 assert.equal(confirmedExcerpt(misleadingUndone,weezerShort,sweater.lifts[0]),null,'co-mentions without a riff comparison remain excluded');
 console.log('R10 Weezer documentary discovery and alias controls passed');
+
+const secondaryArticle={url:'https://music.example/secondary',title:'Weezer and Metallica riffs',content:"Weezer's The Sweater Song guitar riff resembles Metallica's Sanitarium riff.",targetTitle:'Undone',targetTitleAliases:['the sweater song']};
+assert.ok(confirmedExcerpt(secondaryArticle,weezerShort,sweater.lifts[0]),'follow-up research using validated alias is accepted');
+assert.equal(confirmedExcerpt({...secondaryArticle,targetTitle:'Different Track'},weezerShort,sweater.lifts[0]),null,'aliases must be scoped to the correct target');
+console.log('R10 cross-article subtitle recovery controls passed');
