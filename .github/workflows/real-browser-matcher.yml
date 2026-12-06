@@ -1,0 +1,37 @@
+name: R6 isolated real recording browser matcher
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/real-browser-matcher.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve licensed recordings and run production matcher
+        run: |
+          set -euxo pipefail
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          fetch_audio() {
+            curl --fail --location --retry 1 --max-time 60 --user-agent 'HowLiftAmI/0.1 research (github.com/boleary1599-wq/how-lift-am-i)' "https://commons.wikimedia.org/wiki/Special:FilePath/$2" -o "$1.ogg"
+            ffmpeg -v error -i "$1.ogg" -t 10 -ac 1 -ar 16000 -f s16le "$1.raw"
+          }
+          fetch_audio sample Moonlight_Sonata_Allegretto.ogg
+          fetch_audio independent 'Moonlight_Sonata_(Sharp_c_minor_Sonata)_2nd_Movement_Beethoven_JMC,Han.ogg'
+          fetch_audio 1st Beethoven_Moonlight_1st_movement.ogg
+          fetch_audio 2nd Beethoven_Moonlight_2nd_movement.ogg
+          # R5: exercise the actual browser matcher on independently recorded performances.
+          node <<'JS'
+          const fs=require('node:fs');
+          const {extractPitch}=require('./local-pitch.js');
+          const {notes,compare}=require('./local-compare.js');
+          function load(p){const b=fs.readFileSync(p);const samples=Float32Array.from({length:b.length/2},(_,i)=>b.readInt16LE(i*2)/32768);return notes(extractPitch(samples,16000))}
+          const a=load('sample.raw'),b=load('independent.raw'),c=load('1st.raw'),d=load('2nd.raw');
+          const positive=compare(a,b),negative=compare(a,c),secondPositive=compare(a,d);
+          console.log(JSON.stringify({R5_real_browser_engine:{noteCounts:[a.length,b.length,c.length,d.length],positive,negative,secondPositive,pass:!!positive&&!!negative&&!!secondPositive&&positive.rank<negative.rank&&secondPositive.rank<negative.rank}}));
+          if(!positive||!negative||!secondPositive||positive.rank>=negative.rank||secondPositive.rank>=negative.rank)throw Error('Real recording discrimination gate failed');
+          JS
