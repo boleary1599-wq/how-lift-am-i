@@ -1,0 +1,19 @@
+name: Integration smoke controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'ai-worker.js'
+      - '.github/workflows/integration-smoke.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -c "import re,pathlib; s=pathlib.Path('index.html').read_text(); pathlib.Path('/tmp/frontend.js').write_text(re.findall(r'<script>(.*?)</script>',s,re.S)[-1]); assert 'titleArtistHints' not in s; assert 'calibrationArtist' not in s"
+          node --check /tmp/frontend.js
+          cp ai-worker.js /tmp/worker.mjs
+          node --check /tmp/worker.mjs
+          for f in lab/test-{melodic-analysis,variant-alignment,melody-priority,relationship-classification,excerpt-evidence}.mjs; do node "$f"; done
