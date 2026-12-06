@@ -35,7 +35,7 @@ function excerptEvidence(source,target,candidate){
  for(const excerpt of sentences){
  // Both songs must occur in the same comparative sentence. An article headline
  // may establish the target artist; do not require both artist names in that sentence.
- if(!has(excerpt,target.title)||!has(excerpt,candidate.title))continue;
+ if(!titleInSource(excerpt,target.title,source)||!titleInSource(excerpt,candidate.title,source))continue;
  if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt)||excerpt.includes('?'))continue;
  if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
  if(!/\b(sampled|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
@@ -49,11 +49,43 @@ function excerptEvidence(source,target,candidate){
 const norm = value => String(value || '').normalize('NFKD').toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
+// 030A: Song articles frequently use a subtitle omitted from the query.
+// Alternate names are accepted only when attached to the input title in source text.
+function titleForms(title){
+ const raw=String(title||"").trim(),forms=[raw];
+ const base=raw.replace(/\s*\([^)]{3,65}\)/g,"").trim();
+ if(base&&base!==raw)forms.push(base);
+ for(const m of raw.matchAll(/\(([^)]{3,65})\)/g))forms.push(m[1].trim());
+ const parts=raw.split(/\s+[–—-]\s+/).map(x=>x.trim());
+ if(parts.length===2)forms.push(...parts);
+ return [...new Set(forms.map(norm).filter(x=>x.length>=4))];
+}
+function attestedTitleForms(source,title){
+ const out=new Set(titleForms(title));
+ const text=String(source?.title||"")+" "+String(source?.content||source?.snippet||"");
+ const raw=String(title||"").trim();
+ if(raw.length<4)return [...out];
+ const escaped=raw.replace(/[.*+?^$()|[\]\\{}]/g,"\\const directCue = ");
+ const bracket=new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"\\s*\\(([^()]{4,65})\\)","giu");
+ const dash=new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"\\s+[–—-]\\s+([^\\n.;:,()]{4,65})","giu");
+ for(const re of [bracket,dash])for(const m of text.matchAll(re)){
+  const phrase=String(m[1]).split(/\s+(?:by|from|feat\.?|featuring|was|is)\s+/i)[0].replace(/['"“”‘’].*$/,"").trim();
+  if(phrase.split(/\s+/).length<=6&&phrase.length>=4&&!/\b(?:remaster|live at|acoustic version|radio edit|music video|official|lyric video|edition)\b/i.test(phrase))for(const form of titleForms(phrase))out.add(form);
+ }
+ return [...out];
+}
+function titleInSource(excerpt,title,source){
+ const context=" "+norm(excerpt)+" ";
+ return attestedTitleForms(source,title).some(form=>context.includes(" "+form+" "));
+}
+
 const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|same riff|same melody|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
 const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|in the style of|reminiscent of|precursor|forerunner)\b/i;
 const featureCue = /\b(vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation)\b/i;
 const weakDomain = /(^|\.)(reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|tiktok\.com|pinterest\.com)$/i;
 const strongDomain = /(^|\.)(rollingstone\.com|theguardian\.com|bbc\.com|npr\.org|pitchfork\.com|thequietus\.com|uncut\.co\.uk|mojo4music\.com|soundonsound\.com|songfacts\.com|whosampled\.com|revolvermag\.com|faroutmagazine\.co\.uk)$/i;
+
+function hasWord(text,phrase){const n=norm(phrase);return !!n&&(" "+norm(text)+" ").includes(" "+n+" ");}
 
 function assessSource(source,target,candidate){
   let host='';
@@ -61,8 +93,7 @@ function assessSource(source,target,candidate){
   if(weakDomain.test(host))return null;
   const passage=excerptEvidence(source,target,candidate);if(!passage)return null;
   const text=norm([source.title,source.content,source.snippet].join(' '));
-  const required=[target.title,target.artist,candidate.title,candidate.artist].map(norm);
-  if(required.some(x=>!x||!text.includes(x)))return null;
+  if(!titleInSource([source.title,source.content,source.snippet].join(" "),target.title,source)||!titleInSource([source.title,source.content,source.snippet].join(" "),candidate.title,source)||!hasWord(text,target.artist)||!hasWord(text,candidate.artist))return null;
   const raw=passage.excerpt;
   const direct=directCue.test(raw),lineage=lineageCue.test(raw),musical=featureCue.test(raw);
   if(!musical||(!direct&&!lineage))return null;
@@ -155,7 +186,7 @@ export default {
      return (d.results||[]).filter(x=>typeof x.url==="string"&&["http:","https:"].includes((()=>{try{return new URL(x.url).protocol}catch{return ""}})())).map(x=>{
       const titleText=String(x.title||""),content=String(x.content||"").slice(0,1400);
       const text=norm([titleText,content].join(" "));
-      const exactTitle=(' '+text+' ').includes(' '+norm(title)+' ');
+      const exactTitle=attestedTitleForms({title:titleText,content},title).some(form=>(' '+text+' ').includes(' '+form+' '));
       const exactArtist=!artist||(' '+text+' ').includes(' '+norm(artist)+' ');
       const relevance=(exactTitle?30:0)+(exactArtist?25:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0);
       return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist};
@@ -173,14 +204,20 @@ export default {
    let d=initialDocumentary;
    // A second pass only when the first pass lacks a supported comparison.
    const initialSupported=d.status==="fulfilled"?new Set([...d.value.lifts,...d.value.lineage].filter(x=>rankCandidateSources(sources.filter(src=>Array.isArray(x.sourceIds)&&x.sourceIds.includes(src.id)),{title,artist},x).length).map(x=>String(x.title).toLowerCase()+"|"+String(x.artist).toLowerCase())).size:0;
-   if(initialSupported<2&&m.status==="fulfilled"){
-    const queries=candidateQueries({title,artist},m.value);
+   if(initialSupported<2){
+    const aliases=[...new Set(sources.flatMap(src=>attestedTitleForms(src,title)).filter(x=>x!==norm(title)))].slice(0,3);
+    const quote=v=>'"'+String(v).replace(/["\r\n]/g," ").slice(0,120)+'"';
+    const recovery=aliases.flatMap(alias=>[
+     [quote(artist),quote(alias),"riff","ripped off","other song"].join(" "),
+     [quote(artist),quote(alias),"songwriter interview riff influenced"].join(" ")
+    ]).slice(0,4);
+    const queries=[...recovery,...(m.status==="fulfilled"?candidateQueries({title,artist},m.value):[])].slice(0,5);
     if(queries.length){
      try{
       const extra=await research(queries);
       if(extra.length){
        const combined=diversifySources([...sources,...extra]).map((x,i)=>({...x,id:i+1}));
-        const next=await gemini(documentary,{title,artist,sources:combined});
+        const next=await gemini(documentary,{title,artist,attestedTitleAliases:aliases,sources:combined});
         sources=combined;
         d={status:"fulfilled",value:next};
       }
