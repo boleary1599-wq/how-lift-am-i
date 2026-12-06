@@ -272,7 +272,8 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
    showFinding(initial.lifts,initial.lineage);
    liveStatus.textContent='Showing '+initial.lifts.length+' previously source-checked comparison(s). Live research unavailable; G–5 musical rating NOT MEASURED.';
   }else{
-   note(unknown,'Research unavailable: '+e.message+'. No unrelated filler added.');
+   const accessError=window.HowLiftAccess.classifyClientError(e);
+   note(unknown,'Research unavailable: '+accessError.message+' No unrelated filler added.');
    const headline=document.querySelector('#documentaryFinding'),explanation=document.querySelector('#documentaryExplanation');if(headline)headline.textContent='RESEARCH UNAVAILABLE';if(explanation)explanation.textContent='Unable to establish a documentary finding in this run.';
    liveStatus.textContent='Research could not finish; see the error below. Automated audio matching NOT RUN.';
   }
