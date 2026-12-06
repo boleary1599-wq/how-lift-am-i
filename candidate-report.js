@@ -74,7 +74,10 @@
     // Generic mood, genre, instrumentation and broad chord claims are not enough.
     const feature=String(x.item.feature||"")+" "+x.item.explanation;
     const specific=/\b(melod(?:y|ic)|interval|pitch contour|vocal phrasing|vocal delivery|rhythmic vocal|same riff|identical riff|riff pattern|quoted riff|specific chord|bassline figure|melodic hook)\b/i.test(feature);
-    if(!specific||!/\b(intro|verse|chorus|bridge|outro|opening|refrain|passage|bar\s+\d+|0:\d{2})\b/i.test(feature))continue;
+    const dimensions=new Set(["vocal-melody","instrumental-melody","vocal-delivery","harmony","instrumentation","rhythm","production"]);
+    const passage=/^(intro|verse|chorus|bridge|outro|opening|refrain|instrumental break|bar\s+\d+(?:\s*[-–]\s*\d+)?|\d{1,2}:\d{2}(?:-\d{1,2}:\d{2})?)$/i;
+    const targetPassage=String(x.item.targetPassage||"").trim(),candidatePassage=String(x.item.candidatePassage||"").trim();
+    if(!specific||!dimensions.has(x.item.musicalDimension)||!passage.test(targetPassage)||!passage.test(candidatePassage))continue;
     if(x.sections.has("lifts")&&speculativeLifts<(hasDocumentedLift?1:2)){lifts.push(x);speculativeLifts++;}
     else if(x.sections.has("lineage")&&!hasDocumentedLift&&speculativeLineage<1){lineage.push(x);speculativeLineage++;}
    }
