@@ -2,6 +2,36 @@
  "use strict";
  const norm=value=>String(value||"").normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
  const containsPhrase=(haystack,phrase)=>Boolean(norm(phrase))&&(" "+norm(haystack)+" ").includes(" "+norm(phrase)+" ");
+
+ // 030A: Handle source-attested subtitles and parenthetical alternate titles.
+ // Do not infer an alias merely from genre, artist or a different nearby song.
+ const titleForms=title=>{
+  const raw=String(title||"").trim(),forms=[raw];
+  const base=raw.replace(/\s*\([^)]{3,65}\)/g,"").trim();
+  if(base&&base!==raw)forms.push(base);
+  for(const m of raw.matchAll(/\(([^)]{3,65})\)/g))forms.push(m[1].trim());
+  const parts=raw.split(/\s+[–—-]\s+/).map(x=>x.trim());
+  if(parts.length===2)forms.push(...parts);
+  return [...new Set(forms.map(norm).filter(x=>x.length>=4))];
+ };
+ const sourceTitleForms=(src,title)=>{
+  const out=new Set(titleForms(title)),raw=String(title||"").trim();
+  if(raw.length<4)return [...out];
+  const corpus=String(src?.title||"")+" "+String(src?.content||src?.snippet||"");
+  const escaped=raw.replace(/[.*+?^$()|[\]\\{}]/g,"\\ const containsPhrase=(haystack,phrase)=>Boolean(norm(phrase))&&(" "+norm(haystack)+" ").includes(" "+norm(phrase)+" ");");
+  const bracket=new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"\\s*\\(([^()]{4,65})\\)","giu");
+  const dash=new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"\\s+[–—-]\\s+([^\\n.;:,()]{4,65})","giu");
+  for(const re of [bracket,dash])for(const m of corpus.matchAll(re)){
+   const phrase=String(m[1]).split(/\s+(?:by|from|feat\.?|featuring|was|is)\s+/i)[0].replace(/['"“”‘’].*$/,"").trim();
+   if(phrase.split(/\s+/).length<=6&&phrase.length>=4&&!/\b(?:remaster|live at|acoustic version|radio edit|music video|official|lyric video|edition)\b/i.test(phrase))for(const form of titleForms(phrase))out.add(form);
+  }
+  return [...out];
+ };
+ const titleMention=(text,title,source)=>{
+  const context=" "+norm(text)+" ";
+  return sourceTitleForms(source,title).some(form=>context.includes(" "+form+" "));
+ };
+
  const musicalPriority=x=>{const order=['vocal-melody','instrumental-melody','vocal-delivery','harmony','instrumentation','rhythm','production'];const i=order.indexOf(x.musicalDimension);return i<0?order.length:i;};
  const key=x=>norm(x.title)+"|"+norm(x.artist);
  const genericPageTitle=/^(home|homepage|search|search results|lyrics|song lyrics|untitled|page not found|404)$/i;
@@ -30,11 +60,11 @@ function explicitResemblanceAfterDispute(s){
   const privateHost=host==="localhost"||host.endsWith(".localhost")||host.endsWith(".local")||host.endsWith(".internal")||host==="::1"||host.includes(":")||/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
   if(url.protocol!=="https:"||url.username||url.password||privateHost||contextualDomains.test(host))return null;
   const all=[src.title,src.content,src.snippet].filter(Boolean).join(" ");
-  if(![target.title,target.artist,candidate.title,candidate.artist].every(x=>containsPhrase(all,x)))return null;
+  if(!containsPhrase(all,target.artist)||!containsPhrase(all,candidate.artist)||!titleMention(all,target.title,src)||!titleMention(all,candidate.title,src))return null;
   const body=String(src.content||src.snippet||"");
   for(const sentence of body.split(/\.\s+|\n+/)){
    const n=norm(sentence);
-   if(!containsPhrase(n,target.title)||!containsPhrase(n,candidate.title)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
+   if(!titleMention(n,target.title,src)||!titleMention(n,candidate.title,src)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
    // The two recordings may share a title. Require BOTH artist names in
    // the comparative sentence, not merely somewhere on the same page.
    if(norm(target.title)===norm(candidate.title)&&(!containsPhrase(n,target.artist)||!containsPhrase(n,candidate.artist)))continue;
