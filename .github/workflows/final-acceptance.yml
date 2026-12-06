@@ -58,6 +58,7 @@ jobs:
           node lab/test-source-diversity.mjs
           node lab/test-worker-research.cjs
           node lab/test-worker-pipeline.cjs
+          node lab/test-recording-handoff.cjs
           node lab/test-discovery-benchmark.cjs
           node lab/test-candidate-report.cjs
           node lab/test-directionality.cjs
