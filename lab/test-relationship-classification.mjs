@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {classifyRelationship as c} from './relationship-classification.mjs';
+const sample={kind:'sample',verified:true,url:'https://example.org/credits',excerpt:'Fixture: explicit sample credit'};
+const measurement={validated:true,distance:0,noteCount:8};
+assert.deepEqual(c({measurement}).mechanisms,[]);
+assert.equal(c({measurement}).musicalStatus,'MEASURED_SIMILARITY');
+assert.equal(c({evidence:[sample]}).musicalStatus,'UNMEASURED');
+assert.deepEqual(c({evidence:[sample]}).mechanisms,['sample']);
+assert.deepEqual(c({evidence:[{...sample,verified:false}]}).mechanisms,[]);
+assert.deepEqual(c({evidence:[{...sample,kind:'interpolation'}]}).mechanisms,['interpolation']);
+assert.deepEqual(c({evidence:[{...sample,kind:'admitted-influence'}]}).mechanisms,[]);
+assert.equal(c({measurement}).rating,'UNRATED');
+console.log('8 relationship classification controls passed');
