@@ -58,7 +58,7 @@ function titleForms(title){
  for(const m of raw.matchAll(/\(([^)]{3,65})\)/g))forms.push(m[1].trim());
  const parts=raw.split(/\s+[–—-]\s+/).map(x=>x.trim());
  if(parts.length===2)forms.push(...parts);
- return [...new Set(forms.map(norm).filter(x=>x.length>=4))];
+ return [...new Set(forms.map(norm).filter(x=>x.length>=4||x===norm(raw)))];
 }
 function attestedTitleForms(source,title){
  const out=new Set(titleForms(title));
