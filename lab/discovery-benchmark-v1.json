@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "scope": "Documentary candidate recall only; not audio or legal ground truth. Evaluation cases are not secret. Never import into production.",
+  "cases": [
+    {
+      "id": 1,
+      "title": "Elves",
+      "artist": "The Fall",
+      "expectedTitle": "I Wanna Be Your Dog",
+      "expectedArtist": "The Stooges",
+      "dimension": "riff",
+      "split": "development",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 2,
+      "title": "Start!",
+      "artist": "The Jam",
+      "expectedTitle": "Taxman",
+      "expectedArtist": "The Beatles",
+      "dimension": "bass riff",
+      "split": "development",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 3,
+      "title": "Come as You Are",
+      "artist": "Nirvana",
+      "expectedTitle": "Eighties",
+      "expectedArtist": "Killing Joke",
+      "dimension": "riff",
+      "split": "development",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 4,
+      "title": "My Sweet Lord",
+      "artist": "George Harrison",
+      "expectedTitle": "He's So Fine",
+      "expectedArtist": "The Chiffons",
+      "dimension": "melody",
+      "split": "development",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 5,
+      "title": "Ice Ice Baby",
+      "artist": "Vanilla Ice",
+      "expectedTitle": "Under Pressure",
+      "expectedArtist": "Queen & David Bowie",
+      "dimension": "sample",
+      "split": "development",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 6,
+      "title": "Bitter Sweet Symphony",
+      "artist": "The Verve",
+      "expectedTitle": "The Last Time",
+      "expectedArtist": "Andrew Oldham Orchestra",
+      "dimension": "sample",
+      "split": "development",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 7,
+      "title": "Surfin' U.S.A.",
+      "artist": "The Beach Boys",
+      "expectedTitle": "Sweet Little Sixteen",
+      "expectedArtist": "Chuck Berry",
+      "dimension": "melody",
+      "split": "evaluation",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 8,
+      "title": "Ghostbusters",
+      "artist": "Ray Parker Jr.",
+      "expectedTitle": "I Want a New Drug",
+      "expectedArtist": "Huey Lewis and the News",
+      "dimension": "riff",
+      "split": "evaluation",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 9,
+      "title": "Whatever",
+      "artist": "Oasis",
+      "expectedTitle": "How Sweet to Be an Idiot",
+      "expectedArtist": "Neil Innes",
+      "dimension": "melody",
+      "split": "evaluation",
+      "status": "provisional reference; source verification required"
+    },
+    {
+      "id": 10,
+      "title": "Stairway to Heaven",
+      "artist": "Led Zeppelin",
+      "expectedTitle": "Taurus",
+      "expectedArtist": "Spirit",
+      "dimension": "disputed resemblance",
+      "split": "evaluation",
+      "status": "provisional reference; source verification required"
+    }
+  ],
+  "negativePairs": [
+    {
+      "title": "Start!",
+      "artist": "The Jam",
+      "candidate": "Going Underground",
+      "reason": "discography co-mention alone is insufficient"
+    },
+    {
+      "title": "Elves",
+      "artist": "The Fall",
+      "candidate": "Middle-earth music",
+      "reason": "unrelated title match"
+    }
+  ]
+}
