@@ -131,6 +131,7 @@ export default {
     if(!Array.isArray(result.lifts)||!Array.isArray(result.lineage))throw Error("Gemini unexpected JSON structure");
     return result;
    };
+   const researchDiagnostics=[];
    const research=async(extraQueries=null)=>{
     if(!env.TAVILY_API_KEY)throw Error("Research not configured");
     const queries=extraQueries||[
@@ -154,7 +155,10 @@ export default {
       return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist};
      }).filter(x=>x.exactTitle&&x.exactArtist);
     }));
-    const merged=batches.flatMap(batch=>batch.status==="fulfilled"?batch.value:[]);
+    const successful=batches.filter(batch=>batch.status==="fulfilled");
+    if(!successful.length)throw Error("All documentary searches failed: "+String(batches[0]?.reason?.message||"unknown").slice(0,100));
+    researchDiagnostics.push({attempted:batches.length,succeeded:successful.length,failed:batches.length-successful.length});
+    const merged=successful.flatMap(batch=>batch.value);
     return diversifySources(merged).map((x,i)=>({...x,id:i+1}));
    };
    stage="parallel discovery";
@@ -205,7 +209,7 @@ export default {
     }
     return out;
    };
-   return reply({lifts:merge("lifts"),lineage:merge("lineage"),sources,researchStatus:sources.length?"sources found":"no sources returned",routeStatus:{musical:m.status,documentary:d.status},routeDiagnostics,audioStatus:"not measured"});
+   return reply({lifts:merge("lifts"),lineage:merge("lineage"),sources,researchStatus:sources.length?"sources found":"no sources returned",routeStatus:{musical:m.status,documentary:d.status},routeDiagnostics,researchDiagnostics,audioStatus:"not measured"});
   }catch(e){return reply({error:"Investigation failed",stage},stage==="request"?400:502);}
  }
 };
