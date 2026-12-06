@@ -18,7 +18,7 @@
   const out=new Set(titleForms(title)),raw=String(title||"").trim();
   if(raw.length<4)return [...out];
   const corpus=String(src?.title||"")+" "+String(src?.content||src?.snippet||"");
-  const escaped=raw.replace(/[.*+?^$()|[\]\\{}]/g,"\\ const containsPhrase=(haystack,phrase)=>Boolean(norm(phrase))&&(" "+norm(haystack)+" ").includes(" "+norm(phrase)+" ");");
+  const escaped=Array.from(raw,ch=>"\\^$.*+?()[]{}|".includes(ch)?"\\"+ch:ch).join("");
   const bracket=new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"\\s*\\(([^()]{4,65})\\)","giu");
   const dash=new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"\\s+[–—-]\\s+([^\\n.;:,()]{4,65})","giu");
   for(const re of [bracket,dash])for(const m of corpus.matchAll(re)){
