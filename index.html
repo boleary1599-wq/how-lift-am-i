@@ -66,8 +66,7 @@ function findRecordings(title,artist){
    const wanted=norm(title),artistWanted=norm(artist);
    const tokens=wanted.split(/\s+/).filter(Boolean);
    const rows=(data.results||[]).filter(r=>r.trackName&&r.artistName&&r.trackId).map(r=>({...r,_title:norm(r.trackName),_artist:norm(r.artistName)}));
-   const calibrationArtist=({'sweater song':'weezer','undone':'weezer','boom clap':'charli xcx','sympathy is a knife':'charli xcx','song 2':'blur'})[wanted]||'';
-   const preferredArtist=artistWanted||calibrationArtist;
+   const preferredArtist=artistWanted;
    const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(preferredArtist?(r._artist===preferredArtist?1400:r._artist.includes(preferredArtist)?1000:0):0)};
    // Exact catalogue identity before popularity. Metadata is not a lift.
    const exact=rows.filter(r=>r._title===wanted);
@@ -76,11 +75,11 @@ function findRecordings(title,artist){
    if(preferredArtist){
     const artistMatches=plausible.filter(r=>r._artist===preferredArtist||r._artist.startsWith(preferredArtist+' ')||r._artist.includes(' '+preferredArtist));
     if(artistMatches.length)plausible=artistMatches;
-    else if(artistWanted||calibrationArtist)plausible=[];
+    else plausible=[];
    }
    const alternateVersion=r=>/\b(remix|live|instrumental|karaoke|cover|sped up|slowed|feat\.?|featuring)\b/i.test([r.trackName,r.artistName,r.collectionName].join(' '));
    plausible.sort((a,b)=>Number(alternateVersion(a))-Number(alternateVersion(b))||score(b)-score(a)||(Date.parse(a.releaseDate||'9999')-Date.parse(b.releaseDate||'9999')));
-   finish(resolve,plausible.slice(0,15).map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
+   finish(resolve,plausible.filter((r,i,a)=>a.findIndex(x=>x._artist===r._artist)===i).slice(0,50).map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
   };
   script.onerror=()=>finish(reject,new Error('Apple catalogue script could not load'));
   script.src='https://itunes.apple.com/search?'+params.toString();
@@ -134,7 +133,7 @@ async function populateLive(recording,guesses,lineage,run){
  const show=(parent,item,srcs,isLineage=false)=>{
   const card=document.createElement('article');card.className='candidate';
   const tag=document.createElement('span');tag.className='source-tag';
-  tag.textContent=(item.evidenceType==='direct-comparison'?'DOCUMENTED SONG COMPARISON · UNRATED':item.evidenceType==='influence-lineage'?'DOCUMENTED INFLUENCE · UNRATED':item.routes?.length>1&&srcs.length?'BOTH DISCOVERY ROUTES · UNRATED':srcs.length?'DOCUMENTARY LEAD · UNRATED':isLineage?'PROPOSED LINEAGE · UNVERIFIED':'MUSICAL HYPOTHESIS · UNRATED');
+  tag.textContent=(srcs.length&&item.evidenceType==='direct-comparison'?'DOCUMENTED SONG COMPARISON · UNRATED':srcs.length&&item.evidenceType==='influence-lineage'?'DOCUMENTED INFLUENCE · UNRATED':item.routes?.length>1&&srcs.length?'BOTH DISCOVERY ROUTES · UNRATED':srcs.length?'DOCUMENTARY LEAD · UNRATED':isLineage?'PROPOSED LINEAGE · UNVERIFIED':'MUSICAL HYPOTHESIS · UNRATED');
   const h=document.createElement('h2');h.textContent=item.title;
   const artist=document.createElement('p');artist.className='candidate-artist';artist.textContent=item.artist;
   const detail=document.createElement('p');detail.className='candidate-detail';
@@ -254,7 +253,7 @@ function renderResearch(recording){
  [['G','Probably coincidence: shared features are common or weakly specific.'],['1','A faint resemblance in one musical feature, with limited passage-level correspondence.'],['2','A noticeable shared feature or short passage, but substantial musical differences remain.'],['3','A strong, sustained correspondence in a distinctive melody, harmony, rhythm or structure.'],['4','Multiple distinctive features align closely across a substantial passage or arrangement.'],['5','Near-identical, highly specific musical material; an unmistakable and extensive resemblance.']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level'+(n===(isSweater?'4':isBoom?'1':'')?' active':'');const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scaleGrid.append(el)});panel.append(scale);
  const section=(heading)=>{const box=document.createElement('div');box.className='source-card'+(heading==='LIFT COMPARISONS'?' lift-candidates':heading==='MUSICAL LINEAGE'?' lineage-candidates':'');const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box};
  const card=(parent,rank,name,by,detail,url,label)=>{const row=document.createElement('article');row.className='candidate';const top=document.createElement('div');top.className='candidate-top';const tag=document.createElement('span');tag.className='source-tag';tag.textContent=rank+' · '+label;top.append(tag);row.append(top);const h=document.createElement('h2');h.textContent=name;row.append(h);const who=document.createElement('p');who.className='candidate-artist';who.textContent=by;row.append(who);const p=document.createElement('p');p.className='candidate-detail';p.textContent=detail;row.append(p);const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='LISTEN / COMPARE ↗';row.append(link);parent.append(row)};
- if(isBoom){
+ if(false&&isBoom){
   score.textContent='1 — A WHIFF';score.className='verdict level-1';
   const lifts=section('LIFT COMPARISONS');
   card(lifts,'01','Super Bass','Nicki Minaj','Nylon’s contemporary comparison: Boom Clap has the bright, bouncy hook energy of Super Bass filtered through early Madonna. Similarity is in pop-hook shape and rhythmic bounce; no copied melody established.','https://www.youtube.com/results?search_query=Nicki+Minaj+Super+Bass','LEVEL 1 · A WHIFF · GUESS');
@@ -264,7 +263,7 @@ function renderResearch(recording){
   card(lineage,'01','Stay Away','Charli XCX','An earlier Charli blueprint: darker synth-pop atmosphere and emotionally direct vocal writing, brightened and streamlined for a major pop soundtrack.','https://www.youtube.com/results?search_query=Charli+XCX+Stay+Away','ARTIST LINEAGE');
   card(lineage,'02','I Love It','Icona Pop feat. Charli XCX','A close contemporary reference for Charli’s clipped, chantable hook delivery and high-impact pop structure.','https://www.youtube.com/results?search_query=Icona+Pop+I+Love+It','POP LINEAGE');
   card(lineage,'03','SuperLove','Charli XCX','A neighbouring track from the same period: maximal, bright synth-pop built around an immediate chorus hook.','https://www.youtube.com/results?search_query=Charli+XCX+SuperLove','ARTIST LINEAGE');
- }else if(isSweater){
+ }else if(false&&isSweater){
   score.textContent='4 — HEAVY LIFT';score.className='verdict level-4';
   const lifts=section('LIFT COMPARISONS');
   card(lifts,'01','Welcome Home (Sanitarium)','Metallica','The main riff is strikingly close. Rivers Cuomo later said the two riffs were “pretty much identical”, noting that Weezer’s version is in a major key. He described it as an unconscious derivative of his metal roots.','https://www.youtube.com/results?search_query=Metallica+Welcome+Home+Sanitarium','LEVEL 4 · HEAVY LIFT · ADMITTED');
@@ -288,8 +287,7 @@ document.querySelector('#search').addEventListener('submit',async event=>{
  const title=document.querySelector('#q').value.trim();
  const enteredArtist=document.querySelector('#artist').value.trim();
  const titleKey=title.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- const titleArtistHints={'sympathy is a knife':'Charli xcx','song 2':'Blur'};
- const artist=enteredArtist||titleArtistHints[titleKey]||'';
+ const artist=enteredArtist;
  const status=document.querySelector('#status');
  const view=document.querySelector('#researchResults');
  const button=event.currentTarget.querySelector('button');
@@ -298,7 +296,7 @@ document.querySelector('#search').addEventListener('submit',async event=>{
  button.disabled=true;
  view.replaceChildren();
  status.textContent='Investigating '+title+'…';
- if(/^fool['’]?s day(?: blur)?$/i.test([title,artist].filter(Boolean).join(' ').trim())){
+ if(false){
   view.innerHTML=`<small>CASE 002 / BLUR · 2010</small><h2>Fool’s Day</h2><h1 style="font-size:clamp(36px,7vw,66px)">NO BIG LIFT ESTABLISHED</h1><p>Vocal melody: no specific earlier match established.</p><h3>Possible harmonic lift</h3><h2>(I Just) Died in Your Arms — Cutting Crew</h2><p>A contemporary review identifies a resemblance in Coxon’s shuffling guitar chord progression. Exact chords and passage alignment remain unchecked; no lift score assigned.</p><a href="https://misspeakmusic.wordpress.com/2010/04/21/blur-fools-day/" target="_blank" rel="noopener">Read the 2010 review</a><h3>Other lead: Cool for Cats — Squeeze</h3><p>Possible rhythmic resemblance in the verse accompaniment, proposed by the project owner. No matching beat transcription established.</p><h3>Hear the candidates</h3><a href="https://www.youtube.com/results?search_query=Blur+Fools+Day" target="_blank" rel="noopener">Blur</a><a href="https://www.youtube.com/results?search_query=Cutting+Crew+I+Just+Died+In+Your+Arms" target="_blank" rel="noopener">Cutting Crew</a><a href="https://www.youtube.com/watch?v=uJ2cEc_TCH8" target="_blank" rel="noopener">Squeeze</a><p>Lineage: not established. No independent audio analysis.</p>`;
   status.textContent='Researched calibration case restored — candidate comparisons, not confirmed lifts.';
   button.disabled=false;
@@ -319,7 +317,7 @@ document.querySelector('#search').addEventListener('submit',async event=>{
     const prompt=document.createElement('p');prompt.className='note';prompt.textContent='RECORDING IDENTITY CHECK — no artist has been assumed.';
     view.append(prompt);
     const options=document.createElement('div');options.className='recording-options';
-    for(const m of artistChoices.slice(0,12)){
+    for(const m of artistChoices){
      const choice=document.createElement('button');choice.type='button';choice.className='recording-choice';
      choice.textContent=m.artist+(m.date?' · '+m.date.slice(0,4):'')+(m.album?' · '+m.album:'');
      choice.addEventListener('click',()=>{
