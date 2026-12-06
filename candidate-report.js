@@ -63,9 +63,12 @@ function explicitResemblanceAfterDispute(s){
   const all=[src.title,src.content,src.snippet].filter(Boolean).join(" ");
   if(!containsPhrase(all,target.artist)||!containsPhrase(all,candidate.artist)||!titleMention(all,target.title,src)||!titleMention(all,candidate.title,src))return null;
   const body=String(src.content||src.snippet||"");
+  // A named song article may refer to its subject as "the track" in a sample statement.
+  const candidateArticle=norm(src.title).startsWith(norm(candidate.title)+" ")&&containsPhrase(src.title,candidate.artist);
   for(const sentence of body.split(/\.\s+|\n+/)){
    const n=norm(sentence);
-   if(!titleMention(n,target.title,src)||!titleMention(n,candidate.title,src)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
+   const articlePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(sentence.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(sentence);
+   if(!titleMention(n,target.title,src)||!(titleMention(n,candidate.title,src)||articlePronoun)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
    // The two recordings may share a title. Require BOTH artist names in
    // the comparative sentence, not merely somewhere on the same page.
    if(norm(target.title)===norm(candidate.title)&&(!containsPhrase(n,target.artist)||!containsPhrase(n,candidate.artist)))continue;
