@@ -63,10 +63,10 @@ function explicitResemblanceAfterDispute(s){
    for(const entry of entries){
     const src=lookup.get(entry.url);
     if(!src||seen.has(src.url)||!confirmedExcerpt(src,target,item))continue;
-    const host=hostKey(src.url);if(hosts.has(host))continue;
-    seen.add(src.url);hosts.add(host);found.push(src);if(found.length>=3)break;
+    seen.add(src.url);found.push(src);
    }
-   return found;
+   found.sort((a,b)=>evidenceSpecificity([b],target,item)-evidenceSpecificity([a],target,item));
+   return found.filter(src=>{const host=hostKey(src.url);if(hosts.has(host))return false;hosts.add(host);return true;}).slice(0,3);
   };
   const items=new Map();
   for(const [section,group] of [["lifts",data.lifts],["lineage",data.lineage]]){
