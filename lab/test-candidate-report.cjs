@@ -101,3 +101,11 @@ assert.equal(findVerified({title:'Elves',artist:'Different Artist'}).lifts.lengt
 assert.equal(findVerified({title:'Elf',artist:'The Fall'}).lifts.length,0,'partial song title cannot trigger curated comparison');
 assert.equal(findVerified({title:'Start!',artist:'The Jam'}).lifts.length,0,'unrelated results cannot trigger curated comparison');
 console.log('8 Elves/Stooges editorial evidence acceptance controls passed');
+
+const {musicalPriority}=require('../candidate-report.js');
+assert.ok(musicalPriority({musicalDimension:'vocal-melody'})<musicalPriority({musicalDimension:'instrumental-melody'}));
+assert.ok(musicalPriority({musicalDimension:'production'})<musicalPriority({}));
+const spec=(title,dimension)=>({title,artist:'Test Artist',feature:'melodic hook',explanation:'Specific melodic hook',targetPassage:'chorus',candidatePassage:'chorus',musicalDimension:dimension,sources:[]});
+const ordered=selectReportCandidates({lifts:[spec('Production','production'),spec('Instrumental','instrumental-melody'),spec('Vocal','vocal-melody')]},target,new Map());
+assert.deepEqual(ordered.lifts.map(x=>x.item.title),['Vocal','Instrumental']);
+console.log('R6 musical priority controls passed');
