@@ -908,3 +908,7 @@ R4 skipped; R5 audit identified overbroad uncertainty/negation rejection, implem
 
 ## Discovery R7 — excerpt specificity ranking (6 December 2026)
 Frontend commit fb7d323697fb76dded2f5c7bb55f1f34582f527f ranks documentary tier, excerpt feature specificity, musical dimension, then publisher count. Specific riff/melody/rhythm/reuse terms outrank broad structure/production terms. This is lexical specificity, not source authority or measured audio. Three regression assertions added in 1e7f52c39c4e23ae0965c7fb2e267ac8629c026a; acceptance run 47618427724. No hardcoded pairs added; Worker deployment and real recall remain outstanding. R4/R5 unresolved. Next R8 false-positive controls.
+
+
+## Discovery R8 — non-musical comparison exclusion (6 December 2026)
+Frontend commit 9331aa59a3017ee5f202ba69b632cdd80f787cf8 rejects excerpts containing metadata comparison terms (artwork, title, video, tracklist, chart, label etc.) and adds stolen/steals relation cues. Five regression assertions in 288c3d88279c5702e366fdbe008ca85e4f1650e3; acceptance 47618558619. Conservative sentence-wide exclusion can also reject legitimate mixed-context comparisons; real precision/recall not measured. No Worker deployment. R4/R5 outstanding. Next R9 independent live benchmark evaluation.
