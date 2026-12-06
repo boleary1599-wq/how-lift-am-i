@@ -2,10 +2,11 @@
 function dateRange(value){
  if(typeof value!=='string'||!/^\\d{4}(-\\d{2}(-\\d{2})?)?$/.test(value))return null;
  const [y,m,d]=value.split('-').map(Number);
- if(y<1000||m===0||m>12||d===0)return null;
- const month=m||1, last=new Date(Date.UTC(y,month,0)).getUTCDate();
- if(d&&d>last)return null;
- return [Date.UTC(y,month-1,d||1),Date.UTC(y,month-1,d||last)];
+ if(y<1000||(m!==undefined&&(m<1||m>12))||(d!==undefined&&d<1))return null;
+ const startMonth=m||1,endMonth=m||12;
+ const last=new Date(Date.UTC(y,endMonth,0)).getUTCDate();
+ if(d!==undefined&&d>last)return null;
+ return [Date.UTC(y,startMonth-1,d||1),Date.UTC(y,endMonth-1,d||last)];
 }
 const pick=(x,...keys)=>{for(const k of keys){const v=x?.[k];if(typeof v==='string'&&dateRange(v))return v;}return null;};
 export function assessChronology(target={},candidate={}){
