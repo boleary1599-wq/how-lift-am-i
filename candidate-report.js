@@ -10,7 +10,9 @@
  const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
  function confirmedExcerpt(src,target,candidate){
   let url;try{url=new URL(src.url)}catch{return null}
-  if(!["https:","http:"].includes(url.protocol)||contextualDomains.test(url.hostname))return null;
+  const host=url.hostname.toLowerCase().replace(/^\[|\]$/g,"");
+  const privateHost=host==="localhost"||host.endsWith(".localhost")||host.endsWith(".local")||host.endsWith(".internal")||host==="::1"||host.includes(":")||/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
+  if(url.protocol!=="https:"||url.username||url.password||privateHost||contextualDomains.test(host))return null;
   const all=[src.title,src.content,src.snippet].filter(Boolean).join(" ");
   if(![target.title,target.artist,candidate.title,candidate.artist].every(x=>containsPhrase(all,x)))return null;
   const body=String(src.content||src.snippet||"");
