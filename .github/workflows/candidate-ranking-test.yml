@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'candidate-ranking.mjs'\n      - 'lab/chronology-plausibility.mjs'
+      - 'candidate-ranking.mjs'
+      - 'lab/chronology-plausibility.mjs'
       - 'lab/test-candidate-ranking.mjs'
       - '.github/workflows/candidate-ranking-test.yml'
       - 'ai-worker.js'
