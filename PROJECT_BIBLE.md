@@ -806,3 +806,5 @@ Added reference-independent predeclared energy gates (-45/-35/-25 dB relative pe
 
 ## Round 7/10 — independent relationship axes
 Added lab/relationship-classification.mjs with verified documentary mechanism claims separate from measured melodic similarity. No automatic G–5 rating; unverified claims excluded. Eight synthetic assertions, CI pending. Commits 956b2a0e1dabc1a3a85ea60469cf3df0b830651b, b28746baf13a4973a63121ee86a4e69d1ff674c6, 202dbb60c1bd00c9aa319b57ee117ea43cd72516. Worker now rejects documentary leads lacking accepted source URLs and preserves evidence metadata on merge; source acceptance remains heuristic, not independent verification. Worker deployment still outstanding. Classifier not integrated. Round 6 gate results pending review.
+
+Verification: Round 7 relationship controls run 47588289966 completed successfully (8 assertions). Round 6 routing controls run 47588181797 completed successfully (5 assertions). Worker correction commit 7e09e8111ae5d81590fe88b5bd670edb22c03293; worker regression run 47588305848 pending. R6 audio gate run 47588162251 pending. Prototype milestone R7 met; production integration outstanding.
