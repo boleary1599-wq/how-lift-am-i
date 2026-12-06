@@ -6,6 +6,12 @@ on:
       - 'index.html'
       - 'ai-worker.js'
       - 'candidate-report.js'
+      - 'local-audio.js'
+      - 'local-pitch.js'
+      - 'local-compare.js'
+      - 'lab/test-local-audio.cjs'
+      - 'lab/test-local-pitch.cjs'
+      - 'lab/test-local-compare.cjs'
       - 'lab/test-candidate-report.cjs'
       - '.github/workflows/integration-smoke.yml'
 jobs:
