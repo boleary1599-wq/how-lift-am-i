@@ -50,11 +50,11 @@
   const hits=new Set();
   for(const src of sources){
    const body=String(src.content||src.snippet||"");
-   for(const sentence of body.split(/(?<=[.!?])\\s+|\\n+/)){
+   for(const sentence of body.split(/(?<=[.!?])\s+|\n+/)){
     if(!new RegExp("\\b(?:released|release|recorded|recording|debut|album|version|issued)\\b","i").test(sentence))continue;
     if(!norm(sentence).includes(norm(item.artist))||!norm(sentence).includes(norm(item.title)))continue;
     if(norm(sentence).includes(norm(other.artist)))continue;
-    const years=[...sentence.matchAll(/\\b(19\\d{2}|20\\d{2})\\b/g)].map(m=>m[1]);
+    const years=[...sentence.matchAll(/\b(19\d{2}|20\d{2})\b/g)].map(m=>m[1]);
     if(years.length!==1)continue;
     hits.add(years[0]);
    }
