@@ -1,3 +1,21 @@
+function diversifySources(items,limit=12){
+ const unique=new Map();
+ for(const item of items){
+  let u;try{u=new URL(item.url)}catch{continue}
+  if(!['https:','http:'].includes(u.protocol))continue;
+  u.hash='';u.search='';const key=u.href;
+  const prev=unique.get(key);if(!prev||item.relevance>prev.relevance)unique.set(key,item);
+ }
+ const ranked=[...unique.values()].sort((a,b)=>b.relevance-a.relevance||b.score-a.score);
+ const out=[],hosts=new Map();
+ for(const item of ranked){
+  const host=new URL(item.url).hostname.replace(/^www\./,'');
+  if((hosts.get(host)||0)>=2)continue;
+  hosts.set(host,(hosts.get(host)||0)+1);out.push(item);
+  if(out.length===limit)break;
+ }
+ return out;
+}
 // Conservative excerpt gate: retrieval is not verification.
 function excerptEvidence(source,target,candidate){
  let u;try{u=new URL(source.url)}catch{return null}
@@ -112,13 +130,8 @@ export default {
       return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query};
      });
     }));
-    const seen=new Set(),merged=[];
-    for(const batch of batches)if(batch.status==="fulfilled")for(const item of batch.value){
-     const key=item.url.replace(/[?#].*$/,"").toLowerCase();
-     if(seen.has(key))continue;seen.add(key);merged.push(item);
-    }
-    merged.sort((a,b)=>(b.relevance*10+b.score)-(a.relevance*10+a.score));
-    return merged.slice(0,12).map((x,i)=>({...x,id:i+1}));
+    const merged=batches.flatMap(batch=>batch.status==="fulfilled"?batch.value:[]);
+    return diversifySources(merged).map((x,i)=>({...x,id:i+1}));
    };
    stage="parallel discovery";
    let sources=[];
