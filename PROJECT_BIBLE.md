@@ -837,3 +837,6 @@ Browser local-pitch.js normalized autocorrelation, approximate 8 kHz decimation,
 
 ## R17 local passage comparison
 Group stable pitch frames into rounded notes, compare all six-note windows in first 15s, interval distance 85% and normalized onset distance 15%. Reject windows with fewer than three distinct pitches. Show passage offsets and uncalibrated distance, no rating. This is a simpler browser prototype than lab variant-alignment; no insertion/deletion tolerance, no multiple-testing correction, no full-mix validation. Six synthetic controls pending. R16 integration 47590902614 and Pages 47590908263 passed. R17 CI/deployment pending.
+
+## R18 calibration gate
+Added lab/calibration-gate.mjs: group-disjoint development and held-out sets, validated audio and independent labels required. Provisional minimum 30 development groups and 10 held-out groups per G–5 category is an engineering eligibility floor, not statistical sufficiency. Always UNRATED; no calibrated thresholds or independent real corpus yet. Five synthetic controls pending. R17 integration 47591062598 passed; Pages pending at read. R19 deployment next.
