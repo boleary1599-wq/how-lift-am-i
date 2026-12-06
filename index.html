@@ -68,7 +68,7 @@ document.querySelector('#audio-check').addEventListener('click',async()=>{
   status.textContent='Comparing detected passages…';
   await new Promise(resolve=>requestAnimationFrame(resolve));
   const na=HowLiftCompare.notes(pa),nb=HowLiftCompare.notes(pb),match=HowLiftCompare.compare(na,nb);
-  status.textContent='Experimental notes: '+na.length+' / '+nb.length+'. '+(match?'Best six-note window: target '+match.targetStart.toFixed(2)+'s, candidate '+match.candidateStart.toFixed(2)+'s; uncalibrated distance '+match.distance.toFixed(3)+' (lower is closer).':'Insufficient varied notes for comparison.')+' Channels: '+aa.mode+' / '+bb.mode+'. Full-mix pitch tracking is unvalidated. No lift rating.';
+  status.textContent='Experimental notes: '+na.length+' / '+nb.length+'. '+(match?'Best '+match.notes+'-note window: target '+match.targetStart.toFixed(2)+'s, candidate '+match.candidateStart.toFixed(2)+'s; uncalibrated distance '+match.distance.toFixed(3)+' (lower is closer).':'Insufficient varied notes for comparison.')+' Channels: '+aa.mode+' / '+bb.mode+'. Full-mix pitch tracking is unvalidated. No lift rating.';
  }catch(e){status.textContent='Audio input unavailable: '+e.message}
  finally{if(ctx)await ctx.close().catch(()=>{});button.disabled=false}
 });
