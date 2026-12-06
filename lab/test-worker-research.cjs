@@ -6,7 +6,7 @@ const end=worker.indexOf('\n}',worker.indexOf('function excerptEvidence('))+2;
 assert.ok(start>=0&&end>start);
 const definitions=worker.slice(start,end);
 const scope=vm.createContext({URL});
-vm.runInContext(definitions,scope);
+vm.runInContext(worker.slice(worker.indexOf('const norm = value'),worker.indexOf('const directCue'))+'\n'+definitions,scope);
 const target={title:'Elves',artist:'The Fall'},candidate={title:'I Wanna Be Your Dog',artist:'The Stooges'};
 const stewart={url:'https://www.stewartlee.co.uk/written_for_money/a-primer-to-the-fall/',title:'A Primer To The Fall',content:'“Elves” stole its central riff from The Stooges’ “I Wanna Be Your Dog”.'};
 assert.ok(scope.excerptEvidence(stewart,target,candidate),'article title establishes target artist; two song titles share the comparative sentence');
@@ -44,3 +44,12 @@ assert.ok(worker.includes('routeDiagnostics,researchDiagnostics,audioStatus'),'r
 const disputed={...stewart,content:'The Fall denied copying The Stooges, but Elves and I Wanna Be Your Dog share the same riff.'};
 assert.ok(scope.excerptEvidence(disputed,target,candidate),'affirmative resemblance despite copying dispute');
 assert.equal(scope.excerptEvidence({...disputed,content:'The Fall denied copying The Stooges, but Elves and I Wanna Be Your Dog do not share the same riff.'},target,candidate),null);
+
+// R10 manual failure: shortened/parenthetical titles still reference the same recording.
+const undone={title:'Undone',artist:'Weezer'},sanitarium={title:'Welcome Home (Sanitarium)',artist:'Metallica'};
+const interview={url:'https://www.musictimes.com/articles/7041/20140624/rivers-cuomo-admits-undone-riff-rip-metallicas-sanitarium-welcome-home.htm',title:'Rivers Cuomo admits riff resemblance',content:"Rivers Cuomo of Weezer said the Undone (The Sweater Song) riff resembles Metallica's Sanitarium riff."};
+assert.ok(scope.excerptEvidence(interview,undone,sanitarium),'source-attested Weezer title alias and Metallica parenthetical title must survive');
+assert.equal(scope.excerptEvidence({...interview,content:'Weezer recorded Undone and Metallica recorded Sanitarium.'},undone,sanitarium),null,'co-mention must not become documentary proof');
+const allTitleVariants=vm.runInContext('attestedTitleForms('+JSON.stringify(interview)+',"Undone")',scope);
+assert.ok(Array.from(allTitleVariants).includes('the sweater song'),'subtitles must be recovered from cited source');
+console.log('R10 worker source-attested alternate-title controls passed');
