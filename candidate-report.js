@@ -16,6 +16,7 @@
  };
  const sourceTitleForms=(src,title)=>{
   const out=new Set(titleForms(title)),raw=String(title||"").trim();
+  if(norm(title)===norm(src?.targetTitle)&&Array.isArray(src?.targetTitleAliases))for(const alias of src.targetTitleAliases){const n=norm(alias);if(n.length>=4)out.add(n);}
   if(raw.length<4)return [...out];
   const corpus=String(src?.title||"")+" "+String(src?.content||src?.snippet||"");
   const escaped=Array.from(raw,ch=>"\\^$.*+?()[]{}|".includes(ch)?"\\"+ch:ch).join("");
