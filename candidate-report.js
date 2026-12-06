@@ -4,8 +4,8 @@
  const key=x=>norm(x.title)+"|"+norm(x.artist);
  const contextualDomains=/(^|\.)(genius\.com|azlyrics\.com|musixmatch\.com|lyrics\.com|songlyrics\.com|reddit\.com|quora\.com)$/i;
  const relation=/\b(rip(?:s|ped)?(?: off)?|stole|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:ed|es|ing))\b/i;
- const comparativeLink=/\\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm))\\b/i;
- const contextualMention=/\\b(?:b-side|a-side|double a-side|follow(?:ed|ing)? single|previous single|next single|released before|released after|track listing|on the album|featured alongside|recorded alongside)\\b/i;
+ const comparativeLink=/\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm))\b/i;
+ const contextualMention=/\b(?:b-side|a-side|double a-side|follow(?:ed|ing)? single|previous single|next single|released before|released after|track listing|on the album|featured alongside|recorded alongside)\b/i;
  const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
  function confirmedExcerpt(src,target,candidate){
   let url;try{url=new URL(src.url)}catch{return null}
