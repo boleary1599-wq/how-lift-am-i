@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const {extractPitch}=require('../local-pitch.js');
-const sr=48000;
+assert.equal(extractPitch.capabilities.output,'single-pitch-frame-track');\nassert.equal(extractPitch.capabilities.polyphonicMelodyValidated,false);\nconst sr=48000;
 for(const hz of [220,440,660]){
  const x=Float32Array.from({length:sr},(_,i)=>0.4*Math.sin(2*Math.PI*hz*i/sr));
  const p=extractPitch(x,sr);
