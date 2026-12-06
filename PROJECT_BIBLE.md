@@ -822,3 +822,6 @@ User tested deployed app after R10. It recovered primary documented lead The Fal
 
 ## R12 release chronology
 Added lab/release-chronology.mjs and seven controls for earlier/later/overlapping/unknown partial dates. MusicBrainz recording first-release-date is a proposed metadata input, not proof of composition date. CI pending; not wired to live catalogue. R11 identity lookup still outstanding. No user test until R20.
+
+## R13 discovery diversity
+Worker retrieval now deduplicates URL variants and caps results at two per hostname before selecting 12 excerpts across the existing four search queries. Host diversity is not proof of editorial independence; query-string removal may merge distinct pages. Four controls exercise actual worker helper; CI pending. No new paid API. MusicBrainz search documentation reviewed for future identity lookup, not melodic discovery. Worker deployment and R11 identity integration outstanding.
