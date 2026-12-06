@@ -840,3 +840,6 @@ Group stable pitch frames into rounded notes, compare all six-note windows in fi
 
 ## R18 calibration gate
 Added lab/calibration-gate.mjs: group-disjoint development and held-out sets, validated audio and independent labels required. Provisional minimum 30 development groups and 10 held-out groups per G–5 category is an engineering eligibility floor, not statistical sufficiency. Always UNRATED; no calibrated thresholds or independent real corpus yet. Five synthetic controls pending. R17 integration 47591062598 passed; Pages pending at read. R19 deployment next.
+
+## R19–R20 integration audit
+R19 Cloudflare deployment blocked: no authenticated deployment connector; GitHub secrets endpoint inaccessible. Manual dashboard replacement of ai-worker.js preserving bindings remains available. R20 integration run 47591141487 passed, R17 and R18 controls included. Latest Pages run 47591146906 pending at audit; R16 Pages 47590908263 successful. R11 identity lookup remains unimplemented; R12 chronology and R18 calibration gate lab-only; R13–14 Worker source not deployed. Local audio input/pitch/6-note comparison experimental; no automatic commercial audio access or validated full-mix melody. User requested live test regardless after R20; next test title+artist, inspect actual report, no G–5 verdict. Do not describe project as complete.
