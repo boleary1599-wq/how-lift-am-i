@@ -23,9 +23,13 @@ function excerptEvidence(source,target,candidate){
  const norm=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const has=(s,v)=>!!norm(v)&&(' '+norm(s)+' ').includes(' '+norm(v)+' ');
  const raw=String(source.content||source.snippet||'');
+ const context=String(source.title||'')+' '+raw;
+ if(!has(context,target.artist)||!has(context,candidate.artist))return null;
  const sentences=raw.split(/(?<=[.!?])\s+|\n+/);
  for(const excerpt of sentences){
- if(![target.title,target.artist,candidate.title,candidate.artist].every(v=>has(excerpt,v)))continue;
+ // Both songs must occur in the same comparative sentence. An article headline
+ // may establish the target artist; do not require both artist names in that sentence.
+ if(!has(excerpt,target.title)||!has(excerpt,candidate.title))continue;
  if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)||excerpt.includes('?'))continue;
  if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
  if(!/\b(sampled|interpolated|borrowed|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
@@ -114,10 +118,11 @@ export default {
    const research=async()=>{
     if(!env.TAVILY_API_KEY)throw Error("Research not configured");
     const queries=[
+     '"'+artist+'" "'+title+'" riff borrowed stolen comparison',
+     '"'+artist+'" "'+title+'" "sounds like" "song" riff',
      '"'+title+'" "'+artist+'" (melody OR riff OR sampled OR interpolation OR borrowed)',
      '"'+title+'" "'+artist+'" (influenced OR inspired OR sounds like OR similar to)',
-     '"'+artist+'" "'+title+'" interview song influences recording',
-     '"'+artist+'" musical influences specific songs melody songwriting interview'
+     '"'+artist+'" "'+title+'" interview song influences recording'
     ];
     const batches=await Promise.allSettled(queries.map(async query=>{
      const r=await fetch("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+env.TAVILY_API_KEY},body:JSON.stringify({query,search_depth:"advanced",max_results:5,include_answer:false,include_raw_content:false})});
@@ -126,9 +131,11 @@ export default {
      return (d.results||[]).filter(x=>typeof x.url==="string"&&["http:","https:"].includes((()=>{try{return new URL(x.url).protocol}catch{return ""}})())).map(x=>{
       const titleText=String(x.title||""),content=String(x.content||"").slice(0,1400);
       const text=norm([titleText,content].join(" "));
-      const relevance=(text.includes(norm(title))?20:0)+(text.includes(norm(artist))?10:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0);
-      return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query};
-     });
+      const exactTitle=(' '+text+' ').includes(' '+norm(title)+' ');
+      const exactArtist=!artist||(' '+text+' ').includes(' '+norm(artist)+' ');
+      const relevance=(exactTitle?30:0)+(exactArtist?25:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0);
+      return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist};
+     }).filter(x=>x.exactTitle&&x.exactArtist);
     }));
     const merged=batches.flatMap(batch=>batch.status==="fulfilled"?batch.value:[]);
     return diversifySources(merged).map((x,i)=>({...x,id:i+1}));
