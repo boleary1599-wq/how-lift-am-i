@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {decodeLocalAudio}=require('../local-audio.js');
+const {decodeLocalAudio,getAnalysisSamples}=require('../local-audio.js');
 (async()=>{
  const ctx={decodeAudioData:async()=>({duration:30,sampleRate:44100,numberOfChannels:2})};
  const file={size:100,arrayBuffer:async()=>new ArrayBuffer(100)};
@@ -7,5 +7,20 @@ const {decodeLocalAudio}=require('../local-audio.js');
  await assert.rejects(()=>decodeLocalAudio(null,ctx));
  await assert.rejects(()=>decodeLocalAudio({...file,size:101*1024*1024},ctx));
  await assert.rejects(()=>decodeLocalAudio(file,{decodeAudioData:async()=>({duration:901})}));
- console.log('4 local audio intake controls passed');
+ const sr=8000,n=sr*2;
+ const silent=new Float32Array(n),right=Float32Array.from({length:n},(_,i)=>.5*Math.sin(2*Math.PI*440*i/sr));
+ const rightOnly={numberOfChannels:2,sampleRate:sr,length:n,getChannelData:i=>i===0?silent:right};
+ const r=getAnalysisSamples(rightOnly,1);
+ assert.equal(r.mode,'stereo-average');
+ assert.equal(r.samples.length,sr);
+ assert.ok(r.mixedRms>.3);
+ const left=Float32Array.from(right,x=>-x);
+ const phaseCancelled={numberOfChannels:2,sampleRate:sr,length:n,getChannelData:i=>i===0?right:left};
+ const p=getAnalysisSamples(phaseCancelled,1);
+ assert.equal(p.mode,'strongest-channel-fallback');
+ assert.ok(p.samples.some(x=>Math.abs(x)>.1));
+ const mono={numberOfChannels:1,sampleRate:sr,length:n,getChannelData:()=>right};
+ assert.equal(getAnalysisSamples(mono).mode,'mono');
+ await assert.rejects(()=>getAnalysisSamples(rightOnly,0));
+ console.log('9 local audio intake and stereo handling controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
