@@ -852,3 +852,6 @@ CI integration run 47592705766 PASS after final UI progress commit 088ca355 (syn
 
 ## New cycle Round 3 — cross-artist evidence integrity
 Synthetic negative control reproduced false positive in CI 47597049083: unrelated chart co-mention accepted because of riff keyword. Added positive control and universal explicit comparative/borrowing-language requirement, commit 7245a7d90f3599173da8c53fe5bfa7ee1d0c5590. Heuristic remains imperfect, may reject genuine contextual comparisons or accept ambiguous clauses. Fix CI 47597069407 and Pages 47597068959 pending at checkpoint. No commercial audio or live worker verification. Rounds 1–2 of new cycle not completed engineering rounds.
+
+## New cycle Round 4 — complete title tokens
+R3 verified CI 47597069407 and Pages 47597102483 success. R4 synthetic regression CI 47597195447 failed as expected: Go/Fire incorrectly matched Goodbye/Fireworks. Complete normalized phrase boundary matching implemented commit 234c64b5ffd182f4240962d402f8b10f9fa0b791. Positive exact-token control added. CI 47597205617 and Pages 47597204991 pending at checkpoint. Ordinary words and longer multiword titles remain ambiguous; this is not catalogue identity verification or audio analysis.
