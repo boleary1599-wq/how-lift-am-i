@@ -1,0 +1,66 @@
+name: R10 final acceptance audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'ai-worker.js'
+      - 'candidate-report.js'
+      - 'candidate-ranking.mjs'
+      - 'local-audio.js'
+      - 'local-pitch.js'
+      - 'local-compare.js'
+      - 'lab/*.mjs'
+      - 'lab/*.cjs'
+      - '.github/workflows/final-acceptance.yml'
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check all application scripts and local references
+        run: |
+          python - <<'PY'
+          import pathlib,re
+          html=pathlib.Path('index.html').read_text()
+          scripts=re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>',html,re.S)
+          assert scripts, 'No inline application script found'
+          for i,script in enumerate(scripts):
+              pathlib.Path(f'/tmp/inline-{i}.js').write_text(script)
+          for src in re.findall(r'<script[^>]+src=["\']([^"\']+)["\']',html):
+              if src.startswith(('http://','https://','//')): continue
+              path=pathlib.Path(src.split('?',1)[0])
+              assert path.is_file(), f'Missing local script: {src}'
+          assert 'UNRATED' in html, 'UNRATED safety state missing from UI'
+          assert 'No lift rating' in html or 'no lift rating' in html.lower(), 'Experimental audio must not issue lift ratings'
+          PY
+          for f in /tmp/inline-*.js; do node --check "$f"; done
+          node --check candidate-report.js
+          node --check local-audio.js
+          node --check local-pitch.js
+          node --check local-compare.js
+          node --check candidate-ranking.mjs
+          cp ai-worker.js /tmp/ai-worker.mjs
+          node --check /tmp/ai-worker.mjs
+      - name: Run all deterministic evidence and chronology controls
+        run: |
+          node lab/test-candidate-ranking.mjs
+          node lab/test-chronology-plausibility.mjs
+          node lab/test-release-chronology.mjs
+          node lab/test-excerpt-evidence.mjs
+          node lab/test-relationship-classification.mjs
+          node lab/test-source-diversity.mjs
+          node lab/test-candidate-report.cjs
+      - name: Run all deterministic audio and musical analysis controls
+        run: |
+          node lab/test-local-audio.cjs
+          node lab/test-local-pitch.cjs
+          node lab/test-local-compare.cjs
+          node lab/test-sequence-match.mjs
+          node lab/test-melodic-analysis.mjs
+          node lab/test-variant-alignment.mjs
+          node lab/test-melody-priority.mjs
+          node lab/test-calibration-gate.mjs
