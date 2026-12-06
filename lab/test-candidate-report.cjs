@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {selectReportCandidates,confirmedExcerpt}=require('../candidate-report.js');
+const {selectReportCandidates,confirmedExcerpt,documentaryFinding}=require('../candidate-report.js');
 const target={title:'Conduit For Sale!',artist:'Pavement'};
 const fall={title:'New Face in Hell',artist:'The Fall',explanation:'Directly copies structure and instrumental riff',feature:'riff',sources:[{url:'https://heckreckoners.com/review'},{url:'https://genius.com/Pavement-conduit-for-sale-lyrics'}],routes:['documentary']};
 const source={url:'https://heckreckoners.com/review',title:"Pavement — Slanted and Enchanted",content:'The Fall is a major influence. In fairness, "Conduit for Sale" straight up rips the structure of The Fall’s "New Face in Hell".'};
@@ -147,3 +147,16 @@ specificitySources.forEach((s,i)=>s.url='https://source'+(i+1)+'.org/article');
 const specificityResult=selectReportCandidates({lifts:[{...fall,sources:specificitySources}],lineage:[]},target,new Map(specificitySources.map(s=>[s.url,s])));
 assert.equal(specificityResult.lifts[0].sources.length,3);
 assert.equal(specificityResult.lifts[0].sources[0].url,specificitySources[3].url,'later melodic evidence outranks earlier structural evidence');
+
+const beatlesTarget={title:'I Saw Her Standing There',artist:'The Beatles'};
+const berryCandidate={title:"I'm Talking About You",artist:'Chuck Berry',explanation:'Bass line comparison'};
+const berrySource={url:'https://music-research.example.org/beatles-berry',title:'Influence of Chuck Berry on the Beatles',content:"The Beatles I Saw Her Standing There borrowed the bass line from Chuck Berry I'm Talking About You."};
+const berryCompare={...berrySource,content:"The Beatles I Saw Her Standing There shares the same bassline riff as Chuck Berry I'm Talking About You."};
+const claimed={item:berryCandidate,sources:[berrySource],documented:true};
+assert.ok(confirmedExcerpt(berrySource,beatlesTarget,berryCandidate),'explicit bass borrowing excerpt eligible');
+assert.equal(documentaryFinding([claimed],[],beatlesTarget).label,'BORROWING REPORTED','source-reported borrowing is a documentary outcome');
+assert.equal(documentaryFinding([{...claimed,sources:[berryCompare]}],[],beatlesTarget).label,'PUBLISHED COMPARISON','generic similarity is not promoted to borrowing');
+assert.equal(documentaryFinding([{...claimed,documented:false,sources:[]}],[],beatlesTarget).label,'LISTENING HYPOTHESIS','unverified lead stays speculative');
+assert.equal(documentaryFinding([],[],beatlesTarget).label,'NO SUPPORTED LIFT FOUND','missing evidence must not produce a borrowing verdict');
+assert.equal(documentaryFinding([{...claimed,sources:[{...berrySource,content:"The Beatles I Saw Her Standing There does not borrow from Chuck Berry I'm Talking About You."}]}],[],beatlesTarget).label,'PUBLISHED COMPARISON','negated borrowing is not a positive borrowing claim');
+console.log('6 documentary finding and unmeasured-rating separation controls passed');
