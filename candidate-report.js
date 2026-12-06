@@ -35,6 +35,9 @@ function explicitResemblanceAfterDispute(s){
   for(const sentence of body.split(/\.\s+|\n+/)){
    const n=norm(sentence);
    if(!containsPhrase(n,target.title)||!containsPhrase(n,candidate.title)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
+   // The two recordings may share a title. Require BOTH artist names in
+   // the comparative sentence, not merely somewhere on the same page.
+   if(norm(target.title)===norm(candidate.title)&&(!containsPhrase(n,target.artist)||!containsPhrase(n,candidate.artist)))continue;
    // A discography or B-side sentence is not a musical comparison simply
    // because it also happens to mention a third song's riff.
    if(contextualMention.test(sentence))continue;
