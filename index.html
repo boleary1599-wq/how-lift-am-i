@@ -114,6 +114,17 @@ function recordingSelection(matches,enteredArtist){
  const plausibleOriginal=options.find(x=>!/\b(tribute|karaoke|cover|plays|performed by|party mix|workout|fitness|marching band)\b/i.test([x.artist,x.album].join(' ')));
  return {automatic:plausibleOriginal||options[0],options};
 }
+function beginSelectedRecording(m,view,status,button){
+ ++searchRun;
+ artistField.value=m.artist;
+ document.querySelector('#q').value=m.title;
+ view.replaceChildren();
+ const heading=document.createElement('h2');heading.textContent=m.title+' — '+m.artist;view.append(heading);
+ status.textContent='Step 2: searching published sources for '+m.title+' — '+m.artist+'…';
+ status.classList.add('researching');
+ button.disabled=false;
+ renderResearch(m);
+}
 function recordingChoice(m,primary=false){
  const choice=document.createElement('button');choice.type='button';choice.className='recording-choice'+(primary?' primary':'');
  const name=document.createElement('strong');name.textContent=m.artist;choice.append(name);
@@ -340,7 +351,8 @@ document.querySelector('#search').addEventListener('submit',async event=>{
     const options=document.createElement('div');options.className='recording-options';
     const best=selection.automatic,ordered=[best,...selection.options.filter(x=>x!==best)];
     const makeChoice=m=>{const choice=recordingChoice(m,m===best);choice.addEventListener('click',()=>{
-     artistField.value=m.artist;document.querySelector('#q').value=m.title;document.querySelector('#search').requestSubmit();
+     if(run!==searchRun)return;
+     beginSelectedRecording(m,view,status,button);
     });return choice;};
     for(const m of ordered.slice(0,4))options.append(makeChoice(m));
     if(ordered.length>4){
