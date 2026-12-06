@@ -1,0 +1,13 @@
+name: Release chronology controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/*release-chronology.mjs'
+      - '.github/workflows/release-chronology.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node lab/test-release-chronology.mjs
