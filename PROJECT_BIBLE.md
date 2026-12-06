@@ -834,3 +834,6 @@ Optional browser-local two-file input, 100 MB and 15 minute limits per file, Web
 
 ## R16 local pitch tracking
 Browser local-pitch.js normalized autocorrelation, approximate 8 kHz decimation, 80–1000 Hz search, RMS and correlation gating, first channel/first 15 seconds only. UI reports pitch frame counts, not validated melody or similarity. Synthetic tone/silence tests pending. No antialias filter, no separation, no polyphonic validity; do not confuse with Demucs+MELODIA research. R15 integration 47590716175 and Pages 47590720297 passed. R16 CI/deployment pending.
+
+## R17 local passage comparison
+Group stable pitch frames into rounded notes, compare all six-note windows in first 15s, interval distance 85% and normalized onset distance 15%. Reject windows with fewer than three distinct pitches. Show passage offsets and uncalibrated distance, no rating. This is a simpler browser prototype than lab variant-alignment; no insertion/deletion tolerance, no multiple-testing correction, no full-mix validation. Six synthetic controls pending. R16 integration 47590902614 and Pages 47590908263 passed. R17 CI/deployment pending.
