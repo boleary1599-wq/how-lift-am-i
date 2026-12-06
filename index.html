@@ -56,11 +56,18 @@ let lastMBRequest=0,searchRun=0;
 document.querySelector('#audio-check').addEventListener('click',async()=>{
  const status=document.querySelector('#audio-status'),button=document.querySelector('#audio-check');let ctx;
  button.disabled=true;
+ status.textContent='Decoding both files locally…';
  try{
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   const a=await HowLiftAudio.decodeLocalAudio(document.querySelector('#audio-target').files[0],ctx);
   const b=await HowLiftAudio.decodeLocalAudio(document.querySelector('#audio-candidate').files[0],ctx);
-  const p=buf=>HowLiftPitch.extractPitch(buf.getChannelData(0).subarray(0,15*buf.sampleRate),buf.sampleRate); const pa=p(a),pb=p(b); const na=HowLiftCompare.notes(pa),nb=HowLiftCompare.notes(pb),match=HowLiftCompare.compare(na,nb); status.textContent='Experimental notes: '+na.length+' / '+nb.length+'. '+(match?'Best six-note window: target '+match.targetStart.toFixed(2)+'s, candidate '+match.candidateStart.toFixed(2)+'s; uncalibrated distance '+match.distance.toFixed(3)+' (lower is closer).':'Insufficient varied notes for comparison.')+' Full-mix pitch tracking is unvalidated. No lift rating.';
+  status.textContent='Extracting experimental pitch contours…';
+  await new Promise(resolve=>requestAnimationFrame(resolve));
+  const p=buf=>HowLiftPitch.extractPitch(buf.getChannelData(0).subarray(0,15*buf.sampleRate),buf.sampleRate); const pa=p(a),pb=p(b);
+  status.textContent='Comparing detected passages…';
+  await new Promise(resolve=>requestAnimationFrame(resolve));
+  const na=HowLiftCompare.notes(pa),nb=HowLiftCompare.notes(pb),match=HowLiftCompare.compare(na,nb);
+  status.textContent='Experimental notes: '+na.length+' / '+nb.length+'. '+(match?'Best six-note window: target '+match.targetStart.toFixed(2)+'s, candidate '+match.candidateStart.toFixed(2)+'s; uncalibrated distance '+match.distance.toFixed(3)+' (lower is closer).':'Insufficient varied notes for comparison.')+' Full-mix pitch tracking is unvalidated. No lift rating.';
  }catch(e){status.textContent='Audio input unavailable: '+e.message}
  finally{if(ctx)await ctx.close().catch(()=>{});button.disabled=false}
 });
