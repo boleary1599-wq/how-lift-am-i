@@ -51,7 +51,7 @@
 @media(max-width:680px){.lift-scale-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#research-links .lineage-candidates{grid-template-columns:1fr}}
 .recording-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.recording-choice{background:#242034;color:#ffc451;border:1px solid #776b86;box-shadow:none;font:12px Georgia,serif;padding:7px 9px;max-width:320px;text-align:left}
-</style><main><header><small>THE MUSICAL DETECTIVE AGENCY</small><h1>HOW LIFT<br><em>AM I?</em></h1><p>Original masterpiece or musical magpie?</p><form id="search" autocomplete="new-password" autocapitalize="off" spellcheck="false"><input id="q" name="song-title" placeholder="Song title" aria-label="Song title" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><input id="artist" name="hlami-optional-artist" placeholder="Artist (optional)" aria-label="Artist (optional)" autocomplete="off"><button>Find the lifts</button></form><p id="status" role="status" class="muted">Enter a song title. Artist is optional.</p></header><section id="researchResults" aria-live="polite"></section><footer>G — Coincidence · 1 — Whiff · 2 — Little lift · 3 — Big lift · 4 — Heavy · 5 — Absolute steal<br>Pilot · Song-specific audio analysis not yet connected.<details><summary>Audio engine — verified experimental evidence</summary><p>Beethoven, Moonlight Sonata, second movement: two independent renditions compared using 33 pitch-pair frames each. Identical recording distance 0; same movement 0.667; different movement 0.833. Lower is closer. These are experimental distances, not lift ratings or probabilities.</p><p>Commercial audio access and automatic candidate comparison remain unavailable. Key-shift test pending.</p><a href="https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/46656944944">Verified experiment log</a></details></footer></main><script>
+</style><main><header><small>THE MUSICAL DETECTIVE AGENCY</small><h1>HOW LIFT<br><em>AM I?</em></h1><p>Original masterpiece or musical magpie?</p><form id="search" autocomplete="new-password" autocapitalize="off" spellcheck="false"><input id="q" name="song-title" placeholder="Song title" aria-label="Song title" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><input id="artist" name="hlami-optional-artist" placeholder="Artist (optional)" aria-label="Artist (optional)" autocomplete="off"><button>Find the lifts</button></form><p id="status" role="status" class="muted">Enter a song title. Artist is optional.</p></header><section id="researchResults" aria-live="polite"></section><footer>G — Coincidence · 1 — Whiff · 2 — Little lift · 3 — Big lift · 4 — Heavy · 5 — Absolute steal<br>Pilot · Song-specific audio analysis not yet connected.<details><summary>Audio engine — verified experimental evidence</summary><p>Beethoven, Moonlight Sonata, second movement: two independent renditions compared using 33 pitch-pair frames each. Identical recording distance 0; same movement 0.667; different movement 0.833. Lower is closer. These are experimental distances, not lift ratings or probabilities.</p><p>Commercial audio access and automatic candidate comparison are not connected to this site. Transposition and tempo-variation controls passed in research tests; these are not live lift ratings.</p><a href="https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/46656944944">Verified experiment log</a></details></footer></main><script src="candidate-report.js"></script><script>
 let lastMBRequest=0,searchRun=0;
 const artistField=document.querySelector('#artist');artistField.value='';
 function findRecordings(title,artist){
@@ -137,7 +137,11 @@ async function populateLive(recording,guesses,lineage,run){
   const h=document.createElement('h2');h.textContent=item.title;
   const artist=document.createElement('p');artist.className='candidate-artist';artist.textContent=item.artist;
   const detail=document.createElement('p');detail.className='candidate-detail';
-  detail.textContent=(srcs.length?'Reported in a source; not an audio measurement. ':'Unverified musical hypothesis. ')+item.explanation;
+  if(srcs.length){
+   const excerpts=srcs.map(src=>window.HowLiftCandidates.confirmedExcerpt(src,recording,item)).filter(Boolean).join(' ');
+   const dimensions=[['song structure',/structur/i],['riff',/riff/i],['melody',/melod/i],['vocal delivery',/vocal|phrasing|spoken/i],['harmonic pattern',/chord|harmon/i],['rhythm',/rhythm|beat/i]].filter(([,regex])=>regex.test(excerpts)).map(([name])=>name);
+   detail.textContent='Published comparison'+(dimensions.length?' concerns '+dimensions.slice(0,3).join(', '):' identifies a song-level resemblance')+'. Neither the specific passage nor a borrowing mechanism has been independently measured.';
+  }else detail.textContent='Unverified musical hypothesis; no audio comparison. '+item.explanation;
   card.append(tag,h,artist,detail);
   const listen=document.createElement('p');listen.append(link('https://www.youtube.com/results?search_query='+encodeURIComponent(item.artist+' '+item.title),'LISTEN / COMPARE'));card.append(listen);
   if(srcs.length){const details=document.createElement('details');details.className='evidence-links';const summary=document.createElement('summary');summary.textContent='READ SOURCES ('+srcs.length+')';details.append(summary);for(const src of srcs){const row=document.createElement('p');row.append(link(src.url,String(src.title||src.url)));details.append(row)}card.append(details)}
@@ -163,47 +167,11 @@ async function populateLive(recording,guesses,lineage,run){
   guesses.replaceChildren(guesses.firstElementChild);
   const sources=Array.isArray(data.sources)?data.sources:[];
   const lookup=new Map(sources.filter(x=>x&&typeof x.url==='string').map(x=>[x.url,x]));
-  const validItems=items=>{
-   const seen=new Set();
-   return items.filter(x=>{
-    if(!x||typeof x.title!=='string'||typeof x.artist!=='string'||typeof x.explanation!=='string')return false;
-    const k=norm(x.title)+'|'+norm(x.artist);
-    if(!norm(x.title)||!norm(x.artist)||norm(x.title)===norm(recording.title)||seen.has(k))return false;
-    seen.add(k);return true;
-   });
-  };
-  const refs=item=>(Array.isArray(item.sources)?item.sources:[])
-   .map(x=>lookup.get(x.url)).filter(src=>{
-    if(!src)return false;
-    try{
-     if(!['https:','http:'].includes(new URL(src.url).protocol))return false;
-     const host=new URL(src.url).hostname.toLowerCase();
-     if(/(^|\.)(quora\.com|reddit\.com|plagiarismchecker\.net)$/.test(host))return false;
-     const text=norm(String(src.title||'')+' '+String(src.content||src.snippet||''));
-     return text.includes(norm(recording.title))&&text.includes(norm(recording.artist))&&text.includes(norm(item.title))&&text.includes(norm(item.artist));
-    }catch{return false}
-   }).sort((a,b)=>{const quality=u=>{const host=new URL(u.url).hostname;return /npr\.org|theconversation\.com|bbc\.com|rollingstone\.com|theguardian\.com/.test(host)?3:/archive\.org/.test(host)?1:2};return quality(b)-quality(a)}).slice(0,2);
-  const score=item=>Number(refs(item).length>0)*10+Number(item.evidenceType==='direct-comparison')*8+Number(item.evidenceType==='influence-lineage')*4+(Number(item.evidenceScore)||0)/20+(/vocal melody/i.test(item.feature)?3:/melody|riff/i.test(item.feature)?2:0);
-  const balanced=items=>{
-   const all=validItems(items);
-   if(!all.some(x=>Array.isArray(x.routes)))return all.sort((a,b)=>score(b)-score(a)).slice(0,3);
-   const rank=x=>Number(x.evidenceType==='direct-comparison')*20+Number(x.evidenceType==='influence-lineage')*12+(Number(x.evidenceScore)||0)/20+Number(x.routes?.length>1)*10+(/vocal melody/i.test(x.feature)?3:/melody|riff/i.test(x.feature)?2:0);
-   const ranked=all.sort((a,b)=>rank(b)-rank(a)),out=[];
-   for(const route of ['musical','documentary']){
-    const x=ranked.find(x=>x.routes?.includes(route)&&!out.includes(x));if(x)out.push(x);
-   }
-   for(const x of ranked)if(!out.includes(x)&&out.length<3)out.push(x);
-   return out.sort((a,b)=>rank(b)-rank(a)).slice(0,3);
-  };
-  const lifts=balanced(data.lifts);
-  const lineageItems=balanced(data.lineage);
-  const titleArtistWarning=x=>{
-   const title=norm(x.title),artist=norm(x.artist);
-   return (title==='grimes'&&artist==='oblivion')||(title==='charli xcx'&&artist==='sympathy is a knife');
-  };
-  for(const group of [lifts,lineageItems])for(let i=group.length-1;i>=0;i--)if(titleArtistWarning(group[i]))group.splice(i,1);
-  for(const item of lifts)show(guesses,item,refs(item));
-  for(const item of lineageItems)show(lineage,item,refs(item),true);
+  // Shared, regression-tested selection: one candidate only once, source support must be passage-level.
+  const report=window.HowLiftCandidates.selectReportCandidates(data,recording,lookup);
+  const lifts=report.lifts,lineageItems=report.lineage;
+  for(const entry of lifts)show(guesses,entry.item,entry.sources);
+  for(const entry of lineageItems)show(lineage,entry.item,entry.sources,true);
   if(!lifts.length){
    note(guesses,'No specific comparison returned in this investigation. No audio comparison was performed.');
    const contextual=sources.filter(src=>{
@@ -224,7 +192,7 @@ async function populateLive(recording,guesses,lineage,run){
   }
   if(!lineageItems.length)note(lineage,'No specific musical lineage candidates returned; this does not rule out earlier influences.');
   if(lifts.length||lineageItems.length){
-   const documented=[...lifts,...lineageItems].filter(x=>refs(x).length>0).length;
+   const documented=[...lifts,...lineageItems].filter(x=>x.documented).length;
    const hypotheses=[...lifts,...lineageItems].length-documented;
    document.querySelector('#status').textContent='Found '+documented+' source-backed documentary leads and '+hypotheses+' unverified musical hypotheses. No audio-based lift verdict.';
   }else
