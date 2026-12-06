@@ -19,7 +19,9 @@ assert.equal(result.lifts[0].item.title,'New Face in Hell');
 assert.equal(result.lifts[0].sources.length,1,'Genius is excluded');
 assert.equal(new Set([...result.lifts,...result.lineage].map(x=>x.item.title.toLowerCase())).size,1);
 const noProof=selectReportCandidates({lifts:[{...fall,sources:[]}],lineage:[psych]},target,look);
-assert.equal(noProof.lifts.length,0,'without evidence or passage explanation no documentary lead');
+assert.equal(noProof.lifts.length,1,'recover independently matching retrieved excerpt despite missing model citation');
+assert.equal(noProof.lifts[0].sources.length,1);
+assert.equal(selectReportCandidates({lifts:[{...fall,sources:[]}],lineage:[]},target,new Map()).lifts.length,0,'no evidence still means no documentary lead');
 const passage={title:'Example Track',artist:'Example Band',feature:'vocal melody',explanation:'Same rising melodic phrase',musicalDimension:'vocal-melody',targetPassage:'verse',candidatePassage:'chorus',sources:[]};
 assert.equal(selectReportCandidates({lifts:[passage],lineage:[]},target,look).lifts.length,1,'passage-specific hypothesis survives');
 
