@@ -1,0 +1,13 @@
+name: Variant alignment controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/*variant-alignment.mjs'
+      - '.github/workflows/variant-alignment-test.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node lab/test-variant-alignment.mjs
