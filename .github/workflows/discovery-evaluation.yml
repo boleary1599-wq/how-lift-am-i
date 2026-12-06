@@ -1,0 +1,40 @@
+name: Discovery R9 evaluation
+on:
+  push:
+    paths:
+      - '.github/workflows/discovery-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent Worker candidate recall
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.error, re, unicodedata
+          def norm(s):
+              return re.sub(r'[^\w]+',' ',unicodedata.normalize('NFKD',str(s)).lower()).strip()
+          cases=[x for x in json.load(open('lab/discovery-benchmark-v1.json'))['cases'] if x['split']=='evaluation']
+          valid=hits=0
+          for x in cases:
+              req=urllib.request.Request('https://how-lift-am-i.boleary1599.workers.dev/',data=json.dumps({k:x[k] for k in ('title','artist')}).encode(),headers={'Content-Type':'application/json','Origin':'https://boleary1599-wq.github.io'})
+              try:
+                  with urllib.request.urlopen(req,timeout=55) as r:
+                      d=json.load(r)
+                  if not isinstance(d.get('lifts'),list) or not isinstance(d.get('lineage'),list):
+                      print(json.dumps({'id':x['id'],'status':'invalid-response'}),flush=True)
+                      continue
+                  valid+=1
+                  matches=[y for y in d['lifts']+d['lineage'] if norm(y.get('title'))==norm(x['expectedTitle']) and norm(y.get('artist'))==norm(x['expectedArtist'])]
+                  hits+=bool(matches)
+                  print(json.dumps({'id':x['id'],'status':'hit' if matches else 'miss','routes':d.get('routeStatus'),'candidates':len(d['lifts'])+len(d['lineage'])}),flush=True)
+              except urllib.error.HTTPError as e:
+                  print(json.dumps({'id':x['id'],'status':'unavailable','http':e.code}),flush=True)
+              except Exception as e:
+                  print(json.dumps({'id':x['id'],'status':'unavailable','error':type(e).__name__}),flush=True)
+          print(json.dumps({'attempted':len(cases),'valid':valid,'hits':hits,'recall':hits/valid if valid else None}),flush=True)
+          PY
