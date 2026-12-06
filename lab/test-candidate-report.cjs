@@ -132,3 +132,11 @@ console.log('R8 metadata false-positive controls passed');
 const disputeR5={...source,content:'Pavement denied copying The Fall, but Conduit For Sale and New Face in Hell share the same riff.'};
 assert.ok(confirmedExcerpt(disputeR5,target,fall));
 assert.equal(confirmedExcerpt({...disputeR5,content:'Pavement denied copying The Fall, but Conduit For Sale and New Face in Hell do not share the same riff.'},target,fall),null);
+
+const sameTitleTarget={title:'Dazed and Confused',artist:'Led Zeppelin'};
+const sameTitleCandidate={title:'Dazed and Confused',artist:'Jake Holmes'};
+const unsafeSameTitle={url:'https://example.org/feature',title:'Dazed and Confused comparison essay',content:'Led Zeppelin stole the riff of Dazed and Confused. Jake Holmes also recorded the title.'};
+const properSameTitle={url:'https://example.org/feature',title:'Dazed and Confused comparison essay',content:'Led Zeppelin borrowed the main riff in Dazed and Confused from Jake Holmes.'};
+assert.equal(confirmedExcerpt(unsafeSameTitle,sameTitleTarget,sameTitleCandidate),null,'same titles require both artists in comparative sentence');
+assert.ok(confirmedExcerpt(properSameTitle,sameTitleTarget,sameTitleCandidate),'both artists and track in one comparative sentence accepted');
+console.log('Same-title source evidence ambiguity controls passed');
