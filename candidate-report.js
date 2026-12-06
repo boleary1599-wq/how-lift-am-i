@@ -148,7 +148,7 @@ function explicitResemblanceAfterDispute(s){
     // Only one explicitly labelled unmeasured hypothesis when a documented lift exists.
     // Generic mood, genre, instrumentation and broad chord claims are not enough.
     const feature=String(x.item.feature||"")+" "+x.item.explanation;
-    const specific=/\b(melod(?:y|ic)|interval|pitch contour|vocal phrasing|vocal delivery|rhythmic vocal|same riff|identical riff|riff pattern|quoted riff|specific chord|bassline figure|melodic hook)\b/i.test(feature);
+    const specific=/\b(?:ascending|descending|rising|falling)\s+(?:(?:major|minor|perfect|chromatic|stepwise|semitone|whole[- ]tone)\s+)?(?:third|fourth|fifth|sixth|seventh|octave|interval|contour)|\b(?:repeated|matching|identical|same)\s+(?:four[- ]note|five[- ]note|six[- ]note|melodic|pitch|interval|bassline|riff)\s+(?:pattern|figure|sequence|contour|phrase)|\b(?:syncopated|dotted|triplet)\s+(?:vocal|riff|bassline|rhythm|figure)|\b(?:shared|same|identical)\s+(?:melodic\s+)?(?:sequence\s+of\s+notes|note\s+sequence)\b/i.test(feature);
     const dimensions=new Set(["vocal-melody","instrumental-melody","vocal-delivery","harmony","instrumentation","rhythm","production"]);
     const passage=/^(intro|verse|chorus|bridge|outro|opening|refrain|instrumental break|bar\s+\d+(?:\s*[-–]\s*\d+)?|\d{1,2}:\d{2}(?:-\d{1,2}:\d{2})?)$/i;
     const targetPassage=String(x.item.targetPassage||"").trim(),candidatePassage=String(x.item.candidatePassage||"").trim();
