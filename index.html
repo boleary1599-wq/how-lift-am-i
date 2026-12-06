@@ -63,11 +63,12 @@ document.querySelector('#audio-check').addEventListener('click',async()=>{
   const b=await HowLiftAudio.decodeLocalAudio(document.querySelector('#audio-candidate').files[0],ctx);
   status.textContent='Extracting experimental pitch contours…';
   await new Promise(resolve=>requestAnimationFrame(resolve));
-  const p=buf=>HowLiftPitch.extractPitch(buf.getChannelData(0).subarray(0,15*buf.sampleRate),buf.sampleRate); const pa=p(a),pb=p(b);
+  const aa=HowLiftAudio.getAnalysisSamples(a,15),bb=HowLiftAudio.getAnalysisSamples(b,15);
+  const pa=HowLiftPitch.extractPitch(aa.samples,a.sampleRate),pb=HowLiftPitch.extractPitch(bb.samples,b.sampleRate);
   status.textContent='Comparing detected passages…';
   await new Promise(resolve=>requestAnimationFrame(resolve));
   const na=HowLiftCompare.notes(pa),nb=HowLiftCompare.notes(pb),match=HowLiftCompare.compare(na,nb);
-  status.textContent='Experimental notes: '+na.length+' / '+nb.length+'. '+(match?'Best six-note window: target '+match.targetStart.toFixed(2)+'s, candidate '+match.candidateStart.toFixed(2)+'s; uncalibrated distance '+match.distance.toFixed(3)+' (lower is closer).':'Insufficient varied notes for comparison.')+' Full-mix pitch tracking is unvalidated. No lift rating.';
+  status.textContent='Experimental notes: '+na.length+' / '+nb.length+'. '+(match?'Best six-note window: target '+match.targetStart.toFixed(2)+'s, candidate '+match.candidateStart.toFixed(2)+'s; uncalibrated distance '+match.distance.toFixed(3)+' (lower is closer).':'Insufficient varied notes for comparison.')+' Channels: '+aa.mode+' / '+bb.mode+'. Full-mix pitch tracking is unvalidated. No lift rating.';
  }catch(e){status.textContent='Audio input unavailable: '+e.message}
  finally{if(ctx)await ctx.close().catch(()=>{});button.disabled=false}
 });
