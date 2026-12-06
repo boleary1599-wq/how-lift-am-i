@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'ai-worker.js'
+      - 'lab/test-worker-research.cjs'
       - 'candidate-report.js'
       - 'verified-comparisons.js'
       - 'local-audio.js'
@@ -35,4 +36,5 @@ jobs:
           cp ai-worker.js /tmp/worker.mjs
           node --check /tmp/worker.mjs
           node lab/test-source-diversity.mjs
+          node lab/test-worker-research.cjs
           for f in lab/test-{melodic-analysis,variant-alignment,melody-priority,relationship-classification,excerpt-evidence}.mjs; do node "$f"; done
