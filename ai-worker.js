@@ -173,12 +173,12 @@ export default {
    const research=async(extraQueries=null,validatedAliases=[])=>{
     if(!env.TAVILY_API_KEY)throw Error("Research not configured");
     const queries=extraQueries||[
-     '"'+artist+'" "'+title+'" riff borrowed stolen comparison',
+     '"'+artist+'" "'+title+'" "rip off" OR "ripped off" OR "rip-off"',
      '"'+artist+'" "'+title+'" riff copied by inspired later song',
      '"'+artist+'" "'+title+'" "sounds like" "song" riff',
      '"'+title+'" "'+artist+'" (melody OR riff OR sampled OR interpolation OR borrowed)',
      '"'+title+'" "'+artist+'" (influenced OR inspired OR sounds like OR similar to)',
-     '"'+artist+'" "'+title+'" interview song influences recording'
+     '"'+artist+'" "'+title+'" songwriter admits riff inspired by another song'
     ];
     const batches=await Promise.allSettled(queries.map(async query=>{
      const r=await fetch("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+env.TAVILY_API_KEY},body:JSON.stringify({query,search_depth:"advanced",max_results:5,include_answer:false,include_raw_content:false})});
@@ -241,7 +241,7 @@ export default {
     const ranked=rankCandidatePool([{...candidate,feature:String(x.feature||""),explanation:x.explanation}],refs,{title,artist});
     if(route==="documentary"&&!ranked[0]?.sourceUrls?.length)return null;
     const proof=ranked[0];
-    return {title:x.title,artist:x.artist,feature:String(x.feature||""),explanation:x.explanation,targetPassage:String(x.targetPassage||"unknown").slice(0,100),candidatePassage:String(x.candidatePassage||"unknown").slice(0,100),musicalDimension:["vocal-melody","instrumental-melody","vocal-delivery","harmony","instrumentation","rhythm","production"].includes(x.musicalDimension)?x.musicalDimension:"unknown",comparisonBasis:route==="documentary"?"published-description":"unmeasured-hypothesis",confidence:route==="documentary"?"Research lead":"Hypothesis",evidenceType:proof?.evidenceType||"unverified",evidenceScore:proof?.evidenceScore||0,routes:[route],sources:(proof?.sourceUrls||[]).map(url=>{const s=refs.find(y=>y.url===url);return {title:s.title,url:s.url,content:s.content,score:s.score}})};
+    return {title:x.title,artist:x.artist,feature:String(x.feature||""),explanation:x.explanation,targetPassage:String(x.targetPassage||"unknown").slice(0,100),candidatePassage:String(x.candidatePassage||"unknown").slice(0,100),musicalDimension:["vocal-melody","instrumental-melody","vocal-delivery","harmony","instrumentation","rhythm","production"].includes(x.musicalDimension)?x.musicalDimension:"unknown",comparisonBasis:route==="documentary"?"published-description":"unmeasured-hypothesis",confidence:route==="documentary"?"Research lead":"Hypothesis",evidenceType:proof?.evidenceType||"unverified",evidenceScore:proof?.evidenceScore||0,routes:[route],sources:(proof?.sourceUrls||[]).map(url=>{const s=refs.find(y=>y.url===url);return {title:s.title,url:s.url,content:s.content,score:s.score,targetTitle:s.targetTitle,targetTitleAliases:s.targetTitleAliases}})};
    }).filter(Boolean).slice(0,3);
    const merge=key=>{
     const a=clean(m,key,"musical"),b=clean(d,key,"documentary"),out=[],seen=new Map();
