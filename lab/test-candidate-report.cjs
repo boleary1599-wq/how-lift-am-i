@@ -44,3 +44,10 @@ const misleading={url:'https://records.example/review',title:'The Jam and Exampl
 assert.equal(confirmedExcerpt(misleading,jam,unrelated),null,'cross-artist co-mention is not a comparison');
 const genuine={...misleading,content:'The Jam Start! shares the same riff as Example Artist Example Song.'};
 assert.ok(confirmedExcerpt(genuine,jam,unrelated));
+
+const shortTarget={title:'Go',artist:'Example Band'};
+const shortCandidate={title:'Fire',artist:'Other Band'};
+const substringSource={url:'https://records.example/short',title:'Example Band and Other Band',content:'Example Band Goodbye borrows the riff from Other Band Fireworks.'};
+assert.equal(confirmedExcerpt(substringSource,shortTarget,shortCandidate),null,'partial title tokens are not song identity');
+assert.ok(confirmedExcerpt({...substringSource,content:'Example Band Go borrows the riff from Other Band Fire.'},shortTarget,shortCandidate),'exact title tokens remain eligible');
+console.log('20 candidate evidence controls passed');
