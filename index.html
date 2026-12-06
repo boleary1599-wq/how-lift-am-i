@@ -229,7 +229,7 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
    liveStatus.textContent='Research finished: no directly supported lift lead found. Automated audio matching NOT RUN — verdict UNRATED.';
  }catch(e){
   if(!current())return;
-  guesses.replaceChildren(guesses.firstElementChild);
+  clearBoxes();
   if(initial.lifts.length){
    for(const entry of initial.lifts)display(entry);
    note(unknown,'Live research service unavailable: '+e.message+'. Editorially checked comparisons only; no audio matching.');
