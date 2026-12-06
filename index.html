@@ -174,6 +174,7 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
  const itemKey=x=>String(x.title||'').toLowerCase()+'|'+String(x.artist||'').toLowerCase();
  const orient=(item,srcs)=>window.HowLiftDirection.assess(recording,item,srcs,dates.get(itemKey(recording)),dates.get(itemKey(item)));
  const current=()=>run===searchRun;
+ const showFinding=(lifts,lineage)=>{const finding=window.HowLiftCandidates.documentaryFinding(lifts,lineage,recording);const headline=document.querySelector('#documentaryFinding'),note=document.querySelector('#documentaryExplanation');if(headline)headline.textContent=finding.label;if(note)note.textContent=finding.explanation;};
  const norm=x=>String(x||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const note=(parent,message)=>{const p=document.createElement('p');p.className='note';p.textContent=message;parent.append(p)};
  const link=(url,caption)=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=caption;return a};
@@ -186,7 +187,7 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
   const detail=document.createElement('p');detail.className='candidate-detail';
   if(srcs.length){
    const excerpts=srcs.map(src=>window.HowLiftCandidates.confirmedExcerpt(src,recording,item)).filter(Boolean).join(' ');
-   const dimensions=[['song structure',/structur/i],['riff',/riff/i],['melody',/melod/i],['vocal delivery',/vocal|phrasing|spoken/i],['harmonic pattern',/chord|harmon/i],['rhythm',/rhythm|beat/i]].filter(([,regex])=>regex.test(excerpts)).map(([name])=>name);
+   const dimensions=[['bass line',/bass\s*(?:line|riff|guitar|part)|bassline/i],['song structure',/structur/i],['riff',/riff/i],['melody',/melod/i],['vocal delivery',/vocal|phrasing|spoken/i],['harmonic pattern',/chord|harmon/i],['rhythm',/rhythm|beat/i]].filter(([,regex])=>regex.test(excerpts)).map(([name])=>name);
    detail.textContent='A published source compares these songs'+(dimensions.length?' regarding '+dimensions.slice(0,3).join(', '):'')+'. '+(direction?.basis||'Direction unknown.')+' No independent audio measurement or borrowing verdict.';
   }else detail.textContent='AI-generated listening suggestion, NOT an established similarity. The proposed musical details have not been checked against either recording: “'+item.explanation+'” '+(direction?.basis||'Direction unknown.');
   card.append(tag,h,artist,detail);
@@ -248,6 +249,7 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
   if(!current())return;
   for(const entry of lifts)display(entry);
   for(const entry of lineageItems)display(entry,true);
+  showFinding(lifts,lineageItems);
   if(!lifts.length){
    note(unknown,'No specific comparison returned in this investigation. No audio comparison was performed.');
    // Suppress unrelated contextual searches; they are not musical lift evidence.
@@ -256,18 +258,20 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
   if(lifts.length||lineageItems.length){
    const documented=[...lifts,...lineageItems].filter(x=>x.documented).length;
    const hypotheses=[...lifts,...lineageItems].length-documented;
-   liveStatus.textContent='Research finished: '+documented+' published comparison lead(s) and '+hypotheses+' unverified musical hypotheses. Published comparisons are not measured matches or proof of borrowing. Automated audio matching NOT RUN — verdict UNRATED.'+researchWarning;
+   liveStatus.textContent='Research finished: '+documented+' published comparison lead(s) and '+hypotheses+' unverified musical hypotheses. Documentary finding shown below; G–5 musical rating NOT MEASURED.'+researchWarning;
   }else
-   liveStatus.textContent='Research finished: no directly supported lift lead found. Automated audio matching NOT RUN — verdict UNRATED.'+researchWarning;
+   liveStatus.textContent='Research finished: no directly supported lift lead found. G–5 musical rating NOT MEASURED.'+researchWarning;
  }catch(e){
   if(!current())return;
   clearBoxes();
   if(initial.lifts.length){
    for(const entry of initial.lifts)display(entry);
    note(unknown,'Live research service unavailable: '+e.message+'. Editorially checked comparisons only; no audio matching.');
-   liveStatus.textContent='Showing '+initial.lifts.length+' previously source-checked comparison(s). Live research unavailable; verdict UNRATED.';
+   showFinding(initial.lifts,initial.lineage);
+   liveStatus.textContent='Showing '+initial.lifts.length+' previously source-checked comparison(s). Live research unavailable; G–5 musical rating NOT MEASURED.';
   }else{
    note(unknown,'Research unavailable: '+e.message+'. No unrelated filler added.');
+   const headline=document.querySelector('#documentaryFinding'),explanation=document.querySelector('#documentaryExplanation');if(headline)headline.textContent='RESEARCH UNAVAILABLE';if(explanation)explanation.textContent='Unable to establish a documentary finding in this run.';
    liveStatus.textContent='Research could not finish; see the error below. Automated audio matching NOT RUN.';
   }
   note(lineage,'No additional supported lineage available.');
@@ -284,7 +288,9 @@ function renderResearch(recording){
  const isBoom=title==='boom clap'&&(!artist||artist.includes('charli'));
  const isSweater=(title.includes('sweater song')||title==='undone')&&(!artist||artist.includes('weezer'));
  const verdict=document.createElement('h3');verdict.textContent='THE VERDICT';panel.append(verdict);
- const score=document.createElement('p');score.className='verdict level-1';score.textContent='UNRATED';score.className='verdict';panel.append(score);
+ const score=document.createElement('p');score.id='documentaryFinding';score.className='verdict';score.textContent='RESEARCH IN PROGRESS';panel.append(score);
+ const explanation=document.createElement('p');explanation.id='documentaryExplanation';explanation.className='candidate-detail';explanation.textContent='Checking published evidence; no borrowing conclusion yet.';panel.append(explanation);
+ const rating=document.createElement('p');rating.className='note';rating.textContent='G–5 MUSICAL LIFT RATING: UNRATED — no validated recording-to-recording audio measurement.';panel.append(rating);
  const scale=document.createElement('details');scale.className='lift-scale';const scaleHeading=document.createElement('summary');scaleHeading.textContent='G–5 rating guide (not yet measured)';scale.append(scaleHeading);const scaleGrid=document.createElement('div');scaleGrid.className='lift-scale-grid';scale.append(scaleGrid);
  [['G','Probably coincidence: shared features are common or weakly specific.'],['1','A faint resemblance in one musical feature, with limited passage-level correspondence.'],['2','A noticeable shared feature or short passage, but substantial musical differences remain.'],['3','A strong, sustained correspondence in a distinctive melody, harmony, rhythm or structure.'],['4','Multiple distinctive features align closely across a substantial passage or arrangement.'],['5','Near-identical, highly specific musical material; an unmistakable and extensive resemblance.']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level'+(n===(isSweater?'4':isBoom?'1':'')?' active':'');const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scaleGrid.append(el)});panel.append(scale);
  const section=(heading)=>{const box=document.createElement('div');box.className='source-card'+(heading==='LIFT COMPARISONS'?' lift-candidates':heading==='MUSICAL LINEAGE'?' lineage-candidates':'');const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box};
