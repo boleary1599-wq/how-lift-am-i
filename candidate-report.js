@@ -68,7 +68,7 @@ function explicitResemblanceAfterDispute(s){
    const stated=sourceMusicalDimension(excerpt),claimed=String(item.musicalDimension||"");
    // An unsupported or contradictory dimension must not receive a melody-first boost.
    if(claimed&&claimed!=="unknown"&&stated!=="unknown"&&claimed!==stated)return 0;
-   return stated==="unknown"?(/\b(?:structure|structural)\b/i.test(excerpt)?1:0):2;
+   return stated==="unknown"?(/\b(?:structure|structural|melody|melodic)\b/i.test(excerpt)?1:0):2;
   }));
  }
  function selectReportCandidates(data,target,lookup){
