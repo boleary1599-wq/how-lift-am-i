@@ -33,8 +33,8 @@
     const between=s.slice(first.end,second.start).trim();
     if(between.length>145)continue;
     // Explicit grammatical borrowing claims only. Mere resemblance gives no direction.
-    const active=/\b(copied|copies|stole|steals|borrowed|borrows|lifted|lifts|sampled|samples|interpolated|interpolates|ripped off|rips off|was based on|is based on|derived from)\b/i;
-    const passive=/\b(was|were|is|been)\s+(copied|borrowed|lifted|sampled|interpolated|ripped off)\s+by\b/i;
+    const active=/\b(copied|copies|stole|stolen|steals|borrowed|borrows|lifted|lifts|sampled|samples|interpolated|interpolates|ripped off|rips off|was based on|is based on|derived from)\b/i;
+    const passive=/\b(was|were|is|been)\s+(copied|borrowed|lifted|sampled|interpolated|ripped off|stolen)\s+by\b/i;
     const direct=active.test(between);
     if(!direct)continue;
     const borrower=passive.test(between)?second.kind:first.kind;
