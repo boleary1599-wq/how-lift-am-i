@@ -50,7 +50,7 @@
 .evidence-links{margin-top:6px}.evidence-links>summary{cursor:pointer;color:#ffc451;font:700 12px 'Courier New',monospace}.evidence-links p{margin:4px 0!important}.evidence-links a{display:inline-block;overflow-wrap:anywhere;text-decoration:underline;color:#ffc451}.evidence-links>p{padding:8px 0;border-top:1px dashed #776b86}
 @media(max-width:680px){.lift-scale-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#research-links .lineage-candidates{grid-template-columns:1fr}}
-.recording-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.recording-choice{background:#242034;color:#ffc451;border:1px solid #776b86;box-shadow:none;font:12px Georgia,serif;padding:7px 9px;max-width:320px;text-align:left}
+.recording-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px;margin:8px 0 14px}.recording-choice{background:#242034;color:#ffc451;border:1px solid #776b86;box-shadow:none;font:14px/1.35 Georgia,serif;padding:10px 12px;text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0}.recording-choice.primary{background:#332944;border-color:#ffc451;font-weight:700}.recording-meta{display:block;font:11px/1.45 Georgia,serif;color:#d3c4e2;margin-top:4px;overflow-wrap:anywhere}.recording-options details{grid-column:1/-1}
 </style><main><header><small>THE MUSICAL DETECTIVE AGENCY</small><h1>HOW LIFT<br><em>AM I?</em></h1><p>Original masterpiece or musical magpie?</p><form id="search" autocomplete="new-password" autocapitalize="off" spellcheck="false"><input id="q" name="song-title" placeholder="Song title" aria-label="Song title" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><input id="artist" name="hlami-optional-artist" placeholder="Artist (optional)" aria-label="Artist (optional)" autocomplete="off"><button>Find the lifts</button></form><p id="status" role="status" class="muted">Enter a song title. Artist is optional.</p></header><section id="researchResults" aria-live="polite"></section><details id="local-audio-panel"><summary>Experimental audio input (optional)</summary><p>Choose two audio files you are permitted to use. Files stay in this browser. Experimental dominant-pitch extraction uses up to the first 15 seconds; stereo channels are combined with a phase-cancellation fallback. Not validated for full mixes.</p><label>Target recording <input type="file" id="audio-target" accept="audio/*"></label><label>Candidate recording <input type="file" id="audio-candidate" accept="audio/*"></label><button type="button" id="audio-check">Check audio files</button><p id="audio-status" role="status"></p></details><footer>G — Coincidence · 1 — Whiff · 2 — Little lift · 3 — Big lift · 4 — Heavy · 5 — Absolute steal<br>Pilot · Automatic commercial-track audio analysis is not connected. Experimental local-file analysis is separate.<details><summary>Audio engine — verified experimental evidence</summary><p>Annotated-recording experiments show that separating vocals can substantially improve pitch tracking on one test recording. Full-mix extraction remains unreliable, and independent-recording matching has not passed its acceptance margin. These results do not establish a general melody-matching capability.</p><p>This browser prototype estimates one dominant pitch per frame and compares six-note windows. Commercial audio access and automatic candidate comparison are not connected. No calibrated G–5 lift rating or probability is produced.</p><a href="https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/47587027894">Vocal-separation experiment</a> · <a href="https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/47337193273">Independent-recording validation (failed acceptance)</a></details></footer></main><script src="candidate-report.js"></script><script src="directionality.js"></script><script src="verified-comparisons.js"></script><script src="local-audio.js"></script><script src="local-pitch.js"></script><script src="local-compare.js"></script><script>
 let lastMBRequest=0,searchRun=0;
 document.querySelector('#audio-check').addEventListener('click',async()=>{
@@ -76,7 +76,7 @@ const artistField=document.querySelector('#artist');artistField.value='';
 function findRecordings(title,artist){
  return new Promise((resolve,reject)=>{
   const callback='hlami_'+Date.now()+'_'+Math.random().toString(36).slice(2);
-  const params=new URLSearchParams({term:[title,artist].filter(Boolean).join(' '),media:'music',entity:'song',limit:'200',country:'US',lang:'en_us',callback});
+  const params=new URLSearchParams({term:[title,artist].filter(Boolean).join(' '),media:'music',entity:'song',limit:'100',country:'US',lang:'en_us',callback});
   const script=document.createElement('script');let settled=false;
   const cleanup=()=>{delete window[callback];script.remove();clearTimeout(timer);};
   const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value);};
@@ -105,6 +105,20 @@ function findRecordings(title,artist){
   const timer=setTimeout(()=>finish(reject,new Error('Apple catalogue timed out')),15000);
   document.head.append(script);
  });
+}
+function recordingSelection(matches,enteredArtist){
+ const norm=x=>String(x||'').toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const seen=new Set(),options=[];
+ for(const m of matches){const key=norm(m.artist);if(!key||seen.has(key))continue;seen.add(key);options.push(m);}
+ if(enteredArtist||options.length<=1)return {automatic:matches[0]||null,options:[]};
+ const plausibleOriginal=options.find(x=>!/\b(tribute|karaoke|cover|plays|performed by|party mix|workout|fitness|marching band)\b/i.test([x.artist,x.album].join(' ')));
+ return {automatic:plausibleOriginal||options[0],options};
+}
+function recordingChoice(m,primary=false){
+ const choice=document.createElement('button');choice.type='button';choice.className='recording-choice'+(primary?' primary':'');
+ const name=document.createElement('strong');name.textContent=m.artist;choice.append(name);
+ const meta=document.createElement('span');meta.className='recording-meta';meta.textContent=[m.date?.slice(0,4),m.album].filter(Boolean).join(' · ').slice(0,125);choice.append(meta);
+ return choice;
 }
 function researchLink(label,query){
  const box=document.createElement('div');box.className='research-link';
@@ -318,25 +332,26 @@ document.querySelector('#search').addEventListener('submit',async event=>{
   const matches=await findRecordings(title,artist);
   if(run!==searchRun)return;
   if(matches.length){
-   const exactMatches=matches.filter(m=>m.title.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim()===titleKey);
-   const artistChoices=[...new Map((exactMatches.length?exactMatches:matches).map(m=>[m.artist.toLocaleLowerCase(),m])).values()];
-   if(!enteredArtist&&artistChoices.length>1){
-    status.textContent='Several recordings share this title. Choose the correct artist before the investigation begins.';
-    const prompt=document.createElement('p');prompt.className='note';prompt.textContent='RECORDING IDENTITY CHECK — no artist has been assumed.';
+   const selection=recordingSelection(matches,enteredArtist);
+   if(!enteredArtist&&selection.options.length>1){
+    status.textContent='Several recordings share this title. Choose an artist to investigate.';
+    const prompt=document.createElement('p');prompt.className='note';prompt.textContent='RECORDING IDENTITY CHECK — choose the intended artist.';
     view.append(prompt);
     const options=document.createElement('div');options.className='recording-options';
-    for(const m of artistChoices){
-     const choice=document.createElement('button');choice.type='button';choice.className='recording-choice';
-     choice.textContent=m.artist+(m.date?' · '+m.date.slice(0,4):'')+(m.album?' · '+m.album:'');
-     choice.addEventListener('click',()=>{
-      artistField.value=m.artist;
-      document.querySelector('#q').value=m.title;
-      document.querySelector('#search').requestSubmit();
-     });
-     options.append(choice);
+    const best=selection.automatic,ordered=[best,...selection.options.filter(x=>x!==best)];
+    const makeChoice=m=>{const choice=recordingChoice(m,m===best);choice.addEventListener('click',()=>{
+     artistField.value=m.artist;document.querySelector('#q').value=m.title;document.querySelector('#search').requestSubmit();
+    });return choice;};
+    for(const m of ordered.slice(0,4))options.append(makeChoice(m));
+    if(ordered.length>4){
+     const more=document.createElement('details'),summary=document.createElement('summary');
+     summary.textContent='Other recordings ('+(ordered.length-4)+')';more.append(summary);
+     const extras=document.createElement('div');extras.className='recording-options';
+     for(const m of ordered.slice(4,14))extras.append(makeChoice(m));
+     if(ordered.length>14){const hint=document.createElement('p');hint.className='note';hint.textContent='Not listed? Enter the artist directly in the search field.';extras.append(hint);}
+     more.append(extras);options.append(more);
     }
-    view.append(options);
-    return;
+    view.append(options);return;
    }
    const chosen=matches[0];
    heading.textContent=chosen.title+' — '+chosen.artist;
