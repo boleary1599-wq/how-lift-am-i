@@ -19,6 +19,15 @@ jobs:
           def norm(s):
               return re.sub(r'[^\w]+',' ',unicodedata.normalize('NFKD',str(s)).lower()).strip()
           cases=[x for x in json.load(open('lab/discovery-benchmark-v1.json'))['cases'] if x['split']=='evaluation']
+          for method in ('GET','OPTIONS'):
+              req=urllib.request.Request('https://how-lift-am-i.boleary1599.workers.dev/',method=method,headers={'Origin':'https://boleary1599-wq.github.io','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'})
+              try:
+                  with urllib.request.urlopen(req,timeout=15) as r:
+                      print(json.dumps({'probe':method,'http':r.status,'server':r.headers.get('Server'),'cors':r.headers.get('Access-Control-Allow-Origin')}),flush=True)
+              except urllib.error.HTTPError as e:
+                  print(json.dumps({'probe':method,'http':e.code,'server':e.headers.get('Server'),'cors':e.headers.get('Access-Control-Allow-Origin'),'content_type':e.headers.get('Content-Type')}),flush=True)
+              except Exception as e:
+                  print(json.dumps({'probe':method,'error':type(e).__name__}),flush=True)
           valid=hits=0
           for x in cases:
               req=urllib.request.Request('https://how-lift-am-i.boleary1599.workers.dev/',data=json.dumps({k:x[k] for k in ('title','artist')}).encode(),headers={'Content-Type':'application/json','Origin':'https://boleary1599-wq.github.io'})
@@ -33,7 +42,7 @@ jobs:
                   hits+=bool(matches)
                   print(json.dumps({'id':x['id'],'status':'hit' if matches else 'miss','routes':d.get('routeStatus'),'candidates':len(d['lifts'])+len(d['lineage'])}),flush=True)
               except urllib.error.HTTPError as e:
-                  print(json.dumps({'id':x['id'],'status':'unavailable','http':e.code}),flush=True)
+                  print(json.dumps({'id':x['id'],'status':'unavailable','http':e.code,'server':e.headers.get('Server'),'cors':e.headers.get('Access-Control-Allow-Origin')}),flush=True)
               except Exception as e:
                   print(json.dumps({'id':x['id'],'status':'unavailable','error':type(e).__name__}),flush=True)
           print(json.dumps({'attempted':len(cases),'valid':valid,'hits':hits,'recall':hits/valid if valid else None}),flush=True)
