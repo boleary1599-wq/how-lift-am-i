@@ -44,7 +44,7 @@
  }
  const hostKey=url=>{const h=new URL(url).hostname.toLowerCase().replace(/^www\\./,"");const parts=h.split(".");const twoLevel=new Set(["co.uk","org.uk","ac.uk","gov.uk","com.au","net.au","org.au","co.jp","co.nz","com.br","com.cn","com.sg"]);const suffix=parts.slice(-2).join(".");return parts.length>2&&twoLevel.has(suffix)?parts.slice(-3).join("."):parts.length>2?parts.slice(-2).join("."):h;};
  const contextualDomains=/(^|\.)(genius\.com|azlyrics\.com|musixmatch\.com|lyrics\.com|songlyrics\.com|reddit\.com|quora\.com)$/i;
- const relation=/\b(rip(?:s|ped)?(?: off)?|stole|stolen|steals|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:ed|es|ing))\b/i;
+ const relation=/\b(rip(?:s|ped)?(?: off)?|stole|stolen|steals|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:e|ed|es|ing))\b/i;
  const comparativeLink=/\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm))\b/i;
  const contextualMention=/\b(?:b-side|a-side|double a-side|follow(?:ed|ing)? single|previous single|next single|released before|released after|track listing|on the album|featured alongside|recorded alongside)\b/i;
  const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
@@ -73,7 +73,7 @@ function explicitResemblanceAfterDispute(s){
    // because it also happens to mention a third song's riff.
    if(contextualMention.test(sentence))continue;
    if(/\b(?:playlist|tracklist|track list|chart position|chart positions|cover art|album cover|music video|song title|same title|release date|record label)\b/i.test(sentence))continue;
-   const directBorrowing=/\b(?:rip(?:s|ped)?(?: off)?|borrow(?:s|ed)?|stole|stolen|steals|cop(?:ies|ied)|lift(?:s|ed)?|sampl(?:es|ed)|interpolat(?:es|ed))\b/i;
+   const directBorrowing=/\b(?:rip(?:s|ped)?(?: off)?|borrow(?:s|ed)?|stole|stolen|steals|cop(?:ies|ied)|lift(?:s|ed)?|sampl(?:e|es|ed|ing)|interpolat(?:es|ed))\b/i;
    if(!comparativeLink.test(sentence)&&!directBorrowing.test(sentence))continue;
    return sentence;
   }
