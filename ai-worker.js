@@ -32,13 +32,15 @@ function excerptEvidence(source,target,candidate){
  const context=String(source.title||'')+' '+raw;
  if(!has(context,target.artist)||!has(context,candidate.artist))return null;
  const sentences=raw.split(/(?<=[.!?])\s+|\n+/);
+ const candidateArticle=norm(source.title).startsWith(norm(candidate.title)+" ")&&has(source.title,candidate.artist);
  for(const excerpt of sentences){
  // Both songs must occur in the same comparative sentence. An article headline
  // may establish the target artist; do not require both artist names in that sentence.
- if(!titleInSource(excerpt,target.title,source)||!titleInSource(excerpt,candidate.title,source))continue;
+ const candidatePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(excerpt.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(excerpt);
+ if(!titleInSource(excerpt,target.title,source)||!(titleInSource(excerpt,candidate.title,source)||candidatePronoun))continue;
  if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt)||excerpt.includes('?'))continue;
- if(!/\b(melody|melodic|riff|hook|rhythm|sample|sample|sampled|sampling|samples|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
- if(!/\b(sampled|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
+ if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|sampling|samples|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
+ if(!/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
  return {excerpt,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
  }
  return null;
