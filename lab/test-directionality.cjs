@@ -20,6 +20,17 @@ assert.equal(directionalClaim(nirvana,eighties,[{content:'Come as You Are copied
 assert.equal(directionalClaim(eighties,nirvana,[{content:'Eighties was copied by Come as You Are.'}]),'later');
 assert.equal(directionalClaim(eighties,nirvana,[{content:'Eighties resembles Come as You Are.'}]),'unknown');
 assert.equal(assess(eighties,nirvana,[{content:'Eighties copied Come as You Are.'}],dated('1984'),dated('1991')).direction,'unknown','conflict should not be silently assigned direction');
+const sharedTitleTarget={title:'Dazed and Confused',artist:'Led Zeppelin'};
+const sharedTitleEarlier={title:'Dazed and Confused',artist:'Jake Holmes'};
+const datedSources=[
+ {content:'Jake Holmes released Dazed and Confused on his album in 1967.'},
+ {content:'Led Zeppelin released Dazed and Confused on its debut album in 1969.'}
+];
+assert.equal(assess(sharedTitleTarget,sharedTitleEarlier,datedSources).direction,'earlier','identical titles, two source-attributed release years');
+assert.equal(assess(sharedTitleEarlier,sharedTitleTarget,datedSources).direction,'later','reverse chronological relation');
+assert.equal(assess(sharedTitleTarget,sharedTitleEarlier,[{content:'Jake Holmes and Led Zeppelin discussed Dazed and Confused in 1967 and 1969.'}]).direction,'unknown','mixed-artist sentence excluded');
+assert.equal(assess(sharedTitleTarget,sharedTitleEarlier,[{content:'Jake Holmes released Dazed and Confused in 1967.'}]).direction,'unknown','only one dated version excluded');
+assert.equal(assess(sharedTitleTarget,sharedTitleEarlier,[{content:'Jake Holmes released Dazed and Confused in 1967 or 1968.'},{content:'Led Zeppelin released Dazed and Confused in 1969.'}]).direction,'unknown','ambiguous date excluded');
 const mock=async()=>({ok:true,json:async()=>({recordings:[
  {title:'Eighties',id:'old',score:100,'artist-credit':[{artist:{name:'Killing Joke'}}],'first-release-date':'1984-01'},
  {title:'Eighties',id:'reissue',score:100,'artist-credit':[{artist:{name:'Killing Joke'}}],'first-release-date':'2004-04'},
