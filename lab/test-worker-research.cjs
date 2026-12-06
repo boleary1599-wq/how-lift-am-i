@@ -36,3 +36,7 @@ assert.ok(worker.includes('initialSupported<2'),'sparse results trigger suppleme
 assert.ok(worker.includes('x.sourceIds.includes(src.id)'),'count only cited evidence');
 assert.ok(worker.indexOf('const next=await gemini(documentary,{title,artist,sources:combined})')<worker.indexOf('sources=combined;'),'commit source IDs only after extraction succeeds');
 console.log('R2 three source integration guards passed');
+
+assert.ok(worker.includes('if(!successful.length)throw Error'),'total retrieval failure rejects route');
+assert.ok(worker.includes('failed:batches.length-successful.length'),'partial failure counts');
+assert.ok(worker.includes('routeDiagnostics,researchDiagnostics,audioStatus'),'response exposes search diagnostics');
