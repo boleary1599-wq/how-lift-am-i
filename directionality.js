@@ -63,7 +63,7 @@
  }
  function sourceDates(target,candidate,sources=[]){
   const t=sourceYear(target,candidate,sources),c=sourceYear(candidate,target,sources);
-  return t&&c?{target:t,candidate:c}:null;
+  return t||c?{target:t,candidate:c}:null;
  }
  function assess(target,candidate,sources=[],targetRelease=null,candidateRelease=null){
   const tr=targetRelease?.date||null,cr=candidateRelease?.date||null;
