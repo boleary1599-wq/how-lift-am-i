@@ -173,3 +173,14 @@ assert.equal(evidenceSpecificity([berrySource],beatlesTarget,bassClaim),2,'sourc
 assert.equal(evidenceSpecificity([berrySource],beatlesTarget,vocalClaim),0,'bass line excerpt MUST NOT verify an alleged vocal melody');
 assert.equal(evidenceSpecificity([berrySource],beatlesTarget,berryCandidate),2,'undimensioned legacy documentary source retained');
 console.log('R1 source-supported musical dimension controls passed');
+
+
+const distinctTarget={title:'Example Original',artist:'Example Singer'};
+const falseVocal={title:'Bass Candidate',artist:'Bass Artist',musicalDimension:'vocal-melody',explanation:'AI mistakenly called this a vocal melody',sources:[{url:'https://bass.example.org/feature'}]};
+const realVocal={title:'Vocal Candidate',artist:'Vocal Artist',musicalDimension:'vocal-melody',explanation:'Published vocal melodic match',sources:[{url:'https://voice.example.org/feature'}]};
+const bassEvidence={url:'https://bass.example.org/feature',title:'Research on two distinct song comparisons',content:'Example Singer Example Original borrowed the bass line from Bass Artist Bass Candidate.'};
+const vocalEvidence={url:'https://voice.example.org/feature',title:'Research on two distinct song comparisons',content:'Example Singer Example Original borrowed the vocal melody from Vocal Artist Vocal Candidate.'};
+const featureRank=selectReportCandidates({lifts:[falseVocal,realVocal],lineage:[]},distinctTarget,new Map([[bassEvidence.url,bassEvidence],[vocalEvidence.url,vocalEvidence]]));
+assert.deepEqual(featureRank.lifts.map(x=>x.item.title),['Vocal Candidate','Bass Candidate'],'published vocal melody outranks bass even when AI mislabels bass');
+assert.equal(sourceMusicalDimension(confirmedExcerpt(bassEvidence,distinctTarget,falseVocal)),'instrumental-melody');
+console.log('R1 evidence-driven melody-first candidate ordering passed');
