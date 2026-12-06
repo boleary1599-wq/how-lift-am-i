@@ -956,3 +956,7 @@ R9 user elected to advance without supplying live Eighties report; no real-song 
 
 ## New cycle R1 — catalogue identity flood (6 December 2026)
 User live Sir Duke title-only query produced approximately 50 unformatted artist versions rather than an investigation. Cause: iTunes catalogue queries 200 results, identity path renders up to 50 buttons. Fixed index.html fdb0fe05dcc09713a8ab6931d8f8e2d53fcdcaea to cap catalogue request to 100, show four artist choices with the remainder in a collapsed disclosure, bound overflow to 10 additional artists, improve layout, preserve explicit-artist direct research. No automatic identity assumption; highlighted first suggestion is not verified authorship. Integration 47625077245 SUCCESS; acceptance 47625077227 SUCCESS. Pages run 47625076849 pending at time of entry. Live Sir Duke browser retest not yet performed. R2 should test exact recording selection, no broken click handlers, and actual live user flow. Avoid claiming full production acceptance.
+
+
+## New cycle R2 — direct recording handoff
+R1 Pages 47625076849 SUCCESS. R2 a605e187bff596466bc975e1334b960b3c28db5c directly starts research with selected catalogue object, clears chooser and invalidates stale run; no repeat catalogue request. Nine extracted-function mock controls fa10d57ba0c8bd05921d80f748ad3b548d77bed0, acceptance 47625360002 SUCCESS. Browser interaction and live research not independently verified. Pages 47625359373 pending verification. Next R3 test live research results and candidate relevance.
