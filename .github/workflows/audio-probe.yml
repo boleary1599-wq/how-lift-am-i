@@ -62,3 +62,14 @@ jobs:
           curl --fail --location --max-time 60 --user-agent 'HowLiftAmI/0.1 research (github.com/boleary1599-wq/how-lift-am-i)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Moonlight_Sonata_(Sharp_c_minor_Sonata)_2nd_Movement_Beethoven_JMC,Han.ogg' -o independent.ogg
           ffmpeg -v error -i independent.ogg -t 10 -ac 1 -ar 16000 -f s16le independent.raw
           REAL_LOCAL_029I=1 node lab/compare.mjs sample.raw independent.raw 1st.raw
+          # R5: exercise the actual browser matcher on independently recorded performances.
+          node <<'JS'
+          const fs=require('node:fs');
+          const {extractPitch}=require('./local-pitch.js');
+          const {notes,compare}=require('./local-compare.js');
+          function load(p){const b=fs.readFileSync(p);const samples=Float32Array.from({length:b.length/2},(_,i)=>b.readInt16LE(i*2)/32768);return notes(extractPitch(samples,16000))}
+          const a=load('sample.raw'),b=load('independent.raw'),c=load('1st.raw'),d=load('2nd.raw');
+          const positive=compare(a,b),negative=compare(a,c),secondPositive=compare(a,d);
+          console.log(JSON.stringify({R5_real_browser_engine:{noteCounts:[a.length,b.length,c.length,d.length],positive,negative,secondPositive,pass:!!positive&&!!negative&&!!secondPositive&&positive.rank<negative.rank&&secondPositive.rank<negative.rank}}));
+          if(!positive||!negative||!secondPositive||positive.rank>=negative.rank||secondPositive.rank>=negative.rank)throw Error('Real recording discrimination gate failed');
+          JS
