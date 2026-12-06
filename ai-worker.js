@@ -156,8 +156,8 @@ export default {
      }).filter(x=>x.exactTitle&&x.exactArtist);
     }));
     const successful=batches.filter(batch=>batch.status==="fulfilled");
-    if(!successful.length)throw Error("All documentary searches failed: "+String(batches[0]?.reason?.message||"unknown").slice(0,100));
     researchDiagnostics.push({attempted:batches.length,succeeded:successful.length,failed:batches.length-successful.length});
+    if(!successful.length)throw Error("All documentary searches failed: "+String(batches[0]?.reason?.message||"unknown").slice(0,100));
     const merged=successful.flatMap(batch=>batch.value);
     return diversifySources(merged).map((x,i)=>({...x,id:i+1}));
    };
@@ -189,7 +189,7 @@ export default {
    const routeDiagnostics={musical:safeReason(m),documentary:safeReason(d)};
    if(m.status==="rejected"&&d.status==="rejected"){
     const quota=/HTTP 429/.test(routeDiagnostics.musical+" "+routeDiagnostics.documentary);
-    return reply({error:"Both discovery routes unavailable",routeDiagnostics,stage},quota?429:502);
+    return reply({error:"Both discovery routes unavailable",routeDiagnostics,researchDiagnostics,stage},quota?429:502);
    }
    const norm=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu," ").trim();
    const clean=(result,key,route)=>(result.status==="fulfilled"?result.value[key]:[]).filter(x=>x&&typeof x.title==="string"&&typeof x.artist==="string"&&typeof x.explanation==="string"&&norm(x.title)&&norm(x.artist)&&!(norm(x.title)===norm(title)&&norm(x.artist)===norm(artist))).slice(0,6).map(x=>{
