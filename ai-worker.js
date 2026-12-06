@@ -162,15 +162,17 @@ export default {
    const [m,initialDocumentary]=await Promise.allSettled([gemini(musical,{title,artist}),research().then(async s=>{sources=s;return s.length?gemini(documentary,{title,artist,sources:s}):{lifts:[],lineage:[]}})]);
    let d=initialDocumentary;
    // A second pass only when the first pass lacks a supported comparison.
-   const initialSupported=d.status==="fulfilled"&&[...d.value.lifts,...d.value.lineage].some(x=>rankCandidateSources(sources,{title,artist},x).length);
-   if(!initialSupported&&m.status==="fulfilled"){
+   const initialSupported=d.status==="fulfilled"?new Set([...d.value.lifts,...d.value.lineage].filter(x=>rankCandidateSources(sources.filter(src=>Array.isArray(x.sourceIds)&&x.sourceIds.includes(src.id)),{title,artist},x).length).map(x=>String(x.title).toLowerCase()+"|"+String(x.artist).toLowerCase())).size:0;
+   if(initialSupported<2&&m.status==="fulfilled"){
     const queries=candidateQueries({title,artist},m.value);
     if(queries.length){
      try{
       const extra=await research(queries);
       if(extra.length){
-       sources=diversifySources([...sources,...extra]).map((x,i)=>({...x,id:i+1}));
-       d={status:"fulfilled",value:await gemini(documentary,{title,artist,sources})};
+       const combined=diversifySources([...sources,...extra]).map((x,i)=>({...x,id:i+1}));
+        const next=await gemini(documentary,{title,artist,sources:combined});
+        sources=combined;
+        d={status:"fulfilled",value:next};
       }
      }catch(e){ /* retain first-pass result on second-pass failure */ }
     }
