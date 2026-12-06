@@ -18,10 +18,9 @@
    if(!n.includes(norm(target.title))||!n.includes(norm(candidate.title))||!relation.test(sentence)||negation.test(sentence))continue;
    // A discography or B-side sentence is not a musical comparison simply
    // because it also happens to mention a third song's riff.
-   if(norm(candidate.artist)===norm(target.artist)){
-    if(contextualMention.test(sentence))continue;
-    if(!comparativeLink.test(sentence))continue;
-   }
+   if(contextualMention.test(sentence))continue;
+   const directBorrowing=/\b(?:rip(?:s|ped)?(?: off)?|borrow(?:s|ed)?|cop(?:ies|ied)|lift(?:s|ed)?|sampl(?:es|ed)|interpolat(?:es|ed))\b/i;
+   if(!comparativeLink.test(sentence)&&!directBorrowing.test(sentence))continue;
    return sentence;
   }
   return null;
