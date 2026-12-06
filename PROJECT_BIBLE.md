@@ -912,3 +912,7 @@ Frontend commit fb7d323697fb76dded2f5c7bb55f1f34582f527f ranks documentary tier,
 
 ## Discovery R8 — non-musical comparison exclusion (6 December 2026)
 Frontend commit 9331aa59a3017ee5f202ba69b632cdd80f787cf8 rejects excerpts containing metadata comparison terms (artwork, title, video, tracklist, chart, label etc.) and adds stolen/steals relation cues. Five regression assertions in 288c3d88279c5702e366fdbe008ca85e4f1650e3; acceptance 47618558619. Conservative sentence-wide exclusion can also reject legitimate mixed-context comparisons; real precision/recall not measured. No Worker deployment. R4/R5 outstanding. Next R9 independent live benchmark evaluation.
+
+
+## Discovery R9 — real-song evaluation blocked (6 December 2026)
+Evaluation workflow .github/workflows/discovery-evaluation.yml commit 0ee8504a3ad491607d66c53a489a1339ba29f9b3 bypasses curated frontend and sends only target title/artist to live Worker. Run 47618760500 job 145984814128 logs: cases 7–10 (Surfin' U.S.A., Ghostbusters, Whatever, Stairway to Heaven) all HTTP 403; attempted 4, valid 0, hits 0, recall null. Workflow success is execution only, not discovery success. Benchmark is public, provisional, not blind; exact identity matching may miss aliases. No actual audio evaluation. R9 diagnostic banked, empirical acceptance blocked. R10 must prioritize authorized deployment and repeat evaluation; R4/R5 outstanding. Do not claim ten completed rounds.
