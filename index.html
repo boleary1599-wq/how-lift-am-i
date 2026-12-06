@@ -311,7 +311,7 @@ document.querySelector('#search').addEventListener('submit',async event=>{
   if(run!==searchRun)return;
   if(matches.length){
    const exactMatches=matches.filter(m=>m.title.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim()===titleKey);
-   const artistChoices=[...new Map(exactMatches.map(m=>[m.artist.toLocaleLowerCase(),m])).values()];
+   const artistChoices=[...new Map((exactMatches.length?exactMatches:matches).map(m=>[m.artist.toLocaleLowerCase(),m])).values()];
    if(!enteredArtist&&artistChoices.length>1){
     status.textContent='Several recordings share this title. Choose the correct artist before the investigation begins.';
     const prompt=document.createElement('p');prompt.className='note';prompt.textContent='RECORDING IDENTITY CHECK — no artist has been assumed.';
@@ -358,9 +358,9 @@ document.querySelector('#search').addEventListener('submit',async event=>{
    }
   }else{
    const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
-   if(artist){renderResearch(guess);status.textContent='Investigating '+title+' — '+artist+'; catalogue identification not required.';}
+   if(artist){renderResearch(guess);status.textContent='Investigating '+title+' — '+artist+'; catalogue identity unverified.';}
    else status.textContent='No exact recording identified. Add the artist to narrow the search.';
-   const p=document.createElement('p');p.textContent=artist?'Catalogue does not confirm this recording; investigation uses the resolved song and artist.':'The catalogue did not identify this title. Enter an artist to avoid misleading results.';view.append(p);
+   const p=document.createElement('p');p.textContent=artist?'Catalogue does not confirm this recording; investigation uses your supplied title and artist, not a verified recording.':'The catalogue did not identify this title. Enter an artist to avoid misleading results.';view.append(p);
   }
  }catch(error){
   if(run!==searchRun)return;
