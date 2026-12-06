@@ -825,3 +825,6 @@ Added lab/release-chronology.mjs and seven controls for earlier/later/overlappin
 
 ## R13 discovery diversity
 Worker retrieval now deduplicates URL variants and caps results at two per hostname before selecting 12 excerpts across the existing four search queries. Host diversity is not proof of editorial independence; query-string removal may merge distinct pages. Four controls exercise actual worker helper; CI pending. No new paid API. MusicBrainz search documentation reviewed for future identity lookup, not melodic discovery. Worker deployment and R11 identity integration outstanding.
+
+## R14 musicological evidence structure
+Worker prompt and response now include targetPassage, candidatePassage, musicalDimension (seven priority categories or unknown), comparisonBasis assigned by actual discovery route. Passage fields are unverified generated descriptions, not audio measurements; do not display as established timestamps. R12 chronology run 47590153235 and R13 integration run 47590277230 passed. R14 syntax regression pending; backend deployment and independent passage verification outstanding.
