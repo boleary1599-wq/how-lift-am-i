@@ -39,3 +39,8 @@ const directSameArtist={...jamSource,content:'The Jam Start! shares the same bas
 assert.ok(confirmedExcerpt(directSameArtist,jam,dreams),'genuine explicitly stated same-artist musical comparison remains eligible');
 
 console.log('16 candidate evidence controls passed');
+const unrelated={title:'Example Song',artist:'Example Artist'};
+const misleading={url:'https://records.example/review',title:'The Jam and Example Artist',content:'The Jam Start! has a memorable riff, and Example Artist Example Song appeared on the chart.'};
+assert.equal(confirmedExcerpt(misleading,jam,unrelated),null,'cross-artist co-mention is not a comparison');
+const genuine={...misleading,content:'The Jam Start! shares the same riff as Example Artist Example Song.'};
+assert.ok(confirmedExcerpt(genuine,jam,unrelated));
