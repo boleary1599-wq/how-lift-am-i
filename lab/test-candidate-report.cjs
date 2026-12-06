@@ -141,7 +141,7 @@ assert.equal(confirmedExcerpt(unsafeSameTitle,sameTitleTarget,sameTitleCandidate
 assert.ok(confirmedExcerpt(properSameTitle,sameTitleTarget,sameTitleCandidate),'both artists and track in one comparative sentence accepted');
 console.log('Same-title source evidence ambiguity controls passed');
 
-const specificitySources=[1,2,3,4].map(i=>({url:'https://source'+i+'.example.org/article',title:'Pavement and The Fall comparison',content:'Pavement Conduit For Sale! copied The Fall New Face in Hell '+(i===4?'melody':'structure')+'.'}));
+const specificitySources=[1,2,3,4].map(i=>({url:'https://source'+i+'.example.org/article',title:'Pavement and The Fall comparison',content:'Pavement Conduit For Sale! copied The Fall New Face in Hell '+(i===4?'vocal melody':'structure')+'.'}));
 // Distinct registrable domains, not merely subdomains.
 specificitySources.forEach((s,i)=>s.url='https://source'+(i+1)+'.org/article');
 const specificityResult=selectReportCandidates({lifts:[{...fall,sources:specificitySources}],lineage:[]},target,new Map(specificitySources.map(s=>[s.url,s])));
@@ -160,3 +160,16 @@ assert.equal(documentaryFinding([{...claimed,documented:false,sources:[]}],[],be
 assert.equal(documentaryFinding([],[],beatlesTarget).label,'NO SUPPORTED LIFT FOUND','missing evidence must not produce a borrowing verdict');
 assert.equal(documentaryFinding([{...claimed,sources:[{...berrySource,content:"The Beatles I Saw Her Standing There does not borrow from Chuck Berry I'm Talking About You."}]}],[],beatlesTarget).label,'NO SUPPORTED LIFT FOUND','negated borrowing is not positive evidence');
 console.log('6 documentary finding and unmeasured-rating separation controls passed');
+
+
+const {sourceMusicalDimension}=require('../candidate-report.js');
+assert.equal(sourceMusicalDimension('The Beatles I Saw Her Standing There borrowed the bass line from Chuck Berry I\'m Talking About You.'),'instrumental-melody','bass-line extraction is instrumental, not vocal melody');
+assert.equal(sourceMusicalDimension('The Beatles I Saw Her Standing There shares the vocal melody with Chuck Berry I\'m Talking About You.'),'vocal-melody');
+assert.equal(sourceMusicalDimension('The Beatles I Saw Her Standing There shares the chord progression with Chuck Berry I\'m Talking About You.'),'harmony');
+assert.equal(sourceMusicalDimension('The Beatles I Saw Her Standing There has similar production to Chuck Berry I\'m Talking About You.'),'production');
+const bassClaim={...berryCandidate,musicalDimension:'instrumental-melody'};
+const vocalClaim={...berryCandidate,musicalDimension:'vocal-melody'};
+assert.equal(evidenceSpecificity([berrySource],beatlesTarget,bassClaim),2,'source-specific bass-line claim credited');
+assert.equal(evidenceSpecificity([berrySource],beatlesTarget,vocalClaim),0,'bass line excerpt MUST NOT verify an alleged vocal melody');
+assert.equal(evidenceSpecificity([berrySource],beatlesTarget,berryCandidate),2,'undimensioned legacy documentary source retained');
+console.log('R1 source-supported musical dimension controls passed');
