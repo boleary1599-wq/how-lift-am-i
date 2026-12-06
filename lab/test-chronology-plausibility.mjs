@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {assessChronology as assess} from './chronology-plausibility.mjs';
+const t={releaseDate:'1992-04-01'};
+assert.equal(assess(t,{releaseDate:'1980'}).status,'EARLIER_RELEASE');
+assert.equal(assess(t,{releaseDate:'2000'}).status,'LATER_RELEASE_NOT_DISPOSITIVE');
+assert.equal(assess(t,{releaseDate:'1992-04'}).status,'RELEASE_DATES_OVERLAP');
+assert.equal(assess(t,{}).status,'CHRONOLOGY_UNKNOWN');
+assert.equal(assess({compositionDate:'1992-04-01'},{compositionDate:'1980'}).status,'CHRONOLOGICALLY_PLAUSIBLE');
+assert.equal(assess({compositionDate:'1992'},{compositionDate:'2000'}).status,'CHRONOLOGICALLY_IMPLAUSIBLE');
+assert.equal(assess({compositionDate:'1992-04'},{compositionDate:'1992-04-15'}).status,'DATES_OVERLAP');
+assert.equal(assess({compositionDate:'1992-02-29'},{compositionDate:'1992-03-01'}).status,'CHRONOLOGICALLY_IMPLAUSIBLE');
+assert.equal(assess({releaseDate:'1992'},{releaseDate:'1992-02-30'}).status,'CHRONOLOGY_UNKNOWN');
+assert.equal(assess({releaseDate:'0999'},{releaseDate:'1980'}).status,'CHRONOLOGY_UNKNOWN');
+assert.equal(assess({date:'1992'},{date:'1980'}).basis,'RELEASE_DATE');
+assert.equal(assess({composition_date:'1992'},{composition_date:'1980'}).status,'CHRONOLOGICALLY_PLAUSIBLE');
+console.log('12 chronology plausibility controls passed');
