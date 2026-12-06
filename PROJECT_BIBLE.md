@@ -984,3 +984,6 @@ Commits 3512a1a1 + c79dcc2d added and repaired cautious source-attributed releas
 
 ## Live cycle R4 — independent test access
 Direct POST attempt for Start!/The Jam from execution container failed DNS resolution (HTTP 000); public page retrieval also unavailable. Earlier runner HTTP 403 remains unresolved. R3 live result not supplied; no musical score assigned. User requests assistant-run testing until R10, so use engineering controls and distinguish from live discovery; no repeated requests for user testing before R10.
+
+## Live cycle R5–R6 — mixed chronology evidence
+Fixed partial catalogue fallback: sourceDates now returns a single unambiguous source date when available, permitting assess to combine it with the other recording's catalogue date. Commit 7a103bb1; two mixed-source regression assertions e16584cf. CI not yet reported; live discovery still blocked. This is chronology improvement, not candidate discovery or audio accuracy. No user testing requested before R10.
