@@ -184,3 +184,28 @@ const featureRank=selectReportCandidates({lifts:[falseVocal,realVocal],lineage:[
 assert.deepEqual(featureRank.lifts.map(x=>x.item.title),['Vocal Candidate','Bass Candidate'],'published vocal melody outranks bass even when AI mislabels bass');
 assert.equal(sourceMusicalDimension(confirmedExcerpt(bassEvidence,distinctTarget,falseVocal)),'instrumental-melody');
 console.log('R1 evidence-driven melody-first candidate ordering passed');
+
+// R10 manual failure: independently sourced Cuomo/Metallica comparison must appear
+// even when the user supplies the short title rather than its full subtitle.
+const weezerShort={title:'Undone',artist:'Weezer'};
+const sweater= findVerified(weezerShort);
+assert.equal(sweater.lifts.length,1,'Weezer/Metallica editorial finding exists');
+assert.equal(sweater.lifts[0].title,'Welcome Home (Sanitarium)');
+assert.equal(sweater.lifts[0].artist,'Metallica');
+const sweaterLookup=new Map(sweater.sources.map(src=>[src.url,src]));
+const sweaterResult=selectReportCandidates(sweater,weezerShort,sweaterLookup);
+assert.equal(sweaterResult.lifts.length,1,'two published articles pass independent excerpt validation');
+assert.equal(sweaterResult.lifts[0].sources.length,2,'two separately published comparisons retained');
+assert.ok(sweaterResult.lifts[0].sources.every(src=>confirmedExcerpt(src,weezerShort,sweater.lifts[0])));
+assert.equal(documentaryFinding(sweaterResult.lifts,[],weezerShort).label,'BORROWING REPORTED');
+for(const alias of ['Undone – The Sweater Song','Undone (The Sweater Song)','The Sweater Song']){
+ const recording={title:alias,artist:'Weezer'},data=findVerified(recording);
+ assert.equal(data.lifts.length,1,'attested target title accepted: '+alias);
+ const report=selectReportCandidates(data,recording,new Map(data.sources.map(src=>[src.url,src])));
+ assert.equal(report.lifts.length,1,'documentary proof survives alias: '+alias);
+}
+assert.equal(findVerified({title:'Undone',artist:'The Guess Who'}).lifts.length,0,'wrong artist must never inherit Weezer claim');
+assert.equal(findVerified({title:'Undone Again',artist:'Weezer'}).lifts.length,0,'unrelated title must never inherit claim');
+const misleadingUndone={...sweater.sources[0],content:'Weezer released Undone, and Metallica released Sanitarium.'};
+assert.equal(confirmedExcerpt(misleadingUndone,weezerShort,sweater.lifts[0]),null,'co-mentions without a riff comparison remain excluded');
+console.log('R10 Weezer documentary discovery and alias controls passed');
