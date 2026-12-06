@@ -831,3 +831,6 @@ Worker prompt and response now include targetPassage, candidatePassage, musicalD
 
 ## R15 legitimate audio intake
 Optional browser-local two-file input, 100 MB and 15 minute limits per file, Web Audio decoding, no upload or paid service. Decode only; no extraction/comparison yet. Four mocked decoder controls and integration CI pending. Browser codec support varies; decoded duration limit applied after decoding. Automatic access to arbitrary commercial tracks unresolved; no streaming capture or preview assumption. R14 integration run 47590528835 passed. No user test until R20.
+
+## R16 local pitch tracking
+Browser local-pitch.js normalized autocorrelation, approximate 8 kHz decimation, 80–1000 Hz search, RMS and correlation gating, first channel/first 15 seconds only. UI reports pitch frame counts, not validated melody or similarity. Synthetic tone/silence tests pending. No antialias filter, no separation, no polyphonic validity; do not confuse with Demucs+MELODIA research. R15 integration 47590716175 and Pages 47590720297 passed. R16 CI/deployment pending.
