@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'ai-worker.js'
+      - 'lab/test-worker-research.cjs'
       - 'candidate-report.js'
       - 'candidate-ranking.mjs'
       - 'local-audio.js'
@@ -53,6 +54,7 @@ jobs:
           node lab/test-excerpt-evidence.mjs
           node lab/test-relationship-classification.mjs
           node lab/test-source-diversity.mjs
+          node lab/test-worker-research.cjs
           node lab/test-candidate-report.cjs
       - name: Run all deterministic audio and musical analysis controls
         run: |
