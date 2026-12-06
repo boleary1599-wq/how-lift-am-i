@@ -2,6 +2,7 @@
  "use strict";
  const norm=value=>String(value||"").normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
  const containsPhrase=(haystack,phrase)=>Boolean(norm(phrase))&&(" "+norm(haystack)+" ").includes(" "+norm(phrase)+" ");
+ const musicalPriority=x=>{const order=['vocal-melody','instrumental-melody','vocal-delivery','harmony','instrumentation','rhythm','production'];const i=order.indexOf(x.musicalDimension);return i<0?order.length:i;};
  const key=x=>norm(x.title)+"|"+norm(x.artist);
  const genericPageTitle=/^(home|homepage|search|search results|lyrics|song lyrics|untitled|page not found|404)$/i;
  function sourceQuality(src){
@@ -61,7 +62,7 @@
     }else items.set(key(item),{item,sources,documented,sections:new Set([section])});
    }
   }
-  const ranked=[...items.values()].sort((a,b)=>Number(b.documented)-Number(a.documented)||b.sources.length-a.sources.length);
+  const ranked=[...items.values()].sort((a,b)=>Number(b.documented)-Number(a.documented)||musicalPriority(a.item)-musicalPriority(b.item)||b.sources.length-a.sources.length);
   const lifts=[],lineage=[];
   let speculativeLifts=0,speculativeLineage=0;
   const hasDocumentedLift=ranked.some(x=>x.documented&&x.sections.has("lifts"));
@@ -84,7 +85,7 @@
   }
   return {lifts:lifts.slice(0,3),lineage:lineage.slice(0,2)};
  }
- const api={selectReportCandidates,confirmedExcerpt,sourceQuality};
+ const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
