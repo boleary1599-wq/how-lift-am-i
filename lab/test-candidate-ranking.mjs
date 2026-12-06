@@ -16,6 +16,6 @@ assert.ok(ranked[0].assessment.score>=ranked[1].assessment.score);
 const pool=rankCandidatePool([{...candidate,feature:'vocal melody',explanation:'Rising phrase'}, {...candidate,title:'Artist-level guess',artist:'Unknown'}],[valid,weaker],target);
 assert.equal(pool[0].title,'Earlier Song');
 assert.equal(pool[0].evidenceType,'direct-comparison');
-assert.equal(pool[0].sourceUrls.length,2);
+assert.equal(pool[0].sourceUrls.length,2);\nassert.equal(pool[0].chronology.status,'CHRONOLOGY_UNKNOWN','missing dates must remain explicitly unknown');\nconst dated=rankCandidatePool([{...candidate,releaseDate:'1980'}],[valid],{...target,releaseDate:'1992'});\nassert.equal(dated[0].chronology.status,'EARLIER_RELEASE');\nconst later=rankCandidatePool([{...candidate,releaseDate:'2000'}],[valid],{...target,releaseDate:'1992'});\nassert.equal(later[0].chronology.status,'LATER_RELEASE_NOT_DISPOSITIVE','later release must not be called impossible');
 assert.equal(rankCandidatePool([{title:'Target Song',artist:'Target Artist'}],[valid],target).length,0,'target recording cannot be its own candidate');
 console.log(JSON.stringify({tests:9,status:'PASS',bestEvidence:pool[0].evidenceType,rankedSources:ranked.length},null,2));
