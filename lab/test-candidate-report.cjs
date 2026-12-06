@@ -158,5 +158,5 @@ assert.equal(documentaryFinding([claimed],[],beatlesTarget).label,'BORROWING REP
 assert.equal(documentaryFinding([{...claimed,sources:[berryCompare]}],[],beatlesTarget).label,'PUBLISHED COMPARISON','generic similarity is not promoted to borrowing');
 assert.equal(documentaryFinding([{...claimed,documented:false,sources:[]}],[],beatlesTarget).label,'LISTENING HYPOTHESIS','unverified lead stays speculative');
 assert.equal(documentaryFinding([],[],beatlesTarget).label,'NO SUPPORTED LIFT FOUND','missing evidence must not produce a borrowing verdict');
-assert.equal(documentaryFinding([{...claimed,sources:[{...berrySource,content:"The Beatles I Saw Her Standing There does not borrow from Chuck Berry I'm Talking About You."}]}],[],beatlesTarget).label,'PUBLISHED COMPARISON','negated borrowing is not a positive borrowing claim');
+assert.equal(documentaryFinding([{...claimed,sources:[{...berrySource,content:"The Beatles I Saw Her Standing There does not borrow from Chuck Berry I'm Talking About You."}]}],[],beatlesTarget).label,'NO SUPPORTED LIFT FOUND','negated borrowing is not positive evidence');
 console.log('6 documentary finding and unmeasured-rating separation controls passed');
