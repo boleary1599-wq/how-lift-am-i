@@ -38,6 +38,12 @@
   }
   return null;
  }
+ function evidenceSpecificity(sources,target,item){
+  return Math.max(0,...sources.map(src=>{
+   const excerpt=confirmedExcerpt(src,target,item)||"";
+   return /\b(?:vocal melody|melody|melodic|riff|bassline|bass line|chord progression|rhythm|hook|sampled|interpolated)\b/i.test(excerpt)?2:/\b(?:structure|structural|instrumentation|production)\b/i.test(excerpt)?1:0;
+  }));
+ }
  function selectReportCandidates(data,target,lookup){
   const sourceFor=item=>{
    const seen=new Set(),hosts=new Set(),found=[];
@@ -62,7 +68,7 @@
     }else items.set(key(item),{item,sources,documented,sections:new Set([section])});
    }
   }
-  const ranked=[...items.values()].sort((a,b)=>Number(b.documented)-Number(a.documented)||musicalPriority(a.item)-musicalPriority(b.item)||b.sources.length-a.sources.length);
+  const ranked=[...items.values()].sort((a,b)=>Number(b.documented)-Number(a.documented)||evidenceSpecificity(b.sources,target,b.item)-evidenceSpecificity(a.sources,target,a.item)||musicalPriority(a.item)-musicalPriority(b.item)||b.sources.length-a.sources.length);
   const lifts=[],lineage=[];
   let speculativeLifts=0,speculativeLineage=0;
   const hasDocumentedLift=ranked.some(x=>x.documented&&x.sections.has("lifts"));
@@ -85,7 +91,7 @@
   }
   return {lifts:lifts.slice(0,3),lineage:lineage.slice(0,2)};
  }
- const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority};
+ const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
