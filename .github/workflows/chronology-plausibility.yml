@@ -1,0 +1,14 @@
+name: Chronology plausibility controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/chronology-plausibility.mjs'
+      - 'lab/test-chronology-plausibility.mjs'
+      - '.github/workflows/chronology-plausibility.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node lab/test-chronology-plausibility.mjs
