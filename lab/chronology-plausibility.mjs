@@ -1,6 +1,6 @@
 // Conservative chronology assessment. Release dates are not composition dates.
 function dateRange(value){
- if(typeof value!=='string'||!/^\\d{4}(-\\d{2}(-\\d{2})?)?$/.test(value))return null;
+ if(typeof value!=='string'||!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(value))return null;
  const [y,m,d]=value.split('-').map(Number);
  if(y<1000||(m!==undefined&&(m<1||m>12))||(d!==undefined&&d<1))return null;
  const startMonth=m||1,endMonth=m||12;
