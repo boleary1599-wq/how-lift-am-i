@@ -828,3 +828,6 @@ Worker retrieval now deduplicates URL variants and caps results at two per hostn
 
 ## R14 musicological evidence structure
 Worker prompt and response now include targetPassage, candidatePassage, musicalDimension (seven priority categories or unknown), comparisonBasis assigned by actual discovery route. Passage fields are unverified generated descriptions, not audio measurements; do not display as established timestamps. R12 chronology run 47590153235 and R13 integration run 47590277230 passed. R14 syntax regression pending; backend deployment and independent passage verification outstanding.
+
+## R15 legitimate audio intake
+Optional browser-local two-file input, 100 MB and 15 minute limits per file, Web Audio decoding, no upload or paid service. Decode only; no extraction/comparison yet. Four mocked decoder controls and integration CI pending. Browser codec support varies; decoded duration limit applied after decoding. Automatic access to arbitrary commercial tracks unresolved; no streaming capture or preview assumption. R14 integration run 47590528835 passed. No user test until R20.
