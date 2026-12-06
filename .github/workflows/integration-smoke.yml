@@ -19,6 +19,7 @@ jobs:
           node --check candidate-report.js
           node --check local-audio.js
           node lab/test-local-pitch.cjs
+          node lab/test-local-compare.cjs
           node lab/test-local-audio.cjs
           node lab/test-candidate-report.cjs
           python -c "from pathlib import Path; s=Path('index.html').read_text(); assert '<script src=\"candidate-report.js\"></script>' in s; assert 'selectReportCandidates(data,recording,lookup)' in s"
