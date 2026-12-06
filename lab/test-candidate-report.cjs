@@ -109,3 +109,14 @@ const spec=(title,dimension)=>({title,artist:'Test Artist',feature:'melodic hook
 const ordered=selectReportCandidates({lifts:[spec('Production','production'),spec('Instrumental','instrumental-melody'),spec('Vocal','vocal-melody')]},target,new Map());
 assert.deepEqual(ordered.lifts.map(x=>x.item.title),['Vocal','Instrumental']);
 console.log('R6 musical priority controls passed');
+
+const {evidenceSpecificity}=require('../candidate-report.js');
+const r7target={title:'Target Track',artist:'Target Band'};
+const r7a={title:'First Track',artist:'First Band',explanation:'Structural comparison',musicalDimension:'vocal-melody',sources:[{url:'https://example.org/a'},{url:'https://example.net/a'}]};
+const r7b={title:'Second Track',artist:'Second Band',explanation:'Riff comparison',musicalDimension:'instrumental-melody',sources:[{url:'https://example.com/b'}]};
+const r7sources=[{url:'https://example.org/a',title:'Music comparison article',content:'Target Band Target Track copied the structure of First Band First Track.'},{url:'https://example.net/a',title:'Another music article',content:'Target Band Target Track copied the structure of First Band First Track.'},{url:'https://example.com/b',title:'Detailed music article',content:'Target Band Target Track copied the riff of Second Band Second Track.'}];
+const r7lookup=new Map(r7sources.map(x=>[x.url,x]));
+assert.equal(evidenceSpecificity(r7sources.slice(0,2),r7target,r7a),1);
+assert.equal(evidenceSpecificity(r7sources.slice(2),r7target,r7b),2);
+assert.deepEqual(selectReportCandidates({lifts:[r7a,r7b]},r7target,r7lookup).lifts.map(x=>x.item.title),['Second Track','First Track']);
+console.log('R7 excerpt specificity controls passed');
