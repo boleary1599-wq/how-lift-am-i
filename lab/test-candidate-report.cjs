@@ -140,3 +140,10 @@ const properSameTitle={url:'https://example.org/feature',title:'Dazed and Confus
 assert.equal(confirmedExcerpt(unsafeSameTitle,sameTitleTarget,sameTitleCandidate),null,'same titles require both artists in comparative sentence');
 assert.ok(confirmedExcerpt(properSameTitle,sameTitleTarget,sameTitleCandidate),'both artists and track in one comparative sentence accepted');
 console.log('Same-title source evidence ambiguity controls passed');
+
+const specificitySources=[1,2,3,4].map(i=>({url:'https://source'+i+'.example.org/article',title:'Pavement and The Fall comparison',content:'Pavement Conduit For Sale! copied The Fall New Face in Hell '+(i===4?'melody':'structure')+'.'}));
+// Distinct registrable domains, not merely subdomains.
+specificitySources.forEach((s,i)=>s.url='https://source'+(i+1)+'.org/article');
+const specificityResult=selectReportCandidates({lifts:[{...fall,sources:specificitySources}],lineage:[]},target,new Map(specificitySources.map(s=>[s.url,s])));
+assert.equal(specificityResult.lifts[0].sources.length,3);
+assert.equal(specificityResult.lifts[0].sources[0].url,specificitySources[3].url,'later melodic evidence outranks earlier structural evidence');
