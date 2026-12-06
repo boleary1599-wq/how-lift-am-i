@@ -987,3 +987,6 @@ Direct POST attempt for Start!/The Jam from execution container failed DNS resol
 
 ## Live cycle R5–R6 — mixed chronology evidence
 Fixed partial catalogue fallback: sourceDates now returns a single unambiguous source date when available, permitting assess to combine it with the other recording's catalogue date. Commit 7a103bb1; two mixed-source regression assertions e16584cf. CI not yet reported; live discovery still blocked. This is chronology improvement, not candidate discovery or audio accuracy. No user testing requested before R10.
+
+## Live cycle R7 — documentary source ranking
+R6 acceptance 47629976406 verified SUCCESS. R7 ranks all qualifying retrieved source excerpts by musical specificity before deduplicating independent hosts and limiting to three; previously stopped at first three. Code d553bf4c, regression 5d0882da (fourth melodic source outranks earlier structural sources). Live discovery remains blocked; no claim of improved recall. CI pending at checkpoint.
