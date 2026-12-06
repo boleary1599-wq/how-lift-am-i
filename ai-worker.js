@@ -65,7 +65,7 @@ function attestedTitleForms(source,title){
  const text=String(source?.title||"")+" "+String(source?.content||source?.snippet||"");
  const raw=String(title||"").trim();
  if(raw.length<4)return [...out];
- const escaped=raw.replace(/[.*+?^$()|[\]\\{}]/g,"\\const directCue = ");
+ const escaped=Array.from(raw,ch=>"\\^$.*+?()[]{}|".includes(ch)?"\\"+ch:ch).join("");
  const bracket=new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"\\s*\\(([^()]{4,65})\\)","giu");
  const dash=new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"\\s+[–—-]\\s+([^\\n.;:,()]{4,65})","giu");
  for(const re of [bracket,dash])for(const m of text.matchAll(re)){
