@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {chronology as c} from './release-chronology.mjs';
+assert.equal(c('1992','1980'),'EARLIER_RELEASE');
+assert.equal(c('1980','1992'),'LATER_RELEASE');
+assert.equal(c('1992','1992-04'),'OVERLAPPING_DATES');
+assert.equal(c('1992-04','1992-03'),'EARLIER_RELEASE');
+assert.equal(c('1992',null),'UNKNOWN');
+assert.equal(c('1992','1992-02-30'),'UNKNOWN');
+assert.equal(c('1992-02-29','1992-02-28'),'EARLIER_RELEASE');
+console.log('7 chronology controls passed');
