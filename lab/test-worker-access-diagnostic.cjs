@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const access=require('../worker-access-diagnostic.js');
+const edge=access.classifyHttp(403,'Error 1010: The owner of this website has banned your IP address.','ray-123');
+assert.equal(edge.kind,'edge-block');
+assert.match(edge.message,/before a research result/);
+assert.equal(edge.cfRay,'ray-123');
+assert.equal(access.classifyHttp(403,'Forbidden').kind,'forbidden');
+assert.equal(access.classifyHttp(429,'').kind,'quota');
+assert.equal(access.classifyHttp(502,'').kind,'http');
+assert.equal(access.classifyClientError(new TypeError('Failed to fetch')).kind,'network-or-cors');
+assert.equal(access.classifyClientError(new Error('timeout')).kind,'client');
+console.log('R2 Worker access failure classification controls passed');
