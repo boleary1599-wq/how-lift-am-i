@@ -120,3 +120,9 @@ assert.equal(evidenceSpecificity(r7sources.slice(0,2),r7target,r7a),1);
 assert.equal(evidenceSpecificity(r7sources.slice(2),r7target,r7b),2);
 assert.deepEqual(selectReportCandidates({lifts:[r7a,r7b]},r7target,r7lookup).lifts.map(x=>x.item.title),['Second Track','First Track']);
 console.log('R7 excerpt specificity controls passed');
+
+for(const phrase of ['copied the cover art of','borrowed the song title of','copied the music video of','copied the track list of']){
+ assert.equal(confirmedExcerpt({url:'https://example.com/review',title:'Music comparison article',content:'Target Band Target Track '+phrase+' First Band First Track.'},r7target,r7a),null);
+}
+assert.ok(confirmedExcerpt({url:'https://example.com/review',title:'Music comparison article',content:'Target Band Target Track copied the riff of First Band First Track.'},r7target,r7a));
+console.log('R8 metadata false-positive controls passed');
