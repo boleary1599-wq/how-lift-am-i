@@ -16,6 +16,11 @@ assert.equal(scope.excerptEvidence({...stewart,content:'The Fall Elves has a gui
 assert.equal(scope.excerptEvidence({...stewart,content:'The Fall Elves appears beside the Stooges I Wanna Be Your Dog in a discography.'},target,candidate),null,'co-mentions without musical relationship are excluded');
 assert.equal(scope.excerptEvidence({...stewart,content:'The Fall Elves did not borrow the riff of The Stooges I Wanna Be Your Dog.'},target,candidate),null,'negated comparisons are excluded');
 assert.equal(scope.excerptEvidence({...stewart,url:'javascript:alert(1)'},target,candidate),null,'unsafe protocol rejected');
+const boom={title:'Boom Clap',artist:'Charli XCX'};
+const delicious={title:'Delicious',artist:'Charli XCX'};
+const titledSample={url:'https://xcx-world.fandom.com/wiki/Delicious_(song)',title:'Delicious (song) | Charli XCX Wiki',content:'Delicious is a song by Charli XCX featuring Tommy Cash. The track features a sample from Charli XCX hit single Boom Clap.'};
+assert.ok(scope.excerptEvidence(titledSample,boom,delicious),'sample statement in candidate-titled article may refer to subject as the track');
+assert.equal(scope.excerptEvidence({...titledSample,title:'Unrelated Song | Charli XCX Wiki'},boom,delicious),null,'unrelated article subject must not authorize pronoun sample');
 console.log('6 worker documentary evidence checks passed');
 
 const qscope=vm.createContext({});
