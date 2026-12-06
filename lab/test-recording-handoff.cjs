@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const code=html.slice(html.indexOf('function beginSelectedRecording('),html.indexOf('function recordingChoice('));
+let calls=[],q={},artistField={},view={replaceChildren(){calls.push('clear')},append(x){calls.push(x.textContent)}},status={classList:{add(){}}},button={disabled:true};
+const context=vm.createContext({searchRun:4,artistField,document:{querySelector(){return q},createElement(){return {}}},renderResearch(m){calls.push(m)}});
+vm.runInContext(code,context);
+const selected={title:'Sir Duke',artist:'Stevie Wonder',id:'fixture'};
+context.beginSelectedRecording(selected,view,status,button);
+assert.equal(context.searchRun,5);assert.equal(q.value,selected.title);assert.equal(artistField.value,selected.artist);assert.equal(button.disabled,false);assert.equal(calls[0],'clear');assert.equal(calls[1],'Sir Duke — Stevie Wonder');assert.equal(calls[2],selected);assert.equal(calls.length,3);
+assert.ok(html.includes('if(run!==searchRun)return;\n     beginSelectedRecording(m,view,status,button);'));
+console.log('R2 selected recording handoff: nine controls passed');
