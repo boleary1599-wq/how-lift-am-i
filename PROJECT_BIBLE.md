@@ -996,3 +996,6 @@ R7 acceptance 47630691266 SUCCESS. R8 exposes both target and candidate passage 
 
 ## Live cycle R9 — evidence integrity
 R8 controls 47631963666, acceptance 47631963660 and integration 47631963717 all SUCCESS. R9 report summary explicitly distinguishes published comparisons from measured matches and proof of borrowing; retains UNRATED. Commit 4927c904 verified by readback. Presentation change only, no new discovery or audio capability. R9 CI pending. R10 must consolidate release and distinguish engineering acceptance from live discovery; runner 403 remains open.
+
+## Live cycle R10 — engineering checkpoint
+Latest code 4927c904: integration 47632029399, audio controls 47632029434, final acceptance 47632029407 all SUCCESS. R6–R9 code improvements banked. Production Pages deployment not independently verified; live Worker automated discovery remains blocked by HTTP 403 and container DNS. Only two user-supplied live reports assessed in this cycle (Range Life 3/10, Dazed and Confused 7/10); ten live tests were NOT completed. No new measured audio capability or calibrated rating. Ready for manual browser acceptance, not full musical acceptance. No paid upgrade.
