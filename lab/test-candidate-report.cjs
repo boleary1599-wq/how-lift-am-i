@@ -84,3 +84,20 @@ assert.equal(selectReportCandidates({lifts:[{...passage,candidatePassage:'unknow
 assert.equal(selectReportCandidates({lifts:[{...passage,feature:'genre',explanation:'Both songs have a similar mood'}],lineage:[]},target,look).lifts.length,0,'genre and mood similarity rejected');
 assert.equal(selectReportCandidates({lifts:[{...passage,targetPassage:'the bit near the start'}],lineage:[]},target,look).lifts.length,0,'vague unstructured passage rejected');
 console.log('35 candidate quality controls passed');
+
+
+const {find:findVerified}=require('../verified-comparisons.js');
+const elves={title:'Elves',artist:'The Fall'};
+const fallKnown=findVerified(elves);
+assert.equal(fallKnown.lifts.length,1,'known Elves riff relationship must exist as editorial reference');
+assert.equal(fallKnown.lifts[0].title,'I Wanna Be Your Dog');
+assert.equal(fallKnown.lifts[0].artist,'The Stooges');
+const fallLookup=new Map(fallKnown.sources.map(x=>[x.url,x]));
+const fallResult=selectReportCandidates(fallKnown,elves,fallLookup);
+assert.equal(fallResult.lifts.length,1,'Elves/Stooges must survive production source-quality and excerpt filters');
+assert.equal(fallResult.lifts[0].sources.length,2,'two independently published comparisons must survive');
+assert.ok(fallResult.lifts[0].sources.every(x=>confirmedExcerpt(x,elves,fallKnown.lifts[0])));
+assert.equal(findVerified({title:'Elves',artist:'Different Artist'}).lifts.length,0,'artist identity must be exact');
+assert.equal(findVerified({title:'Elf',artist:'The Fall'}).lifts.length,0,'partial song title cannot trigger curated comparison');
+assert.equal(findVerified({title:'Start!',artist:'The Jam'}).lifts.length,0,'unrelated results cannot trigger curated comparison');
+console.log('8 Elves/Stooges editorial evidence acceptance controls passed');
