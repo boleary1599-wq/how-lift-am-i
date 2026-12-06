@@ -21,6 +21,6 @@ const {decodeLocalAudio,getAnalysisSamples}=require('../local-audio.js');
  assert.ok(p.samples.some(x=>Math.abs(x)>.1));
  const mono={numberOfChannels:1,sampleRate:sr,length:n,getChannelData:()=>right};
  assert.equal(getAnalysisSamples(mono).mode,'mono');
- await assert.rejects(()=>getAnalysisSamples(rightOnly,0));
+ assert.throws(()=>getAnalysisSamples(rightOnly,0),/positive/);
  console.log('9 local audio intake and stereo handling controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
