@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const src=readFileSync('ai-worker.js','utf8');
+const fn=src.slice(0,src.indexOf('\n}',src.indexOf('function diversifySources'))+2);
+const context={URL};vm.createContext(context);vm.runInContext(fn,context);
+const rows=['https://a.example/1','https://a.example/1?tracking=1','https://a.example/2','https://a.example/3','https://b.example/1','https://c.example/1','javascript:bad'].map((url,i)=>({url,relevance:20-i,score:1}));
+const result=context.diversifySources(rows);
+assert.equal(result.length,4);
+assert.equal(result.filter(x=>x.url.includes('a.example')).length,2);
+assert.ok(result.some(x=>x.url.includes('b.example')));
+assert.ok(result.some(x=>x.url.includes('c.example')));
+console.log('4 source diversity controls passed');
