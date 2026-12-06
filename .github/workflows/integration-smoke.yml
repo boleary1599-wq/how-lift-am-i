@@ -17,6 +17,8 @@ jobs:
           python -c "import re,pathlib; s=pathlib.Path('index.html').read_text(); pathlib.Path('/tmp/frontend.js').write_text(re.findall(r'<script>(.*?)</script>',s,re.S)[-1]); assert 'titleArtistHints' not in s; assert 'calibrationArtist' not in s"
           node --check /tmp/frontend.js
           node --check candidate-report.js
+          node --check local-audio.js
+          node lab/test-local-audio.cjs
           node lab/test-candidate-report.cjs
           python -c "from pathlib import Path; s=Path('index.html').read_text(); assert '<script src=\"candidate-report.js\"></script>' in s; assert 'selectReportCandidates(data,recording,lookup)' in s"
           cp ai-worker.js /tmp/worker.mjs
