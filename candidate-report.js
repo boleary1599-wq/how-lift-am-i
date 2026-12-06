@@ -53,7 +53,7 @@
     // Generic mood, genre, instrumentation and broad chord claims are not enough.
     const feature=String(x.item.feature||"")+" "+x.item.explanation;
     const specific=/\b(melod(?:y|ic)|interval|pitch contour|vocal phrasing|vocal delivery|rhythmic vocal|same riff|identical riff|riff pattern|quoted riff|specific chord|bassline figure|melodic hook)\b/i.test(feature);
-    if(!specific)continue;
+    if(!specific||!/\b(intro|verse|chorus|bridge|outro|opening|refrain|passage|bar\s+\d+|0:\d{2})\b/i.test(feature))continue;
     if(x.sections.has("lifts")&&speculativeLifts<(hasDocumentedLift?1:2)){lifts.push(x);speculativeLifts++;}
     else if(x.sections.has("lineage")&&!hasDocumentedLift&&speculativeLineage<1){lineage.push(x);speculativeLineage++;}
    }
