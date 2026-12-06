@@ -1,0 +1,29 @@
+name: Discovery R2 live backend probe
+on:
+  push:
+    paths:
+      - '.github/workflows/discovery-live-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Probe deployed Worker without frontend fallback
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.error, json
+          url='https://how-lift-am-i.boleary1599.workers.dev/'
+          for title,artist in [('Elves','The Fall'),('Come as You Are','Nirvana')]:
+              req=urllib.request.Request(url,data=json.dumps(dict(title=title,artist=artist)).encode(),headers={'Content-Type':'application/json','Origin':'https://boleary1599-wq.github.io'})
+              try:
+                  with urllib.request.urlopen(req,timeout=55) as r:
+                      d=json.load(r)
+                      print(json.dumps(dict(title=title,http=r.status,routeStatus=d.get('routeStatus'),routeDiagnostics=d.get('routeDiagnostics'),lifts=[{k:x.get(k) for k in ('title','artist','routes','musicalDimension')} for x in d.get('lifts',[])],sourceTitles=[x.get('title') for x in d.get('sources',[])],audioStatus=d.get('audioStatus'))),flush=True)
+              except urllib.error.HTTPError as e:
+                  print(json.dumps(dict(title=title,http=e.code)),flush=True)
+              except Exception as e:
+                  print(json.dumps(dict(title=title,error=type(e).__name__)),flush=True)
+          PY
