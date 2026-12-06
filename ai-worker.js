@@ -38,7 +38,7 @@ function excerptEvidence(source,target,candidate){
  if(!has(excerpt,target.title)||!has(excerpt,candidate.title))continue;
  if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt)||excerpt.includes('?'))continue;
  if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
- if(!/\b(sampled|interpolated|borrowed|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
+ if(!/\b(sampled|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
  return {excerpt,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
  }
  return null;
