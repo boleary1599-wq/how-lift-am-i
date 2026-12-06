@@ -1,4 +1,5 @@
 (function(root){
+ // This estimates one dominant periodic pitch per frame. It is not a polyphonic melody transcription system.
  function extractPitch(samples,sr){
   const step=Math.max(1,Math.round(sr/8000)),rate=sr/step;
   const frame=512,hop=256,minLag=Math.ceil(rate/1000),maxLag=Math.floor(rate/80);
@@ -25,6 +26,7 @@
   }
   return result;
  }
+ extractPitch.capabilities=Object.freeze({output:'single-pitch-frame-track',scope:'monophonic-or-dominant-periodic-component',polyphonicMelodyValidated:false});
  root.HowLiftPitch={extractPitch};
  if(typeof module!=="undefined")module.exports={extractPitch};
 })(typeof window!=="undefined"?window:globalThis);
