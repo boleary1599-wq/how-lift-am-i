@@ -17,3 +17,17 @@ assert.equal(scope.excerptEvidence({...stewart,content:'The Fall Elves appears b
 assert.equal(scope.excerptEvidence({...stewart,content:'The Fall Elves did not borrow the riff of The Stooges I Wanna Be Your Dog.'},target,candidate),null,'negated comparisons are excluded');
 assert.equal(scope.excerptEvidence({...stewart,url:'javascript:alert(1)'},target,candidate),null,'unsafe protocol rejected');
 console.log('6 worker documentary evidence checks passed');
+
+const qscope=vm.createContext({});
+vm.runInContext(worker.slice(worker.indexOf('const norm = value'),worker.indexOf('const directCue'))+worker.slice(worker.indexOf('const featureCue'),worker.indexOf('const weakDomain'))+worker.slice(worker.indexOf('function candidateQueries'),worker.indexOf('const base =')),qscope);
+const t={title:'Target Song',artist:'Target Artist'};
+const a={title:'Other Song',artist:'Other Artist',feature:'guitar riff'};
+const b={title:'Third Song',artist:'Third Artist',feature:'vocal melody'};
+const c={title:'Fourth Song',artist:'Fourth Artist',feature:'rhythm'};
+const queries=qscope.candidateQueries(t,{lifts:[t,a,a,{title:'Mood',artist:'Band',feature:'vibe'},b,c]});
+assert.equal(queries.length,2);
+assert.ok(queries[0].includes('"Target Song"')&&queries[0].includes('"Other Song"'));
+assert.ok(queries[1].includes('"Third Song"'));
+assert.equal(qscope.candidateQueries(t,{lifts:[]}).length,0);
+assert.equal(qscope.candidateQueries(t,{lifts:[{...a,title:''}]}).length,0);
+console.log('5 candidate-guided query controls passed');
