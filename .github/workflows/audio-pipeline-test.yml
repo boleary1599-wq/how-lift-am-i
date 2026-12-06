@@ -1,0 +1,32 @@
+name: R9 local audio pipeline controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'local-audio.js'
+      - 'local-pitch.js'
+      - 'local-compare.js'
+      - 'index.html'
+      - 'lab/test-local-audio.cjs'
+      - 'lab/test-local-pitch.cjs'
+      - 'lab/test-local-compare.cjs'
+      - '.github/workflows/audio-pipeline-test.yml'
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify application script syntax
+        run: |
+          node --check local-audio.js
+          node --check local-pitch.js
+          node --check local-compare.js
+      - name: Verify local audio decoding and stereo handling
+        run: node lab/test-local-audio.cjs
+      - name: Verify monophonic pitch controls and declared limitations
+        run: node lab/test-local-pitch.cjs
+      - name: Verify note segmentation and comparison controls
+        run: node lab/test-local-compare.cjs
