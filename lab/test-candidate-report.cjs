@@ -22,8 +22,16 @@ const noProof=selectReportCandidates({lifts:[{...fall,sources:[]}],lineage:[psyc
 assert.equal(noProof.lifts.length,1,'recover independently matching retrieved excerpt despite missing model citation');
 assert.equal(noProof.lifts[0].sources.length,1);
 assert.equal(selectReportCandidates({lifts:[{...fall,sources:[]}],lineage:[]},target,new Map()).lifts.length,0,'no evidence still means no documentary lead');
-const passage={title:'Example Track',artist:'Example Band',feature:'vocal melody',explanation:'Same rising melodic phrase',musicalDimension:'vocal-melody',targetPassage:'verse',candidatePassage:'chorus',sources:[]};
+const passage={title:'Example Track',artist:'Example Band',feature:'vocal melody',explanation:'Matching ascending minor third interval in each chorus',musicalDimension:'vocal-melody',targetPassage:'verse',candidatePassage:'chorus',sources:[]};
 assert.equal(selectReportCandidates({lifts:[passage],lineage:[]},target,look).lifts.length,1,'passage-specific hypothesis survives');
+const boomTarget={title:'Boom Clap',artist:'Charli xcx'};
+const petShop={title:'Always On My Mind',artist:'Pet Shop Boys',feature:'major-key vocal melody',explanation:'Shares a driving electronic dance-pop pulse paired with a melancholic but uplifting major-key vocal melody line in the refrain.',musicalDimension:'vocal-melody',targetPassage:'chorus',candidatePassage:'chorus',sources:[]};
+assert.equal(selectReportCandidates({lifts:[],lineage:[petShop]},boomTarget,new Map()).lineage.length,0,'generic Boom Clap/Pet Shop Boys resemblance is not an actionable musical hypothesis');
+const delicious={title:'Delicious',artist:'Charli xcx',feature:'sample',explanation:'Delicious contains a short sample of Boom Clap',sources:[]};
+const sampleSource={url:'https://xcx-world.fandom.com/wiki/Delicious_(song)',title:'Delicious — Charli xcx',content:'Charli XCX released Delicious, featuring Tommy Cash, in 2017. The track features a sample from Charli XCX hit single Boom Clap.'};
+assert.ok(confirmedExcerpt(sampleSource,boomTarget,delicious),'documented later reuse of Boom Clap in Delicious qualifies as published evidence');
+assert.equal(documentaryFinding([{item:delicious,sources:[sampleSource],documented:true}],[],boomTarget).label,'SAMPLING REPORTED','a sample is separately classified, not rated as a melodic lift');
+
 
 const jam={title:'Start!',artist:'The Jam'};
 const taxman={title:'Taxman',artist:'The Beatles',explanation:'Bass riff comparison',sources:[{url:'https://records.example/jam'}]};
