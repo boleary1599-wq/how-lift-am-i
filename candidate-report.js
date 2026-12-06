@@ -3,12 +3,21 @@
  const norm=value=>String(value||"").normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
  const containsPhrase=(haystack,phrase)=>Boolean(norm(phrase))&&(" "+norm(haystack)+" ").includes(" "+norm(phrase)+" ");
  const key=x=>norm(x.title)+"|"+norm(x.artist);
+ const genericPageTitle=/^(home|homepage|search|search results|lyrics|song lyrics|untitled|page not found|404)$/i;
+ function sourceQuality(src){
+  if(!src||typeof src.title!=="string"||src.title.trim().length<8||genericPageTitle.test(src.title.trim()))return "INSUFFICIENT_METADATA";
+  let u;try{u=new URL(src.url)}catch{return "INVALID_URL"}
+  if(u.protocol!=="https:"||u.username||u.password)return "UNSAFE_URL";
+  return "PUBLIC_SOURCE_UNVERIFIED";
+ }
+ const hostKey=url=>{const h=new URL(url).hostname.toLowerCase().replace(/^www\\./,"");const parts=h.split(".");return parts.length>2?parts.slice(-2).join("."):h;};
  const contextualDomains=/(^|\.)(genius\.com|azlyrics\.com|musixmatch\.com|lyrics\.com|songlyrics\.com|reddit\.com|quora\.com)$/i;
  const relation=/\b(rip(?:s|ped)?(?: off)?|stole|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:ed|es|ing))\b/i;
  const comparativeLink=/\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm))\b/i;
  const contextualMention=/\b(?:b-side|a-side|double a-side|follow(?:ed|ing)? single|previous single|next single|released before|released after|track listing|on the album|featured alongside|recorded alongside)\b/i;
  const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
  function confirmedExcerpt(src,target,candidate){
+  if(sourceQuality(src)!=="PUBLIC_SOURCE_UNVERIFIED")return null;
   let url;try{url=new URL(src.url)}catch{return null}
   const host=url.hostname.toLowerCase().replace(/^\[|\]$/g,"");
   const privateHost=host==="localhost"||host.endsWith(".localhost")||host.endsWith(".local")||host.endsWith(".internal")||host==="::1"||host.includes(":")||/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
@@ -30,11 +39,12 @@
  }
  function selectReportCandidates(data,target,lookup){
   const sourceFor=item=>{
-   const seen=new Set(),found=[];
+   const seen=new Set(),hosts=new Set(),found=[];
    for(const entry of Array.isArray(item.sources)?item.sources:[]){
     const src=lookup.get(entry.url);
     if(!src||seen.has(src.url)||!confirmedExcerpt(src,target,item))continue;
-    seen.add(src.url);found.push(src);if(found.length>=3)break;
+    const host=hostKey(src.url);if(hosts.has(host))continue;
+    seen.add(src.url);hosts.add(host);found.push(src);if(found.length>=3)break;
    }
    return found;
   };
@@ -71,7 +81,7 @@
   }
   return {lifts:lifts.slice(0,3),lineage:lineage.slice(0,2)};
  }
- const api={selectReportCandidates,confirmedExcerpt};
+ const api={selectReportCandidates,confirmedExcerpt,sourceQuality};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
