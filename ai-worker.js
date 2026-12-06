@@ -17,6 +17,12 @@ function diversifySources(items,limit=12){
  return out;
 }
 // Conservative excerpt gate: retrieval is not verification.
+function explicitResemblanceAfterDispute(s){
+ const parts=String(s).split(/\b(?:but|however|yet|although)\b/i);
+ if(parts.length!==2)return false;
+ const [dispute,affirmation]=parts;
+ return /\b(?:denied|denies|disputed|disputes)\b/i.test(dispute)&&/\b(?:copying|borrowing|plagiarism|theft)\b/i.test(dispute)&&!/\b(?:not|never|no|denied|denies|might|could|may|alleged|unrelated|coincidence)\b/i.test(affirmation)&&/\b(?:same|identical|similar)\s+(?:guitar\s+)?(?:riff|melody|bassline|rhythm|chord progression)\b/i.test(affirmation);
+}
 function excerptEvidence(source,target,candidate){
  let u;try{u=new URL(source.url)}catch{return null}
  if(!['http:','https:'].includes(u.protocol))return null;
@@ -30,7 +36,7 @@ function excerptEvidence(source,target,candidate){
  // Both songs must occur in the same comparative sentence. An article headline
  // may establish the target artist; do not require both artist names in that sentence.
  if(!has(excerpt,target.title)||!has(excerpt,candidate.title))continue;
- if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)||excerpt.includes('?'))continue;
+ if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt)||excerpt.includes('?'))continue;
  if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
  if(!/\b(sampled|interpolated|borrowed|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
  return {excerpt,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
