@@ -22,4 +22,20 @@ const noProof=selectReportCandidates({lifts:[{...fall,sources:[]}],lineage:[psyc
 assert.equal(noProof.lifts.length,0,'without evidence or passage explanation no documentary lead');
 const passage={title:'Example Track',artist:'Example Band',feature:'vocal melody',explanation:'Same rising melodic phrase during the opening verse',sources:[]};
 assert.equal(selectReportCandidates({lifts:[passage],lineage:[]},target,look).lifts.length,1,'passage-specific hypothesis survives');
-console.log('10 Conduit report controls passed');
+
+const jam={title:'Start!',artist:'The Jam'};
+const taxman={title:'Taxman',artist:'The Beatles',explanation:'Bass riff comparison',sources:[{url:'https://records.example/jam'}]};
+const going={title:'Going Underground',artist:'The Jam',explanation:'Source claimed a similarity',sources:[{url:'https://records.example/jam'}]};
+const dreams={title:'Dreams of Children',artist:'The Jam',explanation:'Source claimed a similarity',sources:[{url:'https://records.example/jam'}]};
+const jamSource={url:'https://records.example/jam',title:'Jam singles',content:'The Jam Start! borrows the Beatles Taxman bass riff. The Jam Start! followed Going Underground as a single, while Dreams of Children was its B-side; both were discussed alongside the Taxman riff.'};
+const jamLookup=new Map([[jamSource.url,jamSource]]);
+const jamReport=selectReportCandidates({lifts:[taxman],lineage:[going,dreams]},jam,jamLookup);
+assert.equal(jamReport.lifts.length,1,'Taxman is a direct documented lead');
+assert.equal(jamReport.lifts[0].item.title,'Taxman');
+assert.equal(jamReport.lineage.length,0,'same-artist chart history is not musical lineage');
+assert.equal(confirmedExcerpt(jamSource,jam,going),null);
+assert.equal(confirmedExcerpt(jamSource,jam,dreams),null);
+const directSameArtist={...jamSource,content:'The Jam Start! shares the same bassline riff as The Jam Dreams of Children.'};
+assert.ok(confirmedExcerpt(directSameArtist,jam,dreams),'genuine explicitly stated same-artist musical comparison remains eligible');
+
+console.log('16 candidate evidence controls passed');
