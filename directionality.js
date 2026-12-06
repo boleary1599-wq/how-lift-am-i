@@ -1,0 +1,84 @@
+(function(root){
+ "use strict";
+ // Direction is a chronological possibility or an attributed claim, never a finding of plagiarism.
+ const norm=x=>String(x||"").normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ const same=(a,b)=>norm(a)===norm(b);
+ const dateRange=x=>{
+  if(typeof x!=="string"||!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(x))return null;
+  const [y,m,d]=x.split("-").map(Number);
+  if(y<1800||y>2100||(m&&(m<1||m>12)))return null;
+  const last=new Date(Date.UTC(y,(m||12),0)).getUTCDate();
+  if(d&&(d<1||d>last))return null;
+  const start=Date.UTC(y,(m||1)-1,d||1);
+  const end=Date.UTC(y,(m||12)-1,d||new Date(Date.UTC(y,m||12,0)).getUTCDate());
+  return [start,end];
+ };
+ const chronological=(targetDate,candidateDate)=>{
+  const a=dateRange(targetDate),b=dateRange(candidateDate);
+  if(!a||!b)return "unknown";
+  if(b[1]<a[0])return "earlier";
+  if(a[1]<b[0])return "later";
+  return "unknown";
+ };
+ function directionalClaim(target,candidate,sources=[]){
+  const t=norm(target.title),c=norm(candidate.title);
+  if(!t||!c||t===c)return "unknown";
+  const votes=new Set();
+  for(const src of sources){
+   for(const sentence of String(src.content||src.snippet||"").split(/(?<=[.!?])\s+|\n+/)){
+    const s=norm(sentence),a=s.indexOf(t),b=s.indexOf(c);
+    if(a<0||b<0)continue;
+    const first=a<b?{kind:"target",end:a+t.length}:{kind:"candidate",end:b+c.length};
+    const second=a<b?{kind:"candidate",start:b}:{kind:"target",start:a};
+    const between=s.slice(first.end,second.start).trim();
+    if(between.length>145)continue;
+    // Explicit grammatical borrowing claims only. Mere resemblance gives no direction.
+    const active=/\b(copied|copies|stole|steals|borrowed|borrows|lifted|lifts|sampled|samples|interpolated|interpolates|ripped off|rips off|was based on|is based on|derived from)\b/i;
+    const passive=/\b(was|were|is|been)\s+(copied|borrowed|lifted|sampled|interpolated|ripped off)\s+by\b/i;
+    const direct=active.test(between);
+    if(!direct)continue;
+    const borrower=passive.test(between)?second.kind:first.kind;
+    votes.add(borrower==="target"?"earlier":"later");
+   }
+  }
+  return votes.size===1?[...votes][0]:"unknown";
+ }
+ function assess(target,candidate,sources=[],targetRelease=null,candidateRelease=null){
+  const tr=targetRelease?.date||null,cr=candidateRelease?.date||null;
+  const chronology=chronological(tr,cr);
+  const claim=directionalClaim(target,candidate,sources);
+  if(chronology!=="unknown"&&claim!=="unknown"&&chronology!==claim){
+   return {direction:"unknown",basis:"Conflicting documentary claim and release chronology; no direction asserted.",targetRelease:tr,candidateRelease:cr};
+  }
+  if(chronology!=="unknown"){
+   return {direction:chronology,basis:"MusicBrainz earliest listed releases; release order does not prove copying or composition order.",targetRelease:tr,candidateRelease:cr};
+  }
+  if(claim!=="unknown"){
+   return {direction:claim,basis:"Direction attributed to a published excerpt; independent release chronology not established.",targetRelease:tr,candidateRelease:cr};
+  }
+  return {direction:"unknown",basis:"No reliable directional evidence established.",targetRelease:tr,candidateRelease:cr};
+ }
+ async function firstRelease(item,fetcher=fetch){
+  if(!item||!norm(item.title)||!norm(item.artist)||norm(item.artist)==="artist unconfirmed")return null;
+  const escapeTerm=s=>String(s).replace(/[\\"]/g,"\\$&");
+  const query='recording:"'+escapeTerm(item.title)+'" AND artist:"'+escapeTerm(item.artist)+'"';
+  const u='https://musicbrainz.org/ws/2/recording/?'+new URLSearchParams({query,fmt:"json",limit:"20"});
+  const r=await fetcher(u,{signal:AbortSignal.timeout(5500),headers:{"Accept":"application/json"}});
+  if(!r.ok)return null;
+  const data=await r.json(),matches=[];
+  for(const rec of Array.isArray(data.recordings)?data.recordings:[]){
+   if(!same(rec.title,item.title))continue;
+   const credited=(rec["artist-credit"]||[]).map(x=>typeof x==="string"?x:(x.artist?.name||x.name||"")).join("");
+   if(!same(credited,item.artist))continue;
+   const date=rec["first-release-date"]||"";
+   if(!dateRange(date))continue;
+   matches.push({date,id:rec.id,score:Number(rec.score)||0});
+  }
+  if(!matches.length)return null;
+  matches.sort((a,b)=>dateRange(a.date)[0]-dateRange(b.date)[0]||b.score-a.score);
+  return {date:matches[0].date,url:"https://musicbrainz.org/recording/"+encodeURIComponent(matches[0].id),provenance:"MusicBrainz recording search; earliest matching first-release-date"};
+ }
+ const api={assess,firstRelease,chronological,directionalClaim};
+ root.HowLiftDirection=api;
+ if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})(typeof window!=="undefined"?window:globalThis);
