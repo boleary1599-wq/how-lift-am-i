@@ -40,6 +40,8 @@ jobs:
           assert 'No lift rating' in html or 'no lift rating' in html.lower(), 'Experimental audio must not issue lift ratings'
           PY
           for f in /tmp/inline-*.js; do node --check "$f"; done
+          node --check worker-access-diagnostic.js
+          node --check investigation-archive.js
           node --check candidate-report.js
           node --check directionality.js
           node --check local-audio.js
@@ -62,6 +64,7 @@ jobs:
           node lab/test-discovery-benchmark.cjs
           node lab/test-candidate-report.cjs
           node lab/test-investigation-archive.cjs
+          node lab/test-worker-access-diagnostic.cjs
           node lab/test-directionality.cjs
       - name: Run all deterministic audio and musical analysis controls
         run: |
