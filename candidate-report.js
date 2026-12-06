@@ -104,7 +104,28 @@ function explicitResemblanceAfterDispute(s){
   }
   return {lifts:lifts.slice(0,3),lineage:lineage.slice(0,2)};
  }
- const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity};
+ function documentaryFinding(lifts=[],lineage=[],target){
+  const entries=[...lifts,...lineage];
+  let published=0,borrowing=false,sampling=false,interpolation=false;
+  for(const entry of entries){
+   if(!entry.documented||!Array.isArray(entry.sources)||!entry.sources.length)continue;
+   published++;
+   for(const src of entry.sources){
+    const claim=confirmedExcerpt(src,target,entry.item);
+    if(!claim)continue;
+    if(/\b(?:sampl(?:e|ed|es|ing))\b/i.test(claim))sampling=true;
+    else if(/\binterpolat(?:e|ed|es|ion|ing)\b/i.test(claim))interpolation=true;
+    else if(/\b(?:borrow(?:ed|s|ing)?|lift(?:ed|s|ing)?|cop(?:y|ied|ies|ying)|rips? off|ripped off|stole|stolen)\b/i.test(claim))borrowing=true;
+   }
+  }
+  if(borrowing)return {label:"BORROWING REPORTED",explanation:"A published source explicitly alleges or describes borrowing. This is source attribution, not independently measured musical identity or a legal finding."};
+  if(sampling)return {label:"SAMPLING REPORTED",explanation:"A published source reports a sample. Sampling is separate from the G–5 lift scale."};
+  if(interpolation)return {label:"INTERPOLATION REPORTED",explanation:"A published source reports interpolation. Interpolation is separate from the G–5 lift scale."};
+  if(published)return {label:"PUBLISHED COMPARISON",explanation:"A published source describes a similarity, without verified audio analysis or a confirmed borrowing claim."};
+  if(entries.length)return {label:"LISTENING HYPOTHESIS",explanation:"An AI-generated comparison to investigate; neither published evidence nor audio measurements establish a match."};
+  return {label:"NO SUPPORTED LIFT FOUND",explanation:"This search returned no supported musical comparison. Absence of a result is not proof of originality."};
+ }
+ const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,documentaryFinding};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
