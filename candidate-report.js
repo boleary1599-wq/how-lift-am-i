@@ -48,10 +48,27 @@ function explicitResemblanceAfterDispute(s){
   }
   return null;
  }
+ // Source-supported specificity is not the same as the model's claimed feature.
+ // A bass-line article cannot be evidence of a vocal-melody match.
+ function sourceMusicalDimension(excerpt){
+  const text=String(excerpt||"");
+  if(/\b(?:vocal|sung|singing|sung hook)\s+(?:line|melody|melodic|hook|phrase)|\bmelody of the vocals\b/i.test(text))return "vocal-melody";
+  if(/\b(?:bass\s?line|bass riff|bass figure|guitar riff|guitar figure|instrumental melody|instrumental riff|keyboard riff|piano riff|melodic riff|opening riff|main riff|same riff|riff)\b/i.test(text))return "instrumental-melody";
+  if(/\b(?:vocal delivery|vocal phrasing|singing style|spoken vocal|sung phrasing)\b/i.test(text))return "vocal-delivery";
+  if(/\b(?:chord progression|chords|harmony|harmonic progression)\b/i.test(text))return "harmony";
+  if(/\b(?:rhythm|rhythmic pattern|drum beat|drum pattern|groove|beat)\b/i.test(text))return "rhythm";
+  if(/\b(?:instrumentation|arrangement|orchestration|synth texture)\b/i.test(text))return "instrumentation";
+  if(/\b(?:production|mixing|reverb|compression)\b/i.test(text))return "production";
+  return "unknown";
+ }
  function evidenceSpecificity(sources,target,item){
   return Math.max(0,...sources.map(src=>{
    const excerpt=confirmedExcerpt(src,target,item)||"";
-   return /\b(?:vocal melody|melody|melodic|riff|bassline|bass line|chord progression|rhythm|hook|sampled|interpolated)\b/i.test(excerpt)?2:/\b(?:structure|structural|instrumentation|production)\b/i.test(excerpt)?1:0;
+   if(!excerpt)return 0;
+   const stated=sourceMusicalDimension(excerpt),claimed=String(item.musicalDimension||"");
+   // An unsupported or contradictory dimension must not receive a melody-first boost.
+   if(claimed&&claimed!=="unknown"&&stated!=="unknown"&&claimed!==stated)return 0;
+   return stated==="unknown"?(/\b(?:structure|structural)\b/i.test(excerpt)?1:0):2;
   }));
  }
  function selectReportCandidates(data,target,lookup){
@@ -127,7 +144,7 @@ function explicitResemblanceAfterDispute(s){
   if(entries.some(x=>!x.documented))return {label:"LISTENING HYPOTHESIS",explanation:"An AI-generated comparison to investigate; neither published evidence nor audio measurements establish a match."};
   return {label:"NO SUPPORTED LIFT FOUND",explanation:"This search returned no supported musical comparison. Absence of a result is not proof of originality."};
  }
- const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,documentaryFinding};
+ const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,documentaryFinding};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
