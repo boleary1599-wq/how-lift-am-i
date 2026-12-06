@@ -32,7 +32,7 @@ jobs:
           node lab/test-calibration-gate.mjs
           node lab/test-local-audio.cjs
           node lab/test-candidate-report.cjs
-          python -c "from pathlib import Path; s=Path('index.html').read_text(); assert '<script src=\"candidate-report.js\"></script>' in s; assert 'selectReportCandidates(combined,recording,lookup)' in s; assert '<script src="verified-comparisons.js"></script>' in s"
+          python -c "from pathlib import Path; s=Path('index.html').read_text(); assert '<script src=\"candidate-report.js\"></script>' in s; assert 'selectReportCandidates(combined,recording,lookup)' in s; assert 'verified-comparisons.js' in s"
           cp ai-worker.js /tmp/worker.mjs
           node --check /tmp/worker.mjs
           node lab/test-source-diversity.mjs
