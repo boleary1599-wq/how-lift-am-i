@@ -58,3 +58,23 @@ for(const url of ['http://example.com/x','https://user:pass@example.com/x','http
 }
 assert.ok(confirmedExcerpt(unsafeSource('https://music.example/x'),jam,{title:'Taxman',artist:'The Beatles'}),'public HTTPS source remains eligible');
 console.log('27 candidate evidence controls passed');
+
+const {sourceQuality}=require('../candidate-report.js');
+assert.equal(sourceQuality({...jamSource,title:'Search results'}),'INSUFFICIENT_METADATA');
+assert.equal(sourceQuality({...jamSource,title:'A substantive editorial article'}),'PUBLIC_SOURCE_UNVERIFIED');
+const targetItem={...taxman,sources:[
+ {url:'https://www.music.example/a'},
+ {url:'https://music.example/b'},
+ {url:'https://journal.example/c'},
+ {url:'https://archive.example/d'}
+]};
+const domainLookup=new Map([
+ ['https://www.music.example/a',{url:'https://www.music.example/a',title:'Music article one',content:'The Jam Start! borrows the riff from The Beatles Taxman.'}],
+ ['https://music.example/b',{url:'https://music.example/b',title:'Music article two',content:'The Jam Start! borrows the riff from The Beatles Taxman.'}],
+ ['https://journal.example/c',{url:'https://journal.example/c',title:'Journal article three',content:'The Jam Start! borrows the riff from The Beatles Taxman.'}],
+ ['https://archive.example/d',{url:'https://archive.example/d',title:'Archive article four',content:'The Jam Start! borrows the riff from The Beatles Taxman.'}]
+]);
+const domainReport=selectReportCandidates({lifts:[targetItem],lineage:[]},jam,domainLookup);
+assert.equal(domainReport.lifts[0].sources.length,3);
+assert.equal(new Set(domainReport.lifts[0].sources.map(x=>new URL(x.url).hostname.replace(/^www\\./,''))).size,3);
+console.log('31 source quality and independence controls passed');
