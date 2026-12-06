@@ -72,6 +72,7 @@ function attestedTitleForms(source,title){
   const phrase=String(m[1]).split(/\s+(?:by|from|feat\.?|featuring|was|is)\s+/i)[0].replace(/['"“”‘’].*$/,"").trim();
   if(phrase.split(/\s+/).length<=6&&phrase.length>=4&&!/\b(?:remaster|live at|acoustic version|radio edit|music video|official|lyric video|edition)\b/i.test(phrase))for(const form of titleForms(phrase))out.add(form);
  }
+ if(norm(title)===norm(source?.targetTitle)&&Array.isArray(source?.targetTitleAliases))for(const alias of source.targetTitleAliases){const n=norm(alias);if(n.length>=4)out.add(n);}
  return [...out];
 }
 function titleInSource(excerpt,title,source){
@@ -169,7 +170,7 @@ export default {
     return result;
    };
    const researchDiagnostics=[];
-   const research=async(extraQueries=null)=>{
+   const research=async(extraQueries=null,validatedAliases=[])=>{
     if(!env.TAVILY_API_KEY)throw Error("Research not configured");
     const queries=extraQueries||[
      '"'+artist+'" "'+title+'" riff borrowed stolen comparison',
@@ -186,10 +187,10 @@ export default {
      return (d.results||[]).filter(x=>typeof x.url==="string"&&["http:","https:"].includes((()=>{try{return new URL(x.url).protocol}catch{return ""}})())).map(x=>{
       const titleText=String(x.title||""),content=String(x.content||"").slice(0,1400);
       const text=norm([titleText,content].join(" "));
-      const exactTitle=attestedTitleForms({title:titleText,content},title).some(form=>(' '+text+' ').includes(' '+form+' '));
+      const exactTitle=attestedTitleForms({title:titleText,content},title).some(form=>(' '+text+' ').includes(' '+form+' '))||validatedAliases.some(alias=>(' '+text+' ').includes(' '+norm(alias)+' '));
       const exactArtist=!artist||(' '+text+' ').includes(' '+norm(artist)+' ');
       const relevance=(exactTitle?30:0)+(exactArtist?25:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0);
-      return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist};
+      return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist,targetTitle:title,targetTitleAliases:validatedAliases};
      }).filter(x=>x.exactTitle&&x.exactArtist);
     }));
     const successful=batches.filter(batch=>batch.status==="fulfilled");
@@ -214,7 +215,7 @@ export default {
     const queries=[...recovery,...(m.status==="fulfilled"?candidateQueries({title,artist},m.value):[])].slice(0,5);
     if(queries.length){
      try{
-      const extra=await research(queries);
+      const extra=await research(queries,aliases);
       if(extra.length){
        const combined=diversifySources([...sources,...extra]).map((x,i)=>({...x,id:i+1}));
         const next=await gemini(documentary,{title,artist,attestedTitleAliases:aliases,sources:combined});
