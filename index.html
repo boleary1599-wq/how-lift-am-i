@@ -195,6 +195,8 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
    throw Error('Research service HTTP '+response.status+(diagnostic?' ('+diagnostic+')':failure.error?' ('+failure.error+')':''));
   }
   const data=await response.json();
+  const incompleteResearch=data.routeStatus?.documentary==='rejected'||(data.researchDiagnostics||[]).some(x=>x.failed>0);
+  const researchWarning=incompleteResearch?' WARNING: documentary research incomplete; missing comparisons are not evidence of originality.':'';
   if(!Array.isArray(data.lifts)||!Array.isArray(data.lineage))throw Error('Invalid investigation data');
   if(!current())return;
   clearBoxes();
@@ -224,9 +226,9 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
   if(lifts.length||lineageItems.length){
    const documented=[...lifts,...lineageItems].filter(x=>x.documented).length;
    const hypotheses=[...lifts,...lineageItems].length-documented;
-   liveStatus.textContent='Research finished: '+documented+' published comparison lead(s) and '+hypotheses+' unverified musical hypotheses. Automated audio matching NOT RUN — verdict UNRATED.';
+   liveStatus.textContent='Research finished: '+documented+' published comparison lead(s) and '+hypotheses+' unverified musical hypotheses. Automated audio matching NOT RUN — verdict UNRATED.'+researchWarning;
   }else
-   liveStatus.textContent='Research finished: no directly supported lift lead found. Automated audio matching NOT RUN — verdict UNRATED.';
+   liveStatus.textContent='Research finished: no directly supported lift lead found. Automated audio matching NOT RUN — verdict UNRATED.'+researchWarning;
  }catch(e){
   if(!current())return;
   clearBoxes();
