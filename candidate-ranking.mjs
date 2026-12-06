@@ -1,3 +1,5 @@
+import {assessChronology} from './lab/chronology-plausibility.mjs';
+
 // Conservative excerpt gate: retrieval is not verification.
 function excerptEvidence(source,target,candidate){
  let u;try{u=new URL(source.url)}catch{return null}
@@ -58,7 +60,7 @@ export function rankCandidatePool(items,sources,target){
     if(norm(item.title)===norm(target.title)&&norm(item.artist)===norm(target.artist))continue;
     const evidence=rankCandidateSources(sources,target,item);
     const key=norm(item.title)+'|'+norm(item.artist);
-    if(!seen.has(key)){const clean={...item,evidenceType:evidence[0]?.assessment.evidenceType||'unverified',evidenceScore:evidence[0]?.assessment.score||0,sourceUrls:evidence.map(x=>x.source.url)};seen.set(key,clean);out.push(clean)}
+    if(!seen.has(key)){const clean={...item,evidenceType:evidence[0]?.assessment.evidenceType||'unverified',evidenceScore:evidence[0]?.assessment.score||0,sourceUrls:evidence.map(x=>x.source.url),chronology:assessChronology(target,item)};seen.set(key,clean);out.push(clean)}
   }
   return out.sort((a,b)=>b.evidenceScore-a.evidenceScore);
 }
