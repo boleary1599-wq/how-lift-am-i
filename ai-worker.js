@@ -197,7 +197,6 @@ export default {
     const quota=/HTTP 429/.test(routeDiagnostics.musical+" "+routeDiagnostics.documentary);
     return reply({error:"Both discovery routes unavailable",routeDiagnostics,researchDiagnostics,stage},quota?429:502);
    }
-   const norm=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu," ").trim();
    const clean=(result,key,route)=>(result.status==="fulfilled"?result.value[key]:[]).filter(x=>x&&typeof x.title==="string"&&typeof x.artist==="string"&&typeof x.explanation==="string"&&norm(x.title)&&norm(x.artist)&&!(norm(x.title)===norm(title)&&norm(x.artist)===norm(artist))).slice(0,6).map(x=>{
     const candidate={title:x.title,artist:x.artist};
     const refs=route==="documentary"?(Array.isArray(x.sourceIds)?x.sourceIds:[]).map(id=>sources.find(s=>s.id===id)).filter(Boolean):[];
