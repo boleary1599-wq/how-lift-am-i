@@ -71,6 +71,13 @@ function explicitResemblanceAfterDispute(s){
    return stated==="unknown"?(/\b(?:structure|structural|melody|melodic)\b/i.test(excerpt)?1:0):2;
   }));
  }
+ function supportedMusicalPriority(entry,target){
+  if(!entry.documented)return musicalPriority(entry.item);
+  const supported=entry.sources.map(src=>sourceMusicalDimension(confirmedExcerpt(src,target,entry.item)||"")).filter(x=>x!=="unknown");
+  if(supported.length)return Math.min(...supported.map(x=>musicalPriority({musicalDimension:x})));
+  // Do not give a source-backed candidate melody priority merely because the model said melody.
+  return musicalPriority({});
+ }
  function selectReportCandidates(data,target,lookup){
   const sourceFor=item=>{
    const seen=new Set(),hosts=new Set(),found=[];
@@ -98,7 +105,7 @@ function explicitResemblanceAfterDispute(s){
     }else items.set(key(item),{item,sources,documented,sections:new Set([section])});
    }
   }
-  const ranked=[...items.values()].sort((a,b)=>Number(b.documented)-Number(a.documented)||evidenceSpecificity(b.sources,target,b.item)-evidenceSpecificity(a.sources,target,a.item)||musicalPriority(a.item)-musicalPriority(b.item)||b.sources.length-a.sources.length);
+  const ranked=[...items.values()].sort((a,b)=>Number(b.documented)-Number(a.documented)||evidenceSpecificity(b.sources,target,b.item)-evidenceSpecificity(a.sources,target,a.item)||supportedMusicalPriority(a,target)-supportedMusicalPriority(b,target)||b.sources.length-a.sources.length);
   const lifts=[],lineage=[];
   let speculativeLifts=0,speculativeLineage=0;
   const hasDocumentedLift=ranked.some(x=>x.documented&&x.sections.has("lifts"));
@@ -144,7 +151,7 @@ function explicitResemblanceAfterDispute(s){
   if(entries.some(x=>!x.documented))return {label:"LISTENING HYPOTHESIS",explanation:"An AI-generated comparison to investigate; neither published evidence nor audio measurements establish a match."};
   return {label:"NO SUPPORTED LIFT FOUND",explanation:"This search returned no supported musical comparison. Absence of a result is not proof of originality."};
  }
- const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,documentaryFinding};
+ const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,supportedMusicalPriority,documentaryFinding};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
