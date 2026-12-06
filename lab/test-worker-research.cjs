@@ -63,3 +63,11 @@ const secondaryArticle={url:'https://music.example/secondary',title:'Weezer and 
 assert.ok(scope.excerptEvidence(secondaryArticle,undone,sanitarium),'follow-up article may use independently attested subtitle');
 assert.equal(scope.excerptEvidence({...secondaryArticle,targetTitle:'Different Track'},undone,sanitarium),null,'target-scoped subtitle cannot authorize other title');
 console.log('R10 second-source alias bridge controls passed');
+
+// R4: generic derivation wording, without a hard-coded recording pair.
+for(const wording of ['based on','derived from','adapted from','taken from','modelled on','modeled on']){
+ const source={url:'https://example.org/music',title:'Artist Alpha interview',content:'Artist Alpha’s “Silver Lantern” guitar riff was '+wording+' Artist Beta’s “Paper River”.'};
+ assert.ok(scope.excerptEvidence(source,{title:'Silver Lantern',artist:'Artist Alpha'},{title:'Paper River',artist:'Artist Beta'}),wording);
+ assert.equal(scope.excerptEvidence({...source,content:source.content.replace('was ','was not ')},{title:'Silver Lantern',artist:'Artist Alpha'},{title:'Paper River',artist:'Artist Beta'}),null);
+}
+console.log('R4 explicit derivation wording: six positive and six negation controls passed');
