@@ -1,0 +1,13 @@
+name: Vocal priority controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/*melody-priority.mjs'
+      - '.github/workflows/melody-priority-test.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node lab/test-melody-priority.mjs
