@@ -944,3 +944,7 @@ Frontend abef22fbbfc7c0ee9f7aca05c5147a984499a15c checks retrieved source pool f
 
 ## New cycle R7 — behavioral Worker pipeline
 Fixed shadowed norm temporal dead zone in research (6dc1018d7db45c52801e93377a4396a9e2d64f24); aligned excerpt copying cues with ranker (2cd0689eddf4995a823e19ad422c6e765840b671). Actual Worker handler exercised with mocked Gemini/Tavily, lab/test-worker-pipeline.cjs c527351648ebab7fa0ea23cd9d553964fec5aeb7; CI integration bc2dc0c48711dfc29345cede59b2044dc5d62857. Initial run 47623839973 failed on copied cue; final 47623888941 SUCCESS. Ten assertions across successful retrieval, partial failure, total documentary failure, failed supplementary extraction retaining evidence. Synthetic excerpts not factual sources; no live provider calls. R4–R7 Worker changes undeployed; R3 user-reported deployment unverified. Next R8 deploy accumulated changes and verify actual responses.
+
+
+## New cycle R8 — deployment reported
+User confirmed manual deployment of Worker revision 2cd0689eddf4995a823e19ad422c6e765840b671 after copying the pinned source. Live version and behavior not independently verified. R9 browser acceptance begins with Eighties by Killing Joke, testing earlier/later direction and documentary retrieval.
