@@ -20,7 +20,7 @@ assert.equal(result.lifts[0].sources.length,1,'Genius is excluded');
 assert.equal(new Set([...result.lifts,...result.lineage].map(x=>x.item.title.toLowerCase())).size,1);
 const noProof=selectReportCandidates({lifts:[{...fall,sources:[]}],lineage:[psych]},target,look);
 assert.equal(noProof.lifts.length,0,'without evidence or passage explanation no documentary lead');
-const passage={title:'Example Track',artist:'Example Band',feature:'vocal melody',explanation:'Same rising melodic phrase during the opening verse',sources:[]};
+const passage={title:'Example Track',artist:'Example Band',feature:'vocal melody',explanation:'Same rising melodic phrase',musicalDimension:'vocal-melody',targetPassage:'verse',candidatePassage:'chorus',sources:[]};
 assert.equal(selectReportCandidates({lifts:[passage],lineage:[]},target,look).lifts.length,1,'passage-specific hypothesis survives');
 
 const jam={title:'Start!',artist:'The Jam'};
@@ -78,3 +78,9 @@ const domainReport=selectReportCandidates({lifts:[targetItem],lineage:[]},jam,do
 assert.equal(domainReport.lifts[0].sources.length,3);
 assert.equal(new Set(domainReport.lifts[0].sources.map(x=>new URL(x.url).hostname.replace(/^www\\./,''))).size,3);
 console.log('31 source quality and independence controls passed');
+
+assert.equal(selectReportCandidates({lifts:[{...passage,musicalDimension:'unknown'}],lineage:[]},target,look).lifts.length,0,'unknown musical dimension rejected');
+assert.equal(selectReportCandidates({lifts:[{...passage,candidatePassage:'unknown'}],lineage:[]},target,look).lifts.length,0,'missing candidate passage rejected');
+assert.equal(selectReportCandidates({lifts:[{...passage,feature:'genre',explanation:'Both songs have a similar mood'}],lineage:[]},target,look).lifts.length,0,'genre and mood similarity rejected');
+assert.equal(selectReportCandidates({lifts:[{...passage,targetPassage:'the bit near the start'}],lineage:[]},target,look).lifts.length,0,'vague unstructured passage rejected');
+console.log('35 candidate quality controls passed');
