@@ -32,7 +32,7 @@ function excerptEvidence(source,target,candidate){
  if(!has(excerpt,target.title)||!has(excerpt,candidate.title))continue;
  if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)||excerpt.includes('?'))continue;
  if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
- if(!/\b(sampled|interpolated|borrowed|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
+ if(!/\b(sampled|interpolated|borrowed|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
  return {excerpt,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
  }
  return null;
@@ -43,7 +43,7 @@ function excerptEvidence(source,target,candidate){
 const norm = value => String(value || '').normalize('NFKD').toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
-const directCue = /\b(sampled|interpolat\w*|borrow\w*|lifted|ripped off|copied|same riff|same melody|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
+const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|same riff|same melody|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
 const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|in the style of|reminiscent of|precursor|forerunner)\b/i;
 const featureCue = /\b(vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation)\b/i;
 const weakDomain = /(^|\.)(reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|tiktok\.com|pinterest\.com)$/i;
