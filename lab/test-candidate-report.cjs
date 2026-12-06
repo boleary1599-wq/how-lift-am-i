@@ -126,3 +126,7 @@ for(const phrase of ['copied the cover art of','borrowed the song title of','cop
 }
 assert.ok(confirmedExcerpt({url:'https://example.com/review',title:'Music comparison article',content:'Target Band Target Track copied the riff of First Band First Track.'},r7target,r7a));
 console.log('R8 metadata false-positive controls passed');
+
+const disputeR5={...source,content:'Pavement denied copying The Fall, but Conduit For Sale and New Face in Hell share the same riff.'};
+assert.ok(confirmedExcerpt(disputeR5,target,fall));
+assert.equal(confirmedExcerpt({...disputeR5,content:'Pavement denied copying The Fall, but Conduit For Sale and New Face in Hell do not share the same riff.'},target,fall),null);
