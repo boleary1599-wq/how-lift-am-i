@@ -115,7 +115,7 @@ console.log('8 Elves/Stooges editorial evidence acceptance controls passed');
 const {musicalPriority}=require('../candidate-report.js');
 assert.ok(musicalPriority({musicalDimension:'vocal-melody'})<musicalPriority({musicalDimension:'instrumental-melody'}));
 assert.ok(musicalPriority({musicalDimension:'production'})<musicalPriority({}));
-const spec=(title,dimension)=>({title,artist:'Test Artist',feature:'melodic hook',explanation:'Specific melodic hook',targetPassage:'chorus',candidatePassage:'chorus',musicalDimension:dimension,sources:[]});
+const spec=(title,dimension)=>({title,artist:'Test Artist',feature:'melodic hook',explanation:'Matching ascending minor third interval in the chorus',targetPassage:'chorus',candidatePassage:'chorus',musicalDimension:dimension,sources:[]});
 const ordered=selectReportCandidates({lifts:[spec('Production','production'),spec('Instrumental','instrumental-melody'),spec('Vocal','vocal-melody')]},target,new Map());
 assert.deepEqual(ordered.lifts.map(x=>x.item.title),['Vocal','Instrumental']);
 console.log('R6 musical priority controls passed');
