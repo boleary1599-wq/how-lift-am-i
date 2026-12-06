@@ -1,6 +1,7 @@
 (function(root){
  "use strict";
  const norm=value=>String(value||"").normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ const containsPhrase=(haystack,phrase)=>Boolean(norm(phrase))&&(" "+norm(haystack)+" ").includes(" "+norm(phrase)+" ");
  const key=x=>norm(x.title)+"|"+norm(x.artist);
  const contextualDomains=/(^|\.)(genius\.com|azlyrics\.com|musixmatch\.com|lyrics\.com|songlyrics\.com|reddit\.com|quora\.com)$/i;
  const relation=/\b(rip(?:s|ped)?(?: off)?|stole|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:ed|es|ing))\b/i;
@@ -11,11 +12,11 @@
   let url;try{url=new URL(src.url)}catch{return null}
   if(!["https:","http:"].includes(url.protocol)||contextualDomains.test(url.hostname))return null;
   const all=[src.title,src.content,src.snippet].filter(Boolean).join(" ");
-  if(![target.title,target.artist,candidate.title,candidate.artist].every(x=>norm(all).includes(norm(x))))return null;
+  if(![target.title,target.artist,candidate.title,candidate.artist].every(x=>containsPhrase(all,x)))return null;
   const body=String(src.content||src.snippet||"");
   for(const sentence of body.split(/\.\s+|\n+/)){
    const n=norm(sentence);
-   if(!n.includes(norm(target.title))||!n.includes(norm(candidate.title))||!relation.test(sentence)||negation.test(sentence))continue;
+   if(!containsPhrase(n,target.title)||!containsPhrase(n,candidate.title)||!relation.test(sentence)||negation.test(sentence))continue;
    // A discography or B-side sentence is not a musical comparison simply
    // because it also happens to mention a third song's riff.
    if(contextualMention.test(sentence))continue;
