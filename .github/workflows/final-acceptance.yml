@@ -61,6 +61,7 @@ jobs:
           node lab/test-recording-handoff.cjs
           node lab/test-discovery-benchmark.cjs
           node lab/test-candidate-report.cjs
+          node lab/test-investigation-archive.cjs
           node lab/test-directionality.cjs
       - name: Run all deterministic audio and musical analysis controls
         run: |
