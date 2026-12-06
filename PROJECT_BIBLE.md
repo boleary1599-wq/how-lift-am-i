@@ -960,3 +960,7 @@ User live Sir Duke title-only query produced approximately 50 unformatted artist
 
 ## New cycle R2 — direct recording handoff
 R1 Pages 47625076849 SUCCESS. R2 a605e187bff596466bc975e1334b960b3c28db5c directly starts research with selected catalogue object, clears chooser and invalidates stale run; no repeat catalogue request. Nine extracted-function mock controls fa10d57ba0c8bd05921d80f748ad3b548d77bed0, acceptance 47625360002 SUCCESS. Browser interaction and live research not independently verified. Pages 47625359373 pending verification. Next R3 test live research results and candidate relevance.
+
+
+## Current cycle R3–R7 — live evaluation blocked (6 December 2026)
+R3 browser acceptance deferred; R4 no implementation; R5 retrieved existing provisional benchmark; R6 reran evaluation job; R7 verified attempt job 146013128478 in run 47618760500: four HTTP 403 responses, zero valid, recall null. Rerun uses original evaluation commit 0ee8504a, targets live Worker directly. No production code changes. Browser access may differ; exact restriction unconfirmed. Next R8 inspect actual browser request/Cloudflare access diagnostics rather than repeat unchanged probes. No paid services or relaxed security authorized.
