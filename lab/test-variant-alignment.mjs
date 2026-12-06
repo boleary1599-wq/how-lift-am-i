@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {alignVariant} from './variant-alignment.mjs';
+const q=[60,62,65,64,67,69,67,65].map((pitch,i)=>({pitch,start:i*.4}));
+const trans=q.map(n=>({pitch:n.pitch+5,start:n.start*1.3}));
+const added=[...trans.slice(0,3),{pitch:68,start:1.3},...trans.slice(3)];
+const omitted=trans.filter((_,i)=>i!==3);
+const jitter=trans.map((n,i)=>({...n,start:n.start+(i%2)*.07}));
+const unrelated=[72,71,68,66,63,62,59,56].map((pitch,i)=>({pitch,start:i*.4}));
+const results=Object.fromEntries(Object.entries({trans,added,omitted,jitter,unrelated}).map(([k,v])=>[k,alignVariant(q,v)]));
+assert.ok(results.trans.distance<1e-10);
+assert.equal(results.trans.shift,5);
+assert.equal(results.added.inserted,1);
+assert.equal(results.omitted.deleted,1);
+assert.ok(results.jitter.distance<.03);
+for(const k of ['added','omitted','jitter'])assert.ok(results[k].distance<results.unrelated.distance,k);
+console.log(JSON.stringify(results,null,2));
