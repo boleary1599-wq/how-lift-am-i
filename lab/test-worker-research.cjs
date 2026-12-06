@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const worker=fs.readFileSync('ai-worker.js','utf8');
-const start=worker.indexOf('function excerptEvidence(');
-const end=worker.indexOf('\n}',start)+2;
+const start=worker.indexOf('function explicitResemblanceAfterDispute(');
+const end=worker.indexOf('\n}',worker.indexOf('function excerptEvidence('))+2;
 assert.ok(start>=0&&end>start);
 const definitions=worker.slice(start,end);
 const scope=vm.createContext({URL});
@@ -40,3 +40,7 @@ console.log('R2 three source integration guards passed');
 assert.ok(worker.includes('if(!successful.length)throw Error'),'total retrieval failure rejects route');
 assert.ok(worker.includes('failed:batches.length-successful.length'),'partial failure counts');
 assert.ok(worker.includes('routeDiagnostics,researchDiagnostics,audioStatus'),'response exposes search diagnostics');
+
+const disputed={...stewart,content:'The Fall denied copying The Stooges, but Elves and I Wanna Be Your Dog share the same riff.'};
+assert.ok(scope.excerptEvidence(disputed,target,candidate),'affirmative resemblance despite copying dispute');
+assert.equal(scope.excerptEvidence({...disputed,content:'The Fall denied copying The Stooges, but Elves and I Wanna Be Your Dog do not share the same riff.'},target,candidate),null);
