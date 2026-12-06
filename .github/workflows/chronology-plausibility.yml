@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'lab/chronology-plausibility.mjs'
+      - 'lab/*chronology*.mjs'
       - 'lab/test-chronology-plausibility.mjs'
       - '.github/workflows/chronology-plausibility.yml'
 jobs:
