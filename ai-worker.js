@@ -40,7 +40,7 @@ function excerptEvidence(source,target,candidate){
  if(!titleInSource(excerpt,target.title,source)||!(titleInSource(excerpt,candidate.title,source)||candidatePronoun))continue;
  if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt)||excerpt.includes('?'))continue;
  if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|sampling|samples|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
- if(!/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
+ if(!/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same|based on|derived from|adapted from|taken from|modeled on|modelled on)\b/i.test(excerpt))continue;
  return {excerpt,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
  }
  return null;
@@ -82,7 +82,7 @@ function titleInSource(excerpt,title,source){
  return attestedTitleForms(source,title).some(form=>context.includes(" "+form+" "));
 }
 
-const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|same riff|same melody|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
+const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|based on|derived from|adapted from|taken from|modeled on|modelled on|same riff|same melody|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
 const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|in the style of|reminiscent of|precursor|forerunner)\b/i;
 const featureCue = /\b(vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation)\b/i;
 const weakDomain = /(^|\.)(reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|tiktok\.com|pinterest\.com)$/i;
