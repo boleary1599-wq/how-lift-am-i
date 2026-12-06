@@ -1,0 +1,37 @@
+name: Vocal separation melody experiment
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/vocal-separation-audit.yml'
+jobs:
+  pyin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio tools and pYIN dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install 'numpy<2' 'librosa==0.11.0' essentia mir_eval demucs
+      - name: Download MedleyDB sample and compare pYIN
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --max-time 600 'https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz?download=1' -o /tmp/medley.tar.gz
+          echo 'dbb5b4ff5122233915d04cab4486ead1  /tmp/medley.tar.gz' | md5sum -c -
+          mkdir /tmp/medley
+          tar -xzf /tmp/medley.tar.gz -C /tmp/medley
+          ROOT=/tmp/medley/MedleyDB_sample
+          TRACK=LizNelson_Rainfall
+          ffmpeg -v error -y -i "$ROOT/Audio/$TRACK/${TRACK}_MIX.wav" -t 30 -ar 44100 /tmp/vocal-test.wav
+          python -m demucs --two-stems=vocals -n htdemucs -d cpu -o /tmp/separated /tmp/vocal-test.wav
+          for LEVEL in MELODY1 MELODY2; do
+            REF="$ROOT/Annotations/Melody_Annotations/$LEVEL/${TRACK}_${LEVEL}.csv"
+            python lab/predominant-melody-audit.py /tmp/vocal-test.wav "$REF" mix
+            python lab/predominant-melody-audit.py /tmp/separated/htdemucs/vocal-test/vocals.wav "$REF" separated-vocals
+          done
