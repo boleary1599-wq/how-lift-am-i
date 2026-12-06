@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {excerptEvidence as e} from './excerpt-evidence.mjs';
+const t={title:'New Tune',artist:'Artist A'},c={title:'Old Tune',artist:'Artist B'};
+const s=content=>({url:'https://example.org/article',content});
+const positive='Artist A’s New Tune resembles the melody of Artist B’s Old Tune.';
+assert.ok(e(s(positive),t,c));
+assert.equal(e(s('Artist A’s New Tune does not resemble the melody of Artist B’s Old Tune.'),t,c),null);
+assert.equal(e(s('Artist A’s New Tune has a melody. Artist B’s Old Tune is similar to another song.'),t,c),null);
+assert.equal(e(s('Artist A’s New Tune might have sampled Artist B’s Old Tune.'),t,c),null);
+assert.equal(e(s('Artist A’s New Tune resembles the melody of Artist B’s Old Tunes.'),t,c),null);
+assert.equal(e({...s(positive),url:'javascript:alert(1)'},t,c),null);
+assert.equal(e(s(positive),t,c).status,'EXCERPT_SUPPORT_ONLY');
+console.log('7 excerpt evidence controls passed');
