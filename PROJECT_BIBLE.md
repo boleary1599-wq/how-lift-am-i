@@ -948,3 +948,7 @@ Fixed shadowed norm temporal dead zone in research (6dc1018d7db45c52801e93377a43
 
 ## New cycle R8 — deployment reported
 User confirmed manual deployment of Worker revision 2cd0689eddf4995a823e19ad422c6e765840b671 after copying the pinned source. Live version and behavior not independently verified. R9 browser acceptance begins with Eighties by Killing Joke, testing earlier/later direction and documentary retrieval.
+
+
+## New cycle R9/R10 — engineering checkpoint, 6 December 2026
+R9 user elected to advance without supplying live Eighties report; no real-song acceptance, no recall estimate. R10 read back Worker blob 22763eb51052cdabcd202bf5848ca2e2bb617197, confirmed final acceptance 47623888941 SUCCESS including actual mocked handler ten assertions; integration 47623888933 and ranking 47623888915 SUCCESS; Pages 47624621320 SUCCESS. R8 Worker deployment user-reported only. Engineering checkpoint banked, not production acceptance. Next: live Eighties earlier/later comparison, independent held-out benchmark, then measured audio acquisition/matching and calibration. No paid subscriptions. Known residual limitations: lexical evidence gate, candidate-guided retry may lose first-pass candidates on successful but sparse extraction, null candidate guard, unmeasured audio, provider quota/latency, curated Elves case not proof of discovery. Do not restart or repeat static-only rounds as evidence of live accuracy.
