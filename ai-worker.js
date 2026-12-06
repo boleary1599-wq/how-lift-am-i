@@ -1,3 +1,21 @@
+// Conservative excerpt gate: retrieval is not verification.
+function excerptEvidence(source,target,candidate){
+ let u;try{u=new URL(source.url)}catch{return null}
+ if(!['http:','https:'].includes(u.protocol))return null;
+ const norm=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const has=(s,v)=>!!norm(v)&&(' '+norm(s)+' ').includes(' '+norm(v)+' ');
+ const raw=String(source.content||source.snippet||'');
+ const sentences=raw.split(/(?<=[.!?])\s+|\n+/);
+ for(const excerpt of sentences){
+ if(![target.title,target.artist,candidate.title,candidate.artist].every(v=>has(excerpt,v)))continue;
+ if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)||excerpt.includes('?'))continue;
+ if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
+ if(!/\b(sampled|interpolated|borrowed|resembles|similar|influenced|inspired|compared|same)\b/i.test(excerpt))continue;
+ return {excerpt,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
+ }
+ return null;
+}
+
 // Evidence-aware ranking for documentary musical candidate discovery.
 // A source is not support unless it names both recordings and both artists.
 const norm = value => String(value || '').normalize('NFKD').toLowerCase()
@@ -13,10 +31,11 @@ function assessSource(source,target,candidate){
   let host='';
   try{const u=new URL(source.url);if(!['https:','http:'].includes(u.protocol))return null;host=u.hostname.toLowerCase()}catch{return null}
   if(weakDomain.test(host))return null;
+  const passage=excerptEvidence(source,target,candidate);if(!passage)return null;
   const text=norm([source.title,source.content,source.snippet].join(' '));
   const required=[target.title,target.artist,candidate.title,candidate.artist].map(norm);
   if(required.some(x=>!x||!text.includes(x)))return null;
-  const raw=[source.title,source.content,source.snippet].join(' ');
+  const raw=passage.excerpt;
   const direct=directCue.test(raw),lineage=lineageCue.test(raw),musical=featureCue.test(raw);
   if(!musical||(!direct&&!lineage))return null;
   const authority=strongDomain.test(host)?3:2;
@@ -86,7 +105,7 @@ export default {
      const r=await fetch("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+env.TAVILY_API_KEY},body:JSON.stringify({query,search_depth:"advanced",max_results:5,include_answer:false,include_raw_content:false})});
      if(!r.ok)throw Error("Research HTTP "+r.status);
      const d=await r.json();
-     return (d.results||[]).filter(x=>typeof x.url==="string"&&/^https?:\\/\\//i.test(x.url)).map(x=>{
+     return (d.results||[]).filter(x=>typeof x.url==="string"&&["http:","https:"].includes((()=>{try{return new URL(x.url).protocol}catch{return ""}})())).map(x=>{
       const titleText=String(x.title||""),content=String(x.content||"").slice(0,1400);
       const text=norm([titleText,content].join(" "));
       const relevance=(text.includes(norm(title))?20:0)+(text.includes(norm(artist))?10:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0);
@@ -95,7 +114,7 @@ export default {
     }));
     const seen=new Set(),merged=[];
     for(const batch of batches)if(batch.status==="fulfilled")for(const item of batch.value){
-     const key=item.url.replace(/[?#].*$/,"").replace(/\\/$/,"").toLowerCase();
+     const key=item.url.replace(/[?#].*$/,"").toLowerCase();
      if(seen.has(key))continue;seen.add(key);merged.push(item);
     }
     merged.sort((a,b)=>(b.relevance*10+b.score)-(a.relevance*10+a.score));
