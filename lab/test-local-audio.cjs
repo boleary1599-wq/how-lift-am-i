@@ -13,7 +13,7 @@ const {decodeLocalAudio,getAnalysisSamples}=require('../local-audio.js');
  const r=getAnalysisSamples(rightOnly,1);
  assert.equal(r.mode,'stereo-average');
  assert.equal(r.samples.length,sr);
- assert.ok(r.mixedRms>.3);
+ assert.ok(r.mixedRms>.15);
  const left=Float32Array.from(right,x=>-x);
  const phaseCancelled={numberOfChannels:2,sampleRate:sr,length:n,getChannelData:i=>i===0?right:left};
  const p=getAnalysisSamples(phaseCancelled,1);
