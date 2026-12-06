@@ -17,6 +17,12 @@
  const comparativeLink=/\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm))\b/i;
  const contextualMention=/\b(?:b-side|a-side|double a-side|follow(?:ed|ing)? single|previous single|next single|released before|released after|track listing|on the album|featured alongside|recorded alongside)\b/i;
  const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
+function explicitResemblanceAfterDispute(s){
+ const parts=String(s).split(/\b(?:but|however|yet|although)\b/i);
+ if(parts.length!==2)return false;
+ const [dispute,affirmation]=parts;
+ return /\b(?:denied|denies|disputed|disputes)\b/i.test(dispute)&&/\b(?:copying|borrowing|plagiarism|theft)\b/i.test(dispute)&&!/\b(?:not|never|no|denied|denies|might|could|may|alleged|unrelated|coincidence)\b/i.test(affirmation)&&/\b(?:same|identical|similar)\s+(?:guitar\s+)?(?:riff|melody|bassline|rhythm|chord progression)\b/i.test(affirmation);
+}
  function confirmedExcerpt(src,target,candidate){
   if(sourceQuality(src)!=="PUBLIC_SOURCE_UNVERIFIED")return null;
   let url;try{url=new URL(src.url)}catch{return null}
@@ -28,7 +34,7 @@
   const body=String(src.content||src.snippet||"");
   for(const sentence of body.split(/\.\s+|\n+/)){
    const n=norm(sentence);
-   if(!containsPhrase(n,target.title)||!containsPhrase(n,candidate.title)||!relation.test(sentence)||negation.test(sentence))continue;
+   if(!containsPhrase(n,target.title)||!containsPhrase(n,candidate.title)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
    // A discography or B-side sentence is not a musical comparison simply
    // because it also happens to mention a third song's riff.
    if(contextualMention.test(sentence))continue;
