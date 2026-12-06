@@ -54,7 +54,10 @@ function explicitResemblanceAfterDispute(s){
  function selectReportCandidates(data,target,lookup){
   const sourceFor=item=>{
    const seen=new Set(),hosts=new Set(),found=[];
-   for(const entry of Array.isArray(item.sources)?item.sources:[]){
+   const attached=Array.isArray(item.sources)?item.sources:[];
+   // Independently check retrieved excerpts for the named pair, even when the model omitted a citation.
+   const entries=[...attached,...lookup.values()];
+   for(const entry of entries){
     const src=lookup.get(entry.url);
     if(!src||seen.has(src.url)||!confirmedExcerpt(src,target,item))continue;
     const host=hostKey(src.url);if(hosts.has(host))continue;
