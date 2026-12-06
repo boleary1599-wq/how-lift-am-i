@@ -56,3 +56,6 @@ assert.ok(html.includes('COMPARISONS — DIRECTION UNKNOWN'),'unknown bucket vis
 assert.ok(html.includes('details.open=true'),'read sources visibly expanded');
 assert.ok(html.includes('src.title||') && html.includes('src.url'),'source link metadata retained');
 console.log('R1: eight UI and discovery integration checks passed');
+
+assert.equal(assess(sharedTitleTarget,sharedTitleEarlier,[{content:'Jake Holmes released Dazed and Confused in 1967.'}],{date:'1969'},null).direction,'earlier','catalogue target plus sourced candidate');
+assert.equal(assess(sharedTitleTarget,sharedTitleEarlier,[{content:'Led Zeppelin released Dazed and Confused in 1969.'}],null,{date:'1967'}).direction,'earlier','sourced target plus catalogue candidate');
