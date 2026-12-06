@@ -993,3 +993,6 @@ R6 acceptance 47629976406 verified SUCCESS. R7 ranks all qualifying retrieved so
 
 ## Live cycle R8 — actionable listening locations
 R7 acceptance 47630691266 SUCCESS. R8 exposes both target and candidate passage fields on unverified hypotheses, explicitly labelled suggested listening locations (unverified), using textContent. Commit 3fd01138 readback verified. No new audio measurements or discovery claims; this is report usability only. CI and live deployment pending.
+
+## Live cycle R9 — evidence integrity
+R8 controls 47631963666, acceptance 47631963660 and integration 47631963717 all SUCCESS. R9 report summary explicitly distinguishes published comparisons from measured matches and proof of borrowing; retains UNRATED. Commit 4927c904 verified by readback. Presentation change only, no new discovery or audio capability. R9 CI pending. R10 must consolidate release and distinguish engineering acceptance from live discovery; runner 403 remains open.
