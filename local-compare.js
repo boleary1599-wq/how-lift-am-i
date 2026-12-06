@@ -9,9 +9,9 @@
   }flush();return out;
  }
  function compare(a,b){
-  const n=6;if(a.length<n||b.length<n)return null;
+  const minimum=6;if(a.length<minimum||b.length<minimum)return null;
   let best=null;
-  for(let i=0;i<=a.length-n;i++)for(let j=0;j<=b.length-n;j++){
+  for(let n=minimum;n<=Math.min(12,a.length,b.length);n++)for(let i=0;i<=a.length-n;i++)for(let j=0;j<=b.length-n;j++){
    const x=a.slice(i,i+n),y=b.slice(j,j+n);
    const sx=x.at(-1).start-x[0].start,sy=y.at(-1).start-y[0].start;
    if(sx<=0||sy<=0||new Set(x.map(z=>z.pitch)).size<3||new Set(y.map(z=>z.pitch)).size<3)continue;
@@ -21,7 +21,9 @@
     timing+=Math.abs((x[k].start-x[0].start)/sx-(y[k].start-y[0].start)/sy);
    }
    const distance=(0.85*pitch+0.15*timing)/(n-1);
-   if(!best||distance<best.distance)best={distance,targetStart:x[0].start,candidateStart:y[0].start,notes:n,shift:y[0].pitch-x[0].pitch,tempoRatio:sx/sy};
+   // Prefer extended agreement over an equally good short fragment; never hide raw distance.
+   const rank=distance+0.025*(12-n);
+   if(!best||rank<best.rank-1e-10||(Math.abs(rank-best.rank)<1e-10&&n>best.notes))best={distance,rank,targetStart:x[0].start,candidateStart:y[0].start,notes:n,shift:y[0].pitch-x[0].pitch,tempoRatio:sx/sy};
   }return best;
  }
  root.HowLiftCompare={notes,compare};
