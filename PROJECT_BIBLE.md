@@ -904,3 +904,7 @@ Worker commit ff500ddf7812fd7b47caa418356e5c280d7f7ea0 adds bounded second-pass 
 
 ## Discovery R4–R6 (6 December 2026)
 R4 skipped; R5 audit identified overbroad uncertainty/negation rejection, implementation outstanding. R6 frontend ranking now orders candidates within documented/unverified tiers by vocal melody, instrumental melody, vocal delivery, harmony, instrumentation, rhythm, production, unknown last, then source count. Commit 9d51b2687ad8340b7b999105978e6c161b727820; tests 2ad4441d9a65981577816d70b0e169cc9c589a6d. Initial acceptance 47617491304 passed; expanded acceptance 47617503938. Dimension labels are model-supplied, not measured audio. No independent recall gain established. Worker deployment still blocked. Next R7 ranking.
+
+
+## Discovery R7 — excerpt specificity ranking (6 December 2026)
+Frontend commit fb7d323697fb76dded2f5c7bb55f1f34582f527f ranks documentary tier, excerpt feature specificity, musical dimension, then publisher count. Specific riff/melody/rhythm/reuse terms outrank broad structure/production terms. This is lexical specificity, not source authority or measured audio. Three regression assertions added in 1e7f52c39c4e23ae0965c7fb2e267ac8629c026a; acceptance run 47618427724. No hardcoded pairs added; Worker deployment and real recall remain outstanding. R4/R5 unresolved. Next R8 false-positive controls.
