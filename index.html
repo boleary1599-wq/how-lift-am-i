@@ -203,21 +203,7 @@ async function populateLive(recording,guesses,lineage,run){
   for(const entry of lineageItems)show(lineage,entry.item,entry.sources,true);
   if(!lifts.length){
    note(guesses,'No specific comparison returned in this investigation. No audio comparison was performed.');
-   const contextual=sources.filter(src=>{
-    if(!src||typeof src.url!=='string')return false;
-    try{
-     const url=new URL(src.url);if(!['https:','http:'].includes(url.protocol))return false;
-     if(/(^|\.)(quora\.com|reddit\.com|plagiarismchecker\.net)$/.test(url.hostname))return false;
-     return norm(String(src.title||'')+' '+String(src.content||'')).includes(norm(recording.title));
-    }catch{return false}
-   }).slice(0,2);
-   if(contextual.length){
-    const details=document.createElement('details');details.className='evidence-links';
-    const summary=document.createElement('summary');summary.textContent='RELATED SONG RESEARCH (NOT LIFT EVIDENCE)';
-    details.append(summary);
-    for(const src of contextual){const p=document.createElement('p');p.append(link(src.url,String(src.title||src.url)));details.append(p)}
-    guesses.append(details);
-   }
+   // Suppress unrelated contextual searches; they are not musical lift evidence.
   }
   if(!lineageItems.length)note(lineage,'No specific musical lineage candidates returned; this does not rule out earlier influences.');
   if(lifts.length||lineageItems.length){
