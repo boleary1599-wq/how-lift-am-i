@@ -51,3 +51,10 @@ const substringSource={url:'https://records.example/short',title:'Example Band a
 assert.equal(confirmedExcerpt(substringSource,shortTarget,shortCandidate),null,'partial title tokens are not song identity');
 assert.ok(confirmedExcerpt({...substringSource,content:'Example Band Go borrows the riff from Other Band Fire.'},shortTarget,shortCandidate),'exact title tokens remain eligible');
 console.log('20 candidate evidence controls passed');
+
+const unsafeSource=(url)=>({...jamSource,url,content:'The Jam Start! borrows the riff from The Beatles Taxman.'});
+for(const url of ['http://example.com/x','https://user:pass@example.com/x','https://localhost/x','https://127.0.0.1/x','https://192.168.1.2/x','https://music.local/x']){
+ assert.equal(confirmedExcerpt(unsafeSource(url),jam,{title:'Taxman',artist:'The Beatles'}),null,'unsafe or non-HTTPS source rejected: '+url);
+}
+assert.ok(confirmedExcerpt(unsafeSource('https://music.example/x'),jam,{title:'Taxman',artist:'The Beatles'}),'public HTTPS source remains eligible');
+console.log('27 candidate evidence controls passed');
