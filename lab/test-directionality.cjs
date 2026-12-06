@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
 const {assess,chronological,directionalClaim,firstRelease}=require('../directionality.js');
 const eighties={title:'Eighties',artist:'Killing Joke'};
 const nirvana={title:'Come as You Are',artist:'Nirvana'};
@@ -32,3 +33,15 @@ const mock=async()=>({ok:true,json:async()=>({recordings:[
  assert.equal(nothing,null);
  console.log('R1: 17 directional, chronology and metadata controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+const worker=fs.readFileSync('ai-worker.js','utf8');
+const html=fs.readFileSync('index.html','utf8');
+assert.ok(worker.includes('may be either earlier or later than the target'),'Worker may search both time directions');
+assert.ok(!worker.includes('earlier than the target where chronology is available'),'old forward-only instruction removed');
+assert.ok(worker.includes('riff copied by inspired later song'),'later-song retrieval query exists');
+assert.ok(html.includes('LIFTED FROM? — EARLIER POSSIBLE SOURCES'),'earlier bucket visible');
+assert.ok(html.includes('LIFTED BY? — LATER SONGS WITH SIMILARITIES'),'later bucket visible');
+assert.ok(html.includes('COMPARISONS — DIRECTION UNKNOWN'),'unknown bucket visible');
+assert.ok(html.includes('details.open=true'),'read sources visibly expanded');
+assert.ok(html.includes('src.title||') && html.includes('src.url'),'source link metadata retained');
+console.log('R1: eight UI and discovery integration checks passed');
