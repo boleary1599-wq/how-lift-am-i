@@ -1,0 +1,13 @@
+name: Relationship classification controls
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/*relationship-classification.mjs'
+      - '.github/workflows/relationship-classification-test.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node lab/test-relationship-classification.mjs
