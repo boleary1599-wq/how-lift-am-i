@@ -31,3 +31,8 @@ assert.ok(queries[1].includes('"Third Song"'));
 assert.equal(qscope.candidateQueries(t,{lifts:[]}).length,0);
 assert.equal(qscope.candidateQueries(t,{lifts:[{...a,title:''}]}).length,0);
 console.log('5 candidate-guided query controls passed');
+
+assert.ok(worker.includes('initialSupported<2'),'sparse results trigger supplementary research');
+assert.ok(worker.includes('x.sourceIds.includes(src.id)'),'count only cited evidence');
+assert.ok(worker.indexOf('const next=await gemini(documentary,{title,artist,sources:combined})')<worker.indexOf('sources=combined;'),'commit source IDs only after extraction succeeds');
+console.log('R2 three source integration guards passed');
