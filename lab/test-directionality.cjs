@@ -49,7 +49,7 @@ const worker=fs.readFileSync('ai-worker.js','utf8');
 const html=fs.readFileSync('index.html','utf8');
 assert.ok(worker.includes('may be either earlier or later than the target'),'Worker may search both time directions');
 assert.ok(!worker.includes('earlier than the target where chronology is available'),'old forward-only instruction removed');
-assert.ok(worker.includes('riff copied by inspired later song'),'later-song retrieval query exists');
+assert.ok(worker.includes('sampled in later song sampled by reuse'),'later-song sampling retrieval query exists');
 assert.ok(html.includes('LIFTED FROM? — EARLIER POSSIBLE SOURCES'),'earlier bucket visible');
 assert.ok(html.includes('LIFTED BY? — LATER SONGS WITH SIMILARITIES'),'later bucket visible');
 assert.ok(html.includes('COMPARISONS — DIRECTION UNKNOWN'),'unknown bucket visible');
