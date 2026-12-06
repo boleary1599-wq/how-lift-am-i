@@ -1,0 +1,66 @@
+(function(root){
+ "use strict";
+ const norm=value=>String(value||"").normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ const key=x=>norm(x.title)+"|"+norm(x.artist);
+ const contextualDomains=/(^|\.)(genius\.com|azlyrics\.com|musixmatch\.com|lyrics\.com|songlyrics\.com|reddit\.com|quora\.com)$/i;
+ const relation=/\b(rip(?:s|ped)?(?: off)?|stole|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:ed|es|ing))\b/i;
+ const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
+ function confirmedExcerpt(src,target,candidate){
+  let url;try{url=new URL(src.url)}catch{return null}
+  if(!["https:","http:"].includes(url.protocol)||contextualDomains.test(url.hostname))return null;
+  const all=[src.title,src.content,src.snippet].filter(Boolean).join(" ");
+  if(![target.title,target.artist,candidate.title,candidate.artist].every(x=>norm(all).includes(norm(x))))return null;
+  const body=String(src.content||src.snippet||"");
+  for(const sentence of body.split(/\.\s+|\n+/)){
+   const n=norm(sentence);
+   if(n.includes(norm(target.title))&&n.includes(norm(candidate.title))&&relation.test(sentence)&&!negation.test(sentence))return sentence;
+  }
+  return null;
+ }
+ function selectReportCandidates(data,target,lookup){
+  const sourceFor=item=>{
+   const seen=new Set(),found=[];
+   for(const entry of Array.isArray(item.sources)?item.sources:[]){
+    const src=lookup.get(entry.url);
+    if(!src||seen.has(src.url)||!confirmedExcerpt(src,target,item))continue;
+    seen.add(src.url);found.push(src);if(found.length>=3)break;
+   }
+   return found;
+  };
+  const items=new Map();
+  for(const [section,group] of [["lifts",data.lifts],["lineage",data.lineage]]){
+   for(const item of Array.isArray(group)?group:[]){
+    if(!item||typeof item.title!=="string"||typeof item.artist!=="string"||typeof item.explanation!=="string"||!norm(item.title)||!norm(item.artist))continue;
+    if(key(item)===key(target))continue;
+    const sources=sourceFor(item),documented=sources.length>0;
+    const old=items.get(key(item));
+    if(old){
+     old.sections.add(section);
+     if(documented&&(!old.documented||sources.length>old.sources.length)){old.sources=sources;old.documented=true;old.item=item;}
+    }else items.set(key(item),{item,sources,documented,sections:new Set([section])});
+   }
+  }
+  const ranked=[...items.values()].sort((a,b)=>Number(b.documented)-Number(a.documented)||b.sources.length-a.sources.length);
+  const lifts=[],lineage=[];
+  let speculativeLifts=0,speculativeLineage=0;
+  const hasDocumentedLift=ranked.some(x=>x.documented&&x.sections.has("lifts"));
+  for(const x of ranked){
+   if(x.documented){
+    if(x.sections.has("lifts"))lifts.push(x);
+    else lineage.push(x);
+   }else{
+    // Only one explicitly labelled unmeasured hypothesis when a documented lift exists.
+    // Generic mood, genre, instrumentation and broad chord claims are not enough.
+    const feature=String(x.item.feature||"")+" "+x.item.explanation;
+    const specific=/\b(melod(?:y|ic)|interval|pitch contour|vocal phrasing|vocal delivery|rhythmic vocal|same riff|identical riff|riff pattern|quoted riff|specific chord|bassline figure|melodic hook)\b/i.test(feature);
+    if(!specific)continue;
+    if(x.sections.has("lifts")&&speculativeLifts<(hasDocumentedLift?1:2)){lifts.push(x);speculativeLifts++;}
+    else if(x.sections.has("lineage")&&!hasDocumentedLift&&speculativeLineage<1){lineage.push(x);speculativeLineage++;}
+   }
+  }
+  return {lifts:lifts.slice(0,3),lineage:lineage.slice(0,2)};
+ }
+ const api={selectReportCandidates,confirmedExcerpt};
+ root.HowLiftCandidates=api;
+ if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})(typeof window!=="undefined"?window:globalThis);
