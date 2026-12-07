@@ -10,6 +10,9 @@
   const base=raw.replace(/\s*\([^)]{3,65}\)/g,"").trim();
   if(base&&base!==raw)forms.push(base);
   for(const m of raw.matchAll(/\(([^)]{3,65})\)/g))forms.push(m[1].trim());
+  // Published sources sometimes omit a title's initial article or pronoun.
+  // Accept only when the remaining title is at least three words.
+  if(/^(?:i|the|a|an)\s+/i.test(raw)&&raw.trim().split(/\s+/).length>=4)forms.push(raw.replace(/^(?:i|the|a|an)\s+/i,""));
   const parts=raw.split(/\s+[–—-]\s+/).map(x=>x.trim());
   if(parts.length===2)forms.push(...parts);
   return [...new Set(forms.map(norm).filter(x=>x.length>=4||x===norm(raw)))];
@@ -44,8 +47,8 @@
  }
  const hostKey=url=>{const h=new URL(url).hostname.toLowerCase().replace(/^www\\./,"");const parts=h.split(".");const twoLevel=new Set(["co.uk","org.uk","ac.uk","gov.uk","com.au","net.au","org.au","co.jp","co.nz","com.br","com.cn","com.sg"]);const suffix=parts.slice(-2).join(".");return parts.length>2&&twoLevel.has(suffix)?parts.slice(-3).join("."):parts.length>2?parts.slice(-2).join("."):h;};
  const contextualDomains=/(^|\.)(genius\.com|azlyrics\.com|musixmatch\.com|lyrics\.com|songlyrics\.com|reddit\.com|quora\.com)$/i;
- const relation=/\b(rip(?:s|ped)?(?: off)?|stole|stolen|steals|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:e|ed|es|ing))\b/i;
- const comparativeLink=/\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm))\b/i;
+ const relation=/\b(rip(?:s|ped)?(?: off)?|stole|stolen|steals|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:e|ed|es|ing)|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
+ const comparativeLink=/\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm)|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
  const contextualMention=/\b(?:b-side|a-side|double a-side|follow(?:ed|ing)? single|previous single|next single|released before|released after|track listing|on the album|featured alongside|recorded alongside)\b/i;
  const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
 function explicitResemblanceAfterDispute(s){
@@ -65,7 +68,9 @@ function explicitResemblanceAfterDispute(s){
   const body=String(src.content||src.snippet||"");
   // A named song article may refer to its subject as "the track" in a sample statement.
   const candidateArticle=norm(src.title).startsWith(norm(candidate.title)+" ")&&containsPhrase(src.title,candidate.artist);
-  for(const sentence of body.split(/\.\s+|\n+/)){
+  const sentences=body.split(/\.\s+|\n+/);
+  for(let i=0;i<sentences.length;i++){
+   const sentence=sentences[i],nearby=sentence+" "+(sentences[i+1]||"");
    const n=norm(sentence);
    const articlePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(sentence.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(sentence);
    if(!titleMention(n,target.title,src)||!(titleMention(n,candidate.title,src)||articlePronoun)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
@@ -78,7 +83,11 @@ function explicitResemblanceAfterDispute(s){
    if(/\b(?:playlist|tracklist|track list|chart position|chart positions|cover art|album cover|music video|song title|same title|release date|record label)\b/i.test(sentence))continue;
    const directBorrowing=/\b(?:rip(?:s|ped)?(?: off)?|borrow(?:s|ed)?|stole|stolen|steals|cop(?:ies|ied)|lift(?:s|ed)?|sampl(?:e|es|ed|ing)|interpolat(?:es|ed))\b/i;
    if(!comparativeLink.test(sentence)&&!directBorrowing.test(sentence))continue;
-   return sentence;
+   const influence=/\b(?:had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i.test(sentence);
+   // Broad influence statements count as musical evidence only when the source
+   // identifies a concrete musical feature in the same or adjoining sentence.
+   if(influence&&!/\b(?:time signature|metre|meter|rhythm|rhythmic|chords?|melody|melodic|riff|bassline|harmon(?:y|ic)|structure|syncopation)\b/i.test(nearby))continue;
+   return influence?nearby:sentence;
   }
   return null;
  }
@@ -90,7 +99,7 @@ function explicitResemblanceAfterDispute(s){
   if(/\b(?:bass\s?line|bass riff|bass figure|guitar riff|guitar figure|instrumental melody|instrumental riff|keyboard riff|piano riff|melodic riff|opening riff|main riff|same riff|riff)\b/i.test(text))return "instrumental-melody";
   if(/\b(?:vocal delivery|vocal phrasing|singing style|spoken vocal|sung phrasing)\b/i.test(text))return "vocal-delivery";
   if(/\b(?:chord progression|chords|harmony|harmonic progression)\b/i.test(text))return "harmony";
-  if(/\b(?:rhythm|rhythmic pattern|drum beat|drum pattern|groove|beat)\b/i.test(text))return "rhythm";
+  if(/\b(?:rhythm|rhythmic pattern|drum beat|drum pattern|groove|beat|time signature|metre|meter|syncopation)\b/i.test(text))return "rhythm";
   if(/\b(?:instrumentation|arrangement|orchestration|synth texture)\b/i.test(text))return "instrumentation";
   if(/\b(?:production|mixing|reverb|compression)\b/i.test(text))return "production";
   return "unknown";
@@ -181,7 +190,11 @@ function explicitResemblanceAfterDispute(s){
   if(borrowing)return {label:"BORROWING REPORTED",explanation:"A published source explicitly alleges or describes borrowing. This is source attribution, not independently measured musical identity or a legal finding."};
   if(sampling)return {label:"SAMPLING REPORTED",explanation:"A published source reports a sample. Sampling is separate from the G–5 lift scale."};
   if(interpolation)return {label:"INTERPOLATION REPORTED",explanation:"A published source reports interpolation. Interpolation is separate from the G–5 lift scale."};
-  if(published)return {label:"PUBLISHED COMPARISON",explanation:"A published source describes a similarity, without verified audio analysis or a confirmed borrowing claim."};
+  if(published){
+   const onlyLineage=entries.every(x=>!x.documented||x.sections?.has("lineage")&&!x.sections?.has("lifts"));
+   if(onlyLineage)return {label:"DOCUMENTED MUSICAL INFLUENCE",explanation:"A published source describes a specific musical influence. This is not a measured melodic match or evidence of plagiarism."};
+   return {label:"PUBLISHED COMPARISON",explanation:"A published source describes a similarity, without verified audio analysis or a confirmed borrowing claim."};
+  }
   if(entries.some(x=>!x.documented))return {label:"LISTENING HYPOTHESIS",explanation:"An AI-generated comparison to investigate; neither published evidence nor audio measurements establish a match."};
   return {label:"NO SUPPORTED LIFT FOUND",explanation:"This search returned no supported musical comparison. Absence of a result is not proof of originality."};
  }
