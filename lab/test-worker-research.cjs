@@ -107,8 +107,8 @@ const recoveryStart=worker.indexOf('const genericRecovery=');
 const recoveryEnd=worker.indexOf('if(queries.length)',recoveryStart);
 assert.ok(recoveryStart>=0&&recoveryEnd>recoveryStart);
 const recoveryCode=worker.slice(recoveryStart,recoveryEnd);
-function recoveryQueries(title,artist,recovery,m){
- return vm.runInNewContext(recoveryCode+'\nqueries;', {title,artist,recovery,m,quote:v=>JSON.stringify(v),candidateQueries:()=>['candidate query']});
+function recoveryQueries(title,artist,recovery,m,initialInfluences=[{}]){
+ return vm.runInNewContext(recoveryCode+'\nqueries;', {title,artist,recovery,m,initialInfluences,quote:v=>JSON.stringify(v),candidateQueries:()=>['candidate query']});
 }
 const emptyRecovery=recoveryQueries('Silver Lantern','Band Alpha',[],{status:'rejected'});
 assert.equal(emptyRecovery.length,2);
@@ -135,3 +135,10 @@ console.log('R4 six generic recovery controls passed');
  assert.equal(validate(influenceSource.content,{id:2}).length,0);
  assert.equal(validate(influenceSource.content)[0].classification,'influence-not-lift');
  console.log('R3 eight influence-only evidence controls passed');
+
+const missingInfluence=recoveryQueries('Silver Lantern','Band Alpha',[],{status:'rejected'},[]);
+assert.equal(missingInfluence.length,3);
+assert.ok(missingInfluence.some(q=>q.includes('interview')&&q.includes('Silver Lantern')&&q.includes('Band Alpha')));
+assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','b','c','d'],{status:'fulfilled',value:{}},[]).length,5);
+assert.ok(!emptyRecovery.some(q=>q.includes('interview')));
+console.log('R7 influence recovery budget and targeting controls passed');
