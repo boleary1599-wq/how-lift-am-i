@@ -39,7 +39,7 @@ function excerptEvidence(source,target,candidate){
   const nearby=excerpt+" "+(sentences[i+1]||"");
   // Keep this local: documentary excerpt controls intentionally load this function
   // separately from the broader candidate-discovery ranking constants.
-  const specificMusic=/\b(?:vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signature|metre|meter|mixed meter|syncopation|song structure|musical structure)\b/i;
+  const specificMusic=/\b(?:vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signatures?|metres?|meters?|mixed meters?|syncopation|song structure|musical structure)\b/i;
   const candidatePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(excerpt.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(excerpt);
   if(!titleInSource(excerpt,target.title,source)||!(titleInSource(excerpt,candidate.title,source)||candidatePronoun))continue;
   if((/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt))||excerpt.includes('?'))continue;
