@@ -81,6 +81,7 @@ const andreInterview={
  content:'Outkast’s André 3000 [via NPR, 2014]: I had to tell Aretha Franklin that “Say A Little Prayer” had a lot to do with the song “Hey Ya!” They’re similar [time signatures]. It’s hard to explain, but listening to that song, the way the loop comes back around, is kinda how I devised “Hey Ya.”'
 };
 assert.ok(scope.excerptEvidence(andreInterview,heyYa,prayer),'real published interview quotation should recover the songwriter-stated musical influence');
+assert.ok(scope.excerptEvidence({...andreInterview,content:andreInterview.content.replace('time signatures','time signature')},heyYa,prayer),'singular time signature variant remains supported');
 assert.equal(scope.excerptEvidence({...andreInterview,content:'Outkast’s André 3000 mentioned Aretha Franklin. Hey Ya! is a song. I Say a Little Prayer is another song.'},heyYa,prayer),null,'separate mentions without a relationship are not evidence');
 assert.equal(scope.excerptEvidence({...andreInterview,content:'Outkast’s André 3000 said Hey Ya! was not influenced by Aretha Franklin’s I Say a Little Prayer. The time signature was unrelated.'},heyYa,prayer),null,'explicit denial must not be reported as influence');
 assert.ok(scope.excerptEvidence({...andreInterview,content:andreInterview.content.replace('Say A Little Prayer','I Say A Little Prayer')},heyYa,prayer),'canonical title variant should also match');
