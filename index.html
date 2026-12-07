@@ -75,7 +75,7 @@ document.querySelector('#audio-check').addEventListener('click',async()=>{
 });
 const artistField=document.querySelector('#artist');artistField.value='';
 function catalogueKey(x){return String(x||'').toLocaleLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/['’‘ʼ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
-function findRecordings(title,artist){
+function findAppleRecordings(title,artist){
  return new Promise((resolve,reject)=>{
   const callback='hlami_'+Date.now()+'_'+Math.random().toString(36).slice(2);
   const params=new URLSearchParams({term:[title,artist].filter(Boolean).join(' '),media:'music',entity:'song',limit:'100',country:'US',lang:'en_us',callback});
@@ -107,6 +107,24 @@ function findRecordings(title,artist){
   const timer=setTimeout(()=>finish(reject,new Error('Apple catalogue timed out')),15000);
   document.head.append(script);
  });
+}
+async function findMusicBrainzRecordings(title,artist){
+ const quoted=v=>'"'+String(v).replace(/["\\]/g,' ')+'"';
+ const query='recording:'+quoted(title)+(artist?' AND artist:'+quoted(artist):'');
+ const response=await fetch('https://musicbrainz.org/ws/2/recording?'+new URLSearchParams({query,fmt:'json',limit:'100'}),{signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error('MusicBrainz HTTP '+response.status);
+ const data=await response.json();
+ return (data.recordings||[]).filter(r=>catalogueKey(r.title)===catalogueKey(title)).map(r=>({id:'mb:'+r.id,title:r.title,artist:(r['artist-credit']||[]).map(a=>a.name+(a.joinphrase||'')).join(''),date:r['first-release-date']||'',album:r.releases?.[0]?.title||'',url:'https://musicbrainz.org/recording/'+r.id,art:'',catalogue:'musicbrainz'})).filter(r=>r.artist&&(!artist||catalogueKey(r.artist)===catalogueKey(artist)));
+}
+async function findRecordings(title,artist){
+ const results=await Promise.allSettled([findAppleRecordings(title,artist),findMusicBrainzRecordings(title,artist)]);
+ if(results.every(r=>r.status==='rejected'))throw Error('Both recording catalogues unavailable');
+ const merged=new Map();
+ for(const result of results)if(result.status==='fulfilled')for(const row of result.value){
+  const key=catalogueKey(row.title)+'|'+catalogueKey(row.artist);
+  if(!merged.has(key))merged.set(key,row);
+ }
+ return [...merged.values()];
 }
 function recordingSelection(matches,enteredArtist){
  const norm=x=>String(x||'').toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
