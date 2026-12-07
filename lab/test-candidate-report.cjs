@@ -49,6 +49,20 @@ const directSameArtist={...jamSource,content:'The Jam Start! shares the same bas
 assert.ok(confirmedExcerpt(directSameArtist,jam,dreams),'genuine explicitly stated same-artist musical comparison remains eligible');
 
 console.log('16 candidate evidence controls passed');
+
+// R7: source-attributed use of identifiable material is not automatically a sample.
+const alabamaTarget={title:'Sweet Home Alabama',artist:'Lynyrd Skynyrd'};
+const kidRock={title:'All Summer Long',artist:'Kid Rock',explanation:'Published description of its reused riff and melody',musicalDimension:'instrumental-melody'};
+const skynyrdArticle={url:'https://www.udiscovermusic.com/stories/lynyrd-skynyrd-sweet-home-alabama-song/',title:'Sweet Home Alabama — Lynyrd Skynyrd',content:'Lynyrd Skynyrd recorded Sweet Home Alabama, and Kid Rock later reached another audience by using its riff and melody on his hit All Summer Long.'};
+assert.ok(confirmedExcerpt(skynyrdArticle,alabamaTarget,kidRock),'music publisher description is supported');
+const skynyrdLook=new Map([[skynyrdArticle.url,skynyrdArticle]]);
+const skynyrdReport=selectReportCandidates({lifts:[kidRock],lineage:[]},alabamaTarget,skynyrdLook);
+assert.equal(skynyrdReport.lifts.length,1,'later reuse survives frontend evidence filter');
+assert.equal(documentaryFinding(skynyrdReport.lifts,[],alabamaTarget).label,'PUBLISHED COMPARISON','do not falsely label material reuse sampling');
+assert.equal(confirmedExcerpt({...skynyrdArticle,content:'Lynyrd Skynyrd recorded Sweet Home Alabama. Kid Rock later released All Summer Long.'},alabamaTarget,kidRock),null,'no musical connection is not evidence');
+assert.equal(confirmedExcerpt({...skynyrdArticle,content:'Lynyrd Skynyrd recorded Sweet Home Alabama, but Kid Rock did not use its riff or melody in All Summer Long.'},alabamaTarget,kidRock),null,'denial must block reuse');
+console.log('R7 frontend material-reuse evidence and classification controls passed');
+
 const unrelated={title:'Example Song',artist:'Example Artist'};
 const misleading={url:'https://records.example/review',title:'The Jam and Example Artist',content:'The Jam Start! has a memorable riff, and Example Artist Example Song appeared on the chart.'};
 assert.equal(confirmedExcerpt(misleading,jam,unrelated),null,'cross-artist co-mention is not a comparison');
