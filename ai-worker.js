@@ -220,7 +220,8 @@ export default {
      [quote(artist),quote(alias),"riff","ripped off","other song"].join(" "),
      [quote(artist),quote(alias),"songwriter interview riff influenced"].join(" ")
     ]).slice(0,4);
-    const queries=[...recovery,...(m.status==="fulfilled"?candidateQueries({title,artist},m.value):[])].slice(0,5);
+    const genericRecovery=[ [quote(artist),quote(title),'("melodic similarity" OR "musical comparison" OR "based on" OR "derived from")'].join(" "), [quote(title),quote(artist),'("later songs" OR "adapted from" OR "borrowed the melody" OR "reuses the riff")'].join(" ") ];
+    const queries=[...new Set([...genericRecovery,...recovery,...(m.status==="fulfilled"?candidateQueries({title,artist},m.value):[])])].slice(0,5);
     if(queries.length){
      try{
       const extra=await research(queries,aliases);
