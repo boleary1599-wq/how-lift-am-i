@@ -44,7 +44,7 @@ function excerptEvidence(source,target,candidate){
   if(!titleInSource(excerpt,target.title,source)||!(titleInSource(excerpt,candidate.title,source)||candidatePronoun))continue;
   if((/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt))||excerpt.includes('?'))continue;
   if(!specificMusic.test(nearby))continue;
-  if(!/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same|based on|derived from|adapted from|taken from|modeled on|modelled on|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i.test(excerpt))continue;
+  if(!(/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same|based on|derived from|adapted from|taken from|modeled on|modelled on|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i.test(excerpt)||/\b(?:us(?:e|ed|es|ing)|reus(?:e|ed|es|ing)|built around|draws? on)\b.{0,65}\b(?:its|the|their|original)\b.{0,30}\b(?:riffs?|melod(?:y|ies)|basslines?|chord progression|musical hook)\b/i.test(excerpt)))continue;
   return {excerpt:specificMusic.test(excerpt)?excerpt:nearby,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
  }
  return null;
@@ -87,9 +87,9 @@ function titleInSource(excerpt,title,source){
  return attestedTitleForms(source,title).some(form=>context.includes(" "+form+" "));
 }
 
-const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|based on|derived from|adapted from|taken from|modeled on|modelled on|same riff|same melody|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
+const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|based on|derived from|adapted from|taken from|modeled on|modelled on|same riff|same melody|same chord progression|shared chord progression|identical chord progression|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
 const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|in the style of|reminiscent of|precursor|forerunner|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
-const featureCue = /\b(vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signature|metre|meter|mixed meter|syncopation|song structure|musical structure)\b/i;
+const featureCue = /\b(vocal melody|melodic|melody|riffs?|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signatures?|metres?|meters?|mixed meters?|syncopation|song structure|musical structure)\b/i;
 const weakDomain = /(^|\.)(reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|tiktok\.com|pinterest\.com)$/i;
 const strongDomain = /(^|\.)(rollingstone\.com|theguardian\.com|bbc\.com|npr\.org|pitchfork\.com|thequietus\.com|uncut\.co\.uk|mojo4music\.com|soundonsound\.com|songfacts\.com|whosampled\.com|revolvermag\.com|faroutmagazine\.co\.uk)$/i;
 
@@ -181,8 +181,8 @@ export default {
     if(!env.TAVILY_API_KEY)throw Error("Research not configured");
     const queries=extraQueries||[
      '"'+artist+'" "'+title+'" "rip off" OR "ripped off" OR "rip-off"',
-     '"'+title+'" "'+artist+'" sampled in later song sampled by reuse',
-     '"'+artist+'" "'+title+'" "sounds like" "song" riff',
+     '"'+title+'" "'+artist+'" (sampled OR interpolated OR "used its riff" OR "used its melody" OR "reused its riff")',
+     '"'+artist+'" "'+title+'" ("same chord progression" OR "same riff" OR "sounds like" OR "similar melody")',
      '"'+title+'" "'+artist+'" (melody OR riff OR sampled OR interpolation OR borrowed)',
      '"'+title+'" "'+artist+'" ("inspired by" OR "influenced by" OR "time signature" OR "rhythmic influence")',
      '"'+artist+'" "'+title+'" (songwriter OR interview OR composer) (inspiration OR influences OR meter OR rhythm) other songs'
