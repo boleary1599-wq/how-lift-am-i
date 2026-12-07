@@ -1108,3 +1108,7 @@ R1 24628ed2 separate extraction contract; R2 efdb6e32 source-attributed validato
 
 
 R9 b3a265cb corrected influence-only status and empty comparison messaging. R10 deployment gate: production Worker version not independently verified; do not initiate blind user testing until updated Worker is deployed. Latest workflow status: [{"name":"R10 final acceptance audit","status":"completed","conclusion":"success"},{"name":"R9 local audio pipeline controls","status":"completed","conclusion":"success"},{"name":"Integration smoke controls","status":"in_progress","conclusion":null}]. No paid commitments. Musical acceptance remains open.
+
+
+## 8 December 2026 — R10 live failure / recording identity battery R1
+Owner screenshot: title-only `dont look back in anger` returned The Ruckers, Judson Mancebo and Komba, omitted Oasis. R10 failed before musical investigation. Commit 43248979 removes apostrophes before catalogue title normalization; repository verified, production and retrieval not verified. R1 audit: single US iTunes search, exact normalized title filtering, alternate-version penalty then score then release date; no independent popularity signal, no second catalogue, no punctuation-aware query fallback. New battery prioritizes generic identity recovery, ranking, ambiguity and held-out tests. No song-specific mappings, no spend, no user testing before R10. Influence Worker deployment remains unverified.
