@@ -101,3 +101,20 @@ assert.ok(scope.excerptEvidence(generalChord,{title:'Silver Lantern',artist:'Ban
 console.log('R7 editorial reuse, harmony comparison and negative guards passed');
 
 
+
+// R4: exercise the actual generic recovery query construction with no model candidates.
+const recoveryStart=worker.indexOf('const genericRecovery=');
+const recoveryEnd=worker.indexOf('if(queries.length)',recoveryStart);
+assert.ok(recoveryStart>=0&&recoveryEnd>recoveryStart);
+const recoveryCode=worker.slice(recoveryStart,recoveryEnd);
+function recoveryQueries(title,artist,recovery,m){
+ return vm.runInNewContext(recoveryCode+'\nqueries;', {title,artist,recovery,m,quote:v=>JSON.stringify(v),candidateQueries:()=>['candidate query']});
+}
+const emptyRecovery=recoveryQueries('Silver Lantern','Band Alpha',[],{status:'rejected'});
+assert.equal(emptyRecovery.length,2);
+assert.ok(emptyRecovery.every(q=>q.includes('Silver Lantern')&&q.includes('Band Alpha')));
+assert.ok(emptyRecovery.some(q=>q.includes('melodic similarity')));
+assert.ok(emptyRecovery.some(q=>q.includes('later songs')));
+assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','b','c','d'],{status:'fulfilled',value:{}}).length,5);
+assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','a'],{status:'rejected'}).length,3);
+console.log('R4 six generic recovery controls passed');
