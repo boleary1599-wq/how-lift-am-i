@@ -282,52 +282,19 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
 }
 function renderResearch(recording){
  const view=document.querySelector('#researchResults');const panel=document.createElement('section');panel.id='research-links';view.append(panel);
- const title=(recording.title||'').toLowerCase(),artist=(recording.artist||'').toLowerCase();
  const evidence=document.createElement('p');evidence.className='note';evidence.textContent='Investigation mode: published-source research and musical hypotheses. Automated song-to-song audio analysis has NOT been run. Source claims are not measurements.';panel.append(evidence);
- if(artist.includes('beethoven')&&/moonlight|sonata.*14|op\.?\s*27/.test(title)&&/allegretto|second movement|2nd movement|ii\./.test(title)){
- evidence.textContent='Audio evidence available for this composition, not necessarily this recording: Pitman versus Krueger, 33 frames each; same movement distance 0.667, different movement 0.833. Lower is closer; not a lift score.';
- const log=document.createElement('a');log.href='https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/46656944944';log.textContent='View verified comparison';log.target='_blank';log.rel='noopener';panel.append(log);
- }
- const isBoom=title==='boom clap'&&(!artist||artist.includes('charli'));
- const isSweater=(title.includes('sweater song')||title==='undone')&&(!artist||artist.includes('weezer'));
  const verdict=document.createElement('h3');verdict.textContent='THE VERDICT';panel.append(verdict);
  const investigationExport=document.createElement('button');investigationExport.type='button';investigationExport.id='save-investigation';investigationExport.className='export-investigation';investigationExport.textContent='SAVE INVESTIGATION';investigationExport.addEventListener('click',()=>window.HowLiftArchive.download(recording,panel));panel.append(investigationExport);
  const score=document.createElement('p');score.id='documentaryFinding';score.className='verdict';score.textContent='RESEARCH IN PROGRESS';panel.append(score);
  const explanation=document.createElement('p');explanation.id='documentaryExplanation';explanation.className='candidate-detail';explanation.textContent='Checking published evidence; no borrowing conclusion yet.';panel.append(explanation);
  const rating=document.createElement('p');rating.className='note';rating.textContent='G–5 MUSICAL LIFT RATING: UNRATED — no validated recording-to-recording audio measurement.';panel.append(rating);
  const scale=document.createElement('details');scale.className='lift-scale';const scaleHeading=document.createElement('summary');scaleHeading.textContent='G–5 rating guide (not yet measured)';scale.append(scaleHeading);const scaleGrid=document.createElement('div');scaleGrid.className='lift-scale-grid';scale.append(scaleGrid);
- [['G','Probably coincidence: shared features are common or weakly specific.'],['1','A faint resemblance in one musical feature, with limited passage-level correspondence.'],['2','A noticeable shared feature or short passage, but substantial musical differences remain.'],['3','A strong, sustained correspondence in a distinctive melody, harmony, rhythm or structure.'],['4','Multiple distinctive features align closely across a substantial passage or arrangement.'],['5','Near-identical, highly specific musical material; an unmistakable and extensive resemblance.']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level'+(n===(isSweater?'4':isBoom?'1':'')?' active':'');const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scaleGrid.append(el)});panel.append(scale);
+ [['G','Probably coincidence: shared features are common or weakly specific.'],['1','A faint resemblance in one musical feature, with limited passage-level correspondence.'],['2','A noticeable shared feature or short passage, but substantial musical differences remain.'],['3','A strong, sustained correspondence in a distinctive melody, harmony, rhythm or structure.'],['4','Multiple distinctive features align closely across a substantial passage or arrangement.'],['5','Near-identical, highly specific musical material; an unmistakable and extensive resemblance.']].forEach(([n,l])=>{const el=document.createElement('div');el.className='lift-level';const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=l;el.append(strong,span);scaleGrid.append(el)});panel.append(scale);
  const section=(heading)=>{const box=document.createElement('div');box.className='source-card'+(heading==='LIFT COMPARISONS'?' lift-candidates':heading==='MUSICAL LINEAGE'?' lineage-candidates':'');const h=document.createElement('h3');h.textContent=heading;box.append(h);panel.append(box);return box};
- const card=(parent,rank,name,by,detail,url,label)=>{const row=document.createElement('article');row.className='candidate';const top=document.createElement('div');top.className='candidate-top';const tag=document.createElement('span');tag.className='source-tag';tag.textContent=rank+' · '+label;top.append(tag);row.append(top);const h=document.createElement('h2');h.textContent=name;row.append(h);const who=document.createElement('p');who.className='candidate-artist';who.textContent=by;row.append(who);const p=document.createElement('p');p.className='candidate-detail';p.textContent=detail;row.append(p);const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='LISTEN / COMPARE ↗';row.append(link);parent.append(row)};
- if(false&&isBoom){
-  score.textContent='1 — A WHIFF';score.className='verdict level-1';
-  const lifts=section('LIFT COMPARISONS');
-  card(lifts,'01','Super Bass','Nicki Minaj','Nylon’s contemporary comparison: Boom Clap has the bright, bouncy hook energy of Super Bass filtered through early Madonna. Similarity is in pop-hook shape and rhythmic bounce; no copied melody established.','https://www.youtube.com/results?search_query=Nicki+Minaj+Super+Bass','LEVEL 1 · A WHIFF · GUESS');
-  card(lifts,'02','Lucky Star','Madonna','The same review names the Lucky Star-era vocal and synth-pop feel. A stylistic/arrangement resemblance rather than a demonstrated passage match.','https://www.youtube.com/results?search_query=Madonna+Lucky+Star','LEVEL 1 · A WHIFF · GUESS');
-  card(lifts,'03','Girls Just Want to Have Fun','Cyndi Lauper','Lower-confidence ear-led guess: bright, buoyant, open-throated 80s pop energy. This is a best-fit song guess, not a sourced borrowing claim.','https://www.youtube.com/results?search_query=Cyndi+Lauper+Girls+Just+Want+To+Have+Fun','LEVEL 1 · LOWER-CONFIDENCE GUESS');
-  const lineage=section('MUSICAL LINEAGE');
-  card(lineage,'01','Stay Away','Charli XCX','An earlier Charli blueprint: darker synth-pop atmosphere and emotionally direct vocal writing, brightened and streamlined for a major pop soundtrack.','https://www.youtube.com/results?search_query=Charli+XCX+Stay+Away','ARTIST LINEAGE');
-  card(lineage,'02','I Love It','Icona Pop feat. Charli XCX','A close contemporary reference for Charli’s clipped, chantable hook delivery and high-impact pop structure.','https://www.youtube.com/results?search_query=Icona+Pop+I+Love+It','POP LINEAGE');
-  card(lineage,'03','SuperLove','Charli XCX','A neighbouring track from the same period: maximal, bright synth-pop built around an immediate chorus hook.','https://www.youtube.com/results?search_query=Charli+XCX+SuperLove','ARTIST LINEAGE');
- }else if(false&&isSweater){
-  score.textContent='4 — HEAVY LIFT';score.className='verdict level-4';
-  const lifts=section('LIFT COMPARISONS');
-  card(lifts,'01','Welcome Home (Sanitarium)','Metallica','The main riff is strikingly close. Rivers Cuomo later said the two riffs were “pretty much identical”, noting that Weezer’s version is in a major key. He described it as an unconscious derivative of his metal roots.','https://www.youtube.com/results?search_query=Metallica+Welcome+Home+Sanitarium','LEVEL 4 · HEAVY LIFT · ADMITTED');
-  card(lifts,'02','I Bleed','Pixies','A published side-by-side comparison identifies a similar loping beat, off-kilter melody and chord progression. Strong musical parallel, but the progression is not unique enough to establish borrowing.','https://www.youtube.com/results?search_query=Pixies+I+Bleed','LEVEL 2 · LITTLE LIFT · GUESS');
-  card(lifts,'03','Wild Thing','The Troggs','Also cited in the same comparison as sharing the underlying chord movement. The resemblance is broad and largely harmonic; much weaker than the Metallica riff match.','https://www.youtube.com/results?search_query=The+Troggs+Wild+Thing','LEVEL 1 · A WHIFF · GUESS');
-  const lineage=section('MUSICAL LINEAGE');
-  card(lineage,'01','Heroin','The Velvet Underground','Cuomo said he set out to write a Velvet Underground-type song. The long, loose build and conversational, detached vocal approach are useful lineage clues, not a claim that this exact track was copied.','https://www.youtube.com/results?search_query=Velvet+Underground+Heroin','INTENDED STYLISTIC ANCESTOR');
-  card(lineage,'02','Teen Age Riot','Sonic Youth','Cuomo named Sonic Youth among the records he was absorbing while developing the riff. The tuning-led guitar texture and alternative-rock openness belong to that surrounding lineage.','https://www.youtube.com/results?search_query=Sonic+Youth+Teen+Age+Riot','LISTENING LINEAGE');
-  card(lineage,'03','Debaser','Pixies','Cuomo also named Pixies as part of his listening at the time. The quiet/loud dynamic and skewed melodic attitude help place the song in its early-90s alt-rock family.','https://www.youtube.com/results?search_query=Pixies+Debaser','LISTENING LINEAGE');
-  const evidence=section('WHY THIS VERDICT');
-  const p=document.createElement('p');p.className='candidate-detail';p.textContent='The Metallica comparison is unusually well documented: Cuomo described the riff similarity in a 2022 interview and had discussed the “almost complete rip-off” in a 2009 Rolling Stone interview. The Pixies and Wild Thing comparisons are published musical parallels, not admissions.';evidence.append(p);
-  const refs=document.createElement('p');refs.className='note';refs.innerHTML='<a href="https://www.revolvermag.com/music/rivers-cuomo-reveals-metallica-riff-inspired-weezers-sweater-song" target="_blank" rel="noopener">Revolver · Cuomo explains the Sanitarium riff ↗</a>　<a href="https://diffuser.fm/pixies-weezer-song-parallels/" target="_blank" rel="noopener">Diffuser · Pixies / Weezer parallels ↗</a>　<a href="https://shop.gigwise.com/news/52258/Weezer-Admit-To-Ripping-Off-Metallica-Song/" target="_blank" rel="noopener">Gigwise · 2009 admission ↗</a>';panel.append(refs);
- }else{
   const guesses=section('LIFTED FROM? — EARLIER POSSIBLE SOURCES');
   const later=section('LIFTED BY? — LATER SONGS WITH SIMILARITIES');
   const unknown=section('COMPARISONS — DIRECTION UNKNOWN');
   const lineage=section('MUSICAL LINEAGE');populateLive(recording,guesses,lineage,searchRun,later,unknown);
- }
  const note=document.createElement('p');note.className='note';note.textContent='Chronology indicates which recording appeared first; it does not prove copying. A claim of borrowing is attributed to its source. Release dates may not reflect composition dates. SAMPLE! and INTERPOLATION! remain separate classifications.';panel.append(note);
 }
 document.querySelector('#search').addEventListener('submit',async event=>{
@@ -344,12 +311,6 @@ document.querySelector('#search').addEventListener('submit',async event=>{
  button.disabled=true;
  view.replaceChildren();
  status.classList.add('researching');status.textContent='Step 1: checking the recording catalogue for '+title+'…';
- if(false){
-  view.innerHTML=`<small>CASE 002 / BLUR · 2010</small><h2>Fool’s Day</h2><h1 style="font-size:clamp(36px,7vw,66px)">NO BIG LIFT ESTABLISHED</h1><p>Vocal melody: no specific earlier match established.</p><h3>Possible harmonic lift</h3><h2>(I Just) Died in Your Arms — Cutting Crew</h2><p>A contemporary review identifies a resemblance in Coxon’s shuffling guitar chord progression. Exact chords and passage alignment remain unchecked; no lift score assigned.</p><a href="https://misspeakmusic.wordpress.com/2010/04/21/blur-fools-day/" target="_blank" rel="noopener">Read the 2010 review</a><h3>Other lead: Cool for Cats — Squeeze</h3><p>Possible rhythmic resemblance in the verse accompaniment, proposed by the project owner. No matching beat transcription established.</p><h3>Hear the candidates</h3><a href="https://www.youtube.com/results?search_query=Blur+Fools+Day" target="_blank" rel="noopener">Blur</a><a href="https://www.youtube.com/results?search_query=Cutting+Crew+I+Just+Died+In+Your+Arms" target="_blank" rel="noopener">Cutting Crew</a><a href="https://www.youtube.com/watch?v=uJ2cEc_TCH8" target="_blank" rel="noopener">Squeeze</a><p>Lineage: not established. No independent audio analysis.</p>`;
-  status.textContent='Researched calibration case restored — candidate comparisons, not confirmed lifts.';
-  button.disabled=false;
-  return;
- }
 
  const heading=document.createElement('h2');
  heading.textContent=title+(artist?' — '+artist:'');
