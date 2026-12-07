@@ -295,7 +295,8 @@ export default {
     }
     return out;
    };
-   return reply({lifts:merge("lifts"),lineage:merge("lineage"),sources,researchStatus:sources.length?"sources found":"no sources returned",routeStatus:{musical:m.status,documentary:d.status},routeDiagnostics,researchDiagnostics,audioStatus:"not measured"});
+   const influences=validateInfluences(d.status==="fulfilled"?d.value.influences:[],sources,{title,artist});
+   return reply({lifts:merge("lifts"),lineage:merge("lineage"),influences,sources,researchStatus:sources.length?"sources found":"no sources returned",routeStatus:{musical:m.status,documentary:d.status},routeDiagnostics,researchDiagnostics,audioStatus:"not measured"});
   }catch(e){return reply({error:"Investigation failed",stage},stage==="request"?400:502);}
  }
 };
