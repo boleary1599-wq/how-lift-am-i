@@ -103,7 +103,8 @@ function assessSource(source,target,candidate){
   const text=norm([source.title,source.content,source.snippet].join(' '));
   if(!titleInSource([source.title,source.content,source.snippet].join(" "),target.title,source)||!titleInSource([source.title,source.content,source.snippet].join(" "),candidate.title,source)||!hasWord(text,target.artist)||!hasWord(text,candidate.artist))return null;
   const raw=passage.excerpt;
-  const direct=directCue.test(raw),lineage=lineageCue.test(raw),musical=featureCue.test(raw);
+  const sourceBackedReuse=/\b(?:us(?:e|ed|es|ing)|reus(?:e|ed|es|ing)|built around|draws? on)\b.{0,65}\b(?:its|the|their|original)\b.{0,30}\b(?:riffs?|melod(?:y|ies)|basslines?|chord progression|musical hook)\b/i.test(raw);
+  const direct=directCue.test(raw)||sourceBackedReuse,lineage=lineageCue.test(raw),musical=featureCue.test(raw);
   if(!musical||(!direct&&!lineage))return null;
   const authority=strongDomain.test(host)?3:2;
   const sourceScore=Number(source.score)||0;
