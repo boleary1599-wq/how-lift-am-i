@@ -122,9 +122,11 @@ async function findRecordings(title,artist){
  const merged=new Map();
  for(const result of results)if(result.status==='fulfilled')for(const row of result.value){
   const key=catalogueKey(row.title)+'|'+catalogueKey(row.artist);
-  if(!merged.has(key))merged.set(key,row);
+  if(!merged.has(key))merged.set(key,{...row,catalogueCount:1});
+  else merged.get(key).catalogueCount++;
  }
- return [...merged.values()];
+ const alternate=r=>/\b(tribute|karaoke|cover version|instrumental|sped up|slowed|workout|fitness|remix|live version)\b/i.test([r.title,r.artist,r.album].join(' '));
+ return [...merged.values()].sort((a,b)=>Number(alternate(a))-Number(alternate(b))||b.catalogueCount-a.catalogueCount);
 }
 function recordingSelection(matches,enteredArtist){
  const norm=x=>String(x||'').toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
