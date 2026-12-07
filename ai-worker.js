@@ -219,7 +219,7 @@ export default {
      '"'+title+'" "'+artist+'" (sampled OR interpolated OR "used its riff" OR "used its melody" OR "reused its riff")',
      '"'+artist+'" "'+title+'" ("same chord progression" OR "same riff" OR "sounds like" OR "similar melody")',
      '"'+title+'" "'+artist+'" (melody OR riff OR sampled OR interpolation OR borrowed)',
-     '"'+title+'" "'+artist+'" ("inspired by" OR "influenced by" OR "time signature" OR "rhythmic influence")',
+     '"'+title+'" "'+artist+'" ("inspired by" OR "influenced by" OR "musical influence" OR "bass playing" OR "guitar style" OR "time signature" OR "rhythmic influence")',
      '"'+artist+'" "'+title+'" (songwriter OR interview OR composer) (inspiration OR influences OR meter OR rhythm) other songs'
     ];
     const batches=await Promise.allSettled(queries.map(async query=>{
@@ -247,7 +247,8 @@ export default {
    let d=initialDocumentary;
    // A second pass only when the first pass lacks a supported comparison.
    const initialSupported=d.status==="fulfilled"?new Set([...d.value.lifts,...d.value.lineage].filter(x=>rankCandidateSources(sources.filter(src=>Array.isArray(x.sourceIds)&&x.sourceIds.includes(src.id)),{title,artist},x).length).map(x=>String(x.title).toLowerCase()+"|"+String(x.artist).toLowerCase())).size:0;
-   if(initialSupported<2){
+   const initialInfluences=validateInfluences(d.status==="fulfilled"?d.value.influences:[],sources,{title,artist});
+   if(initialSupported<2||!initialInfluences.length){
     const aliases=[...new Set(sources.flatMap(src=>attestedTitleForms(src,title)).filter(x=>x!==norm(title)))].slice(0,3);
     const quote=v=>'"'+String(v).replace(/["\r\n]/g," ").slice(0,120)+'"';
     const recovery=aliases.flatMap(alias=>[
@@ -255,7 +256,8 @@ export default {
      [quote(artist),quote(alias),"songwriter interview riff influenced"].join(" ")
     ]).slice(0,4);
     const genericRecovery=[ [quote(artist),quote(title),'("melodic similarity" OR "musical comparison" OR "based on" OR "derived from")'].join(" "), [quote(title),quote(artist),'("later songs" OR "adapted from" OR "borrowed the melody" OR "reuses the riff")'].join(" ") ];
-    const queries=[...new Set([...genericRecovery,...recovery,...(m.status==="fulfilled"?candidateQueries({title,artist},m.value):[])])].slice(0,5);
+    const influenceRecovery=[quote(title),quote(artist),'("influences" OR "inspiration" OR "influenced by") ("interview" OR "bass" OR "guitar" OR "songwriting")'].join(" ");
+    const queries=[...new Set([...genericRecovery,...(!initialInfluences.length?[influenceRecovery]:[]),...recovery,...(m.status==="fulfilled"?candidateQueries({title,artist},m.value):[])])].slice(0,5);
     if(queries.length){
      try{
       const extra=await research(queries,aliases);
