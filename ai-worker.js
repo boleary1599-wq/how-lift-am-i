@@ -33,15 +33,16 @@ function excerptEvidence(source,target,candidate){
  if(!has(context,target.artist)||!has(context,candidate.artist))return null;
  const sentences=raw.split(/(?<=[.!?])\s+|\n+/);
  const candidateArticle=norm(source.title).startsWith(norm(candidate.title)+" ")&&has(source.title,candidate.artist);
- for(const excerpt of sentences){
- // Both songs must occur in the same comparative sentence. An article headline
- // may establish the target artist; do not require both artist names in that sentence.
- const candidatePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(excerpt.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(excerpt);
- if(!titleInSource(excerpt,target.title,source)||!(titleInSource(excerpt,candidate.title,source)||candidatePronoun))continue;
- if(/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt)||excerpt.includes('?'))continue;
- if(!/\b(melody|melodic|riff|hook|rhythm|sample|sampled|sampling|samples|interpolation|interpolated|harmony|chord|bassline)\b/i.test(excerpt))continue;
- if(!/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same|based on|derived from|adapted from|taken from|modeled on|modelled on)\b/i.test(excerpt))continue;
- return {excerpt,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
+ for(let i=0;i<sentences.length;i++){
+  const excerpt=sentences[i];
+  // Two song titles and the relationship must share one sentence; a nearby sentence can identify its musical dimension.
+  const nearby=excerpt+" "+(sentences[i+1]||"");
+  const candidatePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(excerpt.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(excerpt);
+  if(!titleInSource(excerpt,target.title,source)||!(titleInSource(excerpt,candidate.title,source)||candidatePronoun))continue;
+  if((/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt))||excerpt.includes('?'))continue;
+  if(!featureCue.test(nearby))continue;
+  if(!/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same|based on|derived from|adapted from|taken from|modeled on|modelled on|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i.test(excerpt))continue;
+  return {excerpt:featureCue.test(excerpt)?excerpt:nearby,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
  }
  return null;
 }
@@ -58,6 +59,7 @@ function titleForms(title){
  const base=raw.replace(/\s*\([^)]{3,65}\)/g,"").trim();
  if(base&&base!==raw)forms.push(base);
  for(const m of raw.matchAll(/\(([^)]{3,65})\)/g))forms.push(m[1].trim());
+ if(/^(?:i|the|a|an)\s+/i.test(raw)&&raw.trim().split(/\s+/).length>=4)forms.push(raw.replace(/^(?:i|the|a|an)\s+/i,""));
  const parts=raw.split(/\s+[–—-]\s+/).map(x=>x.trim());
  if(parts.length===2)forms.push(...parts);
  return [...new Set(forms.map(norm).filter(x=>x.length>=4||x===norm(raw)))];
@@ -83,8 +85,8 @@ function titleInSource(excerpt,title,source){
 }
 
 const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|based on|derived from|adapted from|taken from|modeled on|modelled on|same riff|same melody|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
-const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|in the style of|reminiscent of|precursor|forerunner)\b/i;
-const featureCue = /\b(vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation)\b/i;
+const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|in the style of|reminiscent of|precursor|forerunner|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
+const featureCue = /\b(vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signature|metre|meter|mixed meter|syncopation|song structure|musical structure)\b/i;
 const weakDomain = /(^|\.)(reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|tiktok\.com|pinterest\.com)$/i;
 const strongDomain = /(^|\.)(rollingstone\.com|theguardian\.com|bbc\.com|npr\.org|pitchfork\.com|thequietus\.com|uncut\.co\.uk|mojo4music\.com|soundonsound\.com|songfacts\.com|whosampled\.com|revolvermag\.com|faroutmagazine\.co\.uk)$/i;
 
@@ -136,7 +138,7 @@ function candidateQueries(target,result,limit=2){
   if(!featureCue.test(String(x.feature||"")+" "+String(x.explanation||"")))continue;
   seen.add(key);
   const quote=v=>'"'+String(v).replace(/["\r\n]/g," ").slice(0,200)+'"';
-  out.push([target.artist,target.title,x.artist,x.title].map(quote).join(" ")+" musical comparison riff melody");
+  out.push([target.artist,target.title,x.artist,x.title].map(quote).join(" ")+" musical comparison influence melody rhythm structure");
   if(out.length>=limit)break;
  }
  return out;
@@ -179,8 +181,8 @@ export default {
      '"'+title+'" "'+artist+'" sampled in later song sampled by reuse',
      '"'+artist+'" "'+title+'" "sounds like" "song" riff',
      '"'+title+'" "'+artist+'" (melody OR riff OR sampled OR interpolation OR borrowed)',
-     '"'+title+'" "'+artist+'" (samples OR sampled by OR uses snippet OR ringtone)',
-     '"'+artist+'" "'+title+'" songwriter admits riff inspired by another song'
+     '"'+title+'" "'+artist+'" ("inspired by" OR "influenced by" OR "time signature" OR "rhythmic influence")',
+     '"'+artist+'" "'+title+'" (songwriter OR interview OR composer) (inspiration OR influences OR meter OR rhythm) other songs'
     ];
     const batches=await Promise.allSettled(queries.map(async query=>{
      const r=await fetch("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+env.TAVILY_API_KEY},body:JSON.stringify({query,search_depth:"advanced",max_results:5,include_answer:false,include_raw_content:false})});
