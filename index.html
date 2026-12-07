@@ -82,7 +82,7 @@ function findRecordings(title,artist){
   const cleanup=()=>{delete window[callback];script.remove();clearTimeout(timer);};
   const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value);};
   window[callback]=data=>{
-   const norm=x=>x.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+   const norm=x=>x.toLocaleLowerCase().normalize('NFKD').replace(/['’‘ʼ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
    const wanted=norm(title),artistWanted=norm(artist);
    const tokens=wanted.split(/\s+/).filter(Boolean);
    const rows=(data.results||[]).filter(r=>r.trackName&&r.artistName&&r.trackId).map(r=>({...r,_title:norm(r.trackName),_artist:norm(r.artistName)}));
