@@ -82,7 +82,10 @@ function explicitResemblanceAfterDispute(s){
    if(contextualMention.test(sentence))continue;
    if(/\b(?:playlist|tracklist|track list|chart position|chart positions|cover art|album cover|music video|song title|same title|release date|record label)\b/i.test(sentence))continue;
    const directBorrowing=/\b(?:rip(?:s|ped)?(?: off)?|borrow(?:s|ed)?|stole|stolen|steals|cop(?:ies|ied)|lift(?:s|ed)?|sampl(?:e|es|ed|ing)|interpolat(?:es|ed))\b/i;
-   if(!comparativeLink.test(sentence)&&!directBorrowing.test(sentence))continue;
+   // A source that explicitly says a later recording USED ITS named musical material
+   // counts as a reported reuse, without being labelled a sample or a measured lift.
+   const materialReuse=/\b(?:us(?:e|ed|es|ing)|reus(?:e|ed|es|ing)|built around|draws? on)\b.{0,65}\b(?:its|the|their|original)\b.{0,30}\b(?:riffs?|melod(?:y|ies)|basslines?|chord progression|musical hook)\b/i;
+   if(!comparativeLink.test(sentence)&&!directBorrowing.test(sentence)&&!materialReuse.test(sentence))continue;
    const influence=/\b(?:had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i.test(sentence);
    // Broad influence statements count as musical evidence only when the source
    // identifies a concrete musical feature in the same or adjoining sentence.
