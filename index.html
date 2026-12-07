@@ -127,19 +127,20 @@ async function findMusicBrainzRecordings(title,artist){
  const response=await fetch('https://musicbrainz.org/ws/2/recording?'+new URLSearchParams({query,fmt:'json',limit:'100'}),{signal:AbortSignal.timeout(12000)});
  if(!response.ok)throw Error('MusicBrainz HTTP '+response.status);
  const data=await response.json();
- return (data.recordings||[]).filter(r=>catalogueNear(r.title,title)).map(r=>({id:'mb:'+r.id,title:r.title,artist:(r['artist-credit']||[]).map(a=>a.name+(a.joinphrase||'')).join(''),date:r['first-release-date']||'',album:r.releases?.[0]?.title||'',url:'https://musicbrainz.org/recording/'+r.id,art:'',catalogue:'musicbrainz'})).filter(r=>r.artist&&(!artist||catalogueKey(r.artist)===catalogueKey(artist)));
+ return (data.recordings||[]).filter(r=>catalogueNear(r.title,title)).map(r=>({id:'mb:'+r.id,title:r.title,artist:(r['artist-credit']||[]).map(a=>a.name+(a.joinphrase||'')).join(''),date:r['first-release-date']||'',album:r.releases?.[0]?.title||'',url:'https://musicbrainz.org/recording/'+r.id,art:'',catalogue:'musicbrainz',releaseCoverage:new Set((r.releases||[]).map(x=>x.id).filter(Boolean)).size})).filter(r=>r.artist&&(!artist||catalogueKey(r.artist)===catalogueKey(artist)));
 }
 async function findRecordings(title,artist){
  const results=await Promise.allSettled([findAppleRecordings(title,artist),findMusicBrainzRecordings(title,artist)]);
  if(results.every(r=>r.status==='rejected'))throw Error('Both recording catalogues unavailable');
  const merged=new Map();
+ // MusicBrainz release coverage is a recognition proxy, not a popularity measurement.
  for(const [provider,result] of results.entries())if(result.status==='fulfilled')for(const row of result.value){
   const key=catalogueKey(row.title)+'|'+catalogueKey(row.artist);
   if(!merged.has(key))merged.set(key,{...row,catalogueProviders:[provider],catalogueCount:1});
-  else {const entry=merged.get(key);if(!entry.catalogueProviders.includes(provider)){entry.catalogueProviders.push(provider);entry.catalogueCount=entry.catalogueProviders.length;}}
+  else {const entry=merged.get(key);if(!entry.catalogueProviders.includes(provider)){entry.catalogueProviders.push(provider);entry.catalogueCount=entry.catalogueProviders.length;}entry.releaseCoverage=Math.max(entry.releaseCoverage||0,row.releaseCoverage||0);}
  }
  const alternate=r=>/\b(tribute|karaoke|cover version|instrumental|sped up|slowed|workout|fitness|remix|live version)\b/i.test([r.title,r.artist,r.album].join(' '));
- return [...merged.values()].sort((a,b)=>Number(catalogueKey(b.title)===catalogueKey(title))-Number(catalogueKey(a.title)===catalogueKey(title))||Number(alternate(a))-Number(alternate(b))||b.catalogueCount-a.catalogueCount);
+ return [...merged.values()].sort((a,b)=>Number(catalogueKey(b.title)===catalogueKey(title))-Number(catalogueKey(a.title)===catalogueKey(title))||Number(alternate(a))-Number(alternate(b))||b.catalogueCount-a.catalogueCount||(b.releaseCoverage||0)-(a.releaseCoverage||0));
 }
 function recordingSelection(matches,enteredArtist){
  const norm=x=>String(x||'').toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
