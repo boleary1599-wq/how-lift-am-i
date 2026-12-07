@@ -86,7 +86,7 @@ function explicitResemblanceAfterDispute(s){
    const influence=/\b(?:had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i.test(sentence);
    // Broad influence statements count as musical evidence only when the source
    // identifies a concrete musical feature in the same or adjoining sentence.
-   if(influence&&!/\b(?:time signature|metre|meter|rhythm|rhythmic|chords?|melody|melodic|riff|bassline|harmon(?:y|ic)|structure|syncopation)\b/i.test(nearby))continue;
+   if(influence&&!/\b(?:time signatures?|metres?|meters?|rhythm|rhythmic|chords?|melody|melodic|riff|bassline|harmon(?:y|ic)|structure|syncopation)\b/i.test(nearby))continue;
    return influence?nearby:sentence;
   }
   return null;
@@ -99,7 +99,7 @@ function explicitResemblanceAfterDispute(s){
   if(/\b(?:bass\s?line|bass riff|bass figure|guitar riff|guitar figure|instrumental melody|instrumental riff|keyboard riff|piano riff|melodic riff|opening riff|main riff|same riff|riff)\b/i.test(text))return "instrumental-melody";
   if(/\b(?:vocal delivery|vocal phrasing|singing style|spoken vocal|sung phrasing)\b/i.test(text))return "vocal-delivery";
   if(/\b(?:chord progression|chords|harmony|harmonic progression)\b/i.test(text))return "harmony";
-  if(/\b(?:rhythm|rhythmic pattern|drum beat|drum pattern|groove|beat|time signature|metre|meter|syncopation)\b/i.test(text))return "rhythm";
+  if(/\b(?:rhythm|rhythmic pattern|drum beat|drum pattern|groove|beat|time signatures?|metres?|meters?|syncopation)\b/i.test(text))return "rhythm";
   if(/\b(?:instrumentation|arrangement|orchestration|synth texture)\b/i.test(text))return "instrumentation";
   if(/\b(?:production|mixing|reverb|compression)\b/i.test(text))return "production";
   return "unknown";
