@@ -253,8 +253,10 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
   for(const entry of lineageItems)display(entry,true);
   showFinding(lifts,lineageItems);
   if(!lifts.length){
-   note(unknown,'No specific comparison returned in this investigation. No audio comparison was performed.');
-   // Suppress unrelated contextual searches; they are not musical lift evidence.
+   note(unknown,'No specific song-to-song comparison passed the evidence checks. No audio comparison was performed.');
+   const sourceCount=Array.isArray(data.sources)?data.sources.length:0;
+   const proposed=[...(Array.isArray(data.lifts)?data.lifts:[]),...(Array.isArray(data.lineage)?data.lineage:[])].filter(x=>x&&typeof x.title==='string'&&typeof x.artist==='string').length;
+   note(unknown,'Research coverage: '+sourceCount+' source result(s) mentioning the target recording and '+proposed+' proposed song candidate(s); none qualified as a supported comparison in this report. Broad artist influences and disputed listener resemblances do not by themselves establish a melodic lift.');
   }
   if(!lineageItems.length)note(lineage,'No specific musical lineage candidates returned; this does not rule out earlier influences.');
   if(lifts.length||lineageItems.length){
