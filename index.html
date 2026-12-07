@@ -120,10 +120,10 @@ async function findRecordings(title,artist){
  const results=await Promise.allSettled([findAppleRecordings(title,artist),findMusicBrainzRecordings(title,artist)]);
  if(results.every(r=>r.status==='rejected'))throw Error('Both recording catalogues unavailable');
  const merged=new Map();
- for(const result of results)if(result.status==='fulfilled')for(const row of result.value){
+ for(const [provider,result] of results.entries())if(result.status==='fulfilled')for(const row of result.value){
   const key=catalogueKey(row.title)+'|'+catalogueKey(row.artist);
-  if(!merged.has(key))merged.set(key,{...row,catalogueCount:1});
-  else merged.get(key).catalogueCount++;
+  if(!merged.has(key))merged.set(key,{...row,catalogueProviders:[provider],catalogueCount:1});
+  else {const entry=merged.get(key);if(!entry.catalogueProviders.includes(provider)){entry.catalogueProviders.push(provider);entry.catalogueCount=entry.catalogueProviders.length;}}
  }
  const alternate=r=>/\b(tribute|karaoke|cover version|instrumental|sped up|slowed|workout|fitness|remix|live version)\b/i.test([r.title,r.artist,r.album].join(' '));
  return [...merged.values()].sort((a,b)=>Number(alternate(a))-Number(alternate(b))||b.catalogueCount-a.catalogueCount);
