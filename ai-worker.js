@@ -167,9 +167,16 @@ function validateInfluences(items,sources,target){
    if(url.protocol!=="https:"||weakDomain.test(url.hostname))continue;
    const body=String(src.content||"");
    if(!hasWord(src.title+" "+body,target.artist)||!titleInSource(src.title+" "+body,target.title,src))continue;
-   for(const sentence of body.split(/(?<=[.!?])\s+|\n+/)){
-    if(!hasWord(sentence,x.name)||!titleInSource(sentence,target.title,src)||!lineageCue.test(sentence)||!/\b(?:bass|guitar|drums?|playing|melody|rhythm|harmony|vocals?|arrangement|production|songwriting|style)\b/i.test(sentence)||/\b(?:not|never|denied|might|could|may|rumou?r|alleged)\b/i.test(sentence)||sentence.includes("?"))continue;
-    evidence.push({title:src.title,url:src.url,excerpt:sentence});break;
+   const sentences=body.split(/(?<=[.!?])\s+|\n+/);
+   const musical=/\b(?:bass|guitar|drums?|playing|melody|rhythm|harmony|vocals?|arrangement|production|songwriting|style)\b/i;
+   const uncertain=/\b(?:not|never|denied|might|could|may|rumou?r|alleged)\b/i;
+   for(let i=0;i<sentences.length;i++){
+    const sentence=sentences[i],next=sentences[i+1]||"";
+    if(!hasWord(sentence,x.name)||!titleInSource(sentence,target.title,src)||!lineageCue.test(sentence)||uncertain.test(sentence)||sentence.includes("?"))continue;
+    const follow=/^(?:this|that|the influence|the inspiration|the resulting)\b/i.test(next.trim())&&!uncertain.test(next)&&!next.includes("?");
+    const excerpt=musical.test(sentence)?sentence:follow&&musical.test(next)?sentence+" "+next:"";
+    if(!excerpt)continue;
+    evidence.push({title:src.title,url:src.url,excerpt});break;
    }
   }
   if(!evidence.length)continue;
