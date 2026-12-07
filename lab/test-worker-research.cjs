@@ -87,3 +87,17 @@ assert.equal(scope.excerptEvidence({...andreInterview,content:'Outkast’s Andr�
 assert.ok(scope.excerptEvidence({...andreInterview,content:andreInterview.content.replace('Say A Little Prayer','I Say A Little Prayer')},heyYa,prayer),'canonical title variant should also match');
 console.log('R3 held-out real songwriter-influence source and negative controls passed');
 
+// Real editorial report: later reuse described as "using its riff and melody".
+const alabamaTarget={title:'Sweet Home Alabama',artist:'Lynyrd Skynyrd'};
+const summerCandidate={title:'All Summer Long',artist:'Kid Rock'};
+const reusedMaterial={url:'https://www.udiscovermusic.com/stories/lynyrd-skynyrd-sweet-home-alabama-song/',title:'Sweet Home Alabama — Lynyrd Skynyrd',content:'Lynyrd Skynyrd recorded Sweet Home Alabama. Kid Rock later reached another audience by using its riff and melody on his hit All Summer Long.'};
+assert.equal(scope.excerptEvidence(reusedMaterial,alabamaTarget,summerCandidate),null,'anaphoric reference without target title in claim is intentionally not a documentary proof');
+const namedReuse={...reusedMaterial,content:'Lynyrd Skynyrd recorded Sweet Home Alabama, and Kid Rock later reached another audience by using its riff and melody on his hit All Summer Long.'};
+assert.ok(scope.excerptEvidence(namedReuse,alabamaTarget,summerCandidate),'documented later reuse of named musical material is supported');
+assert.equal(scope.excerptEvidence({...namedReuse,content:'Lynyrd Skynyrd recorded Sweet Home Alabama, and Kid Rock later reached another audience with All Summer Long.'},alabamaTarget,summerCandidate),null,'historical association without a concrete musical link is insufficient');
+assert.equal(scope.excerptEvidence({...namedReuse,content:'Lynyrd Skynyrd recorded Sweet Home Alabama, but Kid Rock did not use its riff or melody on All Summer Long.'},alabamaTarget,summerCandidate),null,'negated use is not accepted');
+const generalChord={url:'https://music.example/chords',title:'Comparing two recordings',content:'Band Alpha’s Silver Lantern has the same chord progression as Band Beta’s Paper River.'};
+assert.ok(scope.excerptEvidence(generalChord,{title:'Silver Lantern',artist:'Band Alpha'},{title:'Paper River',artist:'Band Beta'}),'shared chord progression is a documented comparison, not proof of theft');
+console.log('R7 editorial reuse, harmony comparison and negative guards passed');
+
+
