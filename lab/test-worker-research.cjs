@@ -71,3 +71,18 @@ for(const wording of ['based on','derived from','adapted from','taken from','mod
  assert.equal(scope.excerptEvidence({...source,content:source.content.replace('was ','was not ')},{title:'Silver Lantern',artist:'Artist Alpha'},{title:'Paper River',artist:'Artist Beta'}),null);
 }
 console.log('R4 explicit derivation wording: six positive and six negation controls passed');
+
+// R3: held-out real-world songwriter influence (not a curated song-pair patch).
+const heyYa={title:'Hey Ya!',artist:'Outkast'};
+const prayer={title:'I Say a Little Prayer',artist:'Aretha Franklin'};
+const andreInterview={
+ url:'https://www.vpm.org/npr-news/2014-09-26/andre-3000-you-can-do-anything-from-atlanta/',
+ title:"Andre 3000: 'You Can Do Anything From Atlanta' — VPM / NPR",
+ content:'André 3000 of Outkast explained: "I had to tell Aretha Franklin that she — the song \\"Say A Little Prayer\\" had a lot to do with the song \\"Hey Ya.\\" They\'re similar. It\'s hard to explain, but listening to that song, the way the loop comes back around, is kinda how I devised \\"Hey Ya.\\" And I had to tell her that, that she is a big part of that song."'
+};
+assert.ok(scope.excerptEvidence(andreInterview,heyYa,prayer),'real NPR/VPM excerpt should recover the songwriter-stated musical influence');
+assert.equal(scope.excerptEvidence({...andreInterview,content:'André 3000 of Outkast mentioned Aretha Franklin. Hey Ya! is a song. I Say a Little Prayer is another song.'},heyYa,prayer),null,'separate mentions without a relationship are not evidence');
+assert.equal(scope.excerptEvidence({...andreInterview,content:'André 3000 of Outkast said Hey Ya! was not influenced by Aretha Franklin’s I Say a Little Prayer. The time signature was unrelated.'},heyYa,prayer),null,'explicit denial must not be reported as influence');
+assert.ok(scope.excerptEvidence({...andreInterview,content:andreInterview.content.replace('Say A Little Prayer','I Say A Little Prayer')},heyYa,prayer),'canonical title variant should also match');
+console.log('R3 held-out real songwriter-influence source and negative controls passed');
+
