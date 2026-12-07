@@ -203,7 +203,7 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
  };
  const display=(entry,isLineage=false)=>{const d=orient(entry.item,entry.sources);const earlierLineage=isLineage&&d.direction==='earlier';const box=earlierLineage?lineage:d.direction==='earlier'?guesses:d.direction==='later'?later:unknown;show(box,entry.item,entry.sources,earlierLineage,d);};
  const clearBoxes=()=>{for(const box of [guesses,later,unknown,lineage])box.replaceChildren(box.firstElementChild)};
- const verified=window.HowLiftVerified.find(recording);
+ const verified={sources:[],lifts:[],lineage:[]}; // Independent discovery: editorial fixtures are not production results.
  const verifiedLookup=new Map(verified.sources.map(src=>[src.url,src]));
  const initial=window.HowLiftCandidates.selectReportCandidates(verified,recording,verifiedLookup);
  for(const entry of initial.lifts)display(entry);
