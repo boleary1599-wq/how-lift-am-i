@@ -154,6 +154,30 @@ const documentary = base + " Seek both directions: songs this target borrows fro
 // Separate documentary context: never merge artist-level influences into song candidates.
 const influenceContract = " Also return influences: an array of objects {name,kind,feature,sourceIds}. kind must be artist, musician, style, or recording. Include only explicitly documented musical influences on the target recording; no genre association alone. Name the influence and musical feature as stated in the source. An influence is NOT a lift. Do not invent a source song.";
 
+// R2: validate attributed influences independently of song-pair evidence.
+function validateInfluences(items,sources,target){
+ const out=[],seen=new Set();
+ for(const x of Array.isArray(items)?items:[]){
+  if(!x||typeof x.name!=="string"||typeof x.feature!=="string"||!["artist","musician","style","recording"].includes(x.kind)||!norm(x.name)||!norm(x.feature)||norm(x.name)===norm(target.artist))continue;
+  const key=norm(x.name);if(seen.has(key))continue;
+  const evidence=[];
+  for(const src of sources){
+   if(!Array.isArray(x.sourceIds)||!x.sourceIds.includes(src.id))continue;
+   let url;try{url=new URL(src.url)}catch{continue}
+   if(url.protocol!=="https:"||weakDomain.test(url.hostname))continue;
+   const body=String(src.content||"");
+   if(!hasWord(src.title+" "+body,target.artist)||!titleInSource(src.title+" "+body,target.title,src))continue;
+   for(const sentence of body.split(/(?<=[.!?])\s+|\n+/)){
+    if(!hasWord(sentence,x.name)||!titleInSource(sentence,target.title,src)||!lineageCue.test(sentence)||!/\b(?:bass|guitar|drums?|playing|melody|rhythm|harmony|vocals?|arrangement|production|songwriting|style)\b/i.test(sentence)||/\b(?:not|never|denied|might|could|may|rumou?r|alleged)\b/i.test(sentence)||sentence.includes("?"))continue;
+    evidence.push({title:src.title,url:src.url,excerpt:sentence});break;
+   }
+  }
+  if(!evidence.length)continue;
+  seen.add(key);out.push({name:x.name,kind:x.kind,feature:x.feature,sources:evidence.slice(0,2),classification:"influence-not-lift"});
+  if(out.length>=5)break;
+ }
+ return out;
+}
 export default {
  async fetch(request,env){
   const headers={"Access-Control-Allow-Origin":"https://boleary1599-wq.github.io","Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Content-Type":"application/json"};
