@@ -118,3 +118,20 @@ assert.ok(emptyRecovery.some(q=>q.includes('later songs')));
 assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','b','c','d'],{status:'fulfilled',value:{}}).length,5);
 assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','a'],{status:'rejected'}).length,3);
 console.log('R4 six generic recovery controls passed');
+
+ // R3 influence-only controls: fictional fixtures, not live discovery evidence.
+ const influenceScope=vm.createContext({URL});
+ vm.runInContext(worker.slice(worker.indexOf('const norm = value'),worker.indexOf('function assessSource'))+'\n'+worker.slice(worker.indexOf('function validateInfluences'),worker.indexOf('export default')),influenceScope);
+ const influenceTarget={title:'Silver Lantern',artist:'Band Alpha'};
+ const influenceItem={name:'Band Beta',kind:'artist',feature:'bass playing',sourceIds:[1]};
+ const influenceSource={id:1,title:'Band Alpha interview',url:'https://music.example/interview',content:'Silver Lantern was influenced by Band Beta. This influence shaped the bass playing.'};
+ const validate=(content,overrides={})=>influenceScope.validateInfluences([influenceItem],[{...influenceSource,content,...overrides}],influenceTarget);
+ assert.equal(validate(influenceSource.content).length,1);
+ assert.equal(validate('Silver Lantern was inspired by Band Beta’s bass playing.').length,1);
+ assert.equal(validate('Silver Lantern was not influenced by Band Beta. This influence shaped the bass playing.').length,0);
+ assert.equal(validate('Silver Lantern was influenced by Band Beta. Another song has a bass line.').length,0);
+ assert.equal(validate('Silver Lantern and Band Beta share a genre.').length,0);
+ assert.equal(validate(influenceSource.content,{url:'https://reddit.com/example'}).length,0);
+ assert.equal(validate(influenceSource.content,{id:2}).length,0);
+ assert.equal(validate(influenceSource.content)[0].classification,'influence-not-lift');
+ console.log('R3 eight influence-only evidence controls passed');
