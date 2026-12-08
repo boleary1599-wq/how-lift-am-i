@@ -7,3 +7,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: node lab/test-listener-hypothesis.mjs
       - run: node lab/test-listener-worker.mjs
+      - run: node lab/test-artist-identity.cjs
