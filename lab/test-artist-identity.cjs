@@ -51,3 +51,10 @@ assert.ok(!inline.includes('renderResearch(guess)'), 'unverified recording must 
 assert.ok(inline.includes('Recording identity unconfirmed.'));
 assert.ok(inline.includes('Recording catalogue unavailable. Retry before investigating.'));
 console.log('R3 three fail-closed source guards passed');
+
+assert.equal(id.artistNear('Pavemnet','Pavement'),true);
+assert.equal(id.artistNear('Pavemnt','Pavement'),true);
+assert.equal(id.artistNear('Pavemxxt','Pavement'),false);
+assert.equal(id.artistNear('Blru','Blur'),false);
+assert.equal(id.recover([row('Pavement'),row('Pavemint')],'The Power of Love','Pavemnt').length,0);
+console.log('R4 five length-sensitive controls passed');
