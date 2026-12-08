@@ -30,7 +30,16 @@
   const artists=new Set(candidates.map(r=>key(r.artist)));
   return artists.size===1?candidates:[];
  }
- const api={key,editDistance,artistNear,recover};
+ function titleAnchors(title){
+  const omitted=new Set(['the','and','with','from','this','that','your','have','love','song','part','version','remix','live','feat','featuring']);
+  return [...new Set(key(title).split(' ').filter(t=>t.length>=5&&!omitted.has(t)))].sort((a,b)=>b.length-a.length).slice(0,2);
+ }
+ function titleSuggestion(input,catalogueTitle){
+  const anchors=titleAnchors(input);
+  const words=new Set(key(catalogueTitle).split(' '));
+  return anchors.length>0&&anchors.some(word=>words.has(word))&&key(input)!==key(catalogueTitle);
+ }
+ const api={key,editDistance,artistNear,recover,titleAnchors,titleSuggestion};
  root.HowLiftIdentity=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
