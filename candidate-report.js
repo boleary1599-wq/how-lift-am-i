@@ -159,7 +159,10 @@ function explicitResemblanceAfterDispute(s){
   const hasDocumentedLift=ranked.some(x=>x.documented&&x.sections.has("lifts"));
   for(const x of ranked){
    if(x.documented){
-    if(x.sections.has("lifts"))lifts.push(x);
+    const claims=x.sources.map(src=>confirmedExcerpt(src,target,x.item)||"");
+    const influenceOnly=claims.length>0&&claims.every(c=>/\b(?:influenced by|inspired by|shaped by|informed by|owes? (?:a lot|much|something) to)\b/i.test(c)&&!/\b(?:copied|borrowed|lifted|sampled|interpolated|ripped off|same riff|same melody|identical|sounds? like|resembles)\b/i.test(c));
+    if(influenceOnly){x.sections=new Set(["lineage"]);lineage.push(x);}
+    else if(x.sections.has("lifts"))lifts.push(x);
     else lineage.push(x);
    }else{
     // Only one explicitly labelled unmeasured hypothesis when a documented lift exists.
