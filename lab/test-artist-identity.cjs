@@ -140,3 +140,15 @@ assert.equal(id.titleSuggestion('the','The Golden Age'),false);
 assert.equal(id.titleSuggestion('love','Love Will Tear Us Apart'),false);
 assert.equal(id.titleSuggestion('golden age','The Golden Age'),true);
 console.log('Discovery R3 five partial title anchor controls passed');
+
+const nearFn=inline.match(/function catalogueNear\(a,b\)\{[\s\S]*?\n\}/);
+assert.ok(nearFn);
+const nearScope={catalogueKey:id.key,window:{HowLiftIdentity:id}};
+vm.runInNewContext(nearFn[0]+'\nthis.near=catalogueNear;',nearScope);
+assert.equal(nearScope.near('Diamond Bollokcs','Diamond Bollocks'),true);
+assert.equal(nearScope.near('The Power of Lvoe','The Power of Love'),true);
+assert.equal(nearScope.near('Diamond Bollock','Diamond Bollocks'),true);
+assert.equal(nearScope.near('Golden Bollocks','Diamond Bollocks'),false);
+assert.equal(nearScope.near('Lvoe','Love'),false);
+assert.equal(requiresConfirmation([fg],'The Power of Lvoe',fg.artist),true);
+console.log('Discovery R4 six actual title typo and confirmation controls passed');
