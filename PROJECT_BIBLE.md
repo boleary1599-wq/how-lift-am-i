@@ -1143,3 +1143,6 @@ R2 557b1ce3/b02f2694 Apple fallback, five controlled checks passed; edition date
 
 
 R5 cc8201f1b3f5f1bc0dedea5f77a96d5c7dd4addf: assess now checks source-dated years even when catalogue dates exist; disjoint date ranges trigger abstention, overlapping precision accepted, edition-only dates excluded. Six controlled fixtures passed; readback verified. Conservative policy may abstain on harmless release-year discrepancies. CI/live pending. No spend.
+
+
+R6 372c080b6a8bd900813b38fc6724072a4f58a254: source excerpt quality tie-break after musical specificity; penalizes explicit transcript gaps and rewards named musical features, preserves weaker eligible sources. Four controlled checks passed with URL stub; readback verified. Heuristic not publisher credibility or independent corroboration verification; CI/live pending. No spend.
