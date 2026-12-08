@@ -46,3 +46,8 @@ vm.runInNewContext(fn[0]+'\nthis.runFinder=findRecordings;',browser);
  assert.equal(wrong.length,0,'unrelated artist not rewritten');
  console.log('Finder integration: five real-function assertions passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+assert.ok(!inline.includes('renderResearch(guess)'), 'unverified recording must never start research');
+assert.ok(inline.includes('Recording identity unconfirmed.'));
+assert.ok(inline.includes('Recording catalogue unavailable. Retry before investigating.'));
+console.log('R3 three fail-closed source guards passed');
