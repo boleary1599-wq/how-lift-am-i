@@ -149,6 +149,7 @@ async function findSuggestedRecordings(title,artist){
  if(!artist||!anchors.length)return [];
  const searches=anchors.flatMap(anchor=>[findAppleRecordings(anchor,artist,'suggestion'),findMusicBrainzRecordings(anchor,artist,'suggestion')]);
  const settled=await Promise.allSettled(searches);
+ if(settled.every(result=>result.status==='rejected'))throw Error('Both suggestion catalogues unavailable');
  const unique=new Map();
  for(const result of settled)if(result.status==='fulfilled')for(const row of result.value){
   if(catalogueKey(row.artist)!==catalogueKey(artist)||!identity.titleSuggestion(title,row.title))continue;
