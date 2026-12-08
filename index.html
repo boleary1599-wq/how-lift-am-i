@@ -171,7 +171,7 @@ function beginSelectedRecording(m,view,status,button){
 }
 function recordingChoice(m,primary=false){
  const choice=document.createElement('button');choice.type='button';choice.className='recording-choice'+(primary?' primary':'');
- const name=document.createElement('strong');name.textContent=m.artist;choice.append(name);
+ const name=document.createElement('strong');name.textContent=m.title+' — '+m.artist;choice.append(name);
  const meta=document.createElement('span');meta.className='recording-meta';meta.textContent=[m.date?.slice(0,4),m.album].filter(Boolean).join(' · ').slice(0,125);choice.append(meta);
  return choice;
 }
@@ -393,9 +393,10 @@ document.querySelector('#search').addEventListener('submit',async event=>{
   if(run!==searchRun)return;
   if(matches.length){
    const selection=recordingSelection(matches,enteredArtist);
-   if((!enteredArtist&&selection.options.length>1)||catalogueKey(matches[0].title)!==catalogueKey(title)){
-    status.textContent='Several recordings share this title. Choose an artist to investigate.';
-    const prompt=document.createElement('p');prompt.className='note';prompt.textContent='RECORDING IDENTITY CHECK — choose the intended artist.';
+   const correctedArtist=!!enteredArtist&&catalogueKey(matches[0].artist)!==catalogueKey(enteredArtist);
+   if(correctedArtist||(!enteredArtist&&selection.options.length>1)||catalogueKey(matches[0].title)!==catalogueKey(title)){
+    status.textContent=correctedArtist?'Did you mean '+matches[0].artist+'? Confirm the recording before research.':'Choose the intended recording before research.';
+    const prompt=document.createElement('p');prompt.className='note';prompt.textContent=correctedArtist?'ARTIST SPELLING CHECK — '+enteredArtist+' → '+matches[0].artist+'. Confirm below.':'RECORDING IDENTITY CHECK — choose the intended artist.';
     view.append(prompt);
     const options=document.createElement('div');options.className='recording-options';
     const best=selection.automatic,ordered=[best,...(selection.options.length?selection.options:matches).filter(x=>x!==best)];
