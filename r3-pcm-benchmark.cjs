@@ -20,3 +20,6 @@ assert.ok(report[1].match && report[1].match.distance<.15,'transposition control
 assert.ok(report[2].match && report[2].match.distance<.15,'tempo control');
 assert.ok(report[3].match && report[3].match.distance>.15,'unrelated control');
 // Competing bass and sample-rate results are diagnostic, not validated acceptance.
+
+assert.deepEqual(report[1].extracted,melody.map(p=>p+5),'R4 exact transposed synthetic note recovery');
+assert.ok(report[1].match.distance<.01,'R4 transposition distance improvement');
