@@ -177,7 +177,7 @@ function explicitResemblanceAfterDispute(s){
     else if(x.sections.has("lineage")&&!hasDocumentedLift&&speculativeLineage<1){lineage.push(x);speculativeLineage++;}
    }
   }
-  return {lifts:lifts.slice(0,3),lineage:lineage.slice(0,2)};
+  return {lifts:lifts.filter((x,i)=>x.documented||i<3),lineage:lineage.filter((x,i)=>x.documented||i<2)};
  }
  function documentaryFinding(lifts=[],lineage=[],target){
   const entries=[...lifts,...lineage];
