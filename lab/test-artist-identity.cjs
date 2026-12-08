@@ -92,3 +92,35 @@ const payload=recording=>vm.runInNewContext('JSON.stringify('+payloadExpr[1]+')'
  assert.notEqual(payload(correct[0]),payload(hl));
  console.log('R9 three canonical Worker payload equivalence controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+assert.equal(id.titleAnchors('golden bollocks')[0],'bollocks','distinctive token first');
+assert.equal(id.titleSuggestion('golden bollocks','Diamond Bollocks'),true);
+assert.equal(id.titleSuggestion('golden bollocks','Golden Bollocks'),false,'exact title not suggestion');
+assert.equal(id.titleSuggestion('golden bollocks','The Golden Age'),true,'loose candidates may be offered, never auto-confirmed');
+assert.equal(id.titleSuggestion('golden bollocks','Loser'),false);
+const suggestionFn=inline.match(/async function findSuggestedRecordings\(title,artist\)\{[\s\S]*?\n\}/);
+assert.ok(suggestionFn,'actual catalogue-backed suggestion finder present');
+assert.ok(inline.includes("mode==='suggestion'?rows.filter"),'Apple must use catalogue title token for suggestions');
+assert.ok(inline.includes("mode==='suggestion'?catalogueKey(r.title)"),'MusicBrainz must use catalogue title token for suggestions');
+assert.ok(inline.includes('Research starts only after you choose one.'),'never auto-research suggested title');
+const suggestionContext={
+ window:{HowLiftIdentity:id},catalogueKey:id.key,
+ findAppleRecordings:async(anchor,artist,mode)=>{
+  assert.equal(mode,'suggestion');
+  return anchor==='bollocks'?[{title:'Diamond Bollocks',artist:'Beck',id:'apple-1'},{title:'The Golden Age',artist:'Beck',id:'apple-2'},{title:'Diamond Bollocks',artist:'Not Beck',id:'fake'}]:[{title:'The Golden Age',artist:'Beck',id:'apple-2'}];
+ },
+ findMusicBrainzRecordings:async(anchor,artist,mode)=>{
+  assert.equal(mode,'suggestion');
+  return anchor==='bollocks'?[{title:'Diamond Bollocks',artist:'Beck',id:'mb-1'}]:[];
+ }
+};
+vm.runInNewContext(suggestionFn[0]+'\nthis.suggest=findSuggestedRecordings;',suggestionContext);
+(async()=>{
+ const suggestions=await suggestionContext.suggest('golden bollocks','Beck');
+ assert.equal(suggestions.length,2,'deduped catalogue suggestions for confirmed artist');
+ assert.equal(suggestions[0].title,'Diamond Bollocks','longer distinctive token wins');
+ assert.equal(suggestions[0].artist,'Beck');
+ assert.equal(suggestions.some(x=>x.artist==='Not Beck'),false);
+ assert.equal((await suggestionContext.suggest('golden bollocks','')).length,0,'artist required');
+ console.log('Observed Beck title failure: five source-backed suggestion integration controls passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
