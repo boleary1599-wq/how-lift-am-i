@@ -14,3 +14,35 @@ assert.equal(id.recover([row('Frankie Goes to Hollywood'),row('Frankie Goes to H
 assert.equal(id.recover([row('Frankie Goes to Hollywood'),row('Huey Lewis and the News')],'The Power of Love','Frankie goes ot hollowood').length,1,'other title-sharing artists excluded');
 assert.equal(id.recover([row('Huey Lewis and the News')],'The Power of Love','Frankie goes ot hollowood').length,0,'wrong recording rejected');
 console.log('Artist identity: 12 conservative typo regression assertions passed');
+
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const inline=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
+assert.ok(inline.includes('src="artist-identity.js"')===false);
+assert.ok(html.includes('<script src="artist-identity.js"></script>'),'browser loads identity helper');
+new Function(inline);
+const fn=inline.match(/async function findRecordings\(title,artist\)\{[\s\S]*?\n\}/);
+assert.ok(fn,'actual finder function present');
+const canonical=row('Frankie Goes to Hollywood');
+const recordedCalls=[];
+const browser={
+ catalogueKey:id.key,window:{HowLiftIdentity:id},
+ findAppleRecordings:async(title,artist)=>{
+  recordedCalls.push(artist);
+  return artist===canonical.artist?[canonical]:artist===''?[canonical,row('Huey Lewis and the News')]:[];
+ },
+ findMusicBrainzRecordings:async()=>[]
+};
+vm.runInNewContext(fn[0]+'\nthis.runFinder=findRecordings;',browser);
+(async()=>{
+ const good=await browser.runFinder('The Power of Love','Frankie Goes to Hollywood');
+ const typo=await browser.runFinder('The Power of Love','Frankie goes ot hollowood');
+ assert.equal(good.length,1);
+ assert.equal(typo.length,1,'typo resolves to one canonical artist');
+ assert.equal(typo[0].artist,good[0].artist,'typo and correct artist resolve identically');
+ assert.ok(recordedCalls.includes(''),'typo triggers title-only lookup');
+ const wrong=await browser.runFinder('The Power of Love','Frankie Valli');
+ assert.equal(wrong.length,0,'unrelated artist not rewritten');
+ console.log('Finder integration: five real-function assertions passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
