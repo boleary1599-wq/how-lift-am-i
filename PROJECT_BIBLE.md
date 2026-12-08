@@ -1146,3 +1146,6 @@ R5 cc8201f1b3f5f1bc0dedea5f77a96d5c7dd4addf: assess now checks source-dated year
 
 
 R6 372c080b6a8bd900813b38fc6724072a4f58a254: source excerpt quality tie-break after musical specificity; penalizes explicit transcript gaps and rewards named musical features, preserves weaker eligible sources. Four controlled checks passed with URL stub; readback verified. Heuristic not publisher credibility or independent corroboration verification; CI/live pending. No spend.
+
+
+R7 b4402c1249c48a0981337e6b7e96f48cad37d230: displayed excerpt anchors on both song titles, rejects explicit gaps or passages exceeding 40 words, retains source link and context warning. Four controlled rendering checks passed; readback verified. Exact token title matching can suppress valid aliases; display safeguard only, not independent source verification or verdict change. CI/live pending. No spend.
