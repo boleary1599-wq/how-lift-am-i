@@ -127,6 +127,15 @@ function explicitResemblanceAfterDispute(s){
   // Do not give a source-backed candidate melody priority merely because the model said melody.
   return musicalPriority({});
  }
+ function excerptQuality(src,target,item){
+  const excerpt=confirmedExcerpt(src,target,item)||"";
+  if(!excerpt)return -1;
+  let score=0;
+  if(/\[\.\.\.\]|\[…\]|\[inaudible\]|\[music\]|(?:^|\s)#\s/.test(excerpt))score-=2;
+  if(/\b(?:riff|melody|bassline|chord progression|structure|rhythm)\b/i.test(excerpt))score++;
+  if(src.provenance==="editorially-verified-paraphrase"||src.provenance==="editorially-checked-excerpt")score++;
+  return score;
+ }
  function selectReportCandidates(data,target,lookup){
   const sourceFor=item=>{
    const seen=new Set(),hosts=new Set(),found=[];
@@ -138,7 +147,7 @@ function explicitResemblanceAfterDispute(s){
     if(!src||seen.has(src.url)||!confirmedExcerpt(src,target,item))continue;
     seen.add(src.url);found.push(src);
    }
-   found.sort((a,b)=>evidenceSpecificity([b],target,item)-evidenceSpecificity([a],target,item));
+   found.sort((a,b)=>evidenceSpecificity([b],target,item)-evidenceSpecificity([a],target,item)||excerptQuality(b,target,item)-excerptQuality(a,target,item));
    return found.filter(src=>{const host=hostKey(src.url);if(hosts.has(host))return false;hosts.add(host);return true;}).slice(0,3);
   };
   const items=new Map();
@@ -229,7 +238,7 @@ function explicitResemblanceAfterDispute(s){
   if(entries.some(x=>!x.documented))return {label:"LISTENING HYPOTHESIS",explanation:"An AI-generated comparison to investigate; neither published evidence nor audio measurements establish a match."};
   return {label:"NO SUPPORTED LIFT FOUND",explanation:"This search returned no supported musical comparison. Absence of a result is not proof of originality."};
  }
- const api={selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,supportedMusicalPriority,documentaryFinding};
+ const api={excerptQuality,selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,supportedMusicalPriority,documentaryFinding};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
