@@ -133,3 +133,10 @@ assert.equal(dedup('suggestion').length,3);
 assert.equal(dedup('exact').length,2);
 assert.equal(dedup('suggestion')[1]._title,'another bollocks title');
 console.log('Discovery R2 three actual Apple dedup controls passed');
+
+assert.equal(id.titleSuggestion('blue','Blue Monday'),true);
+assert.equal(id.titleSuggestion('blue','Bluebird'),false);
+assert.equal(id.titleSuggestion('the','The Golden Age'),false);
+assert.equal(id.titleSuggestion('love','Love Will Tear Us Apart'),false);
+assert.equal(id.titleSuggestion('golden age','The Golden Age'),true);
+console.log('Discovery R3 five partial title anchor controls passed');
