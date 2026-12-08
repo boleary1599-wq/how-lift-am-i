@@ -1,0 +1,8 @@
+name: Listener hypothesis controls
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node lab/test-listener-hypothesis.mjs
