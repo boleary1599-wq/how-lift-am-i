@@ -70,7 +70,11 @@
  }
  function assess(target,candidate,sources=[],targetRelease=null,candidateRelease=null){
   const tr=targetRelease?.editionOnly?null:targetRelease?.date||null,cr=candidateRelease?.editionOnly?null:candidateRelease?.date||null;
-  const sourceBased=!tr||!cr?sourceDates(target,candidate,sources):null;
+  const sourceBased=sourceDates(target,candidate,sources);
+  const conflicts=(catalogue,published)=>catalogue&&published&&chronological(catalogue,published)!=="unknown";
+  if(conflicts(tr,sourceBased?.target)||conflicts(cr,sourceBased?.candidate)){
+   return {direction:"unknown",basis:"Catalogue and published release dates conflict; original chronology requires verification.",targetRelease:tr,candidateRelease:cr};
+  }
   const chronology=chronological(tr||sourceBased?.target,cr||sourceBased?.candidate);
   const claim=directionalClaim(target,candidate,sources);
   if(chronology!=="unknown"&&claim!=="unknown"&&chronology!==claim){
