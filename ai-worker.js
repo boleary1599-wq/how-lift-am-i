@@ -21,6 +21,15 @@ function listenerHypothesis(source,target,candidate){
  }return null;
 }
 
+function pairMentionBoost(query,text,targetTitle,targetArtist){
+ const identities=[...String(query||"").matchAll(/"([^"]+)"/g)].map(m=>norm(m[1]));
+ if(identities.length!==4||identities[0]!==norm(targetArtist)||identities[1]!==norm(targetTitle))return 0;
+ const [candidateArtist,candidateTitle]=identities.slice(2);
+ if(!candidateArtist||!candidateTitle||candidateArtist===norm(targetArtist)&&candidateTitle===norm(targetTitle))return 0;
+ // Only recognize the exact pair-query shape emitted by candidateQueries.
+ if(!/^\s*"[^"]+"\s+"[^"]+"\s+"[^"]+"\s+"[^"]+"\s+\([^"]+\)\s*$/.test(query))return 0;
+ return hasWord(text,candidateArtist)&&hasWord(text,candidateTitle)?20:0;
+}
 function diversifySources(items,limit=12){
  const unique=new Map();
  for(const item of items){
@@ -266,7 +275,7 @@ export default {
       const text=norm([titleText,content].join(" "));
       const exactTitle=attestedTitleForms({title:titleText,content},title).some(form=>(' '+text+' ').includes(' '+form+' '))||validatedAliases.some(alias=>(' '+text+' ').includes(' '+norm(alias)+' '));
       const exactArtist=!artist||(' '+text+' ').includes(' '+norm(artist)+' ');
-      const relevance=(exactTitle?30:0)+(exactArtist?25:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0);
+      const relevance=(exactTitle?30:0)+(exactArtist?25:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0)+pairMentionBoost(query,text,title,artist);
       return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist,targetTitle:title,targetTitleAliases:validatedAliases};
      }).filter(x=>x.exactTitle&&x.exactArtist);
     }));
