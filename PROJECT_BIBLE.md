@@ -1137,3 +1137,6 @@ Reproduced generic classification false positive: a source sentence naming songs
 
 ## 8 December 2026 — Chronology/source reliability battery R1
 Audit: firstRelease relies on a single MusicBrainz recording search, 20 results, strict title/artist match, 5.5s timeout; frontend silently catches errors and checks at most six recordings. Controlled assess checks cover absent dates, supplied dates and source-dated sentences. R2 prioritize independent catalogue fallback with explicit provenance, not reissue dates treated as originals. No live acceptance or spend; no user testing until R10.
+
+
+R2 557b1ce3/b02f2694 Apple fallback, five controlled checks passed; edition dates excluded from original chronology. R3 skipped. R4 b389772cf98e1bf1ec551fc2cc1b4bb2ed5acc00 recovers earliest official MusicBrainz edition when first-release-date absent; excludes bootlegs, prioritizes recording first-release dates, marks fallback edition-only. Six controlled checks passed, readback verified. CI/live pending. No spend.
