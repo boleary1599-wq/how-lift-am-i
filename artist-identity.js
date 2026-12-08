@@ -32,7 +32,7 @@
  }
  function titleAnchors(title){
   const omitted=new Set(['the','and','with','from','this','that','your','have','love','song','part','version','remix','live','feat','featuring']);
-  return [...new Set(key(title).split(' ').filter(t=>t.length>=5&&!omitted.has(t)))].sort((a,b)=>b.length-a.length).slice(0,2);
+  return [...new Set(key(title).split(' ').filter(t=>t.length>=4&&!omitted.has(t)))].sort((a,b)=>b.length-a.length).slice(0,2);
  }
  function titleSuggestion(input,catalogueTitle){
   const anchors=titleAnchors(input);
