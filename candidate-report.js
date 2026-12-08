@@ -180,6 +180,17 @@ function explicitResemblanceAfterDispute(s){
   }
   return {lifts:lifts.filter((x,i)=>x.documented||i<3),lineage:lineage.filter((x,i)=>x.documented||i<2)};
  }
+ // Borrowing headlines require the borrowing verb to link the named tracks,
+ // not a different borrowing claim elsewhere in the same comparison sentence.
+ function pairwiseBorrowing(excerpt,target,item){
+  const n=norm(excerpt),t=norm(target?.title),c=norm(item?.title);
+  if(!t||!c||t===c)return false;
+  const a=n.indexOf(t),b=n.indexOf(c);
+  if(a<0||b<0)return false;
+  const between=(a<b?n.slice(a+t.length,b):n.slice(b+c.length,a)).trim();
+  if(between.length>180)return false;
+  return /\b(?:borrow(?:s|ed|ing)?|lift(?:s|ed|ing)?|cop(?:y|ied|ies|ying)|rips?|ripped|stole|steals|stolen)\b/i.test(between);
+ }
  function documentaryFinding(lifts=[],lineage=[],target){
   const entries=[...lifts,...lineage];
   let published=0,borrowing=false,sampling=false,interpolation=false;
@@ -192,7 +203,7 @@ function explicitResemblanceAfterDispute(s){
     matched=true;
     if(/\b(?:sampled|samples|sampling|(?:features|contains|uses|incorporates)\s+(?:a\s+)?(?:\w+\s+){0,2}sample\s+(?:from|of))\b/i.test(claim)&&!/\b(?:review|article|website|preview|audio player)\s+(?:includes|contains|provides|offers|features)\b/i.test(claim))sampling=true;
     else if(/\b(?:interpolated|interpolates|interpolating|interpolation of)\b/i.test(claim))interpolation=true;
-    else if(/\b(?:borrow(?:ed|s|ing)?|lift(?:ed|s|ing)?|cop(?:y|ied|ies|ying)|rips? off|ripped off|stole|stolen)\b/i.test(claim))borrowing=true;
+    else if(pairwiseBorrowing(claim,target,entry.item))borrowing=true;
    }
    if(matched)published++;
   }
