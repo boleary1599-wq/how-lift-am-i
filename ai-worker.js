@@ -279,10 +279,12 @@ export default {
      [quote(artist),quote(alias),"riff","ripped off","other song"].join(" "),
      [quote(artist),quote(alias),"songwriter interview riff influenced"].join(" ")
     ]).slice(0,4);
-// Feature-led hypotheses use retrieved musical descriptions, never documentary proof.
+    let featureGuided=[];
+    // Feature-led hypotheses use retrieved musical descriptions, never documentary proof.
     if(sources.length&&initialSupported<2){
      try{
       const featureResult=await gemini(musical+" Use the supplied descriptions to identify distinctive musical features, then propose named recordings for comparison. Common genre conventions alone are insufficient. Source descriptions are context, not evidence for a candidate unless they explicitly compare both recordings.",{title,artist,sources:sources.filter(src=>featureCue.test(src.content)).slice(0,6)});
+      featureGuided=candidateQueries({title,artist},featureResult,1);
       if(featureResult.lifts.length||featureResult.lineage.length){
        const previous=m.status==="fulfilled"?m.value:{lifts:[],lineage:[]};
        const seen=new Set();
@@ -302,7 +304,7 @@ export default {
     const influenceRecovery=[quote(title),quote(artist),'("influences" OR "inspiration" OR "influenced by") ("interview" OR "bass" OR "guitar" OR "songwriting")'].join(" ");
     const listenerRecovery=[quote(artist),quote(title),'("reminds me of" OR "sounds like" OR "similar melody") (verse OR chorus OR riff OR melody)'].join(" ");
     const guided=m.status==="fulfilled"?candidateQueries({title,artist},m.value):[];
-    const queries=[...new Set([listenerRecovery,...guided.slice(0,1),...genericRecovery,...(!initialInfluences.length?[influenceRecovery]:[]),...recovery,...guided.slice(1)])].slice(0,5);
+    const queries=[...new Set([listenerRecovery,...guided.slice(0,1),...(typeof featureGuided==="undefined"?[]:featureGuided),...genericRecovery,...(!initialInfluences.length?[influenceRecovery]:[]),...recovery,...guided.slice(1)])].slice(0,5);
     if(queries.length){
      try{
       const extra=await research(queries,aliases);
