@@ -1163,3 +1163,5 @@ R3 result verified: run 48143692407 job 147751830064 SUCCESS; all four assertion
 
 
 R4 9 December: production local-pitch.js bounded parabolic correlation peak interpolation (b9c19067), unchanged integer peak selection; benchmark 82303196 adds exact transposed MIDI sequence and distance <0.01 assertions. CI pending; no claimed improvement until logs verified. Competing bass unresolved. No spend or user testing.
+
+R4 verified: CI 48144017536 SUCCESS, six assertions passed. Identity 0; transposed 0 with exact 12 notes and shift +5; tempo 8.13743e-18; unrelated 0.8242424242; 44.1kHz 0.0003804926; competing bass 0.5736666667 with six-note match and shift -14, still unreliable. Synthetic engineering checkpoint passed, not real music acceptance. R5 investigate competing sources with controlled amplitude sweeps and note accuracy. Production deployment unverified. No spend.
