@@ -30,8 +30,17 @@ function diversifySources(items,limit=12){
   const prev=unique.get(key);if(!prev||item.relevance>prev.relevance)unique.set(key,item);
  }
  const ranked=[...unique.values()].sort((a,b)=>b.relevance-a.relevance||b.score-a.score);
- const out=[],hosts=new Map();
+ const out=[],hosts=new Map(),queries=new Set();
  for(const item of ranked){
+  if(out.length>=Math.floor(limit/2))break;
+  if(!item.query||queries.has(item.query))continue;
+  const host=new URL(item.url).hostname.replace(/^www\./,'');
+  if((hosts.get(host)||0)>=2)continue;
+  queries.add(item.query);hosts.set(host,(hosts.get(host)||0)+1);out.push(item);
+ }
+ for(const item of ranked){
+  if(out.length>=limit)break;
+  if(out.includes(item))continue;
   const host=new URL(item.url).hostname.replace(/^www\./,'');
   if((hosts.get(host)||0)>=2)continue;
   hosts.set(host,(hosts.get(host)||0)+1);out.push(item);
