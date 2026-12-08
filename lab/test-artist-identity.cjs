@@ -58,3 +58,8 @@ assert.equal(id.artistNear('Pavemxxt','Pavement'),false);
 assert.equal(id.artistNear('Blru','Blur'),false);
 assert.equal(id.recover([row('Pavement'),row('Pavemint')],'The Power of Love','Pavemnt').length,0);
 console.log('R4 five length-sensitive controls passed');
+
+assert.ok(inline.includes('if(correctedArtist||'));
+assert.ok(inline.includes('Confirm the recording before research.'));
+assert.ok(inline.includes('ARTIST SPELLING CHECK'));
+console.log('R6 three confirmation source guards passed');
