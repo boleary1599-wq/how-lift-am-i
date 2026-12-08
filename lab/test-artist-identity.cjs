@@ -164,3 +164,10 @@ console.log('Discovery R4 six actual title typo and confirmation controls passed
  assert.equal((await scope.suggest('golden bollocks','Beck'))[0].title,'Diamond Bollocks');
  console.log('Discovery R6 three provider failure controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+assert.equal(id.recover([fg],'The Power of Lvoe','Frankie Goes ot Hollowood').length,1);
+assert.equal(id.recover([fg,hl],'The Power of Lvoe','Frankie Goes ot Hollowood').length,1);
+assert.equal(id.recover([fg],'The Power of Hate','Frankie Goes ot Hollowood').length,0);
+assert.equal(id.recover([fg,row('Frankie Goes to Hollywoof')],'The Power of Lvoe','Frankie Goes to Hollywoo').length,0);
+assert.equal(requiresConfirmation([fg],'The Power of Lvoe','Frankie Goes ot Hollowood'),true);
+console.log('Discovery R7 five combined typo controls passed');
