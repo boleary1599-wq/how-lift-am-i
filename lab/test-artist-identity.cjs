@@ -185,11 +185,11 @@ console.log('Discovery R7 five combined typo controls passed');
  console.log('Discovery R8 five derivative suggestion controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
 
-// Field-test regression: absence of a named comparison is inconclusive, not a borrowing verdict.
-assert.ok(inline.includes("INCONCLUSIVE — NO NAMED SONG COMPARISON FOUND"));
-assert.ok(inline.includes("The research did not identify a specific song to compare."));
-assert.ok(inline.includes("Research inconclusive: no named-song comparison identified."));
-assert.ok(inline.includes("zero candidates are proposed, the search is inconclusive"));
-assert.ok(inline.includes("if(zeroProposals&&!displayedListeners)"));
+// Fall field-test regression: proposed recordings must be visible but never elevated into evidence.
+assert.ok(inline.includes("UNVERIFIED PROPOSALS — NOT MUSICAL FINDINGS"));
+assert.ok(inline.includes("PROPOSED ONLY · EVIDENCE CHECK NOT PASSED"));
+assert.ok(inline.includes("Research inconclusive: "));
+assert.ok(inline.includes("zero passed the documentary and musical-specificity gates"));
+assert.ok(inline.includes("if(!lifts.length&&!lineageItems.length)"));
 assert.ok(inline.includes("showFinding(lifts,lineageItems);"));
-console.log('Flying field-test six zero-candidate presentation guards passed');
+console.log('Fall field-test six transparent unqualified-proposal presentation guards passed');
