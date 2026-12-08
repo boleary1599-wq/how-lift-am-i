@@ -26,6 +26,8 @@
   const votes=new Set();
   for(const src of sources){
    for(const sentence of String(src.content||src.snippet||"").split(/(?<=[.!?])\s+|\n+/)){
+    // Conservative abstention for disputed, negated or hypothetical claims.
+    if(/[?]/.test(sentence)||/\b(?:not|never|no|denied|denies|deny|disputed|disputes|allegedly|rumou?r(?:ed)?|might|may|could|possibly|whether|if|unlikely|doubt(?:s|ed)?|without)\b/i.test(sentence))continue;
     const s=norm(sentence),a=s.indexOf(t),b=s.indexOf(c);
     if(a<0||b<0)continue;
     const first=a<b?{kind:"target",end:a+t.length}:{kind:"candidate",end:b+c.length};
