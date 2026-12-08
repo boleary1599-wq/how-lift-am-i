@@ -63,3 +63,20 @@ assert.ok(inline.includes('if(correctedArtist||'));
 assert.ok(inline.includes('Confirm the recording before research.'));
 assert.ok(inline.includes('ARTIST SPELLING CHECK'));
 console.log('R6 three confirmation source guards passed');
+
+const selectionCode=inline.slice(inline.indexOf('function recordingSelection('),inline.indexOf('function beginSelectedRecording('));
+const condition=inline.match(/const correctedArtist=[^;]+;\s*if\(([^\n]+)\)\{/);
+assert.ok(condition,'actual confirmation condition present');
+const selectionScope={catalogueKey:id.key};
+vm.runInNewContext(selectionCode+'\nthis.select=recordingSelection;',selectionScope);
+function requiresConfirmation(matches,title,enteredArtist){
+ const selection=selectionScope.select(matches,enteredArtist);
+ return vm.runInNewContext(condition[0].slice(0,condition[0].indexOf('if('))+'\n'+condition[1],{matches,title,enteredArtist,selection,catalogueKey:id.key});
+}
+const fg=row('Frankie Goes to Hollywood'),hl=row('Huey Lewis and the News');
+assert.equal(requiresConfirmation([fg],fg.title,fg.artist),false);
+assert.equal(requiresConfirmation([fg],fg.title,'Frankie Goes ot Hollowood'),true);
+assert.equal(requiresConfirmation([fg,hl],fg.title,''),true);
+assert.equal(requiresConfirmation([fg],fg.title,''),false);
+assert.equal(requiresConfirmation([fg],'The Power of Lvoe',fg.artist),true);
+console.log('R8 five actual confirmation decision controls passed');
