@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const id=require('../artist-identity.js');
+const row=(artist,title='The Power of Love')=>({artist,title});
+assert.equal(id.artistNear('Frankie goes ot hollowood','Frankie Goes to Hollywood'),true,'transposition + typo');
+assert.equal(id.artistNear('Frankie Goes ot Hollywood','Frankie Goes to Hollywood'),true,'transposed word');
+assert.equal(id.artistNear('Frankie Goes to Hollywood','Frankie Goes to Hollywood'),true,'exact');
+assert.equal(id.artistNear('frankie goes to hollwood','Frankie Goes to Hollywood'),true,'missing letter');
+assert.equal(id.artistNear('ABBA','ABBA-DJ'),false,'short aliases must abstain');
+assert.equal(id.artistNear('Frankie Goes to Hollywood','Frankie Valli and the Four Seasons'),false,'unrelated artists');
+assert.equal(id.artistNear('Frankie Goes to Hollywood','Frankie Goes to Hollywood Tribute Band'),false,'tribute act');
+assert.equal(id.recover([row('Frankie Goes to Hollywood')],'The Power of Love','Frankie goes ot hollowood').length,1);
+assert.equal(id.recover([row('Frankie Goes to Hollywood','Relax')],'The Power of Love','Frankie goes ot hollowood').length,0,'wrong song');
+assert.equal(id.recover([row('Frankie Goes to Hollywood'),row('Frankie Goes to Hollywoof')],'The Power of Love','Frankie Goes to Hollywoo').length,0,'ambiguous near-names must abstain');
+assert.equal(id.recover([row('Frankie Goes to Hollywood'),row('Huey Lewis and the News')],'The Power of Love','Frankie goes ot hollowood').length,1,'other title-sharing artists excluded');
+assert.equal(id.recover([row('Huey Lewis and the News')],'The Power of Love','Frankie goes ot hollowood').length,0,'wrong recording rejected');
+console.log('Artist identity: 12 conservative typo regression assertions passed');
