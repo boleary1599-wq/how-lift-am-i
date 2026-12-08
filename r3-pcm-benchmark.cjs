@@ -27,3 +27,7 @@ assert.ok(report[1].match.distance<.01,'R4 transposition distance improvement');
 // R5: amplitude sweep, measure exact sequence recovery via edit distance.
 function edit(a,b){let d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=0;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));return d[a.length][b.length];}
 for(const ratio of [0,.1,.25,.5,.75,1,1.5,2]){const x=pcm(melody);for(let i=0;i<x.length;i++)x[i]+=.35*ratio*Math.sin(2*Math.PI*110*i/8000);const b=notes(extractPitch(x,8000));const pitches=b.map(z=>z.pitch);console.log('R5 '+JSON.stringify({ratio,pitches,editDistance:edit(melody,pitches),match:compare(a,b)}));if(ratio===0)assert.equal(edit(melody,pitches),0);}
+
+// R6 experimental cascaded high-pass, never applied to production automatically.
+function hp(x,sr,hz){let y=Float32Array.from(x);const a=Math.exp(-2*Math.PI*hz/sr);for(let pass=0;pass<2;pass++){let prev=0,out=0;for(let i=0;i<y.length;i++){const v=y[i];out=a*(out+v-prev);prev=v;y[i]=out;}}return y;}
+for(const seq of [melody,melody.map(p=>p-12)])for(const ratio of [0,.25,.5,1,2]){const x=pcm(seq);for(let i=0;i<x.length;i++)x[i]+=.35*ratio*Math.sin(2*Math.PI*110*i/8000);const results=[0,120,180,240,320].map(hz=>{const p=notes(extractPitch(hz?hp(x,8000,hz):x,8000)).map(z=>z.pitch);return {hz,errors:edit(seq,p),pitches:p};});console.log('R6 '+JSON.stringify({register:seq[0],ratio,results}));if(!ratio)assert.equal(results[0].errors,0);}
