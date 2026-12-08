@@ -281,7 +281,7 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
    if(!current()||checked>=6)break;
    if(checked)await new Promise(resolve=>setTimeout(resolve,1100));
    checked++;
-   try{const metadata=await window.HowLiftDirection.firstRelease(item);if(metadata)dates.set(id,metadata)}catch{}
+   try{const metadata=await window.HowLiftDirection.releaseWithFallback(item,findAppleRecordings);if(metadata)dates.set(id,metadata)}catch{}
   }
   if(!current())return;
   for(const entry of lifts)display(entry);
