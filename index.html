@@ -333,16 +333,16 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
    note(card,item.excerpt);const row=document.createElement('p');row.append(link(url.href,'Source of comparison'));card.append(row);
    unknown.append(card);displayedListeners++;
   }
-  if(!lifts.length&&!lineageItems.length){
-   note(unknown,'No specific song-to-song comparison passed the documentary evidence checks. No audio comparison was performed.');
    const rawProposals=[...(Array.isArray(data.lifts)?data.lifts:[]),...(Array.isArray(data.lineage)?data.lineage:[])];
    const seenProposals=new Set(),proposals=[];
    for(const item of rawProposals){
     if(!item||typeof item.title!=='string'||typeof item.artist!=='string'||!item.title.trim()||!item.artist.trim())continue;
-    const id=itemKey(item);
-    if(id===itemKey(recording)||seenProposals.has(id))continue;
+    const id=norm(item.title)+'|'+norm(item.artist);
+    if(id===norm(recording.title)+'|'+norm(recording.artist)||!norm(item.title)||!norm(item.artist)||seenProposals.has(id))continue;
     seenProposals.add(id);proposals.push(item);
    }
+  if(!lifts.length&&!lineageItems.length){
+   note(unknown,'No specific song-to-song comparison passed the documentary evidence checks. No audio comparison was performed.');
    if(proposals.length){
     const heading=document.createElement('h3');
     heading.textContent='UNVERIFIED PROPOSALS — NOT MUSICAL FINDINGS';
@@ -367,7 +367,7 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
    const hypotheses=[...lifts,...lineageItems].length-documented;
    liveStatus.textContent='Research finished: '+documented+' published comparison lead(s) and '+hypotheses+' unverified musical hypotheses, '+displayedListeners+' source-attributed listener hypotheses and '+displayedInfluences+' documented influence(s) — not lifts. Documentary finding shown below; G–5 musical rating NOT MEASURED.'+researchWarning;
   }else
-   liveStatus.textContent='Research inconclusive: '+(Array.isArray(data.lifts)?data.lifts.length:0)+(Array.isArray(data.lineage)?data.lineage.length:0)+' proposed candidate record(s), no qualified musical comparison. G–5 musical rating NOT MEASURED.'+researchWarning;
+   liveStatus.textContent='Research inconclusive: '+proposals.length+' distinct proposed candidate(s), no qualified musical comparison. G–5 musical rating NOT MEASURED.'+researchWarning;
  }catch(e){
   if(!current())return;
   clearBoxes();
