@@ -124,3 +124,12 @@ vm.runInNewContext(suggestionFn[0]+'\nthis.suggest=findSuggestedRecordings;',sug
  assert.equal((await suggestionContext.suggest('golden bollocks','')).length,0,'artist required');
  console.log('Observed Beck title failure: five source-backed suggestion integration controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+const appleDedup=inline.match(/plausible\.filter\(\(r,i,a\)=>a\.findIndex\([\s\S]*?===i\)/);
+assert.ok(appleDedup);
+const appleRows=[{_artist:'beck',_title:'diamond bollocks'},{_artist:'beck',_title:'diamond bollocks'},{_artist:'beck',_title:'another bollocks title'},{_artist:'other',_title:'diamond bollocks'}];
+const dedup=mode=>vm.runInNewContext(appleDedup[0],{plausible:appleRows,mode});
+assert.equal(dedup('suggestion').length,3);
+assert.equal(dedup('exact').length,2);
+assert.equal(dedup('suggestion')[1]._title,'another bollocks title');
+console.log('Discovery R2 three actual Apple dedup controls passed');
