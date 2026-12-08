@@ -236,7 +236,7 @@ function explicitResemblanceAfterDispute(s){
    return {label:"PUBLISHED COMPARISON",explanation:"A published source describes a similarity, without verified audio analysis or a confirmed borrowing claim."};
   }
   if(entries.some(x=>!x.documented))return {label:"LISTENING HYPOTHESIS",explanation:"An AI-generated comparison to investigate; neither published evidence nor audio measurements establish a match."};
-  return {label:"NO SUPPORTED LIFT FOUND",explanation:"This search returned no supported musical comparison. Absence of a result is not proof of originality."};
+  return {label:"INCONCLUSIVE — NO QUALIFIED COMPARISON",explanation:"No proposed song-to-song comparison passed the source or musical-specificity checks. This does not establish originality; no recording-to-recording audio comparison was performed."};
  }
  const api={excerptQuality,selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,supportedMusicalPriority,documentaryFinding};
  root.HowLiftCandidates=api;
