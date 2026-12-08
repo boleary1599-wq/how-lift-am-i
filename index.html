@@ -153,6 +153,7 @@ async function findSuggestedRecordings(title,artist){
  const unique=new Map();
  for(const result of settled)if(result.status==='fulfilled')for(const row of result.value){
   if(catalogueKey(row.artist)!==catalogueKey(artist)||!identity.titleSuggestion(title,row.title))continue;
+  if(/\b(karaoke|tribute|cover version|sped up|slowed down)\b/i.test([row.title,row.album||''].join(' '))&&!/\b(karaoke|tribute|cover version|sped up|slowed down)\b/i.test(title))continue;
   const id=catalogueKey(row.title)+'|'+catalogueKey(row.artist);
   if(!unique.has(id))unique.set(id,row);
  }
