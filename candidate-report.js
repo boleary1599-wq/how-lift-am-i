@@ -47,7 +47,7 @@
  }
  const hostKey=url=>{const h=new URL(url).hostname.toLowerCase().replace(/^www\\./,"");const parts=h.split(".");const twoLevel=new Set(["co.uk","org.uk","ac.uk","gov.uk","com.au","net.au","org.au","co.jp","co.nz","com.br","com.cn","com.sg"]);const suffix=parts.slice(-2).join(".");return parts.length>2&&twoLevel.has(suffix)?parts.slice(-3).join("."):parts.length>2?parts.slice(-2).join("."):h;};
  const contextualDomains=/(^|\.)(genius\.com|azlyrics\.com|musixmatch\.com|lyrics\.com|songlyrics\.com|reddit\.com|quora\.com)$/i;
- const relation=/\b(rip(?:s|ped)?(?: off)?|stole|stolen|steals|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:e|ed|es|ing)|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
+ const relation=/\b(sounds? like|rip(?:s|ped)?(?: off)?|stole|stolen|steals|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:e|ed|es|ing)|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
  const comparativeLink=/\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm)|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
  const contextualMention=/\b(?:b-side|a-side|double a-side|follow(?:ed|ing)? single|previous single|next single|released before|released after|track listing|on the album|featured alongside|recorded alongside)\b/i;
  const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
@@ -186,8 +186,8 @@ function explicitResemblanceAfterDispute(s){
     const claim=confirmedExcerpt(src,target,entry.item);
     if(!claim)continue;
     matched=true;
-    if(/\b(?:sampl(?:e|ed|es|ing))\b/i.test(claim))sampling=true;
-    else if(/\binterpolat(?:e|ed|es|ion|ing)\b/i.test(claim))interpolation=true;
+    if(/\b(?:sampled|samples|sampling)\b/i.test(claim)&&!/\b(?:review|article|website|preview|audio player)\s+(?:includes|contains|provides|offers|features)\b/i.test(claim))sampling=true;
+    else if(/\b(?:interpolated|interpolates|interpolating|interpolation of)\b/i.test(claim))interpolation=true;
     else if(/\b(?:borrow(?:ed|s|ing)?|lift(?:ed|s|ing)?|cop(?:y|ied|ies|ying)|rips? off|ripped off|stole|stolen)\b/i.test(claim))borrowing=true;
    }
    if(matched)published++;
