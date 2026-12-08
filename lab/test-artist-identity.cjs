@@ -152,3 +152,15 @@ assert.equal(nearScope.near('Golden Bollocks','Diamond Bollocks'),false);
 assert.equal(nearScope.near('Lvoe','Love'),false);
 assert.equal(requiresConfirmation([fg],'The Power of Lvoe',fg.artist),true);
 console.log('Discovery R4 six actual title typo and confirmation controls passed');
+
+(async()=>{
+ const failed=async()=>{throw Error('offline')};
+ const scope={window:{HowLiftIdentity:id},catalogueKey:id.key,findAppleRecordings:failed,findMusicBrainzRecordings:failed};
+ vm.runInNewContext(suggestionFn[0]+'\nthis.suggest=findSuggestedRecordings;',scope);
+ await assert.rejects(scope.suggest('golden bollocks','Beck'),/catalogues unavailable/);
+ scope.findAppleRecordings=async()=>[];
+ assert.equal((await scope.suggest('golden bollocks','Beck')).length,0);
+ scope.findAppleRecordings=async()=>[{title:'Diamond Bollocks',artist:'Beck'}];
+ assert.equal((await scope.suggest('golden bollocks','Beck'))[0].title,'Diamond Bollocks');
+ console.log('Discovery R6 three provider failure controls passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
