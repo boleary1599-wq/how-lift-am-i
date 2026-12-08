@@ -301,17 +301,31 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
    for(const src of evidence){const row=document.createElement('p');row.append(link(src.url,String(src.title||'Published source')));card.append(row);note(card,src.excerpt);}
    lineage.append(card);displayedInfluences++;
   }
+  let displayedListeners=0;
+  const listenerSeen=new Set();
+  for(const item of (Array.isArray(data.listenerHypotheses)?data.listenerHypotheses:[]).slice(0,12)){
+   if(!item||item.classification!=='unverified-listener-hypothesis'||item.audioMeasured!==false||typeof item.title!=='string'||typeof item.artist!=='string'||typeof item.excerpt!=='string'||!item.excerpt.trim())continue;
+   let url;try{url=new URL(item.url);if(url.protocol!=='https:')continue;}catch{continue;}
+   const key=itemKey(item);if(listenerSeen.has(key)||key===itemKey(recording)||[...lifts,...lineageItems].some(x=>itemKey(x.item)===key))continue;
+   listenerSeen.add(key);
+   const card=document.createElement('article');card.className='candidate';
+   const tag=document.createElement('span');tag.className='source-tag';tag.textContent='UNVERIFIED LISTENER HYPOTHESIS — NOT A LIFT FINDING';
+   const h=document.createElement('h2');h.textContent=item.title+' — '+item.artist;
+   card.append(tag,h);note(card,'Direction not established. No audio comparison or G–5 contribution.');
+   note(card,item.excerpt);const row=document.createElement('p');row.append(link(url.href,'Source of comparison'));card.append(row);
+   unknown.append(card);displayedListeners++;
+  }
   if(!lifts.length&&!lineageItems.length){
-   note(unknown,'No specific song-to-song comparison passed the evidence checks. No audio comparison was performed.');
+   note(unknown,'No specific song-to-song comparison passed the documentary evidence checks. No audio comparison was performed.');
    const sourceCount=Array.isArray(data.sources)?data.sources.length:0;
    const proposed=[...(Array.isArray(data.lifts)?data.lifts:[]),...(Array.isArray(data.lineage)?data.lineage:[])].filter(x=>x&&typeof x.title==='string'&&typeof x.artist==='string').length;
    note(unknown,'Research coverage: '+sourceCount+' source result(s) mentioning the target recording and '+proposed+' proposed song candidate(s); none qualified as a supported comparison in this report. Broad artist influences and disputed listener resemblances do not by themselves establish a melodic lift.');
   }
   if(!lineageItems.length&&!displayedInfluences)note(lineage,'No documented musical lineage returned; this does not rule out earlier influences.');
-  if(lifts.length||lineageItems.length||displayedInfluences){
+  if(lifts.length||lineageItems.length||displayedInfluences||displayedListeners){
    const documented=[...lifts,...lineageItems].filter(x=>x.documented).length;
    const hypotheses=[...lifts,...lineageItems].length-documented;
-   liveStatus.textContent='Research finished: '+documented+' published comparison lead(s) and '+hypotheses+' unverified musical hypotheses and '+displayedInfluences+' documented influence(s) — not lifts. Documentary finding shown below; G–5 musical rating NOT MEASURED.'+researchWarning;
+   liveStatus.textContent='Research finished: '+documented+' published comparison lead(s) and '+hypotheses+' unverified musical hypotheses, '+displayedListeners+' source-attributed listener hypotheses and '+displayedInfluences+' documented influence(s) — not lifts. Documentary finding shown below; G–5 musical rating NOT MEASURED.'+researchWarning;
   }else
    liveStatus.textContent='Research finished: no directly supported lift lead found. G–5 musical rating NOT MEASURED.'+researchWarning;
  }catch(e){
