@@ -111,13 +111,15 @@ function recoveryQueries(title,artist,recovery,m,initialInfluences=[{}]){
  return vm.runInNewContext(recoveryCode+'\nqueries;', {title,artist,recovery,m,initialInfluences,quote:v=>JSON.stringify(v),candidateQueries:()=>['candidate query']});
 }
 const emptyRecovery=recoveryQueries('Silver Lantern','Band Alpha',[],{status:'rejected'});
-assert.equal(emptyRecovery.length,2);
+assert.equal(emptyRecovery.length,3);
+assert.ok(emptyRecovery[0].includes('reminds me of'));
 assert.ok(emptyRecovery.every(q=>q.includes('Silver Lantern')&&q.includes('Band Alpha')));
 assert.ok(emptyRecovery.some(q=>q.includes('melodic similarity')));
 assert.ok(emptyRecovery.some(q=>q.includes('later songs')));
 assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','b','c','d'],{status:'fulfilled',value:{}}).length,5);
-assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','a'],{status:'rejected'}).length,3);
-console.log('R4 six generic recovery controls passed');
+assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','a'],{status:'rejected'}).length,4);
+assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','b','c','d'],{status:'fulfilled',value:{}})[1],'candidate query');
+console.log('R5 eight recovery budget and priority controls passed');
 
  // R3 influence-only controls: fictional fixtures, not live discovery evidence.
  const influenceScope=vm.createContext({URL});
