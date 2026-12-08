@@ -69,7 +69,7 @@
   return t||c?{target:t,candidate:c}:null;
  }
  function assess(target,candidate,sources=[],targetRelease=null,candidateRelease=null){
-  const tr=targetRelease?.date||null,cr=candidateRelease?.date||null;
+  const tr=targetRelease?.editionOnly?null:targetRelease?.date||null,cr=candidateRelease?.editionOnly?null:candidateRelease?.date||null;
   const sourceBased=!tr||!cr?sourceDates(target,candidate,sources):null;
   const chronology=chronological(tr||sourceBased?.target,cr||sourceBased?.candidate);
   const claim=directionalClaim(target,candidate,sources);
@@ -105,7 +105,17 @@
   matches.sort((a,b)=>dateRange(a.date)[0]-dateRange(b.date)[0]||b.score-a.score);
   return {date:matches[0].date,url:"https://musicbrainz.org/recording/"+encodeURIComponent(matches[0].id),provenance:"MusicBrainz recording search; earliest matching first-release-date"};
  }
- const api={assess,firstRelease,chronological,directionalClaim,sourceDates};
+ // Store dates establish that a recording was available by a date, not its original release.
+ function appleReleaseEvidence(item,rows=[]){
+  const matches=rows.filter(r=>same(r.title,item.title)&&same(r.artist,item.artist)&&dateRange(String(r.date||"").slice(0,10))).map(r=>({date:String(r.date).slice(0,10),url:r.url||"",provenance:"Apple catalogue edition date; original release unconfirmed",editionOnly:true}));
+  matches.sort((a,b)=>dateRange(a.date)[0]-dateRange(b.date)[0]);
+  return matches[0]||null;
+ }
+ async function releaseWithFallback(item,appleSearch,primary=firstRelease){
+  try{const result=await primary(item);if(result)return result;}catch{}
+  try{return appleReleaseEvidence(item,await appleSearch(item.title,item.artist));}catch{return null;}
+ }
+ const api={assess,firstRelease,chronological,directionalClaim,sourceDates,appleReleaseEvidence,releaseWithFallback};
  root.HowLiftDirection=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
