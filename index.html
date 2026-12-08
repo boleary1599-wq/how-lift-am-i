@@ -79,14 +79,7 @@ function catalogueNear(a,b){
  a=catalogueKey(a);b=catalogueKey(b);
  if(a===b)return true;
  if(Math.min(a.length,b.length)<6||Math.abs(a.length-b.length)>1)return false;
- let i=0,j=0,errors=0;
- while(i<a.length&&j<b.length){
-  if(a[i]===b[j]){i++;j++;continue;}
-  if(++errors>1)return false;
-  if(a.length>=b.length)i++;
-  if(b.length>=a.length)j++;
- }
- return errors+(a.length-i)+(b.length-j)<=1;
+ return window.HowLiftIdentity.editDistance(a,b,1)<=1;
 }
 function findAppleRecordings(title,artist,mode='exact'){
  return new Promise((resolve,reject)=>{
