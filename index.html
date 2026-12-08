@@ -354,7 +354,9 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
      const h=document.createElement('h2');h.textContent=item.title;
      const artist=document.createElement('p');artist.className='candidate-artist';artist.textContent=item.artist;
      card.append(tag,h,artist);
-     note(card,'Named as a possible investigation lead, but the available sources and musical detail did not qualify it for a comparison. No audio matching was performed.');
+     const reasons=window.HowLiftCandidates.hypothesisRejectionReasons(item);
+     note(card,'No qualifying published comparison was selected. No audio matching was performed.');
+     note(card,reasons.length?'Listening hypothesis checks: '+reasons.join('; ')+'.':'Musical description checks passed; proposal was not selected under the report limits or other eligibility checks.');
      unknown.append(card);
     }
    }
