@@ -139,7 +139,9 @@ console.log('R5 eight recovery budget and priority controls passed');
  console.log('R3 eight influence-only evidence controls passed');
 
 const missingInfluence=recoveryQueries('Silver Lantern','Band Alpha',[],{status:'rejected'},[]);
-assert.equal(missingInfluence.length,3);
+assert.equal(missingInfluence.length,4);
+assert.equal(new Set(missingInfluence).size,4);
+assert.ok(missingInfluence[0].includes('reminds me of'));
 assert.ok(missingInfluence.some(q=>q.includes('interview')&&q.includes('Silver Lantern')&&q.includes('Band Alpha')));
 assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','b','c','d'],{status:'fulfilled',value:{}},[]).length,5);
 assert.ok(!emptyRecovery.some(q=>q.includes('interview')));
