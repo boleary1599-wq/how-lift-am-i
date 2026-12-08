@@ -136,6 +136,19 @@ function explicitResemblanceAfterDispute(s){
   if(src.provenance==="editorially-verified-paraphrase"||src.provenance==="editorially-checked-excerpt")score++;
   return score;
  }
+ function hypothesisRejectionReasons(item){
+    const feature=String(item.feature||"")+" "+item.explanation;
+    const specific=/\b(?:ascending|descending|rising|falling)\s+(?:(?:major|minor|perfect|chromatic|stepwise|semitone|whole[- ]tone)\s+)?(?:third|fourth|fifth|sixth|seventh|octave|interval|contour)|\b(?:repeated|matching|identical|same)\s+(?:four[- ]note|five[- ]note|six[- ]note|melodic|pitch|interval|bassline|riff)\s+(?:pattern|figure|sequence|contour|phrase)|\b(?:syncopated|dotted|triplet)\s+(?:vocal|riff|bassline|rhythm|figure)|\b(?:shared|same|identical)\s+(?:melodic\s+)?(?:sequence\s+of\s+notes|note\s+sequence)\b/i.test(feature);
+    const dimensions=new Set(["vocal-melody","instrumental-melody","vocal-delivery","harmony","instrumentation","rhythm","production"]);
+    const passage=/^(intro|verse|chorus|bridge|outro|opening|refrain|instrumental break|bar\s+\d+(?:\s*[-–]\s*\d+)?|\d{1,2}:\d{2}(?:-\d{1,2}:\d{2})?)$/i;
+    const targetPassage=String(item.targetPassage||"").trim(),candidatePassage=String(item.candidatePassage||"").trim();
+    const reasons=[];
+    if(!specific)reasons.push("Insufficiently specific musical pattern");
+    if(!dimensions.has(item.musicalDimension))reasons.push("Musical dimension missing or unsupported");
+    if(!passage.test(targetPassage))reasons.push("Target passage missing or unsupported");
+    if(!passage.test(candidatePassage))reasons.push("Candidate passage missing or unsupported");
+    return reasons;
+ }
  function selectReportCandidates(data,target,lookup){
   const sourceFor=item=>{
    const seen=new Set(),hosts=new Set(),found=[];
@@ -177,12 +190,7 @@ function explicitResemblanceAfterDispute(s){
    }else{
     // Only one explicitly labelled unmeasured hypothesis when a documented lift exists.
     // Generic mood, genre, instrumentation and broad chord claims are not enough.
-    const feature=String(x.item.feature||"")+" "+x.item.explanation;
-    const specific=/\b(?:ascending|descending|rising|falling)\s+(?:(?:major|minor|perfect|chromatic|stepwise|semitone|whole[- ]tone)\s+)?(?:third|fourth|fifth|sixth|seventh|octave|interval|contour)|\b(?:repeated|matching|identical|same)\s+(?:four[- ]note|five[- ]note|six[- ]note|melodic|pitch|interval|bassline|riff)\s+(?:pattern|figure|sequence|contour|phrase)|\b(?:syncopated|dotted|triplet)\s+(?:vocal|riff|bassline|rhythm|figure)|\b(?:shared|same|identical)\s+(?:melodic\s+)?(?:sequence\s+of\s+notes|note\s+sequence)\b/i.test(feature);
-    const dimensions=new Set(["vocal-melody","instrumental-melody","vocal-delivery","harmony","instrumentation","rhythm","production"]);
-    const passage=/^(intro|verse|chorus|bridge|outro|opening|refrain|instrumental break|bar\s+\d+(?:\s*[-–]\s*\d+)?|\d{1,2}:\d{2}(?:-\d{1,2}:\d{2})?)$/i;
-    const targetPassage=String(x.item.targetPassage||"").trim(),candidatePassage=String(x.item.candidatePassage||"").trim();
-    if(!specific||!dimensions.has(x.item.musicalDimension)||!passage.test(targetPassage)||!passage.test(candidatePassage))continue;
+    if(hypothesisRejectionReasons(x.item).length)continue;
     if(x.sections.has("lifts")&&speculativeLifts<(hasDocumentedLift?1:2)){lifts.push(x);speculativeLifts++;}
     else if(x.sections.has("lineage")&&!hasDocumentedLift&&speculativeLineage<1){lineage.push(x);speculativeLineage++;}
    }
@@ -238,7 +246,7 @@ function explicitResemblanceAfterDispute(s){
   if(entries.some(x=>!x.documented))return {label:"LISTENING HYPOTHESIS",explanation:"An AI-generated comparison to investigate; neither published evidence nor audio measurements establish a match."};
   return {label:"INCONCLUSIVE — NO QUALIFIED COMPARISON",explanation:"No proposed song-to-song comparison passed the source or musical-specificity checks. This does not establish originality; no recording-to-recording audio comparison was performed."};
  }
- const api={excerptQuality,selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,supportedMusicalPriority,documentaryFinding};
+ const api={hypothesisRejectionReasons,excerptQuality,selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,supportedMusicalPriority,documentaryFinding};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
