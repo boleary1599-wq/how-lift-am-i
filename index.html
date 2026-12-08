@@ -447,16 +447,16 @@ document.querySelector('#search').addEventListener('submit',async event=>{
    }
   }else{
    const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
-   if(artist){renderResearch(guess);status.textContent='Step 2: researching '+title+' — '+artist+'; catalogue identity unverified.';}
+   if(artist){status.textContent='Recording identity unconfirmed. Check the artist spelling and try again.';}
    else status.textContent='No exact recording identified. Add the artist to narrow the search.';
-   const p=document.createElement('p');p.textContent=artist?'Catalogue does not confirm this recording; investigation uses your supplied title and artist, not a verified recording.':'The catalogue did not identify this title. Enter an artist to avoid misleading results.';view.append(p);
+   const p=document.createElement('p');p.textContent=artist?'Catalogue does not confirm this recording. Research paused to avoid investigating the wrong artist.':'The catalogue did not identify this title. Enter an artist to avoid misleading results.';view.append(p);
   }
  }catch(error){
   if(run!==searchRun)return;
   const guess={title,artist:artist||'Artist unconfirmed',url:'https://music.apple.com/search?term='+encodeURIComponent(title+' '+artist)};
-  if(artist){renderResearch(guess);status.textContent='Step 2: researching '+title+' — '+artist+'; catalogue service unavailable.';}
+  if(artist){status.textContent='Recording catalogue unavailable. Retry before investigating.';}
   else status.textContent='Catalogue unavailable. Please enter an artist.';
-  const p=document.createElement('p');p.textContent='Catalogue unavailable ('+error.message+'). '+(artist?'Researching the supplied song and artist.':'Enter an artist to avoid a mistaken identification.');view.append(p);
+  const p=document.createElement('p');p.textContent='Catalogue unavailable ('+error.message+'). '+(artist?'Research paused until the recording can be confirmed.':'Enter an artist to avoid a mistaken identification.');view.append(p);
  }finally{if(run===searchRun){button.disabled=false;if(!view.querySelector('#research-links'))status.classList.remove('researching');}}
 });
 
