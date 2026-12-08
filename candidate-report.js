@@ -105,6 +105,8 @@ function explicitResemblanceAfterDispute(s){
   if(/\b(?:rhythm|rhythmic pattern|drum beat|drum pattern|groove|beat|time signatures?|metres?|meters?|syncopation)\b/i.test(text))return "rhythm";
   if(/\b(?:instrumentation|arrangement|orchestration|synth texture)\b/i.test(text))return "instrumentation";
   if(/\b(?:production|mixing|reverb|compression)\b/i.test(text))return "production";
+  if(/\b(?:song structure|musical structure|same structure|structural borrowing|structure of|structural similarity)\b/i.test(text))return "structure";
+  if(/\b(?:melody|melodic phrase|melodic contour)\b/i.test(text))return "melody-unspecified";
   return "unknown";
  }
  function evidenceSpecificity(sources,target,item){
