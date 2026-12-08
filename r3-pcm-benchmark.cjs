@@ -31,3 +31,9 @@ for(const ratio of [0,.1,.25,.5,.75,1,1.5,2]){const x=pcm(melody);for(let i=0;i<
 // R6 experimental cascaded high-pass, never applied to production automatically.
 function hp(x,sr,hz){let y=Float32Array.from(x);const a=Math.exp(-2*Math.PI*hz/sr);for(let pass=0;pass<2;pass++){let prev=0,out=0;for(let i=0;i<y.length;i++){const v=y[i];out=a*(out+v-prev);prev=v;y[i]=out;}}return y;}
 for(const seq of [melody,melody.map(p=>p-12)])for(const ratio of [0,.25,.5,1,2]){const x=pcm(seq);for(let i=0;i<x.length;i++)x[i]+=.35*ratio*Math.sin(2*Math.PI*110*i/8000);const results=[0,120,180,240,320].map(hz=>{const p=notes(extractPitch(hz?hp(x,8000,hz):x,8000)).map(z=>z.pitch);return {hz,errors:edit(seq,p),pitches:p};});console.log('R6 '+JSON.stringify({register:seq[0],ratio,results}));if(!ratio)assert.equal(results[0].errors,0);}
+
+// R7: symmetric filter-bank search; choose by matcher rank, never by ground truth.
+function bank(x){return [0,120,180,240,320].map(hz=>({hz,notes:notes(extractPitch(hz?hp(x,8000,hz):x,8000))}));}
+function bankCompare(a,b){let best=null;for(const x of a)for(const y of b){const m=compare(x.notes,y.notes);if(m&&(!best||m.rank<best.rank))best={...m,targetHz:x.hz,candidateHz:y.hz};}return best;}
+const controls=[other,[60,67,60,67,60,67,60,67,60,67,60,67],[60,62,64,65,67,69,71,72,71,69,67,65]];
+for(const seq of [melody,melody.map(p=>p-12)]){const target=bank(pcm(seq));for(const ratio of [0,.25,.5,1,2]){for(const [label,candidate] of [['same',seq],...controls.map((s,i)=>['negative'+i,s.map(p=>p+seq[0]-60)])]){const x=pcm(candidate);for(let i=0;i<x.length;i++)x[i]+=.35*ratio*Math.sin(2*Math.PI*110*i/8000);const match=bankCompare(target,bank(x));console.log('R7 '+JSON.stringify({register:seq[0],ratio,label,match}));if(ratio===0&&label==='same')assert.equal(match.distance,0);}}}
