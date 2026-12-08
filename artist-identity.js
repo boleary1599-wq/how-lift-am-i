@@ -20,8 +20,10 @@
   const a=key(input),b=key(recorded);
   if(!a||!b)return false;
   if(a===b)return true;
-  if(Math.min(a.length,b.length)<12)return false;
-  return editDistance(a,b,2)<=2;
+  const length=Math.min(a.length,b.length);
+  if(length<6)return false;
+  const limit=length<12?1:2;
+  return editDistance(a,b,limit)<=limit;
  }
  function recover(rows,title,enteredArtist){
   const candidates=(Array.isArray(rows)?rows:[]).filter(r=>r&&key(r.title)===key(title)&&artistNear(enteredArtist,r.artist));
