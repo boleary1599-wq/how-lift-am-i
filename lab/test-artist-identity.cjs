@@ -171,3 +171,16 @@ assert.equal(id.recover([fg],'The Power of Hate','Frankie Goes ot Hollowood').le
 assert.equal(id.recover([fg,row('Frankie Goes to Hollywoof')],'The Power of Lvoe','Frankie Goes to Hollywoo').length,0);
 assert.equal(requiresConfirmation([fg],'The Power of Lvoe','Frankie Goes ot Hollowood'),true);
 console.log('Discovery R7 five combined typo controls passed');
+
+(async()=>{
+ const rows=[{title:'Diamond Bollocks',artist:'Beck'},{title:'Diamond Bollocks (Karaoke)',artist:'Beck'},{title:'Golden Age',artist:'Beck',album:'Tribute to Beck'},{title:'Diamond Bollocks (Live)',artist:'Beck'}];
+ const scope={window:{HowLiftIdentity:id},catalogueKey:id.key,findAppleRecordings:async()=>rows,findMusicBrainzRecordings:async()=>[]};
+ vm.runInNewContext(suggestionFn[0]+'\nthis.suggest=findSuggestedRecordings;',scope);
+ const ordinary=await scope.suggest('golden bollocks','Beck');
+ assert.equal(ordinary.length,2);
+ assert.ok(ordinary.some(x=>x.title==='Diamond Bollocks'));
+ assert.ok(ordinary.some(x=>x.title.includes('Live')));
+ assert.ok(!ordinary.some(x=>/karaoke|tribute/i.test(x.title+' '+x.album)));
+ assert.ok((await scope.suggest('bollocks karaoke','Beck')).some(x=>x.title.includes('Karaoke')));
+ console.log('Discovery R8 five derivative suggestion controls passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
