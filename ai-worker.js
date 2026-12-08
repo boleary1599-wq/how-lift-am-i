@@ -242,7 +242,7 @@ export default {
      '"'+artist+'" "'+title+'" "rip off" OR "ripped off" OR "rip-off"',
      '"'+title+'" "'+artist+'" (sampled OR interpolated OR "used its riff" OR "used its melody" OR "reused its riff")',
      '"'+artist+'" "'+title+'" ("same chord progression" OR "same riff" OR "sounds like" OR "similar melody")',
-     '"'+title+'" "'+artist+'" (melody OR riff OR sampled OR interpolation OR borrowed)',
+     '"'+title+'" "'+artist+'" ("musical analysis" OR "song structure" OR "chord progression" OR "instrumental melody" OR "rhythmic pattern")',
      '"'+title+'" "'+artist+'" ("inspired by" OR "influenced by" OR "musical influence" OR "bass playing" OR "guitar style" OR "time signature" OR "rhythmic influence")',
      '"'+artist+'" "'+title+'" (songwriter OR interview OR composer) (inspiration OR influences OR meter OR rhythm) other songs'
     ];
