@@ -189,7 +189,7 @@ function explicitResemblanceAfterDispute(s){
     const claim=confirmedExcerpt(src,target,entry.item);
     if(!claim)continue;
     matched=true;
-    if(/\b(?:sampled|samples|sampling)\b/i.test(claim)&&!/\b(?:review|article|website|preview|audio player)\s+(?:includes|contains|provides|offers|features)\b/i.test(claim))sampling=true;
+    if(/\b(?:sampled|samples|sampling|(?:features|contains|uses|incorporates)\s+(?:a\s+)?(?:\w+\s+){0,2}sample\s+(?:from|of))\b/i.test(claim)&&!/\b(?:review|article|website|preview|audio player)\s+(?:includes|contains|provides|offers|features)\b/i.test(claim))sampling=true;
     else if(/\b(?:interpolated|interpolates|interpolating|interpolation of)\b/i.test(claim))interpolation=true;
     else if(/\b(?:borrow(?:ed|s|ing)?|lift(?:ed|s|ing)?|cop(?:y|ied|ies|ying)|rips? off|ripped off|stole|stolen)\b/i.test(claim))borrowing=true;
    }
