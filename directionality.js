@@ -35,7 +35,8 @@
     // Explicit grammatical borrowing claims only. Mere resemblance gives no direction.
     const active=/\b(copied|copies|stole|stolen|steals|borrowed|borrows|lifted|lifts|sampled|samples|interpolated|interpolates|ripped off|rips off|was based on|is based on|derived from)\b/i;
     const passive=/\b(was|were|is|been)\s+(copied|borrowed|lifted|sampled|interpolated|ripped off|stolen)\s+by\b/i;
-    const direct=active.test(between);
+    const explicitMaterial= /\b(?:rips?|copies|copied|borrows?|borrowed|lifts?|lifted)\s+(?:straight\s+up\s+)?(?:the|its|that|a)\s+(?:song\s+)?(?:structure|riff|melody|bassline|rhythm|beat|hook|chord\s+progression)\s+(?:of|from)\b/i;
+    const direct=active.test(between)||explicitMaterial.test(between);
     if(!direct)continue;
     const borrower=passive.test(between)?second.kind:first.kind;
     votes.add(borrower==="target"?"earlier":"later");
