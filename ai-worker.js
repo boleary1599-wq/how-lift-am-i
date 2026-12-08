@@ -304,7 +304,7 @@ export default {
     const influenceRecovery=[quote(title),quote(artist),'("influences" OR "inspiration" OR "influenced by") ("interview" OR "bass" OR "guitar" OR "songwriting")'].join(" ");
     const listenerRecovery=[quote(artist),quote(title),'("reminds me of" OR "sounds like" OR "similar melody") (verse OR chorus OR riff OR melody)'].join(" ");
     const guided=m.status==="fulfilled"?candidateQueries({title,artist},m.value):[];
-    const queries=[...new Set([listenerRecovery,...guided.slice(0,1),...(typeof featureGuided==="undefined"?[]:featureGuided),...genericRecovery,...(!initialInfluences.length?[influenceRecovery]:[]),...recovery,...guided.slice(1)])].slice(0,5);
+    const queries=[...new Set([listenerRecovery,...guided.slice(0,1),...(typeof featureGuided==="undefined"?[]:featureGuided),...genericRecovery.slice(0,1),...(!initialInfluences.length?[influenceRecovery]:[]),...genericRecovery.slice(1),...recovery,...guided.slice(1)])].slice(0,5);
     if(queries.length){
      try{
       const extra=await research(queries,aliases);
