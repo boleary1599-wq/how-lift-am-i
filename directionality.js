@@ -6,9 +6,9 @@
  const dateRange=x=>{
   if(typeof x!=="string"||!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(x))return null;
   const [y,m,d]=x.split("-").map(Number);
-  if(y<1800||y>2100||(m&&(m<1||m>12)))return null;
+  if(y<1800||y>2100||(m!==undefined&&(m<1||m>12)))return null;
   const last=new Date(Date.UTC(y,(m||12),0)).getUTCDate();
-  if(d&&(d<1||d>last))return null;
+  if(d!==undefined&&(d<1||d>last))return null;
   const start=Date.UTC(y,(m||1)-1,d||1);
   const end=Date.UTC(y,(m||12)-1,d||new Date(Date.UTC(y,m||12,0)).getUTCDate());
   return [start,end];
