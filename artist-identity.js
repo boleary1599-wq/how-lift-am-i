@@ -26,7 +26,7 @@
   return editDistance(a,b,limit)<=limit;
  }
  function recover(rows,title,enteredArtist){
-  const candidates=(Array.isArray(rows)?rows:[]).filter(r=>r&&key(r.title)===key(title)&&artistNear(enteredArtist,r.artist));
+  const candidates=(Array.isArray(rows)?rows:[]).filter(r=>r&&(key(r.title)===key(title)||(Math.min(key(r.title).length,key(title).length)>=6&&editDistance(key(r.title),key(title),1)<=1))&&artistNear(enteredArtist,r.artist));
   const artists=new Set(candidates.map(r=>key(r.artist)));
   return artists.size===1?candidates:[];
  }
