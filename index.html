@@ -335,9 +335,15 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
   }
   if(!lifts.length&&!lineageItems.length){
    note(unknown,'No specific song-to-song comparison passed the documentary evidence checks. No audio comparison was performed.');
+   const zeroProposals=[...(Array.isArray(data.lifts)?data.lifts:[]),...(Array.isArray(data.lineage)?data.lineage:[])].filter(x=>x&&typeof x.title==='string'&&typeof x.artist==='string').length===0;
+   if(zeroProposals&&!displayedListeners){
+    const headline=document.querySelector('#documentaryFinding'),explanation=document.querySelector('#documentaryExplanation');
+    if(headline)headline.textContent='INCONCLUSIVE — NO NAMED SONG COMPARISON FOUND';
+    if(explanation)explanation.textContent='The research did not identify a specific song to compare. This is insufficient coverage for a finding about musical borrowing; no recording-to-recording analysis was performed.';
+   }
    const sourceCount=Array.isArray(data.sources)?data.sources.length:0;
    const proposed=[...(Array.isArray(data.lifts)?data.lifts:[]),...(Array.isArray(data.lineage)?data.lineage:[])].filter(x=>x&&typeof x.title==='string'&&typeof x.artist==='string').length;
-   note(unknown,'Research coverage: '+sourceCount+' source result(s) mentioning the target recording and '+proposed+' proposed song candidate(s); none qualified as a supported comparison in this report. Broad artist influences and disputed listener resemblances do not by themselves establish a melodic lift.');
+   note(unknown,'Research coverage: '+sourceCount+' source result(s) mentioning the target recording and '+proposed+' proposed song candidate(s); none qualified as a supported comparison in this report. When zero candidates are proposed, the search is inconclusive rather than a complete test of musical originality. Broad artist influences and disputed listener resemblances do not by themselves establish a melodic lift.');
   }
   if(!lineageItems.length&&!displayedInfluences)note(lineage,'No documented musical lineage returned; this does not rule out earlier influences.');
   if(lifts.length||lineageItems.length||displayedInfluences||displayedListeners){
@@ -345,7 +351,7 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
    const hypotheses=[...lifts,...lineageItems].length-documented;
    liveStatus.textContent='Research finished: '+documented+' published comparison lead(s) and '+hypotheses+' unverified musical hypotheses, '+displayedListeners+' source-attributed listener hypotheses and '+displayedInfluences+' documented influence(s) — not lifts. Documentary finding shown below; G–5 musical rating NOT MEASURED.'+researchWarning;
   }else
-   liveStatus.textContent='Research finished: no directly supported lift lead found. G–5 musical rating NOT MEASURED.'+researchWarning;
+   liveStatus.textContent='Research inconclusive: no named-song comparison identified. G–5 musical rating NOT MEASURED.'+researchWarning;
  }catch(e){
   if(!current())return;
   clearBoxes();
