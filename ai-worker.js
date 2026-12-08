@@ -174,7 +174,9 @@ function candidateQueries(target,result,limit=2){
   if(!featureCue.test(String(x.feature||"")+" "+String(x.explanation||"")))continue;
   seen.add(key);
   const quote=v=>'"'+String(v).replace(/["\r\n]/g," ").slice(0,200)+'"';
-  out.push([target.artist,target.title,x.artist,x.title].map(quote).join(" ")+" musical comparison influence melody rhythm structure");
+  const terms={"vocal-melody":"melody OR vocal hook","instrumental-melody":"riff OR melody OR bassline","vocal-delivery":"vocal phrasing OR delivery",harmony:"chords OR harmony",rhythm:"rhythm OR groove",instrumentation:"arrangement OR instrumentation",production:"production OR sound"};
+  const dimension=Object.prototype.hasOwnProperty.call(terms,x.musicalDimension)?terms[x.musicalDimension]:"riff OR melody OR musical comparison";
+  out.push([target.artist,target.title,x.artist,x.title].map(quote).join(" ")+" ("+dimension+")");
   if(out.length>=limit)break;
  }
  return out;
