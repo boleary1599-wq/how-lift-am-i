@@ -179,8 +179,8 @@ assert.ok(confirmedExcerpt(berrySource,beatlesTarget,berryCandidate),'explicit b
 assert.equal(documentaryFinding([claimed],[],beatlesTarget).label,'BORROWING REPORTED','source-reported borrowing is a documentary outcome');
 assert.equal(documentaryFinding([{...claimed,sources:[berryCompare]}],[],beatlesTarget).label,'PUBLISHED COMPARISON','generic similarity is not promoted to borrowing');
 assert.equal(documentaryFinding([{...claimed,documented:false,sources:[]}],[],beatlesTarget).label,'LISTENING HYPOTHESIS','unverified lead stays speculative');
-assert.equal(documentaryFinding([],[],beatlesTarget).label,'NO SUPPORTED LIFT FOUND','missing evidence must not produce a borrowing verdict');
-assert.equal(documentaryFinding([{...claimed,sources:[{...berrySource,content:"The Beatles I Saw Her Standing There does not borrow from Chuck Berry I'm Talking About You."}]}],[],beatlesTarget).label,'NO SUPPORTED LIFT FOUND','negated borrowing is not positive evidence');
+assert.equal(documentaryFinding([],[],beatlesTarget).label,'INCONCLUSIVE — NO QUALIFIED COMPARISON','missing evidence must not produce a borrowing verdict');
+assert.equal(documentaryFinding([{...claimed,sources:[{...berrySource,content:"The Beatles I Saw Her Standing There does not borrow from Chuck Berry I'm Talking About You."}]}],[],beatlesTarget).label,'INCONCLUSIVE — NO QUALIFIED COMPARISON','negated borrowing is not positive evidence');
 console.log('6 documentary finding and unmeasured-rating separation controls passed');
 
 
@@ -236,3 +236,14 @@ const secondaryArticle={url:'https://music.example/secondary',title:'Weezer and 
 assert.ok(confirmedExcerpt(secondaryArticle,weezerShort,sweater.lifts[0]),'follow-up research using validated alias is accepted');
 assert.equal(confirmedExcerpt({...secondaryArticle,targetTitle:'Different Track'},weezerShort,sweater.lifts[0]),null,'aliases must be scoped to the correct target');
 console.log('R10 cross-article subtitle recovery controls passed');
+
+// Fall field report: weak named proposals are neither evidence nor an originality verdict.
+const fallFieldTarget={title:"How I Wrote 'Elastic Man'",artist:'The Fall'};
+const unqualifiedField={
+ lifts:[{title:'Proposed Recording One',artist:'Artist One',explanation:'same mood',musicalDimension:'instrumentation'},{title:'Proposed Recording Two',artist:'Artist Two',explanation:'similar genre',musicalDimension:'rhythm'}],
+ lineage:[],sources:[]
+};
+const fallReport=selectReportCandidates(unqualifiedField,fallFieldTarget,new Map());
+assert.equal(fallReport.lifts.length+fallReport.lineage.length,0,'weak speculative proposals are not elevated to comparisons');
+assert.equal(documentaryFinding(fallReport.lifts,fallReport.lineage,fallFieldTarget).label,'INCONCLUSIVE — NO QUALIFIED COMPARISON','two unqualified proposals do not justify a lift verdict');
+console.log('Fall field-test inconclusive evidence gate passed');
