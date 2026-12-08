@@ -97,13 +97,14 @@
    if(!same(rec.title,item.title))continue;
    const credited=(rec["artist-credit"]||[]).map(x=>typeof x==="string"?x:(x.artist?.name||x.name||"")).join("");
    if(!same(credited,item.artist))continue;
-   const date=rec["first-release-date"]||"";
+   const listed=(rec.releases||[]).filter(x=>x.status==="Official"&&dateRange(x.date)).map(x=>x.date).sort((a,b)=>dateRange(a)[0]-dateRange(b)[0]);
+   const date=dateRange(rec["first-release-date"])?rec["first-release-date"]:(listed[0]||"");
    if(!dateRange(date))continue;
-   matches.push({date,id:rec.id,score:Number(rec.score)||0});
+   matches.push({date,id:rec.id,score:Number(rec.score)||0,editionOnly:!dateRange(rec["first-release-date"])});
   }
   if(!matches.length)return null;
-  matches.sort((a,b)=>dateRange(a.date)[0]-dateRange(b.date)[0]||b.score-a.score);
-  return {date:matches[0].date,url:"https://musicbrainz.org/recording/"+encodeURIComponent(matches[0].id),provenance:"MusicBrainz recording search; earliest matching first-release-date"};
+  matches.sort((a,b)=>Number(a.editionOnly)-Number(b.editionOnly)||dateRange(a.date)[0]-dateRange(b.date)[0]||b.score-a.score);
+  return {date:matches[0].date,url:"https://musicbrainz.org/recording/"+encodeURIComponent(matches[0].id),editionOnly:matches[0].editionOnly,provenance:matches[0].editionOnly?"MusicBrainz official edition date; original release unconfirmed":"MusicBrainz recording search; earliest matching first-release-date"};
  }
  // Store dates establish that a recording was available by a date, not its original release.
  function appleReleaseEvidence(item,rows=[]){
