@@ -1140,3 +1140,6 @@ Audit: firstRelease relies on a single MusicBrainz recording search, 20 results,
 
 
 R2 557b1ce3/b02f2694 Apple fallback, five controlled checks passed; edition dates excluded from original chronology. R3 skipped. R4 b389772cf98e1bf1ec551fc2cc1b4bb2ed5acc00 recovers earliest official MusicBrainz edition when first-release-date absent; excludes bootlegs, prioritizes recording first-release dates, marks fallback edition-only. Six controlled checks passed, readback verified. CI/live pending. No spend.
+
+
+R5 cc8201f1b3f5f1bc0dedea5f77a96d5c7dd4addf: assess now checks source-dated years even when catalogue dates exist; disjoint date ranges trigger abstention, overlapping precision accepted, edition-only dates excluded. Six controlled fixtures passed; readback verified. Conservative policy may abstain on harmless release-year discrepancies. CI/live pending. No spend.
