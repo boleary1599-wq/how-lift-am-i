@@ -285,7 +285,15 @@ export default {
       const featureResult=await gemini(musical+" Use the supplied descriptions to identify distinctive musical features, then propose named recordings for comparison. Common genre conventions alone are insufficient. Source descriptions are context, not evidence for a candidate unless they explicitly compare both recordings.",{title,artist,sources:sources.filter(src=>featureCue.test(src.content)).slice(0,6)});
       if(featureResult.lifts.length||featureResult.lineage.length){
        const previous=m.status==="fulfilled"?m.value:{lifts:[],lineage:[]};
-       for(const key of ["lifts","lineage"])previous[key]=[...previous[key],...featureResult[key]];
+       const seen=new Set();
+       for(const key of ["lifts","lineage"]){
+        previous[key]=[...previous[key],...featureResult[key]].filter(x=>{
+         if(typeof x?.title!=="string"||typeof x?.artist!=="string"||typeof x?.explanation!=="string")return false;
+         const id=norm(x.title)+"|"+norm(x.artist);
+         if(!norm(x.title)||!norm(x.artist)||id===norm(title)+"|"+norm(artist)||seen.has(id)||!featureCue.test(String(x.feature||"")+" "+x.explanation))return false;
+         seen.add(id);return true;
+        }).slice(0,6);
+       }
        m.status="fulfilled";m.value=previous;
       }
      }catch(e){ /* preserve independent hypotheses if feature discovery fails */ }
