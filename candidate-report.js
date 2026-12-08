@@ -189,7 +189,18 @@ function explicitResemblanceAfterDispute(s){
   if(a<0||b<0)return false;
   const between=(a<b?n.slice(a+t.length,b):n.slice(b+c.length,a)).trim();
   if(between.length>180)return false;
-  return /\b(?:borrow(?:s|ed|ing)?|lift(?:s|ed|ing)?|cop(?:y|ied|ies|ying)|rips?|ripped|stole|steals|stolen)\b/i.test(between);
+  const verb=/\b(?:borrow(?:s|ed|ing)?|lift(?:s|ed|ing)?|cop(?:y|ied|ies|ying)|rips?|ripped|stole|steals|stolen)\b/i;
+  if(verb.test(between))return true;
+  // Writers sometimes name the borrower and borrowed work first, then identify
+  // the resulting song at the end ("ripped off X when writing Y").
+  // Require both artists and a writing-context link; adjacency alone is unsafe.
+  if(b<a&&n.includes(norm(target.artist))&&n.includes(norm(item.artist))){
+   const beforeCandidate=n.slice(0,b),tail=n.slice(b+c.length);
+   const contextual=/\b(?:when writing|while writing|in writing|to write|for the song|for his song|for her song|for their song)\s+/i;
+   const cue=tail.search(contextual);
+   if(cue>=0&&tail.slice(cue).includes(t)&&verb.test(beforeCandidate))return true;
+  }
+  return false;
  }
  function documentaryFinding(lifts=[],lineage=[],target){
   const entries=[...lifts,...lineage];
