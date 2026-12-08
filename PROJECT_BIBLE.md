@@ -1154,3 +1154,7 @@ R7 b4402c1249c48a0981337e6b7e96f48cad37d230: displayed excerpt anchors on both s
 ## 2026-12-08 — R10 experimental battery closeout
 
 R1–R9 conversational benchmark figures lack retained execution logs and reproducible fixtures; treat them as unverified, not acceptance evidence. R7 was skipped. Candidate improvements: fractional-lag interpolation and consistent resampling (anti-aliasing required). Do not promote threshold tightening or longer-period harmonic disambiguation without reproducible evidence. Next gate: checked-in executable fixtures and independent annotated recording tests, including polyphonic audio and false positives. Commercial catalogue access remains unresolved; no paid commitments or manual-upload requirement. No production engine changes in this battery. G–5 remains UNRATED. R10 acceptance not passed.
+
+
+## 9 December 2026 — R3 reproducible PCM benchmark
+R1/R2 uncredited. Added r3-pcm-benchmark.cjs (d3757b46) and CI workflow (8663b485) invoking actual production extractPitch, notes and compare on deterministic synthetic PCM: identity, transposition, tempo, unrelated, competing bass and 44.1kHz. Provisional distance controls are engineering checks, not calibrated ratings. CI result pending; no production engine change, real-recording validation or user testing. Next R4 retrieve logs and diagnose failures. No spend.
