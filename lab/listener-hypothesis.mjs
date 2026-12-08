@@ -5,7 +5,13 @@ export function listenerHypothesis(source,target,candidate){
  let url;try{url=new URL(source.url)}catch{return null}
  if(!['https:','http:'].includes(url.protocol))return null;
  const body=String(source.content||'');
- for(const excerpt of body.split(/(?<=[.!?])\s+|\n+/)){
+ const sentences=body.split(/(?<=[.!?])\s+|\n+/);
+ const excerpts=[...sentences];
+ for(let i=1;i<sentences.length;i++){
+ const prev=sentences[i-1],next=sentences[i];
+ if([target.title,target.artist].every(t=>has(prev,t))&&/^(?:its|the song's|the track's|the recording's)\s+(?:first\s+|second\s+)?(?:verse|chorus|intro|bridge|refrain|outro)\b/i.test(next.trim())&&prev.length+next.length<=600)excerpts.push(prev+' '+next);
+ }
+ for(const excerpt of excerpts){
  if(![target.title,target.artist,candidate.title,candidate.artist].every(t=>has(excerpt,t)))continue;
  if(/\b(?:does not|doesn't|not similar|unlike|no resemblance)\b/i.test(excerpt))continue;
  if(!/\b(?:sounds like|reminds me of|resembles|similar to|resemblance)\b/i.test(excerpt))continue;
