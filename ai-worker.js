@@ -279,6 +279,17 @@ export default {
      [quote(artist),quote(alias),"riff","ripped off","other song"].join(" "),
      [quote(artist),quote(alias),"songwriter interview riff influenced"].join(" ")
     ]).slice(0,4);
+// Feature-led hypotheses use retrieved musical descriptions, never documentary proof.
+    if(sources.length&&initialSupported<2){
+     try{
+      const featureResult=await gemini(musical+" Use the supplied descriptions to identify distinctive musical features, then propose named recordings for comparison. Common genre conventions alone are insufficient. Source descriptions are context, not evidence for a candidate unless they explicitly compare both recordings.",{title,artist,sources:sources.filter(src=>featureCue.test(src.content)).slice(0,6)});
+      if(featureResult.lifts.length||featureResult.lineage.length){
+       const previous=m.status==="fulfilled"?m.value:{lifts:[],lineage:[]};
+       for(const key of ["lifts","lineage"])previous[key]=[...previous[key],...featureResult[key]];
+       m.status="fulfilled";m.value=previous;
+      }
+     }catch(e){ /* preserve independent hypotheses if feature discovery fails */ }
+    }
     const genericRecovery=[ [quote(artist),quote(title),'("melodic similarity" OR "musical comparison" OR "based on" OR "derived from")'].join(" "), [quote(title),quote(artist),'("later songs" OR "adapted from" OR "borrowed the melody" OR "reuses the riff")'].join(" ") ];
     const influenceRecovery=[quote(title),quote(artist),'("influences" OR "inspiration" OR "influenced by") ("interview" OR "bass" OR "guitar" OR "songwriting")'].join(" ");
     const listenerRecovery=[quote(artist),quote(title),'("reminds me of" OR "sounds like" OR "similar melody") (verse OR chorus OR riff OR melody)'].join(" ");
