@@ -1149,3 +1149,8 @@ R6 372c080b6a8bd900813b38fc6724072a4f58a254: source excerpt quality tie-break af
 
 
 R7 b4402c1249c48a0981337e6b7e96f48cad37d230: displayed excerpt anchors on both song titles, rejects explicit gaps or passages exceeding 40 words, retains source link and context warning. Four controlled rendering checks passed; readback verified. Exact token title matching can suppress valid aliases; display safeguard only, not independent source verification or verdict change. CI/live pending. No spend.
+
+
+## 2026-12-08 — R10 experimental battery closeout
+
+R1–R9 conversational benchmark figures lack retained execution logs and reproducible fixtures; treat them as unverified, not acceptance evidence. R7 was skipped. Candidate improvements: fractional-lag interpolation and consistent resampling (anti-aliasing required). Do not promote threshold tightening or longer-period harmonic disambiguation without reproducible evidence. Next gate: checked-in executable fixtures and independent annotated recording tests, including polyphonic audio and false positives. Commercial catalogue access remains unresolved; no paid commitments or manual-upload requirement. No production engine changes in this battery. G–5 remains UNRATED. R10 acceptance not passed.
