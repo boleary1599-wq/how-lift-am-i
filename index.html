@@ -113,7 +113,7 @@ function findAppleRecordings(title,artist,mode='exact'){
    }
    const alternateVersion=r=>/\b(remix|live|instrumental|karaoke|cover|sped up|slowed|feat\.?|featuring)\b/i.test([r.trackName,r.artistName,r.collectionName].join(' '));
    plausible.sort((a,b)=>Number(alternateVersion(a))-Number(alternateVersion(b))||score(b)-score(a)||(Date.parse(a.releaseDate||'9999')-Date.parse(b.releaseDate||'9999')));
-   finish(resolve,plausible.filter((r,i,a)=>a.findIndex(x=>x._artist===r._artist)===i).slice(0,50).map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
+   finish(resolve,plausible.filter((r,i,a)=>a.findIndex(x=>x._artist===r._artist&&(mode!=='suggestion'||x._title===r._title))===i).slice(0,50).map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
   };
   script.onerror=()=>finish(reject,new Error('Apple catalogue script could not load'));
   script.src='https://itunes.apple.com/search?'+params.toString();
