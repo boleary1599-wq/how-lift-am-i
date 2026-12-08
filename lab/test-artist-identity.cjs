@@ -80,3 +80,15 @@ assert.equal(requiresConfirmation([fg,hl],fg.title,''),true);
 assert.equal(requiresConfirmation([fg],fg.title,''),false);
 assert.equal(requiresConfirmation([fg],'The Power of Lvoe',fg.artist),true);
 console.log('R8 five actual confirmation decision controls passed');
+
+const payloadExpr=inline.match(/body:JSON\.stringify\((\{title:recording\.title,artist:recording\.artist\})\)/);
+assert.ok(payloadExpr,'actual Worker request payload present');
+const payload=recording=>vm.runInNewContext('JSON.stringify('+payloadExpr[1]+')',{recording});
+(async()=>{
+ const correct=await browser.runFinder('The Power of Love','Frankie Goes to Hollywood');
+ const mistyped=await browser.runFinder('The Power of Love','Frankie goes ot hollowood');
+ assert.equal(payload(correct[0]),payload(mistyped[0]));
+ assert.equal(payload(mistyped[0]),JSON.stringify({title:'The Power of Love',artist:'Frankie Goes to Hollywood'}));
+ assert.notEqual(payload(correct[0]),payload(hl));
+ console.log('R9 three canonical Worker payload equivalence controls passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
