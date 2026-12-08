@@ -23,3 +23,7 @@ assert.ok(report[3].match && report[3].match.distance>.15,'unrelated control');
 
 assert.deepEqual(report[1].extracted,melody.map(p=>p+5),'R4 exact transposed synthetic note recovery');
 assert.ok(report[1].match.distance<.01,'R4 transposition distance improvement');
+
+// R5: amplitude sweep, measure exact sequence recovery via edit distance.
+function edit(a,b){let d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=0;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));return d[a.length][b.length];}
+for(const ratio of [0,.1,.25,.5,.75,1,1.5,2]){const x=pcm(melody);for(let i=0;i<x.length;i++)x[i]+=.35*ratio*Math.sin(2*Math.PI*110*i/8000);const b=notes(extractPitch(x,8000));const pitches=b.map(z=>z.pitch);console.log('R5 '+JSON.stringify({ratio,pitches,editDistance:edit(melody,pitches),match:compare(a,b)}));if(ratio===0)assert.equal(edit(melody,pitches),0);}
