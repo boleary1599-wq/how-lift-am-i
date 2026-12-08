@@ -21,7 +21,11 @@
    let lag=minLag;
    for(;lag<maxLag;lag++)if(scores[lag]>=peak*0.95&&scores[lag]>= (scores[lag-1]??-1)&&scores[lag]>=scores[lag+1])break;
    if(lag===maxLag&&scores[lag]<peak*0.95)continue;
-   const hz=rate/lag;
+   // Refine the correlation peak without changing peak selection.
+   const left=scores[lag-1],center=scores[lag],right=scores[lag+1];
+   const curvature=left-2*center+right;
+   const delta=Number.isFinite(curvature)&&curvature< -1e-9?Math.max(-0.5,Math.min(0.5,0.5*(left-right)/curvature)):0;
+   const hz=rate/(lag+delta);
    result.push({time:offset/sr,hz,midi:69+12*Math.log2(hz/440),confidence:scores[lag]});
   }
   return result;
