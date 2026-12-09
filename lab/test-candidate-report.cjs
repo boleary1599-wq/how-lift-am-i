@@ -247,3 +247,15 @@ const fallReport=selectReportCandidates(unqualifiedField,fallFieldTarget,new Map
 assert.equal(fallReport.lifts.length+fallReport.lineage.length,0,'weak speculative proposals are not elevated to comparisons');
 assert.equal(documentaryFinding(fallReport.lifts,fallReport.lineage,fallFieldTarget).label,'INCONCLUSIVE — NO QUALIFIED COMPARISON','two unqualified proposals do not justify a lift verdict');
 console.log('Fall field-test inconclusive evidence gate passed');
+
+ // R7: shared diagnostics must agree with actual hypothesis selection.
+ const rejectionReasonsR7=require('../candidate-report.js').hypothesisRejectionReasons;
+ const targetR7={title:'Original Recording',artist:'Original Artist'};
+ const goodR7={title:'Other Recording',artist:'Other Artist',feature:'descending minor third',explanation:'Proposed pattern',musicalDimension:'instrumental-melody',targetPassage:'intro',candidatePassage:'verse'};
+ for(const [item,count] of [[goodR7,0],[{...goodR7,feature:'same mood'},1],[{...goodR7,musicalDimension:'unknown'},1],[{...goodR7,targetPassage:''},1],[{...goodR7,candidatePassage:''},1]]){
+  assert.equal(rejectionReasonsR7(item).length,count);
+  const report=selectReportCandidates({lifts:[item],lineage:[]},targetR7,new Map());
+  assert.equal(report.lifts.length,count===0?1:0);
+  if(report.lifts.length)assert.equal(report.lifts[0].documented,false);
+ }
+ console.log('R7 diagnostic and selection parity passed');
