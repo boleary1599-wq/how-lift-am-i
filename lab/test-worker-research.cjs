@@ -228,3 +228,12 @@ assert.ok(lineagePattern.test('powerful rhythm ripped straight from Gang of Four
 assert.ok(lineagePattern.test('rhythmic debt to another band'));
 assert.ok(!lineagePattern.test('appeared on the same playlist'));
 console.log('Kerosene R2 three lineage cue controls passed');
+
+// Kerosene R4: exercise actual production feature-context filter.
+const featureFilter=worker.match(/sources:sources\.filter\((src=>featureCue\.test\(src\.content\)\|\|[^\n]+?)\)\.slice\(0,6\)/);
+assert.ok(featureFilter,'production feature filter found');
+const featurePattern=worker.match(/const featureCue = ([^\n]+);/);
+const filterFeature=vm.runInNewContext('const featureCue='+featurePattern[1]+';('+featureFilter[1]+')');
+for(const content of ['cross rhythms','metric ambiguity','division of the beat','guitar pattern','drum machine','bassline'])assert.ok(filterFeature({content}),content);
+for(const content of ['same playlist','released in 1986','album artwork'])assert.ok(!filterFeature({content}),content);
+console.log('Kerosene R4 nine production feature-context controls passed');
