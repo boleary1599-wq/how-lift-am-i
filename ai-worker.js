@@ -316,7 +316,7 @@ export default {
     // Feature-led hypotheses use retrieved musical descriptions, never documentary proof.
     if(sources.length&&initialSupported<2){
      try{
-      const featureResult=await gemini(musical+" Use the supplied descriptions to identify distinctive musical features, then propose named recordings for comparison. Common genre conventions alone are insufficient. Source descriptions are context, not evidence for a candidate unless they explicitly compare both recordings.",{title,artist,sources:sources.filter(src=>featureCue.test(src.content)).slice(0,6)});
+      const featureResult=await gemini(musical+" Use the supplied descriptions to identify distinctive musical features, then propose named recordings for comparison. Use source-described rhythmic subdivisions, recurring guitar figures and bass patterns to guide specific song hypotheses, including earlier recordings by explicitly named influences. Do not invent candidate passages; use unknown if unsupported. Common genre conventions alone are insufficient. Source descriptions are context, not evidence for a candidate unless they explicitly compare both recordings.",{title,artist,sources:sources.filter(src=>featureCue.test(src.content)||/\b(?:cross rhythms?|metric ambiguity|beat subdivisions?|division of the beat|guitar pattern|drum machine)\b/i.test(src.content)).slice(0,6)});
       featureGuided=candidateQueries({title,artist},featureResult,1);
       if(featureResult.lifts.length||featureResult.lineage.length){
        const previous=m.status==="fulfilled"?m.value:{lifts:[],lineage:[]};
