@@ -194,7 +194,7 @@ console.log('Discovery R7 five combined typo controls passed');
  assert.equal(id.recover([{title:'Love Shack',artist:"The B-52's"}],'Love Shack','b52s').length,1);
  assert.equal(id.recover([{title:'Love Shack',artist:'B52 Tribute Band'}],'Love Shack','b52s').length,0);
  const bandRows=[{title:'Love Shack',artist:"The B-52's"},{title:'Love Shack',artist:'Unrelated Act'}];
- const bandScope={catalogueKey:id.key,catalogueArtistKey:id.artistKey,window:{HowLiftIdentity:id},findAppleRecordings:async(_title,artist)=>artist?[bandRows[0]]:bandRows,findMusicBrainzRecordings:async()=>[]};
+ const bandScope={catalogueKey:id.key,catalogueArtistKey:id.artistKey,window:{HowLiftIdentity:id},findAppleRecordings:async(_title,artist)=>artist?(artist==='Unrelated Act'?[bandRows[1]]:[bandRows[0]]):bandRows,findMusicBrainzRecordings:async()=>[]};
  vm.runInNewContext(fn[0]+'\nthis.runFinder=findRecordings;',bandScope);
  (async()=>{
   const found=await bandScope.runFinder('Love Shack','b52s');
