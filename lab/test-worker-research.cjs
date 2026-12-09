@@ -163,3 +163,9 @@ console.log('R7 influence recovery budget and targeting controls passed');
  assert.equal(retrievalArtist('The Fall','The Fall recorded Elves'),true);
  assert.equal(retrievalArtist('The Fall','The Fallen recorded Elves'),false);
  console.log('Recovery R2 six production artist retrieval controls passed');
+
+assert.equal(retrievalArtist('The B52s',"Love Shack by B-52's"),true);
+assert.equal(retrievalArtist('B52s',"Love Shack by The B-52's"),true);
+assert.equal(retrievalArtist('The B52s',"Love Shack by B-53's"),false);
+assert.equal(retrievalArtist('The Fall',"Fall is a season"),false);
+console.log('Recovery R3 four optional article controls passed');
