@@ -1335,3 +1335,6 @@ Kerosene R5 CI verification: [{"name":"R10 final acceptance audit","id":48280916
 
 
 2026-12-09 Kerosene R6: bounded retrieval query for first validated named artist/musician/recording influence, excluding style-only influences, preserving five-query cap and evidence gates. Worker 9ac8dcbf26553b344c4c7f7ff1e8734e80c78719; four permanent controls a6c087bd16bbe46c40c1f29e4373723ef584cb43. Both readbacks verified. CI pending; live deployment/yield unverified. No audio measurement. R7 verify CI and assess recovery diagnostics.
+
+
+2026-12-09 Kerosene R7: R6 CI all successful 48285329391, 48285329416, 48285329584, 48285329312. R7 worker f180029ac6acce0ea9426967f883b7b3f1d9f705 adds recoveryDiagnostics with attempted recovery query strings, feature-guided lead count and validated influence count, returned alongside existing diagnostics. Exact readback verified; R7 CI pending, live deployment/yield unverified, no audio measurement.
