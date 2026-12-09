@@ -2,6 +2,7 @@
 (function(root){
  'use strict';
  const key=v=>String(v||'').normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/['’‘ʼ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const artistKey=v=>key(v).replace(/\b([a-z])\s+(\d)/g,'$1$2').replace(/^the (?=[a-z]\d)/,'');
  function editDistance(a,b,limit=2){
   if(Math.abs(a.length-b.length)>limit)return limit+1;
   let prevprev=null,prev=Array.from({length:b.length+1},(_,i)=>i);
@@ -17,7 +18,7 @@
   return prev[b.length];
  }
  function artistNear(input,recorded){
-  const a=key(input),b=key(recorded);
+  const a=artistKey(input),b=artistKey(recorded);
   if(!a||!b)return false;
   if(a===b)return true;
   const length=Math.min(a.length,b.length);
@@ -27,7 +28,7 @@
  }
  function recover(rows,title,enteredArtist){
   const candidates=(Array.isArray(rows)?rows:[]).filter(r=>r&&(key(r.title)===key(title)||(Math.min(key(r.title).length,key(title).length)>=6&&editDistance(key(r.title),key(title),1)<=1))&&artistNear(enteredArtist,r.artist));
-  const artists=new Set(candidates.map(r=>key(r.artist)));
+  const artists=new Set(candidates.map(r=>artistKey(r.artist)));
   return artists.size===1?candidates:[];
  }
  function titleAnchors(title){
@@ -39,7 +40,7 @@
   const words=new Set(key(catalogueTitle).split(' '));
   return anchors.length>0&&anchors.some(word=>words.has(word))&&key(input)!==key(catalogueTitle);
  }
- const api={key,editDistance,artistNear,recover,titleAnchors,titleSuggestion};
+ const api={key,artistKey,editDistance,artistNear,recover,titleAnchors,titleSuggestion};
  root.HowLiftIdentity=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
