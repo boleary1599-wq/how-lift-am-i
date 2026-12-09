@@ -40,7 +40,24 @@
   const words=new Set(key(catalogueTitle).split(' '));
   return anchors.length>0&&anchors.some(word=>words.has(word))&&key(input)!==key(catalogueTitle);
  }
- const api={key,artistKey,editDistance,artistNear,recover,titleAnchors,titleSuggestion};
+ // Alternative artist choices are suggestions, never automatic recording corrections.
+ // Compact matching permits Freebird / Free Bird without accepting other songs.
+ function titleOnlyAlternatives(rows,title,enteredArtist){
+  const wanted=key(title).replace(/\s+/g,'');
+  if(wanted.length<5||!enteredArtist)return [];
+  const seen=new Set(),matches=[];
+  for(const row of Array.isArray(rows)?rows:[]){
+   if(!row||!row.title||!row.artist||key(row.title).replace(/\s+/g,'')!==wanted)continue;
+   if(artistNear(enteredArtist,row.artist))continue;
+   if(/\b(karaoke|tribute|cover version|workout|fitness|sped up|slowed down)\b/i.test([row.title,row.artist,row.album||''].join(' ')))continue;
+   const artist=artistKey(row.artist);
+   if(seen.has(artist))continue;
+   seen.add(artist);matches.push(row);
+   if(matches.length===8)break;
+  }
+  return matches;
+ }
+ const api={key,artistKey,editDistance,artistNear,recover,titleAnchors,titleSuggestion,titleOnlyAlternatives};
  root.HowLiftIdentity=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
