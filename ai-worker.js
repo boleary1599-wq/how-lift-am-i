@@ -129,7 +129,7 @@ function titleInSource(excerpt,title,source){
 }
 
 const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|based on|derived from|adapted from|taken from|modeled on|modelled on|same riff|same melody|same chord progression|shared chord progression|identical chord progression|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
-const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|in the style of|reminiscent of|precursor|forerunner|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
+const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|ripped straight from|rhythmic debt to|in the style of|reminiscent of|precursor|forerunner|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
 const featureCue = /\b(vocal melody|melodic|melody|riffs?|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signatures?|metres?|meters?|mixed meters?|syncopation|song structure|musical structure)\b/i;
 const weakDomain = /(^|\.)(reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|tiktok\.com|pinterest\.com)$/i;
 const strongDomain = /(^|\.)(rollingstone\.com|theguardian\.com|bbc\.com|npr\.org|pitchfork\.com|thequietus\.com|uncut\.co\.uk|mojo4music\.com|soundonsound\.com|songfacts\.com|whosampled\.com|revolvermag\.com|faroutmagazine\.co\.uk)$/i;
