@@ -1362,3 +1362,6 @@ R8 repair: logs 48285551091 and 48285551141 both fail at test-worker-research.cj
 
 
 2026-12-09 Kerosene R10 internal acceptance: independently rechecked push CI on repair commit 1a9fc3d1cb74a9fdbe2f91633f721f5833ee79d9: integration 48286062282, listener 48286062325, final acceptance 48286062446, synthetic PCM 48286062314 all completed success. Internal acceptance PASS for that revision; current Worker blob fa3f630cad148db6b8ddb06ce052971c4a2411b3. No new code or threshold changes. Live acceptance remains BLOCKED pending authorized Cloudflare deployment and genuine original studio Kerosene browser test. No recording-to-recording audio measurement or G–5 rating claimed.
+
+
+2026-12-09 Freebird battery 2 R1 baseline: executed current production catalogueNear function against four spacing, typo, unrelated-title and short-title controls; results [{"a":"Free Bird","b":"freebird","actual":true,"pass":true},{"a":"Free Bird","b":"Free Birds","actual":true,"pass":true},{"a":"Free Bird","b":"Free World","actual":false,"pass":true},{"a":"Blur","b":"Blru","actual":false,"pass":true}]. Previous wrong-artist repair CI 3/3 green. Live provider retrieval not measured. R2 target provider query retrieval and safe spacing recovery.
