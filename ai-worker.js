@@ -270,7 +270,8 @@ export default {
      const r=await fetch("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+env.TAVILY_API_KEY},body:JSON.stringify({query,search_depth:"advanced",max_results:5,include_answer:false,include_raw_content:false})});
      if(!r.ok)throw Error("Research HTTP "+r.status);
      const d=await r.json();
-     return (d.results||[]).filter(x=>typeof x.url==="string"&&["http:","https:"].includes((()=>{try{return new URL(x.url).protocol}catch{return ""}})())).map(x=>{
+     const raw=Array.isArray(d.results)?d.results:[];
+     const ranked=raw.filter(x=>typeof x.url==="string"&&["http:","https:"].includes((()=>{try{return new URL(x.url).protocol}catch{return ""}})())).map(x=>{
       const titleText=String(x.title||""),content=String(x.content||"").slice(0,1400);
       const text=norm([titleText,content].join(" "));
       const exactTitle=attestedTitleForms({title:titleText,content},title).some(form=>(' '+text+' ').includes(' '+form+' '))||validatedAliases.some(alias=>(' '+text+' ').includes(' '+norm(alias)+' '));
@@ -281,13 +282,18 @@ export default {
       const exactArtist=!artist||(' '+text+' ').includes(' '+artistWords+' ')||(bandVariant&&(' '+compactBand(text)+' ').includes(' '+compactBand(artistWords).replace(/^the /,'')+' '));
       const relevance=(exactTitle?30:0)+(exactArtist?25:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0)+pairMentionBoost(query,text,title,artist);
       return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist,targetTitle:title,targetTitleAliases:validatedAliases};
-     }).filter(x=>x.exactTitle&&x.exactArtist);
+     });
+     const accepted=ranked.filter(x=>x.exactTitle&&x.exactArtist);
+     return {accepted,counts:{returned:raw.length,invalidUrl:raw.length-ranked.length,titleOnly:ranked.filter(x=>x.exactTitle&&!x.exactArtist).length,artistOnly:ranked.filter(x=>!x.exactTitle&&x.exactArtist).length,neither:ranked.filter(x=>!x.exactTitle&&!x.exactArtist).length,accepted:accepted.length}};
     }));
     const successful=batches.filter(batch=>batch.status==="fulfilled");
-    researchDiagnostics.push({attempted:batches.length,succeeded:successful.length,failed:batches.length-successful.length});
+    const counts=Object.fromEntries(['returned','invalidUrl','titleOnly','artistOnly','neither','accepted'].map(key=>[key,successful.reduce((sum,b)=>sum+b.value.counts[key],0)]));
+    researchDiagnostics.push({attempted:batches.length,succeeded:successful.length,failed:batches.length-successful.length,...counts,retained:0});
     if(!successful.length)throw Error("All documentary searches failed: "+String(batches[0]?.reason?.message||"unknown").slice(0,100));
-    const merged=successful.flatMap(batch=>batch.value);
-    return diversifySources(merged).map((x,i)=>({...x,id:i+1}));
+    const merged=successful.flatMap(batch=>batch.value.accepted);
+    const retained=diversifySources(merged).map((x,i)=>({...x,id:i+1}));
+    researchDiagnostics[researchDiagnostics.length-1].retained=retained.length;
+    return retained;
    };
    stage="parallel discovery";
    let sources=[];
