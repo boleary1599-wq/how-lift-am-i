@@ -490,21 +490,43 @@ document.querySelector('#search').addEventListener('submit',async event=>{
   }else{
    if(artist){
     status.textContent='Recording unconfirmed. Checking for possible catalogue titles by this artist…';
-    const suggestions=await findSuggestedRecordings(title,artist);
+    // Never silently replace the requested artist. A different credited artist
+    // is a selectable title match, not evidence of who first recorded a song.
+    const alternatives=window.HowLiftIdentity.titleOnlyAlternatives(await findRecordings(title,''),title,artist);
     if(run!==searchRun)return;
-    if(suggestions.length){
-     status.textContent='No exact recording found. Select a catalogue-confirmed title to investigate.';
-     const intro=document.createElement('p');intro.className='note';intro.textContent='POSSIBLE TITLES — these are suggestions, not identified recordings. Research starts only after you choose one.';view.append(intro);
+    if(alternatives.length){
+     status.textContent='Title found under another artist. Choose the recording you meant.';
+     const intro=document.createElement('p');intro.className='note';
+     intro.textContent='ARTIST MISMATCH — No recording matched '+artist+'. These catalogue-backed title matches are credited to OTHER artists; none was selected automatically.';
+     view.append(intro);
      const options=document.createElement('div');options.className='recording-options';
-     for(const m of suggestions){
+     for(const m of alternatives){
       const choice=recordingChoice(m);
       choice.addEventListener('click',()=>{if(run!==searchRun)return;beginSelectedRecording(m,view,status,button);});
       options.append(choice);
      }
      view.append(options);
     }else{
-     status.textContent='Recording identity unconfirmed. Check the song title or artist spelling.';
-     const p=document.createElement('p');p.textContent='No catalogue-backed alternative found. Research paused to avoid investigating the wrong recording.';view.append(p);
+     const suggestions=await findSuggestedRecordings(title,artist);
+     if(run!==searchRun)return;
+     if(suggestions.length){
+      status.textContent='No exact recording found. Select a catalogue-confirmed title to investigate.';
+      const intro=document.createElement('p');intro.className='note';
+      intro.textContent='POSSIBLE TITLES — these are suggestions, not identified recordings. Research starts only after you choose one.';
+      view.append(intro);
+      const options=document.createElement('div');options.className='recording-options';
+      for(const m of suggestions){
+       const choice=recordingChoice(m);
+       choice.addEventListener('click',()=>{if(run!==searchRun)return;beginSelectedRecording(m,view,status,button);});
+       options.append(choice);
+      }
+      view.append(options);
+     }else{
+      status.textContent='Recording identity unconfirmed. Check the song title or artist spelling.';
+      const p=document.createElement('p');
+      p.textContent='No catalogue-backed alternative found. Research paused to avoid investigating the wrong recording.';
+      view.append(p);
+     }
     }
    }else{
     status.textContent='No exact recording identified. Add the artist to narrow the search.';
