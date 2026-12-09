@@ -259,6 +259,7 @@ export default {
    // The requested recording identity is preserved in the returned report and evidence gate.
    const discoveryTitle=String(title).replace(/\s*\((?:live|live version|live at [^)]{2,65}|live from [^)]{2,65}|concert version|session version)\)\s*$/i,"").trim()||title;
    const researchDiagnostics=[];
+   const recoveryDiagnostics=[];
    const research=async(extraQueries=null,validatedAliases=[])=>{
     if(!env.TAVILY_API_KEY)throw Error("Research not configured");
     const queries=extraQueries||[
@@ -343,6 +344,7 @@ export default {
     const queries=[...new Set([riffRecovery,...guided.slice(0,1),...(typeof featureGuided==="undefined"?[]:featureGuided.slice(0,1)),...sparseHistory,...initialInfluences.filter(x=>["artist","musician","recording"].includes(x.kind)&&typeof x.name==="string"&&x.name.trim()).slice(0,1).map(x=>[quote(discoveryTitle),quote(artist),quote(x.name),'(riff OR rhythm OR melody OR comparison)'].join(" ")),listenerRecovery,...genericRecovery.slice(0,1),...(!initialInfluences.length?[influenceRecovery]:[]),...genericRecovery.slice(1),...(typeof featureGuided==="undefined"?[]:featureGuided),...recovery,...guided.slice(1)])].slice(0,5);
     if(queries.length){
      try{
+      recoveryDiagnostics.push({queries:[...queries],featureGuided:typeof featureGuided!=="undefined"?featureGuided.length:0,validatedInfluences:initialInfluences.length});
       const extra=await research(queries,aliases);
       if(extra.length){
        const combined=diversifySources([...sources,...extra]).map((x,i)=>({...x,id:i+1}));
@@ -361,7 +363,7 @@ export default {
    const routeDiagnostics={musical:safeReason(m),documentary:safeReason(d)};
    if(m.status==="rejected"&&d.status==="rejected"){
     const quota=/HTTP 429/.test(routeDiagnostics.musical+" "+routeDiagnostics.documentary);
-    return reply({error:"Both discovery routes unavailable",routeDiagnostics,researchDiagnostics,stage},quota?429:502);
+    return reply({error:"Both discovery routes unavailable",routeDiagnostics,researchDiagnostics,recoveryDiagnostics,stage},quota?429:502);
    }
    const clean=(result,key,route)=>(result.status==="fulfilled"?result.value[key]:[]).filter(x=>x&&typeof x.title==="string"&&typeof x.artist==="string"&&typeof x.explanation==="string"&&norm(x.title)&&norm(x.artist)&&!(norm(x.title)===norm(title)&&norm(x.artist)===norm(artist))).slice(0,6).map(x=>{
     const candidate={title:x.title,artist:x.artist};
@@ -392,7 +394,7 @@ export default {
      if(evidence){listenerHypotheses.push({title:x.title,artist:x.artist,...evidence});seenListener.add(k);break;}
     }
    }
-   return reply({listenerHypotheses,lifts:merge("lifts"),lineage:merge("lineage"),influences,sources,researchStatus:sources.length?"sources found":"no sources returned",routeStatus:{musical:m.status,documentary:d.status},routeDiagnostics,researchDiagnostics,audioStatus:"not measured"});
+   return reply({listenerHypotheses,lifts:merge("lifts"),lineage:merge("lineage"),influences,sources,researchStatus:sources.length?"sources found":"no sources returned",routeStatus:{musical:m.status,documentary:d.status},routeDiagnostics,researchDiagnostics,recoveryDiagnostics,audioStatus:"not measured"});
   }catch(e){return reply({error:"Investigation failed",stage},stage==="request"?400:502);}
  }
 };
