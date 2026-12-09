@@ -263,3 +263,21 @@ vm.runInNewContext(appleFn[0]+'\nthis.appleLookup=findAppleRecordings;',appleSco
  assert.equal(rows[0].title,'Lifted (7" Version)');
  console.log('Lifted / Lighthouse Family article and version recovery controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+(async()=>{
+ const canonical={title:'Lifted',artist:'Lighthouse Family'};
+ const fail=async()=>{throw Error('offline')},empty=async()=>[],hit=async()=>[canonical];
+ const scope={catalogueKey:id.key,catalogueArtistKey:id.artistKey,window:{HowLiftIdentity:id}};
+ vm.runInNewContext(fn[0]+'\nthis.lookup=findRecordings;',scope);
+ for(const [apple,mb] of [[hit,fail],[fail,hit],[hit,empty],[empty,hit]]){
+  scope.findAppleRecordings=apple;scope.findMusicBrainzRecordings=mb;
+  assert.equal((await scope.lookup('Lifted','Lighthouse Family'))[0].artist,canonical.artist);
+ }
+ scope.findAppleRecordings=empty;scope.findMusicBrainzRecordings=empty;
+ assert.equal((await scope.lookup('Lifted','Lighthouse Family')).length,0);
+ scope.findAppleRecordings=fail;scope.findMusicBrainzRecordings=fail;
+ await assert.rejects(scope.lookup('Lifted','Lighthouse Family'),/catalogues unavailable/);
+ scope.findAppleRecordings=async(t,a)=>{if(a)return [];throw Error('offline')};
+ await assert.rejects(scope.lookup('Lifted','Lighthouse Family'),/recovery unavailable/);
+ console.log('R3 seven provider-outage matrix controls passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
