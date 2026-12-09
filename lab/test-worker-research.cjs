@@ -44,7 +44,7 @@ console.log('R2 three source integration guards passed');
 
 assert.ok(worker.includes('if(!successful.length)throw Error'),'total retrieval failure rejects route');
 assert.ok(worker.includes('failed:batches.length-successful.length'),'partial failure counts');
-assert.ok(worker.includes('routeDiagnostics,researchDiagnostics,audioStatus'),'response exposes search diagnostics');
+assert.ok(worker.includes('routeDiagnostics,researchDiagnostics,recoveryDiagnostics,audioStatus'),'response exposes search diagnostics');
 
 const disputed={...stewart,content:'The Fall denied copying The Stooges, but Elves and I Wanna Be Your Dog share the same riff.'};
 assert.ok(scope.excerptEvidence(disputed,target,candidate),'affirmative resemblance despite copying dispute');
