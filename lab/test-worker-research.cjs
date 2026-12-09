@@ -108,7 +108,7 @@ const recoveryEnd=worker.indexOf('if(queries.length)',recoveryStart);
 assert.ok(recoveryStart>=0&&recoveryEnd>recoveryStart);
 const recoveryCode=worker.slice(recoveryStart,recoveryEnd);
 function recoveryQueries(title,artist,recovery,m,initialInfluences=[{}]){
- return vm.runInNewContext(recoveryCode+'\nqueries;', {title,artist,recovery,m,initialInfluences,quote:v=>JSON.stringify(v),candidateQueries:()=>['candidate query']});
+ return vm.runInNewContext(recoveryCode+'\nqueries;', {title,discoveryTitle:title,artist,recovery,m,initialInfluences,quote:v=>JSON.stringify(v),candidateQueries:()=>['candidate query']});
 }
 // R10: direct riff-borrowing retrieval outranks listener similarities when evidence is missing.
 const emptyRecovery=recoveryQueries('Silver Lantern','Band Alpha',[],{status:'rejected'});
@@ -193,7 +193,7 @@ console.log('Recovery R3 four optional article controls passed');
  assert.equal(diag.retained,0);
  console.log('Recovery R5 production diagnostic accounting controls passed');
 
- const sparseQueries=vm.runInNewContext(recoveryCode+'\nqueries;', {title:'Silver Lantern',artist:'Band Alpha',recovery:[],m:{status:'rejected'},initialInfluences:[{}],sources:[{}],quote:v=>JSON.stringify(v),candidateQueries:()=>[]});
+ const sparseQueries=vm.runInNewContext(recoveryCode+'\nqueries;', {title:'Silver Lantern',artist:'Band Alpha',recovery:[],m:{status:'rejected'},initialInfluences:[{}],sources:[{}],discoveryTitle:'Silver Lantern',quote:v=>JSON.stringify(v),candidateQueries:()=>[]});
  assert.equal(sparseQueries.length,5);
  assert.ok(sparseQueries[1].includes('recording history'));
  assert.ok(sparseQueries[0].includes('borrowed'));
