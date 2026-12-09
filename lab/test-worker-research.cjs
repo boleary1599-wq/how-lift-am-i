@@ -237,3 +237,12 @@ const filterFeature=vm.runInNewContext('const featureCue='+featurePattern[1]+';(
 for(const content of ['cross rhythms','metric ambiguity','division of the beat','guitar pattern','drum machine','bassline'])assert.ok(filterFeature({content}),content);
 for(const content of ['same playlist','released in 1986','album artwork'])assert.ok(!filterFeature({content}),content);
 console.log('Kerosene R4 nine production feature-context controls passed');
+
+// Kerosene R5: feature-guided candidate must survive the five-query cap.
+const featurePriority=vm.runInNewContext(recoveryCode+'\nqueries;', {title:'Silver Lantern',discoveryTitle:'Silver Lantern',artist:'Band Alpha',recovery:[],m:{status:'fulfilled',value:{}},initialInfluences:[],sources:[{}],featureGuided:['feature-specific candidate'],quote:v=>JSON.stringify(v),candidateQueries:()=>['independent candidate']});
+assert.equal(featurePriority.length,5);
+assert.ok(featurePriority[0].includes('borrowed'));
+assert.equal(featurePriority[1],'independent candidate');
+assert.equal(featurePriority[2],'feature-specific candidate');
+assert.ok(featurePriority[3].includes('recording history'));
+console.log('Kerosene R5 five feature priority controls passed');
