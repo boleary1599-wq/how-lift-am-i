@@ -281,3 +281,22 @@ vm.runInNewContext(appleFn[0]+'\nthis.appleLookup=findAppleRecordings;',appleSco
  await assert.rejects(scope.lookup('Lifted','Lighthouse Family'),/recovery unavailable/);
  console.log('R3 seven provider-outage matrix controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+
+const freeBirdRecords=[
+ {title:'Free Bird',artist:'Lynyrd Skynyrd',album:'Pronounced'},
+ {title:'Freebird',artist:'Other Band',album:'Other Album'},
+ {title:'Free Bird',artist:'Lynyrd Skynyrd',album:'Another edition'},
+ {title:'Free Bird (Karaoke)',artist:'Tribute Band',album:'Karaoke'},
+ {title:'Baby I Love Your Way',artist:'Peter Frampton',album:'Frampton Comes Alive'}
+];
+const alternativeMatches=id.titleOnlyAlternatives(freeBirdRecords,'freebird','preter frampton');
+assert.deepEqual(alternativeMatches.map(r=>r.artist),['Lynyrd Skynyrd','Other Band'],'other-artist title matches shown but not auto-selected');
+assert.deepEqual(id.titleOnlyAlternatives(freeBirdRecords,'freebird','Lynyrd Skynyrd').map(r=>r.artist),['Other Band'],'actual entered artist excluded from mismatch choices');
+assert.equal(id.titleOnlyAlternatives(freeBirdRecords,'Baby I Love Your Way','preter frampton').length,0,'recoverable Frampton spelling is not treated as artist mismatch');
+assert.equal(id.titleOnlyAlternatives(freeBirdRecords,'free','preter frampton').length,0,'short ambiguous titles are not suggested');
+assert.equal(id.titleOnlyAlternatives([{title:'Free Bird',artist:'Karaoke Crew',album:'Karaoke'}],'Freebird','preter frampton').length,0,'karaoke metadata excluded');
+assert.ok(inline.includes('titleOnlyAlternatives(await findRecordings(title,\'\'),title,artist)'),'production UI offers title-only alternative artists');
+assert.ok(inline.includes('ARTIST MISMATCH'),'production UI labels the mismatch');
+assert.ok(!inline.includes('renderResearch(guess)'),'no unconfirmed research is triggered');
+console.log('Freebird / preter frampton: seven alternative-artist and fail-closed regressions passed');
