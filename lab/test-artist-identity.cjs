@@ -213,3 +213,19 @@ assert.ok(inline.includes("zero passed the documentary and musical-specificity g
 assert.ok(inline.includes("if(!lifts.length&&!lineageItems.length)"));
 assert.ok(inline.includes("showFinding(lifts,lineageItems);"));
 console.log('Fall field-test six transparent unqualified-proposal presentation guards passed');
+
+
+ // Kerosene field battery: original song from a selected live recording.
+ const compositionFunction=inline.match(/function compositionTitle\(title\)\{[^\n]*\}/);
+ assert.ok(compositionFunction,'original-song helper exists in page code');
+ const compositionScope={};
+ vm.runInNewContext(compositionFunction[0]+'\nthis.compose=compositionTitle;',compositionScope);
+ assert.equal(compositionScope.compose('Kerosene (live)'),'Kerosene');
+ assert.equal(compositionScope.compose('Kerosene (Live at CBGB)'),'Kerosene');
+ assert.equal(compositionScope.compose('Kerosene (Live Version)'),'Kerosene');
+ assert.equal(compositionScope.compose('Kerosene'),'Kerosene');
+ assert.equal(compositionScope.compose('Kerosene (Remix)'),'Kerosene (Remix)');
+ assert.ok(inline.includes("originalButton.textContent='SEARCH ORIGINAL SONG: '+originalTitle"),'original switch visible only in live report');
+ assert.ok(inline.includes("document.querySelector('#search').requestSubmit()"),'switch re-enters catalogue confirmation');
+ assert.ok(inline.includes('Songwriting comparisons usually concern the original song'),'composition and performance evidence distinguished');
+ console.log('Kerosene original-song UI eight controls passed');
