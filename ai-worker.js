@@ -333,7 +333,7 @@ export default {
       }
      }catch(e){ /* preserve independent hypotheses if feature discovery fails */ }
     }
-    const genericRecovery=[ [quote(artist),quote(discoveryTitle),'("melodic similarity" OR "musical comparison" OR "based on" OR "derived from")'].join(" "), [quote(discoveryTitle),quote(artist),'("later songs" OR "adapted from" OR "borrowed the melody" OR "reuses the riff")'].join(" ") ];
+    const genericRecovery=[ [quote(artist),quote(discoveryTitle),'("melodic similarity" OR "musical comparison" OR "based on" OR "derived from" OR "later songs" OR "borrowed the melody")'].join(" "), [quote(discoveryTitle),quote(artist),'("later songs" OR "adapted from" OR "borrowed the melody" OR "reuses the riff")'].join(" ") ];
     const influenceRecovery=[quote(discoveryTitle),quote(artist),'("influences" OR "inspiration" OR "influenced by") ("interview" OR "bass" OR "guitar" OR "songwriting")'].join(" ");
     const riffRecovery=[quote(artist),quote(discoveryTitle),'(riff OR bassline OR "guitar figure") (borrowed OR stole OR lifted OR "based on" OR reworking)'].join(" ");
     const listenerRecovery=[quote(artist),quote(discoveryTitle),'("reminds me of" OR "sounds like" OR "similar melody") (verse OR chorus OR riff OR melody)'].join(" ");
