@@ -199,3 +199,23 @@ console.log('Recovery R3 four optional article controls passed');
  assert.ok(sparseQueries[0].includes('borrowed'));
  assert.ok(!emptyRecovery.some(q=>q.includes('recording history')));
  console.log('Recovery R6 sparse history query controls passed');
+
+ // New Kerosene battery R1: run the production composition-query normalizer.
+ const discoveryStart=worker.indexOf('const discoveryTitle=String(title)');
+ const discoveryEnd=worker.indexOf(';',discoveryStart)+1;
+ assert.ok(discoveryStart>=0&&discoveryEnd>discoveryStart,'production title normalizer found');
+ const normalizeDiscoveryTitle=title=>vm.runInNewContext(discoveryStart<0?'':worker.slice(discoveryStart,discoveryEnd)+'\ndiscoveryTitle',{title});
+ assert.equal(normalizeDiscoveryTitle('Kerosene (live)'),'Kerosene');
+ assert.equal(normalizeDiscoveryTitle('Kerosene (Live at CBGB)'),'Kerosene');
+ assert.equal(normalizeDiscoveryTitle('Kerosene (Live Version)'),'Kerosene');
+ assert.equal(normalizeDiscoveryTitle('Kerosene (Remix)'),'Kerosene (Remix)');
+ assert.equal(normalizeDiscoveryTitle('The Live Ones'),'The Live Ones');
+ const initialQueryStart=worker.indexOf('const queries=extraQueries||[');
+ const initialQueryEnd=worker.indexOf('];',initialQueryStart)+2;
+ assert.ok(initialQueryStart>=0&&initialQueryEnd>initialQueryStart);
+ const initialQueries=vm.runInNewContext(worker.slice(initialQueryStart,initialQueryEnd)+'\nqueries',{extraQueries:null,artist:'Big Black',discoveryTitle:normalizeDiscoveryTitle('Kerosene (live)')});
+ assert.equal(initialQueries.length,6);
+ assert.ok(initialQueries.every(q=>q.includes('"Kerosene"')&&!q.includes('Kerosene (live)')));
+ const extractedRecovery=worker.slice(worker.indexOf('const genericRecovery='),worker.indexOf('if(queries.length)',worker.indexOf('const genericRecovery=')));
+ assert.ok(extractedRecovery.includes('quote(discoveryTitle)'));
+ console.log('Kerosene R1 live-title discovery search controls passed');
