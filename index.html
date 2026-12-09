@@ -428,7 +428,7 @@ document.querySelector('#search').addEventListener('submit',async event=>{
   if(run!==searchRun)return;
   if(matches.length){
    const selection=recordingSelection(matches,enteredArtist);
-   const correctedArtist=!!enteredArtist&&catalogueKey(matches[0].artist)!==catalogueKey(enteredArtist);
+   const correctedArtist=!!enteredArtist&&catalogueArtistKey(matches[0].artist)!==catalogueArtistKey(enteredArtist);
    if(correctedArtist||(!enteredArtist&&selection.options.length>1)||catalogueKey(matches[0].title)!==catalogueKey(title)){
     status.textContent=correctedArtist?'Did you mean '+matches[0].artist+'? Confirm the recording before research.':'Choose the intended recording before research.';
     const prompt=document.createElement('p');prompt.className='note';prompt.textContent=correctedArtist?'ARTIST SPELLING CHECK — '+enteredArtist+' → '+matches[0].artist+'. Confirm below.':'RECORDING IDENTITY CHECK — choose the intended artist.';
