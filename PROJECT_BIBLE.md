@@ -1290,3 +1290,6 @@ New field-discovery battery R8/R9: verified four completed successful push workf
 
 
 2026-12-09 recovery R2: permanent production artist retrieval predicate regression controls added to lab/test-worker-research.cjs at 07ac91b05a6deb9910347e748e8c396273510ced; exact readback verified. R1 five CI workflows successful (48226577242, 48226577288, 48226577215, 48226577235, 48226577396). R2 four CI workflows completed SUCCESS: PCM 48233579890, integration 48233579709, acceptance 48233579703, listener 48233579887. Acceptance log check: six new controls explicitly passed. Live Worker deployment and actual source yield unverified; R3 address optional article variants and search routing without weakening evidence gates.
+
+
+2026-12-09 recovery R3: optional leading article accepted only for alphanumeric artist retrieval, Worker e94663e843c0ae38f14a5250a1475a828da70d4e; four permanent controls 141c6f122df919eec909aa4152b9eef7d759797a. Both readbacks verified. Acceptance job log explicitly confirms all four controls passed. All returned push workflows successful: Listener hypothesis controls 48239702660; R10 final acceptance audit 48239702654; Integration smoke controls 48239702723; R3 synthetic PCM benchmark 48239702670. Documentary gates unchanged. Live deployment and source yield remain unverified. R4 next: retrieval diagnostics and coverage.
