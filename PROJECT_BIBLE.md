@@ -1344,3 +1344,6 @@ Kerosene R5 CI verification: [{"name":"R10 final acceptance audit","id":48280916
 
 
 R8 repair: logs 48285551091 and 48285551141 both fail at test-worker-research.cjs:47 stale response diagnostic assertion after additive recoveryDiagnostics field. Updated assertion 1a9fc3d1cb74a9fdbe2f91633f721f5833ee79d9 readback verified; CI pending. No evidence gate changes.
+
+
+2026-12-09 Lifted R3–R5: R3 seven mocked provider-outage scenarios committed a8660d76a1e887c981a7199d9bcd2d270ba67028, readback verified. R4 unconditional propagation of failed title-only recovery committed 8cfedcd103284915b18f0e272b57c724b6480470, readback verified. R5 CI 3/5 passed; failures 48285871007 and 48285871121 both at worker search diagnostics assertion. Current main worker contains expected diagnostics fields, so failure may reflect concurrent changes; do not weaken assertion. Dedicated outage suite execution and live deployment remain unverified. R6 verify current main and run identity suite explicitly.
