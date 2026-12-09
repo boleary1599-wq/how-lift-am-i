@@ -75,6 +75,7 @@ document.querySelector('#audio-check').addEventListener('click',async()=>{
 });
 const artistField=document.querySelector('#artist');artistField.value='';
 function catalogueKey(x){return String(x||'').toLocaleLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/['’‘ʼ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+function compositionTitle(title){return String(title||'').replace(/\s*\((?:live|live version|live at [^)]{2,65}|live from [^)]{2,65}|concert version|session version)\)\s*$/i,'').trim()||String(title||'').trim();}
 function catalogueArtistKey(v){return window.HowLiftIdentity.artistKey(v);}
 function catalogueNear(a,b){
  a=catalogueKey(a);b=catalogueKey(b);
@@ -390,6 +391,13 @@ async function populateLive(recording,guesses,lineage,run,later,unknown){
 }
 function renderResearch(recording){
  const view=document.querySelector('#researchResults');const panel=document.createElement('section');panel.id='research-links';view.append(panel);
+ const originalTitle=compositionTitle(recording.title);
+ if(originalTitle!==recording.title){
+  const context=document.createElement('p');context.className='note';context.textContent='LIVE VERSION SELECTED. Songwriting comparisons usually concern the original song; performance-specific claims require evidence for this recording.';panel.append(context);
+  const originalButton=document.createElement('button');originalButton.type='button';originalButton.className='recording-choice';originalButton.textContent='SEARCH ORIGINAL SONG: '+originalTitle;
+  originalButton.addEventListener('click',()=>{document.querySelector('#q').value=originalTitle;document.querySelector('#artist').value=recording.artist;document.querySelector('#search').requestSubmit();});
+  panel.append(originalButton);
+ }
  const evidence=document.createElement('p');evidence.className='note';evidence.textContent='Investigation mode: published-source research and musical hypotheses. Automated song-to-song audio analysis has NOT been run. Source claims are not measurements.';panel.append(evidence);
  const verdict=document.createElement('h3');verdict.textContent='THE VERDICT';panel.append(verdict);
  const investigationExport=document.createElement('button');investigationExport.type='button';investigationExport.id='save-investigation';investigationExport.className='export-investigation';investigationExport.textContent='SAVE INVESTIGATION';investigationExport.addEventListener('click',()=>window.HowLiftArchive.download(recording,panel));panel.append(investigationExport);
