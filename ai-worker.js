@@ -255,16 +255,19 @@ export default {
     if(!Array.isArray(result.lifts)||!Array.isArray(result.lineage))throw Error("Gemini unexpected JSON structure");
     return result;
    };
+   // Discovery searches use the composition title for explicitly labelled live variants.
+   // The requested recording identity is preserved in the returned report and evidence gate.
+   const discoveryTitle=String(title).replace(/\s*\((?:live|live version|live at [^)]{2,65}|live from [^)]{2,65}|concert version|session version)\)\s*$/i,"").trim()||title;
    const researchDiagnostics=[];
    const research=async(extraQueries=null,validatedAliases=[])=>{
     if(!env.TAVILY_API_KEY)throw Error("Research not configured");
     const queries=extraQueries||[
-     '"'+artist+'" "'+title+'" "rip off" OR "ripped off" OR "rip-off"',
-     '"'+title+'" "'+artist+'" (sampled OR interpolated OR "used its riff" OR "used its melody" OR "reused its riff")',
-     '"'+artist+'" "'+title+'" ("same chord progression" OR "same riff" OR "sounds like" OR "similar melody")',
-     '"'+title+'" "'+artist+'" ("musical analysis" OR "song structure" OR "chord progression" OR "instrumental melody" OR "rhythmic pattern")',
-     '"'+title+'" "'+artist+'" ("inspired by" OR "influenced by" OR "musical influence" OR "bass playing" OR "guitar style" OR "time signature" OR "rhythmic influence")',
-     '"'+artist+'" "'+title+'" (songwriter OR interview OR composer) (inspiration OR influences OR meter OR rhythm) other songs'
+     '"'+artist+'" "'+discoveryTitle+'" "rip off" OR "ripped off" OR "rip-off"',
+     '"'+discoveryTitle+'" "'+artist+'" (sampled OR interpolated OR "used its riff" OR "used its melody" OR "reused its riff")',
+     '"'+artist+'" "'+discoveryTitle+'" ("same chord progression" OR "same riff" OR "sounds like" OR "similar melody")',
+     '"'+discoveryTitle+'" "'+artist+'" ("musical analysis" OR "song structure" OR "chord progression" OR "instrumental melody" OR "rhythmic pattern")',
+     '"'+discoveryTitle+'" "'+artist+'" ("inspired by" OR "influenced by" OR "musical influence" OR "bass playing" OR "guitar style" OR "time signature" OR "rhythmic influence")',
+     '"'+artist+'" "'+discoveryTitle+'" (songwriter OR interview OR composer) (inspiration OR influences OR meter OR rhythm) other songs'
     ];
     const batches=await Promise.allSettled(queries.map(async query=>{
      const r=await fetch("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+env.TAVILY_API_KEY},body:JSON.stringify({query,search_depth:"advanced",max_results:5,include_answer:false,include_raw_content:false})});
@@ -330,12 +333,12 @@ export default {
       }
      }catch(e){ /* preserve independent hypotheses if feature discovery fails */ }
     }
-    const genericRecovery=[ [quote(artist),quote(title),'("melodic similarity" OR "musical comparison" OR "based on" OR "derived from")'].join(" "), [quote(title),quote(artist),'("later songs" OR "adapted from" OR "borrowed the melody" OR "reuses the riff")'].join(" ") ];
-    const influenceRecovery=[quote(title),quote(artist),'("influences" OR "inspiration" OR "influenced by") ("interview" OR "bass" OR "guitar" OR "songwriting")'].join(" ");
-    const riffRecovery=[quote(artist),quote(title),'(riff OR bassline OR "guitar figure") (borrowed OR stole OR lifted OR "based on" OR reworking)'].join(" ");
-    const listenerRecovery=[quote(artist),quote(title),'("reminds me of" OR "sounds like" OR "similar melody") (verse OR chorus OR riff OR melody)'].join(" ");
+    const genericRecovery=[ [quote(artist),quote(discoveryTitle),'("melodic similarity" OR "musical comparison" OR "based on" OR "derived from")'].join(" "), [quote(discoveryTitle),quote(artist),'("later songs" OR "adapted from" OR "borrowed the melody" OR "reuses the riff")'].join(" ") ];
+    const influenceRecovery=[quote(discoveryTitle),quote(artist),'("influences" OR "inspiration" OR "influenced by") ("interview" OR "bass" OR "guitar" OR "songwriting")'].join(" ");
+    const riffRecovery=[quote(artist),quote(discoveryTitle),'(riff OR bassline OR "guitar figure") (borrowed OR stole OR lifted OR "based on" OR reworking)'].join(" ");
+    const listenerRecovery=[quote(artist),quote(discoveryTitle),'("reminds me of" OR "sounds like" OR "similar melody") (verse OR chorus OR riff OR melody)'].join(" ");
     const guided=m.status==="fulfilled"?candidateQueries({title,artist},m.value):[];
-    const historyRecovery=[quote(title),quote(artist),'song recording history songwriting interview'].join(" ");
+    const historyRecovery=[quote(discoveryTitle),quote(artist),'song recording history songwriting interview'].join(" ");
     const sparseHistory=typeof sources!=="undefined"&&sources.length<3?[historyRecovery]:[];
     const queries=[...new Set([riffRecovery,...guided.slice(0,1),...sparseHistory,listenerRecovery,...genericRecovery.slice(0,1),...(!initialInfluences.length?[influenceRecovery]:[]),...genericRecovery.slice(1),...(typeof featureGuided==="undefined"?[]:featureGuided),...recovery,...guided.slice(1)])].slice(0,5);
     if(queries.length){
