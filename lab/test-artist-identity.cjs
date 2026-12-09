@@ -27,7 +27,7 @@ assert.ok(fn,'actual finder function present');
 const canonical=row('Frankie Goes to Hollywood');
 const recordedCalls=[];
 const browser={
- catalogueKey:id.key,window:{HowLiftIdentity:id},
+ catalogueKey:id.key,catalogueArtistKey:id.artistKey,window:{HowLiftIdentity:id},
  findAppleRecordings:async(title,artist)=>{
   recordedCalls.push(artist);
   return artist===canonical.artist?[canonical]:artist===''?[canonical,row('Huey Lewis and the News')]:[];
@@ -67,11 +67,11 @@ console.log('R6 three confirmation source guards passed');
 const selectionCode=inline.slice(inline.indexOf('function recordingSelection('),inline.indexOf('function beginSelectedRecording('));
 const condition=inline.match(/const correctedArtist=[^;]+;\s*if\(([^\n]+)\)\{/);
 assert.ok(condition,'actual confirmation condition present');
-const selectionScope={catalogueKey:id.key};
+const selectionScope={catalogueKey:id.key,catalogueArtistKey:id.artistKey};
 vm.runInNewContext(selectionCode+'\nthis.select=recordingSelection;',selectionScope);
 function requiresConfirmation(matches,title,enteredArtist){
  const selection=selectionScope.select(matches,enteredArtist);
- return vm.runInNewContext(condition[0].slice(0,condition[0].indexOf('if('))+'\n'+condition[1],{matches,title,enteredArtist,selection,catalogueKey:id.key});
+ return vm.runInNewContext(condition[0].slice(0,condition[0].indexOf('if('))+'\n'+condition[1],{matches,title,enteredArtist,selection,catalogueKey:id.key,catalogueArtistKey:id.artistKey});
 }
 const fg=row('Frankie Goes to Hollywood'),hl=row('Huey Lewis and the News');
 assert.equal(requiresConfirmation([fg],fg.title,fg.artist),false);
@@ -104,7 +104,7 @@ assert.ok(inline.includes("mode==='suggestion'?rows.filter"),'Apple must use cat
 assert.ok(inline.includes("mode==='suggestion'?catalogueKey(r.title)"),'MusicBrainz must use catalogue title token for suggestions');
 assert.ok(inline.includes('Research starts only after you choose one.'),'never auto-research suggested title');
 const suggestionContext={
- window:{HowLiftIdentity:id},catalogueKey:id.key,
+ window:{HowLiftIdentity:id},catalogueKey:id.key,catalogueArtistKey:id.artistKey,
  findAppleRecordings:async(anchor,artist,mode)=>{
   assert.equal(mode,'suggestion');
   return anchor==='bollocks'?[{title:'Diamond Bollocks',artist:'Beck',id:'apple-1'},{title:'The Golden Age',artist:'Beck',id:'apple-2'},{title:'Diamond Bollocks',artist:'Not Beck',id:'fake'}]:[{title:'The Golden Age',artist:'Beck',id:'apple-2'}];
@@ -155,7 +155,7 @@ console.log('Discovery R4 six actual title typo and confirmation controls passed
 
 (async()=>{
  const failed=async()=>{throw Error('offline')};
- const scope={window:{HowLiftIdentity:id},catalogueKey:id.key,findAppleRecordings:failed,findMusicBrainzRecordings:failed};
+ const scope={window:{HowLiftIdentity:id},catalogueKey:id.key,catalogueArtistKey:id.artistKey,findAppleRecordings:failed,findMusicBrainzRecordings:failed};
  vm.runInNewContext(suggestionFn[0]+'\nthis.suggest=findSuggestedRecordings;',scope);
  await assert.rejects(scope.suggest('golden bollocks','Beck'),/catalogues unavailable/);
  scope.findAppleRecordings=async()=>[];
@@ -174,7 +174,7 @@ console.log('Discovery R7 five combined typo controls passed');
 
 (async()=>{
  const rows=[{title:'Diamond Bollocks',artist:'Beck'},{title:'Diamond Bollocks (Karaoke)',artist:'Beck'},{title:'Golden Age',artist:'Beck',album:'Tribute to Beck'},{title:'Diamond Bollocks (Live)',artist:'Beck'}];
- const scope={window:{HowLiftIdentity:id},catalogueKey:id.key,findAppleRecordings:async()=>rows,findMusicBrainzRecordings:async()=>[]};
+ const scope={window:{HowLiftIdentity:id},catalogueKey:id.key,catalogueArtistKey:id.artistKey,findAppleRecordings:async()=>rows,findMusicBrainzRecordings:async()=>[]};
  vm.runInNewContext(suggestionFn[0]+'\nthis.suggest=findSuggestedRecordings;',scope);
  const ordinary=await scope.suggest('golden bollocks','Beck');
  assert.equal(ordinary.length,2);
@@ -184,6 +184,26 @@ console.log('Discovery R7 five combined typo controls passed');
  assert.ok((await scope.suggest('bollocks karaoke','Beck')).some(x=>x.title.includes('Karaoke')));
  console.log('Discovery R8 five derivative suggestion controls passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+
+ // Love Shack live field test: B52s is the same band identity as B-52's, not a new act.
+ assert.equal(id.artistKey('b52s'),id.artistKey("The B-52's"));
+ assert.equal(id.artistKey('the b52s'),id.artistKey('B52’s'));
+ assert.equal(id.artistNear('b52s',"The B-52's"),true);
+ assert.equal(id.artistNear('b52s','B52 Tribute Band'),false);
+ assert.equal(id.recover([{title:'Love Shack',artist:"The B-52's"}],'Love Shack','b52s').length,1);
+ assert.equal(id.recover([{title:'Love Shack',artist:'B52 Tribute Band'}],'Love Shack','b52s').length,0);
+ const bandRows=[{title:'Love Shack',artist:"The B-52's"},{title:'Love Shack',artist:'Unrelated Act'}];
+ const bandScope={catalogueKey:id.key,catalogueArtistKey:id.artistKey,window:{HowLiftIdentity:id},findAppleRecordings:async(_title,artist)=>artist?[bandRows[0]]:bandRows,findMusicBrainzRecordings:async()=>[]};
+ vm.runInNewContext(fn[0]+'\\nthis.runFinder=findRecordings;',bandScope);
+ (async()=>{
+  const found=await bandScope.runFinder('Love Shack','b52s');
+  assert.equal(found.length,1);
+  assert.equal(found[0].artist,"The B-52's");
+  const wrong=await bandScope.runFinder('Love Shack','Unrelated Act');
+  assert.equal(wrong[0]?.artist,'Unrelated Act');
+  console.log('Love Shack identity normalization and catalogue recovery controls passed');
+ })().catch(e=>{console.error(e);process.exitCode=1});
 
 // Fall field-test regression: proposed recordings must be visible but never elevated into evidence.
 assert.ok(inline.includes("UNVERIFIED PROPOSALS — NOT MUSICAL FINDINGS"));
