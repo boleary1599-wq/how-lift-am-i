@@ -1332,3 +1332,6 @@ Kerosene R5 CI verification: [{"name":"R10 final acceptance audit","id":48280916
 
 
 2026-12-09 Lifted identity battery R2: catalogue recovery failure distinguished from empty results in index.html commit c1b68aa50351f3129b62765b6117094cffb17933. Exact source readback verified; five CI workflows passed 48283587438, 48283587320, 48283587550, 48283587274, 48283587290. Dedicated provider-outage regression and live deployment still outstanding. R3 add provider-outage matrix.
+
+
+2026-12-09 Kerosene R6: bounded retrieval query for first validated named artist/musician/recording influence, excluding style-only influences, preserving five-query cap and evidence gates. Worker 9ac8dcbf26553b344c4c7f7ff1e8734e80c78719; four permanent controls a6c087bd16bbe46c40c1f29e4373723ef584cb43. Both readbacks verified. CI pending; live deployment/yield unverified. No audio measurement. R7 verify CI and assess recovery diagnostics.
