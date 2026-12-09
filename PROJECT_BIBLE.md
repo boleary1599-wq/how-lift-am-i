@@ -1329,3 +1329,6 @@ Kerosene R4 CI verification: [{"name":"Listener hypothesis controls","id":482785
 
 
 Kerosene R5 CI verification: [{"name":"R10 final acceptance audit","id":48280916429,"status":"completed","conclusion":"success"},{"name":"R3 synthetic PCM benchmark","id":48280916396,"status":"completed","conclusion":"success"},{"name":"Integration smoke controls","id":48280918329,"status":"completed","conclusion":"success"},{"name":"Listener hypothesis controls","id":48280916495,"status":"completed","conclusion":"success"}]. All returned workflows successful. Controlled priority regression passed; live deployment and candidate yield remain unverified.
+
+
+2026-12-09 Lifted identity battery R2: catalogue recovery failure distinguished from empty results in index.html commit c1b68aa50351f3129b62765b6117094cffb17933. Exact source readback verified; five CI workflows passed 48283587438, 48283587320, 48283587550, 48283587274, 48283587290. Dedicated provider-outage regression and live deployment still outstanding. R3 add provider-outage matrix.
