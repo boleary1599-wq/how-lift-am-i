@@ -147,3 +147,19 @@ assert.ok(missingInfluence.some(q=>q.includes('interview')&&q.includes('Silver L
 assert.equal(recoveryQueries('Silver Lantern','Band Alpha',['a','b','c','d'],{status:'fulfilled',value:{}},[]).length,5);
 assert.ok(!emptyRecovery.some(q=>q.includes('interview')));
 console.log('R7 influence recovery budget and targeting controls passed');
+
+ // Recovery R2: execute the production retrieval predicate, not a duplicate implementation.
+ const artistGateStart=worker.indexOf('const artistWords=norm(artist);');
+ const artistGateEnd=worker.indexOf('const relevance=(exactTitle',artistGateStart);
+ assert.ok(artistGateStart>=0&&artistGateEnd>artistGateStart);
+ const artistGate=worker.slice(artistGateStart,artistGateEnd);
+ function retrievalArtist(artist,raw){
+  return vm.runInNewContext(worker.slice(worker.indexOf('const norm = value'),worker.indexOf('const directCue'))+'\nconst text=norm(raw);\n'+artistGate+'\nexactArtist;', {artist,raw});
+ }
+ assert.equal(retrievalArtist('The B52s',"Love Shack by The B-52's"),true);
+ assert.equal(retrievalArtist("The B-52's",'The B52s recorded Love Shack'),true);
+ assert.equal(retrievalArtist('The B52s','The B-53s recorded Love Shack'),false);
+ assert.equal(retrievalArtist('The B52s','The B52stuff recorded Love Shack'),false);
+ assert.equal(retrievalArtist('The Fall','The Fall recorded Elves'),true);
+ assert.equal(retrievalArtist('The Fall','The Fallen recorded Elves'),false);
+ console.log('Recovery R2 six production artist retrieval controls passed');
