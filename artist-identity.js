@@ -2,7 +2,7 @@
 (function(root){
  'use strict';
  const key=v=>String(v||'').normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/['’‘ʼ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- const artistKey=v=>key(v).replace(/\b([a-z])\s+(\d)/g,'$1$2').replace(/^the (?=[a-z]\d)/,'');
+ const artistKey=v=>{const name=key(v).replace(/\b([a-z])\s+(\d)/g,'$1$2');return name==='the the'?name:name.replace(/^the (?=\S)/,'');};
  function editDistance(a,b,limit=2){
   if(Math.abs(a.length-b.length)>limit)return limit+1;
   let prevprev=null,prev=Array.from({length:b.length+1},(_,i)=>i);
