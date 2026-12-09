@@ -219,3 +219,12 @@ console.log('Recovery R3 four optional article controls passed');
  const extractedRecovery=worker.slice(worker.indexOf('const genericRecovery='),worker.indexOf('if(queries.length)',worker.indexOf('const genericRecovery=')));
  assert.ok(extractedRecovery.includes('quote(discoveryTitle)'));
  console.log('Kerosene R1 live-title discovery search controls passed');
+
+// Kerosene R2: source language must be recognized without inventing a song pair.
+const lineageExpression=worker.match(/const lineageCue = ([^\n]+);/);
+assert.ok(lineageExpression);
+const lineagePattern=vm.runInNewContext(lineageExpression[1]);
+assert.ok(lineagePattern.test('powerful rhythm ripped straight from Gang of Four'));
+assert.ok(lineagePattern.test('rhythmic debt to another band'));
+assert.ok(!lineagePattern.test('appeared on the same playlist'));
+console.log('Kerosene R2 three lineage cue controls passed');
