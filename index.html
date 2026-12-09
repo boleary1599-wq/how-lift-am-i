@@ -139,7 +139,7 @@ async function findRecordings(title,artist){
  const ranked=[...merged.values()].sort((a,b)=>Number(catalogueKey(b.title)===catalogueKey(title))-Number(catalogueKey(a.title)===catalogueKey(title))||Number(alternate(a))-Number(alternate(b))||b.catalogueCount-a.catalogueCount||(b.releaseCoverage||0)-(a.releaseCoverage||0));
  if(!ranked.length&&artist){
   // Search title-only catalogues, then recover only one unambiguous near-exact artist identity.
-  try{const alternatives=await findRecordings(title,'');return window.HowLiftIdentity.recover(alternatives,title,artist);}catch{return [];}
+  try{const alternatives=await findRecordings(title,'');return window.HowLiftIdentity.recover(alternatives,title,artist);}catch(error){if(results.some(r=>r.status==='rejected'))throw Error('Recording catalogue recovery unavailable: '+error.message);return [];}
  }
  return ranked;
 }
