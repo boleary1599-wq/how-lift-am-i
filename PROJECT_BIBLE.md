@@ -1347,3 +1347,6 @@ R8 repair: logs 48285551091 and 48285551141 both fail at test-worker-research.cj
 
 
 2026-12-09 Lifted R3–R5: R3 seven mocked provider-outage scenarios committed a8660d76a1e887c981a7199d9bcd2d270ba67028, readback verified. R4 unconditional propagation of failed title-only recovery committed 8cfedcd103284915b18f0e272b57c724b6480470, readback verified. R5 CI 3/5 passed; failures 48285871007 and 48285871121 both at worker search diagnostics assertion. Current main worker contains expected diagnostics fields, so failure may reflect concurrent changes; do not weaken assertion. Dedicated outage suite execution and live deployment remain unverified. R6 verify current main and run identity suite explicitly.
+
+
+2026-12-09 Kerosene R8 verified all four CI successes 48286062282, 48286062325, 48286062446, 48286062314. R9 deployment readiness: current worker blob fa3f630cad148db6b8ddb06ce052971c4a2411b3, pinned source f180029ac6acce0ea9426967f883b7b3f1d9f705; existing GEMINI_API_KEY, GEMINI_MODEL, RATE_LIMITER, TAVILY_API_KEY bindings preserved. No authorized Cloudflare deployment tool available. R9 live verification BLOCKED; owner deployment and Kerosene original recording field test outstanding. No audio measurement.
