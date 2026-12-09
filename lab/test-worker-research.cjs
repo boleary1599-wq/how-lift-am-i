@@ -169,3 +169,26 @@ assert.equal(retrievalArtist('B52s',"Love Shack by The B-52's"),true);
 assert.equal(retrievalArtist('The B52s',"Love Shack by B-53's"),false);
 assert.equal(retrievalArtist('The Fall',"Fall is a season"),false);
 console.log('Recovery R3 four optional article controls passed');
+
+ // Recovery R5: execute production counter construction and aggregation.
+ const counterStart=worker.indexOf('const accepted=ranked.filter');
+ const counterEnd=worker.indexOf('\n    }));',counterStart);
+ assert.ok(counterStart>=0&&counterEnd>counterStart);
+ const counterCode=worker.slice(counterStart,counterEnd);
+ const ranked=[{exactTitle:true,exactArtist:true},{exactTitle:true,exactArtist:false},{exactTitle:false,exactArtist:true},{exactTitle:false,exactArtist:false}];
+ const counted=vm.runInNewContext('(function(){'+counterCode+'})()', {ranked,raw:[...ranked,{}]});
+ assert.equal(counted.accepted.length,1);
+ for(const key of ['invalidUrl','titleOnly','artistOnly','neither','accepted'])assert.equal(counted.counts[key],1);
+ assert.equal(counted.counts.returned,5);
+ const aggregateStart=worker.indexOf('const counts=Object.fromEntries');
+ const aggregateEnd=worker.indexOf('if(!successful.length)',aggregateStart);
+ assert.ok(aggregateStart>=0&&aggregateEnd>aggregateStart);
+ const researchDiagnostics=[];
+ vm.runInNewContext(worker.slice(aggregateStart,aggregateEnd),{successful:[{value:counted},{value:counted}],batches:[1,2,3],researchDiagnostics});
+ const diag=researchDiagnostics[0];
+ assert.equal(diag.returned,10);
+ assert.equal(diag.accepted,2);
+ assert.equal(diag.failed,1);
+ assert.equal(diag.returned,diag.invalidUrl+diag.titleOnly+diag.artistOnly+diag.neither+diag.accepted);
+ assert.equal(diag.retained,0);
+ console.log('Recovery R5 production diagnostic accounting controls passed');
