@@ -1353,3 +1353,6 @@ R8 repair: logs 48285551091 and 48285551141 both fail at test-worker-research.cj
 
 
 2026-12-09 Lifted R6 VERIFIED: directly executed current main findRecordings function and actual artist-identity helper against seven mocked provider scenarios. 7/7 passed: Apple hit/MB outage, MB hit/Apple outage, Apple hit/MB empty, MB hit/Apple empty, both empty, both offline, title-only recovery offline. No live provider requests or browser deployment verification. R6 controlled outage acceptance banked; R7 verify live catalogue identity and deployment.
+
+
+2026-12-09 Lifted R10 internal sign-off: R6 direct mocked outage matrix 7/7; R9 diagnostics repair 1a9fc3d1cb74a9fdbe2f91633f721f5833ee79d9 four CI successes 48286062282, 48286062325, 48286062446, 48286062314; latest inspected commit c32cc454a0af6952515d1a1d689f3c7ec6eed7da two available CI successes 48288380482 and 48288380489. Full acceptance not rerun on latest head. R7/R8 live catalogue and deployment not verified. Ready for user field test, not production sign-off. No G–5 measurement.
