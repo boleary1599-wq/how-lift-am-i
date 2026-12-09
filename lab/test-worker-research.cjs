@@ -255,3 +255,14 @@ assert.ok(namedInfluenceQueries[1].includes('"Band Beta"'));
 assert.ok(namedInfluenceQueries[1].includes('"Silver Lantern"'));
 assert.ok(!influenceQueries([{kind:'style',name:'Generic Style'}]).some(q=>q.includes('Generic Style')));
 console.log('Kerosene R6 four influence retrieval controls passed');
+
+// Kerosene R8: execute production diagnostic accounting statement.
+const recoveryDiagnosticStatement=worker.split('\n').find(line=>line.includes('recoveryDiagnostics.push('));
+assert.ok(recoveryDiagnosticStatement);
+const diagnosticContext={recoveryDiagnostics:[],queries:['riff search','candidate search'],featureGuided:['candidate search'],initialInfluences:[{}]};
+vm.runInNewContext(recoveryDiagnosticStatement,diagnosticContext);
+assert.equal(JSON.stringify(diagnosticContext.recoveryDiagnostics),JSON.stringify([{queries:['riff search','candidate search'],featureGuided:1,validatedInfluences:1}]));
+diagnosticContext.queries.push('later mutation');
+assert.equal(diagnosticContext.recoveryDiagnostics[0].queries.length,2);
+assert.ok(worker.includes('routeDiagnostics,researchDiagnostics,recoveryDiagnostics,audioStatus'));
+console.log('Kerosene R8 recovery diagnostics controls passed');
