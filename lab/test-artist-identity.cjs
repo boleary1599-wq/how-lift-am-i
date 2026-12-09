@@ -100,7 +100,7 @@ assert.equal(id.titleSuggestion('golden bollocks','The Golden Age'),true,'loose 
 assert.equal(id.titleSuggestion('golden bollocks','Loser'),false);
 const suggestionFn=inline.match(/async function findSuggestedRecordings\(title,artist\)\{[\s\S]*?\n\}/);
 assert.ok(suggestionFn,'actual catalogue-backed suggestion finder present');
-assert.ok(inline.includes("mode==='suggestion'?rows.filter"),'Apple must use catalogue title token for suggestions');
+assert.ok(inline.includes("mode==='suggestion'?scoped.filter"),'Apple must use artist-scoped catalogue title token for suggestions');
 assert.ok(inline.includes("mode==='suggestion'?catalogueKey(r.title)"),'MusicBrainz must use catalogue title token for suggestions');
 assert.ok(inline.includes('Research starts only after you choose one.'),'never auto-research suggested title');
 const suggestionContext={
