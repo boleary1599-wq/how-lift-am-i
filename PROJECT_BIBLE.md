@@ -1296,3 +1296,6 @@ New field-discovery battery R8/R9: verified four completed successful push workf
 
 
 2026-12-09 recovery R4: Worker c57e12d338e4f2a9817ff731adce96d3d4cd35f1 exposes returned, invalidUrl, titleOnly, artistOnly, neither, accepted and retained counts, preserving identity gates. Readback verified; all five push workflows successful (48263432170, 48263430151, 48263430011, 48263430098, 48263430175). R4 banked. R5 permanent production diagnostic accounting tests committed c5e8d69d74ba0b136b65fcca8a0731a84f6c1b07, readback verified; CI pending. Live deployment and yield unverified.
+
+
+2026-12-09 recovery R5–R7: R5 diagnostic accounting controls explicitly passed acceptance log 48263591871; all four R5 workflows successful. R6 sparse history query added at 8a7404b16422613e4e7eae648e63c3bd2db361ce, permanent controls 9d41cf86e7b2fa817e5fe6407a52625872ff8767; exact readbacks verified. R7 independently verified R6 four completed successful workflows (48264453121, 48264453151, 48264453207, 48264453096), acceptance log explicitly confirms R5 and R6 controls. R5/R6/R7 banked as internal verification; no live source yield or audio measurement. R8 next: deployment readiness and authorized Worker deployment route.
