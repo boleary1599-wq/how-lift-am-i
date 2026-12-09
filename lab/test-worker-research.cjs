@@ -192,3 +192,10 @@ console.log('Recovery R3 four optional article controls passed');
  assert.equal(diag.returned,diag.invalidUrl+diag.titleOnly+diag.artistOnly+diag.neither+diag.accepted);
  assert.equal(diag.retained,0);
  console.log('Recovery R5 production diagnostic accounting controls passed');
+
+ const sparseQueries=vm.runInNewContext(recoveryCode+'\nqueries;', {title:'Silver Lantern',artist:'Band Alpha',recovery:[],m:{status:'rejected'},initialInfluences:[{}],sources:[{}],quote:v=>JSON.stringify(v),candidateQueries:()=>[]});
+ assert.equal(sparseQueries.length,5);
+ assert.ok(sparseQueries[1].includes('recording history'));
+ assert.ok(sparseQueries[0].includes('borrowed'));
+ assert.ok(!emptyRecovery.some(q=>q.includes('recording history')));
+ console.log('Recovery R6 sparse history query controls passed');
