@@ -278,7 +278,7 @@ export default {
       // Retrieval only: accept spacing/punctuation variants of letter-number band names.
       const compactBand=s=>s.replace(/\b([a-z])\s+(?=\d)/g,"$1").replace(/(\d)\s+s\b/g,"$1s");
       const bandVariant=/\b[a-z]\s*\d+[ ]*s?\b/.test(artistWords);
-      const exactArtist=!artist||(' '+text+' ').includes(' '+artistWords+' ')||(bandVariant&&(' '+compactBand(text)+' ').includes(' '+compactBand(artistWords)+' '));
+      const exactArtist=!artist||(' '+text+' ').includes(' '+artistWords+' ')||(bandVariant&&(' '+compactBand(text)+' ').includes(' '+compactBand(artistWords).replace(/^the /,'')+' '));
       const relevance=(exactTitle?30:0)+(exactArtist?25:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0)+pairMentionBoost(query,text,title,artist);
       return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist,targetTitle:title,targetTitleAliases:validatedAliases};
      }).filter(x=>x.exactTitle&&x.exactArtist);
