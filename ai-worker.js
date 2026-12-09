@@ -274,7 +274,11 @@ export default {
       const titleText=String(x.title||""),content=String(x.content||"").slice(0,1400);
       const text=norm([titleText,content].join(" "));
       const exactTitle=attestedTitleForms({title:titleText,content},title).some(form=>(' '+text+' ').includes(' '+form+' '))||validatedAliases.some(alias=>(' '+text+' ').includes(' '+norm(alias)+' '));
-      const exactArtist=!artist||(' '+text+' ').includes(' '+norm(artist)+' ');
+      const artistWords=norm(artist);
+      // Retrieval only: accept spacing/punctuation variants of letter-number band names.
+      const compactBand=s=>s.replace(/\b([a-z])\s+(?=\d)/g,"$1").replace(/(\d)\s+s\b/g,"$1s");
+      const bandVariant=/\b[a-z]\s*\d+[ ]*s?\b/.test(artistWords);
+      const exactArtist=!artist||(' '+text+' ').includes(' '+artistWords+' ')||(bandVariant&&(' '+compactBand(text)+' ').includes(' '+compactBand(artistWords)+' '));
       const relevance=(exactTitle?30:0)+(exactArtist?25:0)+(featureCue.test(content)?5:0)+(directCue.test(content)||lineageCue.test(content)?5:0)+pairMentionBoost(query,text,title,artist);
       return {title:titleText,url:x.url,content,score:Number(x.score)||0,relevance,query,exactTitle,exactArtist,targetTitle:title,targetTitleAliases:validatedAliases};
      }).filter(x=>x.exactTitle&&x.exactArtist);
