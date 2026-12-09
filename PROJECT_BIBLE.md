@@ -1341,3 +1341,6 @@ Kerosene R5 CI verification: [{"name":"R10 final acceptance audit","id":48280916
 
 
 2026-12-09 Kerosene R8: permanent production diagnostic controls 974c1f65264167dffd33964fa69c2170fd45f7d7 exact readback verified; verifies query snapshot, feature and influence counts, response inclusion. R7 CI observed [{"id":48285551091,"conclusion":"failure"},{"id":48285551085,"conclusion":"success"},{"id":48285551141,"conclusion":"failure"},{"id":48285551191,"conclusion":"success"},{"id":48285551112,"conclusion":"success"}]. R8 CI pending; no live deployment or audio measurement.
+
+
+R8 repair: logs 48285551091 and 48285551141 both fail at test-worker-research.cjs:47 stale response diagnostic assertion after additive recoveryDiagnostics field. Updated assertion 1a9fc3d1cb74a9fdbe2f91633f721f5833ee79d9 readback verified; CI pending. No evidence gate changes.
