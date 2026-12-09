@@ -337,7 +337,7 @@ export default {
     const guided=m.status==="fulfilled"?candidateQueries({title,artist},m.value):[];
     const historyRecovery=[quote(title),quote(artist),'song recording history songwriting interview'].join(" ");
     const sparseHistory=typeof sources!=="undefined"&&sources.length<3?[historyRecovery]:[];
-    const queries=[...new Set([riffRecovery,...guided.slice(0,1),...genericRecovery,...(!initialInfluences.length?[influenceRecovery]:[listenerRecovery]),...sparseHistory,...(typeof featureGuided==="undefined"?[]:featureGuided),listenerRecovery,...recovery,...guided.slice(1)])].slice(0,5);
+    const queries=[...new Set([riffRecovery,...guided.slice(0,1),...sparseHistory,listenerRecovery,...genericRecovery.slice(0,1),...(!initialInfluences.length?[influenceRecovery]:[]),...genericRecovery.slice(1),...(typeof featureGuided==="undefined"?[]:featureGuided),...recovery,...guided.slice(1)])].slice(0,5);
     if(queries.length){
      try{
       const extra=await research(queries,aliases);
