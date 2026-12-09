@@ -1338,3 +1338,6 @@ Kerosene R5 CI verification: [{"name":"R10 final acceptance audit","id":48280916
 
 
 2026-12-09 Kerosene R7: R6 CI all successful 48285329391, 48285329416, 48285329584, 48285329312. R7 worker f180029ac6acce0ea9426967f883b7b3f1d9f705 adds recoveryDiagnostics with attempted recovery query strings, feature-guided lead count and validated influence count, returned alongside existing diagnostics. Exact readback verified; R7 CI pending, live deployment/yield unverified, no audio measurement.
+
+
+2026-12-09 Kerosene R8: permanent production diagnostic controls 974c1f65264167dffd33964fa69c2170fd45f7d7 exact readback verified; verifies query snapshot, feature and influence counts, response inclusion. R7 CI observed [{"id":48285551091,"conclusion":"failure"},{"id":48285551085,"conclusion":"success"},{"id":48285551141,"conclusion":"failure"},{"id":48285551191,"conclusion":"success"},{"id":48285551112,"conclusion":"success"}]. R8 CI pending; no live deployment or audio measurement.
