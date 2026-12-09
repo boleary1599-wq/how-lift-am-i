@@ -229,3 +229,37 @@ console.log('Fall field-test six transparent unqualified-proposal presentation g
  assert.ok(inline.includes("document.querySelector('#search').requestSubmit()"),'switch re-enters catalogue confirmation');
  assert.ok(inline.includes('Songwriting comparisons usually concern the original song'),'composition and performance evidence distinguished');
  console.log('Kerosene original-song UI eight controls passed');
+
+
+// Lighthouse Family field report: optional article and credited version must not
+// be excluded by a different artist's exact-title recording.
+assert.equal(id.artistKey('the lighthouse family'),id.artistKey('Lighthouse Family'));
+assert.equal(id.artistNear('the lighthouse family','Lighthouse Family'),true);
+assert.equal(id.artistNear('the lighthouse family','Lighthouse Tribute Family'),false);
+assert.notEqual(id.artistKey('The The'),id.artistKey('The'));
+assert.equal(id.recover([{title:'Lifted',artist:'Lighthouse Family'}],'lifted','the lighthouse family').length,1);
+const appleFn=inline.match(/function findAppleRecordings\(title,artist,mode='exact'\)\{[\s\S]*?\n\}/);
+assert.ok(appleFn,'production Apple catalogue function present');
+const scripts=[],pending={};
+const appleScope={
+  catalogueKey:id.key,catalogueArtistKey:id.artistKey,catalogueNear:(a,b)=>id.key(a)===id.key(b),
+  window:pending,Date,Math,URLSearchParams,
+  document:{createElement(){return {remove(){}}},head:{append(node){scripts.push(node)}}},
+  setTimeout:()=>1,clearTimeout:()=>{}
+};
+vm.runInNewContext(appleFn[0]+'\nthis.appleLookup=findAppleRecordings;',appleScope);
+(async()=>{
+ const promise=appleScope.appleLookup('lifted','the lighthouse family');
+ assert.equal(scripts.length,1);
+ const callback=new URL(scripts[0].src).searchParams.get('callback');
+ pending[callback]({results:[
+  {trackId:1,trackName:'Lifted',artistName:'Unrelated Band'},
+  {trackId:2,trackName:'Lifted (7" Version)',artistName:'Lighthouse Family',collectionName:'Ocean Drive',trackViewUrl:'https://music.apple.com/us/song/1442886342'},
+  {trackId:3,trackName:'Lifted (Karaoke)',artistName:'Lighthouse Tribute Family'}
+ ]});
+ const rows=await promise;
+ assert.equal(rows.length,1,'other artist and tribute must not displace the genuine recording');
+ assert.equal(rows[0].artist,'Lighthouse Family');
+ assert.equal(rows[0].title,'Lifted (7" Version)');
+ console.log('Lifted / Lighthouse Family article and version recovery controls passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
