@@ -98,14 +98,12 @@ function findAppleRecordings(title,artist,mode='exact'){
    const preferredArtist=catalogueArtistKey(artist);
    const score=r=>{const overlap=tokens.filter(t=>r._title.split(/\s+/).includes(t)).length;return (r._title===wanted?1000:0)+(r._title.startsWith(wanted)?350:0)+(r._title.includes(wanted)?180:0)+overlap*70+(preferredArtist?(catalogueArtistKey(r.artistName)===preferredArtist?1400:0):0)};
    // Exact catalogue identity before popularity. Metadata is not a lift.
-   const exact=rows.filter(r=>r._title===wanted);
-   const versions=rows.filter(r=>r._title.startsWith(wanted+' ')&&/\b(remix|version|edit|live|feat|featuring|acoustic|instrumental)\b/i.test(r.trackName));
-   let plausible=mode==='suggestion'?rows.filter(r=>r._title.split(' ').includes(wanted)&&r._artist===preferredArtist):exact.length?exact:versions.length?versions:rows.filter(r=>catalogueNear(r.trackName,title));
-   if(preferredArtist){
-    const artistMatches=plausible.filter(r=>catalogueArtistKey(r.artistName)===preferredArtist);
-    if(artistMatches.length)plausible=artistMatches;
-    else plausible=[];
-   }
+   // Filter to the requested artist BEFORE choosing exact-title recordings. Otherwise
+   // another artist's exact title hides a genuine credited version of this song.
+   const scoped=preferredArtist?rows.filter(r=>catalogueArtistKey(r.artistName)===preferredArtist):rows;
+   const exact=scoped.filter(r=>r._title===wanted);
+   const versions=scoped.filter(r=>r._title.startsWith(wanted+' ')&&/\b(remix|version|edit|live|feat|featuring|acoustic|instrumental)\b/i.test(r.trackName));
+   let plausible=mode==='suggestion'?scoped.filter(r=>r._title.split(' ').includes(wanted)):exact.length?[...exact,...versions]:versions.length?versions:scoped.filter(r=>catalogueNear(r.trackName,title));
    const alternateVersion=r=>/\b(remix|live|instrumental|karaoke|cover|sped up|slowed|feat\.?|featuring)\b/i.test([r.trackName,r.artistName,r.collectionName].join(' '));
    plausible.sort((a,b)=>Number(alternateVersion(a))-Number(alternateVersion(b))||score(b)-score(a)||(Date.parse(a.releaseDate||'9999')-Date.parse(b.releaseDate||'9999')));
    finish(resolve,plausible.filter((r,i,a)=>a.findIndex(x=>x._artist===r._artist&&(mode!=='suggestion'||x._title===r._title))===i).slice(0,50).map(r=>({id:String(r.trackId),title:r.trackName,artist:r.artistName,date:r.releaseDate||'',album:r.collectionName||'',url:r.trackViewUrl||'',art:r.artworkUrl100||''})));
