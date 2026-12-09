@@ -1293,3 +1293,6 @@ New field-discovery battery R8/R9: verified four completed successful push workf
 
 
 2026-12-09 recovery R3: optional leading article accepted only for alphanumeric artist retrieval, Worker e94663e843c0ae38f14a5250a1475a828da70d4e; four permanent controls 141c6f122df919eec909aa4152b9eef7d759797a. Both readbacks verified. Acceptance job log explicitly confirms all four controls passed. All returned push workflows successful: Listener hypothesis controls 48239702660; R10 final acceptance audit 48239702654; Integration smoke controls 48239702723; R3 synthetic PCM benchmark 48239702670. Documentary gates unchanged. Live deployment and source yield remain unverified. R4 next: retrieval diagnostics and coverage.
+
+
+2026-12-09 recovery R4: Worker c57e12d338e4f2a9817ff731adce96d3d4cd35f1 exposes returned, invalidUrl, titleOnly, artistOnly, neither, accepted and retained counts, preserving identity gates. Readback verified; all five push workflows successful (48263432170, 48263430151, 48263430011, 48263430098, 48263430175). R4 banked. R5 permanent production diagnostic accounting tests committed c5e8d69d74ba0b136b65fcca8a0731a84f6c1b07, readback verified; CI pending. Live deployment and yield unverified.
