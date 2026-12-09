@@ -246,3 +246,12 @@ assert.equal(featurePriority[1],'independent candidate');
 assert.equal(featurePriority[2],'feature-specific candidate');
 assert.ok(featurePriority[3].includes('recording history'));
 console.log('Kerosene R5 five feature priority controls passed');
+
+// Kerosene R6: documented influence is a retrieval lead, not a lift.
+function influenceQueries(initialInfluences){return vm.runInNewContext(recoveryCode+'\nqueries;', {title:'Silver Lantern',discoveryTitle:'Silver Lantern',artist:'Band Alpha',recovery:[],m:{status:'rejected'},initialInfluences,sources:[{}, {}, {}],quote:v=>JSON.stringify(v),candidateQueries:()=>[]});}
+const namedInfluenceQueries=influenceQueries([{kind:'artist',name:'Band Beta'}]);
+assert.equal(namedInfluenceQueries.length,5);
+assert.ok(namedInfluenceQueries[1].includes('"Band Beta"'));
+assert.ok(namedInfluenceQueries[1].includes('"Silver Lantern"'));
+assert.ok(!influenceQueries([{kind:'style',name:'Generic Style'}]).some(q=>q.includes('Generic Style')));
+console.log('Kerosene R6 four influence retrieval controls passed');
