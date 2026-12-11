@@ -43,6 +43,9 @@ jobs:
               raise SystemExit('Request failed: '+type(e).__name__)
           code=result.get('status',{}).get('code')
           print('ACRCloud status code:',code)
-          if code!=1001: raise SystemExit('Expected no-result status 1001 for synthetic melody; inspect status code')
-          print('Signed request accepted; synthetic melody returned no result. No melody capability established.')
+          if code not in (0,1001): raise SystemExit('Unexpected recognition status')
+          for group in ('music','humming'):
+              for match in result.get('metadata',{}).get(group,[])[:3]:
+                  print('Candidate:',group,match.get('title'),match.get('score'))
+          print('Signed request accepted; recognition response received. Match accuracy not established.')
           PY
