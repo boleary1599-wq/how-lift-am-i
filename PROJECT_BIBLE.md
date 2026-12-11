@@ -1392,3 +1392,6 @@ FFmpeg dependency fixed; run 48789530706 succeeded. Humming returned The Jam Sta
 
 ### Isolated riff control experiment
 Commit 9a496b3ad57ae67c62d833bdce90cbeec349679d submits two original synthetic motifs to measure incidental matches, avoiding further commercial preview use pending permissions. Not a Start!/Taxman test; results pending. Credential rotation outstanding.
+
+### Isolated riff results
+Run 48790235577 succeeded. Original repeated motif returned Trust/Ryan Artifact 0.73, An'T 0.53, Caramba 0.47; control returned Moonlight/Zanda Zakuza 0.60, Nagasaki 0.40, Suck It 0.37. Incidental candidates demonstrate that score alone is insufficient; no calibrated threshold established. Next require permitted known shared-riff positive controls and unrelated negatives; no production lift claims. Credential rotation outstanding.
