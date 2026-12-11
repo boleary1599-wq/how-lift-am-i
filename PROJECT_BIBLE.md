@@ -1386,3 +1386,6 @@ Run 48787064097 succeeded; humming candidates 3:30Am (0.57), Falling (0.50), Rus
 
 ### Known recording test
 Run 48787589268 succeeded: automatically retrieved The Jam Start!, returned music candidate Start! (Single Version), The Jam, score 100; no humming candidates logged. Next experimental probe transforms pitch/tempo of excerpt to reduce exact fingerprint dominance. This is not a validated melodic extraction method. Provider permissions and credential rotation outstanding.
+
+### Transformed audio test
+FFmpeg dependency fixed; run 48789530706 succeeded. Humming returned The Jam Start! (Single Version) 0.96 and Start! 0.95; Taxman not returned. Melodic recognition of altered recording verified, partial borrowing discovery not established. Next investigate isolated riff queries using permitted audio. Credential rotation and preview permissions outstanding.
