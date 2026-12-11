@@ -1377,3 +1377,6 @@ All three Actions secrets detected; recognition host validation passed after cor
 
 ### ACRCloud follow-up — 2026-12-11
 Correct project access key changed response from 3001 to 3014; corrected project secret changed response to 2004 (unable to generate fingerprint), consistent with synthetic silence. Authentication appears resolved; actual audio recognition not yet verified. Next test non-silent audio or official file-scanning platform URL API (supports YouTube URLs, separate setup). Rotate exposed credentials before production.
+
+### Synthetic melody test
+Run 48784831611 returned ACRCloud status 0. Authentication and non-silent request processing verified; workflow incorrectly expected only 1001. Updated test to accept both and inspect candidate metadata. Accuracy and lift discovery unverified; rotate credentials before production.
