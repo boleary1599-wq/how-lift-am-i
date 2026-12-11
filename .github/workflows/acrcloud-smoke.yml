@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Signed recognition request with provider preview
         env:
           ACRCLOUD_HOST: ${{ secrets.ACRCLOUD_HOST }}
