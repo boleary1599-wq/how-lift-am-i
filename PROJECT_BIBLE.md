@@ -1365,3 +1365,6 @@ R8 repair: logs 48285551091 and 48285551141 both fail at test-worker-research.cj
 
 
 2026-12-09 Freebird battery 2 R1 baseline: executed current production catalogueNear function against four spacing, typo, unrelated-title and short-title controls; results [{"a":"Free Bird","b":"freebird","actual":true,"pass":true},{"a":"Free Bird","b":"Free Birds","actual":true,"pass":true},{"a":"Free Bird","b":"Free World","actual":false,"pass":true},{"a":"Blur","b":"Blru","actual":false,"pass":true}]. Previous wrong-artist repair CI 3/3 green. Live provider retrieval not measured. R2 target provider query retrieval and safe spacing recovery.
+
+
+2026-12-11 ACRCloud R1: user reports LIFT project and three GitHub Actions secrets configured. Isolated signed recognition smoke workflow committed 8d5c71a0fb1f9dbbf40e3e84707dc5fc27b4508c; run 48767352323 observed queued. Synthetic silence negative control, no credential logging or production change. Authentication and melody recognition unverified; next inspect run result and test authorized known audio. Credential rotation not independently verified.
