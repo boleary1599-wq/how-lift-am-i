@@ -1370,3 +1370,7 @@ R8 repair: logs 48285551091 and 48285551141 both fail at test-worker-research.cj
 2026-12-11 ACRCloud R1: user reports LIFT project and three GitHub Actions secrets configured. Isolated signed recognition smoke workflow committed 8d5c71a0fb1f9dbbf40e3e84707dc5fc27b4508c; run 48767352323 observed queued. Synthetic silence negative control, no credential logging or production change. Authentication and melody recognition unverified; next inspect run result and test authorized known audio. Credential rotation not independently verified.
 
 R1 result: run 48767352323 completed FAILURE; job log confirms Missing configured secret before network request. At least one of the three expected secrets unavailable. No API request made. Next check exact repository secret names and availability; no production changes.
+
+
+### ACRCloud checkpoint — 2026-12-11
+All three Actions secrets detected; recognition host validation passed after correction. Signed request reached server but returned 3001 twice. Authentication remains unverified. Confirm project-specific Access Key and Access Secret, not console personal access token. Screenshot appears to expose a token; recommend revocation/rotation. No production integration verified.
