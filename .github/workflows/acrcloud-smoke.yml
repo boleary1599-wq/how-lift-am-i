@@ -18,7 +18,7 @@ jobs:
           ACRCLOUD_ACCESS_SECRET: ${{ secrets.ACRCLOUD_ACCESS_SECRET }}
         run: |
           python - <<'PY'
-          import math, struct, os, time, hmac, hashlib, base64, io, wave, urllib.request, urllib.parse, json
+          import subprocess, tempfile, math, struct, os, time, hmac, hashlib, base64, io, wave, urllib.request, urllib.parse, json
           host,key,secret = [os.environ.get(n,'').strip() for n in ('ACRCLOUD_HOST','ACRCLOUD_ACCESS_KEY','ACRCLOUD_ACCESS_SECRET')]
           if not all((host,key,secret)): raise SystemExit('Missing configured secret')
           host=host.removeprefix('https://').rstrip('/')
@@ -35,6 +35,8 @@ jobs:
           if not track: raise SystemExit('Known track preview unavailable')
           with urllib.request.urlopen(track['previewUrl'],timeout=25) as res: sample=res.read(4000000)
           print('Input:',track['artistName'],track['trackName'])
+          # Alter pitch and tempo to reduce exact-recording fingerprint matches.
+          sample=subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-i','pipe:0','-af','asetrate=48000,aresample=44100,atempo=0.85','-t','12','-f','wav','pipe:1'],input=sample,stdout=subprocess.PIPE,check=True).stdout
           ts=str(int(time.time()))
           sig=base64.b64encode(hmac.new(secret.encode(), '\n'.join(('POST','/v1/identify',key,'audio','1',ts)).encode(),hashlib.sha1).digest()).decode()
           fields=dict(access_key=key,data_type='audio',signature_version='1',signature=sig,timestamp=ts,sample_bytes=str(len(sample)))
@@ -42,7 +44,7 @@ jobs:
           body=b''
           for k,v in fields.items():
               body+=f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
-          body+=f'--{boundary}\r\nContent-Disposition: form-data; name="sample"; filename="preview.m4a"\r\nContent-Type: audio/mp4\r\n\r\n'.encode()+sample+f'\r\n--{boundary}--\r\n'.encode()
+          body+=f'--{boundary}\r\nContent-Disposition: form-data; name="sample"; filename="transformed.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+sample+f'\r\n--{boundary}--\r\n'.encode()
           req=urllib.request.Request('https://'+host+'/v1/identify',data=body,headers={'Content-Type':'multipart/form-data; boundary='+boundary})
           try:
               with urllib.request.urlopen(req,timeout=30) as res: result=json.load(res)
