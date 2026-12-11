@@ -1380,3 +1380,6 @@ Correct project access key changed response from 3001 to 3014; corrected project
 
 ### Synthetic melody test
 Run 48784831611 returned ACRCloud status 0. Authentication and non-silent request processing verified; workflow incorrectly expected only 1001. Updated test to accept both and inspect candidate metadata. Accuracy and lift discovery unverified; rotate credentials before production.
+
+### Green smoke test
+Run 48787064097 succeeded; humming candidates 3:30Am (0.57), Falling (0.50), Rust voor mama (0.48), unvalidated synthetic input matches. Next isolated probe uses automatically retrieved Apple Search preview for The Jam Start!, subject to provider usage permissions; no manual upload. Actual recording identification and lift detection remain unverified.
