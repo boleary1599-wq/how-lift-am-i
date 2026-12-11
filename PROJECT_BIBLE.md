@@ -1398,3 +1398,6 @@ Run 48790235577 succeeded. Original repeated motif returned Trust/Ryan Artifact 
 
 ### Five-pair benchmark specification
 Approved pairs: The Jam Start! / Beatles Taxman; Nirvana Come as You Are / Killing Joke Eighties; Green Day Warning / Kinks Picture Book; Beatles I Saw Her Standing There / Chuck Berry I'm Talking About You; Pavement Conduit for Sale! / Fall New Face in Hell. Query each direction, record target rank and score, exclude self matches, compare unrelated controls. No automatic borrowing verdict. Execution blocked pending permitted automated audio source; do not reuse Apple promotional previews for analysis without permission.
+
+### Budget constraint — 2026-12-11
+User explicitly refuses additional expenditure. File Scanning container 40617 exists, derivative detection indicated, but platform URL submission UI warns of additional fees. Do not submit paid requests or activate paid services. Benchmark blocked pending free, permitted automated audio sourcing; no manual user downloads/uploads. Credential rotation outstanding.
