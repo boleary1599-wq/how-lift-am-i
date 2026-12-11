@@ -1,3 +1,6 @@
+## HARD STOP — DO NOT REPEAT ACRCLOUD PLATFORM SCANNING SETUP
+This route has been revisited twice according to the user. Container 40617 already exists; Upload > Platforms explicitly warns of additional fees. CLOSED / REJECTED under zero-spend requirement. Do not recommend creating another container, opening the platform upload screen, submitting YouTube URLs through paid scanning, or repeating credential/smoke tests already passed. Reopen only if independently verified new evidence establishes a genuinely free permitted route and the user approves. Before proposing any audio sourcing method, check prior rejected routes in this Bible. Resume at free permitted automated sourcing research, not ACRCloud setup. No manual downloads/uploads. Five-pair benchmark remains unrun. Recognition API works; borrowing discovery remains unverified.
+
 # HOW LIFT AM I? — Project Bible checkpoint
 30 November 2026
 
