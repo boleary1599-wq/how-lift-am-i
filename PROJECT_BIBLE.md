@@ -1404,3 +1404,6 @@ Approved pairs: The Jam Start! / Beatles Taxman; Nirvana Come as You Are / Killi
 
 ### Budget constraint — 2026-12-11
 User explicitly refuses additional expenditure. File Scanning container 40617 exists, derivative detection indicated, but platform URL submission UI warns of additional fees. Do not submit paid requests or activate paid services. Benchmark blocked pending free, permitted automated audio sourcing; no manual user downloads/uploads. Credential rotation outstanding.
+
+### Lakh MIDI rights enquiry
+2026-12-11: Sent licensing clarification to Colin Raffel at craffel@gmail.com, Gmail thread 1a2655388613ffae, covering automated note comparison, public candidate scores, potential commercial deployment, underlying rights and overseas cloud processing. Await reply. No dataset integration or legal clearance established. Do not repeat rejected paid scanning route.
