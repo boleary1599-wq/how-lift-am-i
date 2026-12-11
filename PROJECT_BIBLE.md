@@ -1374,3 +1374,6 @@ R1 result: run 48767352323 completed FAILURE; job log confirms Missing configure
 
 ### ACRCloud checkpoint — 2026-12-11
 All three Actions secrets detected; recognition host validation passed after correction. Signed request reached server but returned 3001 twice. Authentication remains unverified. Confirm project-specific Access Key and Access Secret, not console personal access token. Screenshot appears to expose a token; recommend revocation/rotation. No production integration verified.
+
+### ACRCloud follow-up — 2026-12-11
+Correct project access key changed response from 3001 to 3014; corrected project secret changed response to 2004 (unable to generate fingerprint), consistent with synthetic silence. Authentication appears resolved; actual audio recognition not yet verified. Next test non-silent audio or official file-scanning platform URL API (supports YouTube URLs, separate setup). Rotate exposed credentials before production.
