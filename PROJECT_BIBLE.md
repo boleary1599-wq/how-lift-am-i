@@ -1395,3 +1395,6 @@ Commit 9a496b3ad57ae67c62d833bdce90cbeec349679d submits two original synthetic m
 
 ### Isolated riff results
 Run 48790235577 succeeded. Original repeated motif returned Trust/Ryan Artifact 0.73, An'T 0.53, Caramba 0.47; control returned Moonlight/Zanda Zakuza 0.60, Nagasaki 0.40, Suck It 0.37. Incidental candidates demonstrate that score alone is insufficient; no calibrated threshold established. Next require permitted known shared-riff positive controls and unrelated negatives; no production lift claims. Credential rotation outstanding.
+
+### Five-pair benchmark specification
+Approved pairs: The Jam Start! / Beatles Taxman; Nirvana Come as You Are / Killing Joke Eighties; Green Day Warning / Kinks Picture Book; Beatles I Saw Her Standing There / Chuck Berry I'm Talking About You; Pavement Conduit for Sale! / Fall New Face in Hell. Query each direction, record target rank and score, exclude self matches, compare unrelated controls. No automatic borrowing verdict. Execution blocked pending permitted automated audio source; do not reuse Apple promotional previews for analysis without permission.
