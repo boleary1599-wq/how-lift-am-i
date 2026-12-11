@@ -9,11 +9,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Signed recognition request with provider preview
+      - name: Original synthetic riff and negative-control probes
         env:
           ACRCLOUD_HOST: ${{ secrets.ACRCLOUD_HOST }}
           ACRCLOUD_ACCESS_KEY: ${{ secrets.ACRCLOUD_ACCESS_KEY }}
@@ -25,38 +25,39 @@ jobs:
           if not all((host,key,secret)): raise SystemExit('Missing configured secret')
           host=host.removeprefix('https://').rstrip('/')
           if not host.endswith('.acrcloud.com') or '/' in host: raise SystemExit('Invalid recognition host')
-          buf=io.BytesIO()
-          with wave.open(buf,'wb') as w:
-              w.setparams((1,2,8000,0,'NONE','not compressed'))
-              w.writeframes(b''.join(struct.pack('<h',int(12000*math.sin(2*math.pi*[261.63,329.63,392,440,349.23][(i//4000)%5]*i/8000))) for i in range(80000)))
-          sample=buf.getvalue()
-          # Fetch a provider-supplied preview automatically for a known recording.
-          q=urllib.parse.urlencode({'term':'The Jam Start','entity':'song','limit':25,'country':'GB'})
-          with urllib.request.urlopen('https://itunes.apple.com/search?'+q,timeout=25) as res: tracks=json.load(res)['results']
-          track=next((t for t in tracks if t.get('artistName','').lower()=='the jam' and t.get('trackName','').lower().strip('!')=='start' and t.get('previewUrl')),None)
-          if not track: raise SystemExit('Known track preview unavailable')
-          with urllib.request.urlopen(track['previewUrl'],timeout=25) as res: sample=res.read(4000000)
-          print('Input:',track['artistName'],track['trackName'])
-          # Alter pitch and tempo to reduce exact-recording fingerprint matches.
-          sample=subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-i','pipe:0','-af','asetrate=48000,aresample=44100,atempo=0.85','-t','12','-f','wav','pipe:1'],input=sample,stdout=subprocess.PIPE,check=True).stdout
-          ts=str(int(time.time()))
-          sig=base64.b64encode(hmac.new(secret.encode(), '\n'.join(('POST','/v1/identify',key,'audio','1',ts)).encode(),hashlib.sha1).digest()).decode()
-          fields=dict(access_key=key,data_type='audio',signature_version='1',signature=sig,timestamp=ts,sample_bytes=str(len(sample)))
-          boundary='LIFTProbeBoundary'
-          body=b''
-          for k,v in fields.items():
-              body+=f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
-          body+=f'--{boundary}\r\nContent-Disposition: form-data; name="sample"; filename="transformed.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+sample+f'\r\n--{boundary}--\r\n'.encode()
-          req=urllib.request.Request('https://'+host+'/v1/identify',data=body,headers={'Content-Type':'multipart/form-data; boundary='+boundary})
-          try:
-              with urllib.request.urlopen(req,timeout=30) as res: result=json.load(res)
-          except Exception as e:
-              raise SystemExit('Request failed: '+type(e).__name__)
-          code=result.get('status',{}).get('code')
-          print('ACRCloud status code:',code)
-          if code not in (0,1001): raise SystemExit('Unexpected recognition status')
-          for group in ('music','humming'):
-              for match in result.get('metadata',{}).get(group,[])[:3]:
-                  print('Candidate:',group,match.get('title'),match.get('score'),[a.get('name') for a in match.get('artists',[])])
-          print('Signed request accepted; recognition response received. Match accuracy not established.')
+          # Original generated motifs; no commercial preview retrieval.
+          for label,notes in [('repeated-riff',[48,55,51,53,48,58,53,51]),('control',[60,61,66,63,69,62,67,65])]:
+              print('Input:',label)
+              buf=io.BytesIO()
+              with wave.open(buf,'wb') as w:
+                  w.setparams((1,2,16000,0,'NONE','not compressed'))
+                  frames=[]
+                  for i in range(160000):
+                      t=i/16000
+                      phase=t%0.3125
+                      f=440*2**((notes[int(t/0.3125)%len(notes)]-69)/12)
+                      envelope=min(1,phase/0.012)*math.exp(-phase*7)
+                      frames.append(struct.pack('<h',int(14000*envelope*(math.sin(2*math.pi*f*phase)+0.25*math.sin(4*math.pi*f*phase)))))
+                  w.writeframes(b''.join(frames))
+              sample=buf.getvalue()
+              ts=str(int(time.time()))
+              sig=base64.b64encode(hmac.new(secret.encode(), '\n'.join(('POST','/v1/identify',key,'audio','1',ts)).encode(),hashlib.sha1).digest()).decode()
+              fields=dict(access_key=key,data_type='audio',signature_version='1',signature=sig,timestamp=ts,sample_bytes=str(len(sample)))
+              boundary='LIFTProbeBoundary'
+              body=b''
+              for k,v in fields.items():
+                  body+=f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+              body+=f'--{boundary}\r\nContent-Disposition: form-data; name="sample"; filename="transformed.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+sample+f'\r\n--{boundary}--\r\n'.encode()
+              req=urllib.request.Request('https://'+host+'/v1/identify',data=body,headers={'Content-Type':'multipart/form-data; boundary='+boundary})
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as res: result=json.load(res)
+              except Exception as e:
+                  raise SystemExit('Request failed: '+type(e).__name__)
+              code=result.get('status',{}).get('code')
+              print('ACRCloud status code:',code)
+              if code not in (0,1001): raise SystemExit('Unexpected recognition status')
+              for group in ('music','humming'):
+                  for match in result.get('metadata',{}).get(group,[])[:3]:
+                      print('Candidate:',group,match.get('title'),match.get('score'),[a.get('name') for a in match.get('artists',[])])
+              print('Signed request accepted; recognition response received. Match accuracy not established.')
           PY
