@@ -1389,3 +1389,6 @@ Run 48787589268 succeeded: automatically retrieved The Jam Start!, returned musi
 
 ### Transformed audio test
 FFmpeg dependency fixed; run 48789530706 succeeded. Humming returned The Jam Start! (Single Version) 0.96 and Start! 0.95; Taxman not returned. Melodic recognition of altered recording verified, partial borrowing discovery not established. Next investigate isolated riff queries using permitted audio. Credential rotation and preview permissions outstanding.
+
+### Isolated riff control experiment
+Commit 9a496b3ad57ae67c62d833bdce90cbeec349679d submits two original synthetic motifs to measure incidental matches, avoiding further commercial preview use pending permissions. Not a Start!/Taxman test; results pending. Credential rotation outstanding.
