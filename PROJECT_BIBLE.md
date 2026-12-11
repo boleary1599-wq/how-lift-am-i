@@ -1383,3 +1383,6 @@ Run 48784831611 returned ACRCloud status 0. Authentication and non-silent reques
 
 ### Green smoke test
 Run 48787064097 succeeded; humming candidates 3:30Am (0.57), Falling (0.50), Rust voor mama (0.48), unvalidated synthetic input matches. Next isolated probe uses automatically retrieved Apple Search preview for The Jam Start!, subject to provider usage permissions; no manual upload. Actual recording identification and lift detection remain unverified.
+
+### Known recording test
+Run 48787589268 succeeded: automatically retrieved The Jam Start!, returned music candidate Start! (Single Version), The Jam, score 100; no humming candidates logged. Next experimental probe transforms pitch/tempo of excerpt to reduce exact fingerprint dominance. This is not a validated melodic extraction method. Provider permissions and credential rotation outstanding.
