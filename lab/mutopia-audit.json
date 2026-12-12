@@ -1,0 +1,69 @@
+{
+  "pieces": 20,
+  "nonIdenticalPairs": 190,
+  "lowDistancePairsAtExploratoryPoint05": [],
+  "closest": [
+    {
+      "a": "mutopia-horetzky-21",
+      "b": "mutopia-horetzky-06",
+      "distance": 0.2967332305297827,
+      "reverseDistance": 0.2967332305297827
+    },
+    {
+      "a": "mutopia-horetzky-21",
+      "b": "mutopia-horetzky-11",
+      "distance": 0.3044453250405009,
+      "reverseDistance": 0.3044453250405009
+    },
+    {
+      "a": "mutopia-horetzky-08",
+      "b": "mutopia-horetzky-11",
+      "distance": 0.31398998069863215,
+      "reverseDistance": 0.31398998069863215
+    },
+    {
+      "a": "mutopia-horetzky-06",
+      "b": "mutopia-horetzky-12",
+      "distance": 0.3170115242494448,
+      "reverseDistance": 0.3170115242494448
+    },
+    {
+      "a": "mutopia-horetzky-06",
+      "b": "mutopia-horetzky-07",
+      "distance": 0.31711454954601465,
+      "reverseDistance": 0.31711454954601465
+    },
+    {
+      "a": "mutopia-horetzky-21",
+      "b": "mutopia-horetzky-12",
+      "distance": 0.32246867246841554,
+      "reverseDistance": 0.32246867246841554
+    },
+    {
+      "a": "mutopia-horetzky-21",
+      "b": "mutopia-horetzky-07",
+      "distance": 0.32641611580412394,
+      "reverseDistance": 0.32641611580412394
+    },
+    {
+      "a": "mutopia-horetzky-06",
+      "b": "mutopia-horetzky-11",
+      "distance": 0.3318445483681829,
+      "reverseDistance": 0.3318445483681829
+    },
+    {
+      "a": "mutopia-horetzky-08",
+      "b": "mutopia-horetzky-15",
+      "distance": 0.3339260677278645,
+      "reverseDistance": 0.3339260677278645
+    },
+    {
+      "a": "mutopia-horetzky-07",
+      "b": "mutopia-horetzky-11",
+      "distance": 0.3390834775771878,
+      "reverseDistance": 0.3390834775771878
+    }
+  ],
+  "errors": [],
+  "warning": "One collection: cross-piece scores are NOT a popular-music false-positive rate; exploratory threshold 0.05 is NOT calibrated."
+}

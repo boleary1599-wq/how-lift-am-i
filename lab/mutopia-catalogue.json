@@ -1,0 +1,9603 @@
+{
+  "format": "how-lift-am-i-note-catalogue-v1",
+  "type": "controlled-calibration-not-commercial-catalogue",
+  "count": 20,
+  "pieces": [
+    {
+      "id": "mutopia-horetzky-01",
+      "title": "Nº. 1. March by Rossini.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 78,
+          "start": 0.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 1.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 78,
+          "start": 1.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 4.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 69,
+          "start": 6.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 8.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 78,
+          "start": 9.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 79,
+          "start": 10.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 81,
+          "start": 10.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 11.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 79,
+          "start": 11.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 12.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 13.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 13.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 73,
+          "start": 13.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 13.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 81,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 16.0,
+          "duration": 0.885417
+        },
+        {
+          "pitch": 79,
+          "start": 16.885417,
+          "duration": 0.054688
+        },
+        {
+          "pitch": 78,
+          "start": 16.942708,
+          "duration": 0.054688
+        },
+        {
+          "pitch": 76,
+          "start": 17.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 78,
+          "start": 17.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 18.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 20.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 69,
+          "start": 22.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 24.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 69,
+          "start": 24.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 25.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 25.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 26.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 26.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 79,
+          "start": 26.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 27.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 27.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 78,
+          "start": 27.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 74,
+          "start": 28.0,
+          "duration": 1.25
+        },
+        {
+          "pitch": 74,
+          "start": 29.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 29.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 81,
+          "start": 29.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 86,
+          "start": 30.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 32.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 33.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 78,
+          "start": 33.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 34.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 36.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 69,
+          "start": 38.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 40.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 41.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 78,
+          "start": 41.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 79,
+          "start": 42.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 81,
+          "start": 42.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 43.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 79,
+          "start": 43.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 44.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 45.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 45.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 73,
+          "start": 45.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 45.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 81,
+          "start": 46.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 48.0,
+          "duration": 0.885417
+        },
+        {
+          "pitch": 79,
+          "start": 48.885417,
+          "duration": 0.054688
+        },
+        {
+          "pitch": 78,
+          "start": 48.942708,
+          "duration": 0.054688
+        },
+        {
+          "pitch": 76,
+          "start": 49.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 78,
+          "start": 49.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 50.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 51.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 52.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 69,
+          "start": 54.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 56.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 69,
+          "start": 56.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 57.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 57.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 58.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 58.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 79,
+          "start": 58.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 59.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 59.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 78,
+          "start": 59.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 74,
+          "start": 60.0,
+          "duration": 1.25
+        },
+        {
+          "pitch": 74,
+          "start": 61.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 61.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 81,
+          "start": 61.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 86,
+          "start": 62.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 64.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 73,
+          "start": 65.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 65.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 66.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 67.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 68.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 83,
+          "start": 70.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 72.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 79,
+          "start": 72.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 73.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 54,
+          "start": 74.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 74.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 75.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 75.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 76.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 73,
+          "start": 76.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 77.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 82,
+          "start": 78.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 79.0,
+          "duration": 0.5
+        }
+      ],
+      "intervals": [
+        -2,
+        2,
+        -4,
+        0,
+        2,
+        -7,
+        5,
+        2,
+        2,
+        1,
+        2,
+        -3,
+        1,
+        -3,
+        0,
+        -7,
+        4,
+        3,
+        5,
+        -3,
+        1,
+        -1,
+        -2,
+        2,
+        -4,
+        0,
+        2,
+        -7,
+        -3,
+        3,
+        5,
+        2,
+        2,
+        3,
+        -2,
+        -3,
+        3,
+        -1,
+        -4,
+        0,
+        4,
+        3,
+        5,
+        -8,
+        -2,
+        2,
+        -4,
+        0,
+        2,
+        -7,
+        5,
+        2,
+        2,
+        1,
+        2,
+        -3,
+        1,
+        -3,
+        0,
+        -7,
+        4,
+        3,
+        5,
+        -3,
+        1,
+        -1,
+        -2,
+        2,
+        -4,
+        0,
+        2,
+        -7,
+        -3,
+        3,
+        5,
+        2,
+        2,
+        3,
+        -2,
+        -3,
+        3,
+        -1,
+        -4,
+        0,
+        4,
+        3,
+        5,
+        -10,
+        -3,
+        1,
+        2,
+        2,
+        1,
+        4,
+        -5,
+        1,
+        -1,
+        -24,
+        22,
+        -2,
+        -1,
+        1,
+        -1,
+        -2,
+        11,
+        -1
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky1/horetzky1.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky1/horetzky1.ly",
+        "blobSha": "da6ab4888c7896f2f265dae2d0c44dd5cd81b66f",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 114,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 221
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-02",
+      "title": "Nº. 2. Russian Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 69,
+          "start": 0.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 0.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 1.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 1.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 2.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 2.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 2.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 3.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 73,
+          "start": 3.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 4.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 5.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 5.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 6.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 8.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 9.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 9.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 10.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 10.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 11.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 11.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 12.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 13.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 78,
+          "start": 13.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 16.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 16.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 17.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 17.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 18.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 20.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 21.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 21.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 22.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 23.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 24.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 24.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 25.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 25.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 26.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 26.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 27.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 28.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 29.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 73,
+          "start": 29.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 30.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 32.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 32.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 33.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 33.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 34.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 69,
+          "start": 34.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 66,
+          "start": 35.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 35.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 36.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 36.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 37.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 37.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 37.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 38.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 76,
+          "start": 40.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 40.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 41.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 41.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 42.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 42.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 43.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 43.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 66,
+          "start": 44.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 44.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 45.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 73,
+          "start": 45.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 46.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 76,
+          "start": 48.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 48.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 49.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 49.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 50.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 50.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 51.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 51.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 52.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 52.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 53.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 53.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 54.0,
+          "duration": 2.0
+        }
+      ],
+      "intervals": [
+        9,
+        0,
+        -2,
+        -2,
+        -1,
+        -2,
+        -2,
+        2,
+        2,
+        1,
+        4,
+        1,
+        -1,
+        -2,
+        -5,
+        0,
+        8,
+        0,
+        -1,
+        0,
+        -2,
+        -2,
+        -3,
+        -2,
+        5,
+        2,
+        2,
+        -4,
+        0,
+        0,
+        -1,
+        -2,
+        10,
+        -10,
+        8,
+        -8,
+        2,
+        0,
+        5,
+        -2,
+        0,
+        -2,
+        4,
+        0,
+        -2,
+        -2,
+        0,
+        -3,
+        1,
+        -6,
+        5,
+        3,
+        -1,
+        -2,
+        5,
+        -7,
+        9,
+        -2,
+        -2,
+        -5,
+        -3,
+        3,
+        7,
+        -7,
+        9,
+        -9,
+        7,
+        -2,
+        2,
+        3,
+        -1,
+        -2,
+        0,
+        -2,
+        0,
+        -1,
+        -7,
+        5,
+        3,
+        -1,
+        -2,
+        5,
+        0,
+        2,
+        1,
+        2,
+        -19,
+        17,
+        -3,
+        -7,
+        5,
+        4,
+        -2,
+        -2
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky2/horetzky2.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky2/horetzky2.ly",
+        "blobSha": "5d47f5a4f4f705cf37d1e8f1153d4a2eb615ea1c",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 129,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 224
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-21",
+      "title": "Nº. 21. Au Clair De la Lune.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 72,
+          "start": 0.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 0.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 1.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 1.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 4.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 5.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 5.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 6.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 55,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 52,
+          "start": 7.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 55,
+          "start": 7.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 8.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 9.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 9.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 10.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 12.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 13.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 13.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 14.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 65,
+          "start": 15.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 15.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 16.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 16.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 17.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 17.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 18.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 57,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 19.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 20.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 22.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 65,
+          "start": 22.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 23.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 62,
+          "start": 23.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 24.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 24.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 25.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 25.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 26.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 27.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 28.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 29.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 29.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 30.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 67,
+          "start": 30.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 65,
+          "start": 31.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 31.5,
+          "duration": 0.5
+        }
+      ],
+      "intervals": [
+        0,
+        0,
+        2,
+        2,
+        -2,
+        -2,
+        4,
+        -2,
+        0,
+        -2,
+        -17,
+        -3,
+        3,
+        17,
+        0,
+        0,
+        2,
+        2,
+        -2,
+        -2,
+        4,
+        -2,
+        0,
+        -2,
+        -5,
+        -2,
+        -1,
+        10,
+        0,
+        0,
+        0,
+        -5,
+        -12,
+        12,
+        0,
+        5,
+        -2,
+        -1,
+        -2,
+        -2,
+        -2,
+        -1,
+        -2,
+        10,
+        0,
+        0,
+        2,
+        2,
+        -2,
+        -2,
+        4,
+        -2,
+        0,
+        -2,
+        -5,
+        -2,
+        -1
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky21/horetzky21.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky21/horetzky21.ly",
+        "blobSha": "4aaf30395c9b32547fee65d15a337e415ab9feee",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 71,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 129
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-04",
+      "title": "Nº. 4. The Last Rose of Summer.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 0.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 1.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 3.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 3.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 4.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 5.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 5.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 7.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 8.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 72,
+          "start": 8.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 8.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 9.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 69,
+          "start": 9.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 67,
+          "start": 9.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 67,
+          "start": 10.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 12.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 12.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 79,
+          "start": 13.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 59,
+          "start": 13.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 62,
+          "start": 14.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 14.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 15.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 15.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 16.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 55,
+          "start": 17.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 18.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 18.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 79,
+          "start": 19.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 78,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 75,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 22.0,
+          "duration": 0.414062
+        },
+        {
+          "pitch": 78,
+          "start": 22.414062,
+          "duration": 0.026042
+        },
+        {
+          "pitch": 76,
+          "start": 22.442708,
+          "duration": 0.026042
+        },
+        {
+          "pitch": 75,
+          "start": 22.471354,
+          "duration": 0.026042
+        },
+        {
+          "pitch": 76,
+          "start": 22.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 22.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 79,
+          "start": 23.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 24.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 24.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 25.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 26.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 27.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 27.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 28.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 29.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 29.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 30.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 30.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 31.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 31.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 32.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 72,
+          "start": 32.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 32.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 33.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 69,
+          "start": 33.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 67,
+          "start": 33.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 67,
+          "start": 34.0,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        2,
+        2,
+        8,
+        -1,
+        -2,
+        -2,
+        -3,
+        -9,
+        5,
+        2,
+        2,
+        -7,
+        10,
+        -2,
+        -1,
+        0,
+        -2,
+        -2,
+        0,
+        7,
+        -3,
+        8,
+        -20,
+        3,
+        17,
+        -1,
+        -2,
+        -2,
+        -19,
+        19,
+        0,
+        5,
+        -1,
+        -2,
+        -1,
+        1,
+        2,
+        -2,
+        -1,
+        1,
+        2,
+        1,
+        -12,
+        2,
+        2,
+        8,
+        -1,
+        -2,
+        -2,
+        -3,
+        -9,
+        5,
+        2,
+        2,
+        -7,
+        10,
+        -2,
+        -1,
+        0,
+        -2,
+        -2,
+        0
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky4/horetzky4.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky4/horetzky4.ly",
+        "blobSha": "adab115cd579a9ca0a8387a68aaf7c1503940b3c",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 56,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 119
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-05",
+      "title": "Nº. 5. French Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 72,
+          "start": 0.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 1.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 4.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 5.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 6.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 8.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 9.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 10.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 12.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 13.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 14.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 79,
+          "start": 16.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 17.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 18.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 20.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 21.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 22.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 79,
+          "start": 24.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 25.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 26.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 27.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 28.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 29.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 30.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 72,
+          "start": 32.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 33.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 34.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 36.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 37.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 38.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 77,
+          "start": 40.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 41.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 42.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 43.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 44.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 45.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 46.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 72,
+          "start": 48.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 60,
+          "start": 48.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 49.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 49.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 50.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 64,
+          "start": 50.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 51.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 51.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 52.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 65,
+          "start": 52.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 53.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 53.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 54.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 64,
+          "start": 54.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 55.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 55.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 62,
+          "start": 56.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 56.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 59,
+          "start": 57.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 57.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 58.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 58.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 57,
+          "start": 59.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 59.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 65,
+          "start": 60.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 60.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 61.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 61.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 62.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 60,
+          "start": 63.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 64.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 64,
+          "start": 64.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 65.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 65.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 66.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 62,
+          "start": 66.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 59,
+          "start": 67.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 67.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 68.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 60,
+          "start": 68.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 57,
+          "start": 69.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 75,
+          "start": 69.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 70.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 59,
+          "start": 70.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 55,
+          "start": 71.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 71.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 72.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 64,
+          "start": 72.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 73.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 73.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 73.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 77,
+          "start": 74.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 62,
+          "start": 74.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 59,
+          "start": 75.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 75.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 75.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 75,
+          "start": 76.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 60,
+          "start": 76.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 55,
+          "start": 77.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 77.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 79,
+          "start": 77.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 78.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 59,
+          "start": 78.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 55,
+          "start": 79.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 79.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 79.75,
+          "duration": 0.25
+        }
+      ],
+      "intervals": [
+        0,
+        7,
+        0,
+        2,
+        0,
+        -2,
+        0,
+        -2,
+        0,
+        -1,
+        0,
+        -2,
+        0,
+        -2,
+        7,
+        0,
+        -2,
+        0,
+        -1,
+        0,
+        -2,
+        5,
+        0,
+        -2,
+        0,
+        -1,
+        0,
+        -2,
+        -2,
+        0,
+        7,
+        0,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        -1,
+        0,
+        -2,
+        0,
+        -2,
+        0,
+        -12,
+        4,
+        8,
+        7,
+        -15,
+        -4,
+        19,
+        2,
+        -16,
+        -5,
+        21,
+        -2,
+        -15,
+        -4,
+        19,
+        -17,
+        15,
+        -18,
+        18,
+        -17,
+        16,
+        -19,
+        19,
+        -11,
+        9,
+        -7,
+        7,
+        -2,
+        -12,
+        19,
+        -15,
+        -4,
+        19,
+        -1,
+        -16,
+        -3,
+        18,
+        -1,
+        -16,
+        -3,
+        18,
+        -1,
+        -15,
+        -4,
+        12,
+        12,
+        -15,
+        -4,
+        19,
+        -1,
+        -1,
+        -15,
+        -3,
+        18,
+        -1,
+        -1,
+        -15,
+        -5,
+        23,
+        1,
+        -5,
+        -15,
+        -4,
+        22,
+        -3
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky5/horetzky5.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky5/horetzky5.ly",
+        "blobSha": "5a86e7c1e0d8628a3b58929c43071667e8e8118a",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 69,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 178
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-06",
+      "title": "Nº. 6. Un Noel.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 4.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 5.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 5.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 6.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 6.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 8.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 10.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 12.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 13.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 64,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 57,
+          "start": 15.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 16.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 17.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 18.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 20.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 21.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 21.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 22.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 22.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 23.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 24.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 25.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 26.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 26.25,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 27.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 27.25,
+          "duration": 0.75
+        },
+        {
+          "pitch": 72,
+          "start": 28.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 28.25,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 29.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 64,
+          "start": 30.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 57,
+          "start": 31.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 32.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 33.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 34.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 34.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 36.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 37.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 38.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 72,
+          "start": 38.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 39.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 40.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 41.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 42.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 42.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 68,
+          "start": 43.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 44.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 45.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 76,
+          "start": 47.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 48.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 49.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 50.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 51.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 52.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 53.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 53.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 54.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 54.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 55.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 56.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 57.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 58.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 58.25,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 59.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 59.25,
+          "duration": 0.75
+        },
+        {
+          "pitch": 72,
+          "start": 60.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 60.25,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 61.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 64,
+          "start": 62.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 57,
+          "start": 63.0,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        5,
+        0,
+        2,
+        0,
+        1,
+        2,
+        -2,
+        -1,
+        -2,
+        8,
+        -1,
+        -2,
+        -2,
+        -1,
+        -2,
+        -5,
+        -7,
+        7,
+        5,
+        0,
+        2,
+        0,
+        1,
+        2,
+        -2,
+        -1,
+        -2,
+        8,
+        -1,
+        0,
+        -2,
+        0,
+        -2,
+        0,
+        -1,
+        -2,
+        -5,
+        -7,
+        10,
+        12,
+        -2,
+        -1,
+        -2,
+        0,
+        2,
+        -2,
+        -2,
+        -1,
+        0,
+        1,
+        -1,
+        -2,
+        -1,
+        1,
+        2,
+        5,
+        -12,
+        5,
+        0,
+        2,
+        0,
+        1,
+        2,
+        -2,
+        -1,
+        -2,
+        8,
+        -1,
+        0,
+        -2,
+        0,
+        -2,
+        0,
+        -1,
+        -2,
+        -5,
+        -7
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky6/horetzky6.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky6/horetzky6.ly",
+        "blobSha": "0a7ae886130f35e2f62de6ac435b257ebc7d1d9e",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 67,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 145
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-07",
+      "title": "Nº. 7. Le Petit Tambour.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 76,
+          "start": 0.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 0.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 0.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 1.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 1.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 3.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 3.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 4.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 4.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 5.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 74,
+          "start": 5.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 74,
+          "start": 5.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 6.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 59,
+          "start": 7.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 7.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 7.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 7.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 8.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 8.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 76,
+          "start": 9.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 9.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 10.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 76,
+          "start": 10.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 10.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 11.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 11.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 11.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 12.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 12.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 13.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 13.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 13.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 13.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 14.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 14.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 14.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 15.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 15.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 16.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 71,
+          "start": 16.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 69,
+          "start": 16.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 62,
+          "start": 17.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 17.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 17.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 18.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 18.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 19.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 20.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 20.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 22.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 22.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 23.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 23.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 23.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 23.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 24.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 24.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 24.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 25.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 25.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 26.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 26.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 27.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 27.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 27.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 28.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 28.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 29.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 29.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 29.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 30.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 30.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 67,
+          "start": 30.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 65,
+          "start": 31.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 31.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 32.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 32.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 33.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 33.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 33.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 34.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 34.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 36.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 67,
+          "start": 36.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 72,
+          "start": 36.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 37.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 37.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 38.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 38.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 39.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 40.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 40.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 41.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 41.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 41.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 42.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 42.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 44.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 44.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 44.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 44.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 45.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 45.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 45.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 45.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 67,
+          "start": 46.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 66,
+          "start": 46.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 67,
+          "start": 46.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 48.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 48.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 48.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 49.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 49.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 50.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 50.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 51.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 51.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 51.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 52.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 52.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 52.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 53.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 74,
+          "start": 53.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 74,
+          "start": 53.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 54.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 54.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 59,
+          "start": 55.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 55.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 55.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 55.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 56.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 56.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 56.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 57.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 76,
+          "start": 57.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 57.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 58.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 76,
+          "start": 58.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 58.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 59.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 59.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 59.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 60.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 60.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 60.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 61.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 61.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 61.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 61.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 62.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 62.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 62.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 63.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 63.5,
+          "duration": 0.5
+        }
+      ],
+      "intervals": [
+        -2,
+        -2,
+        -5,
+        -3,
+        3,
+        5,
+        -5,
+        7,
+        -2,
+        -1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -15,
+        8,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        -2,
+        2,
+        -2,
+        -2,
+        2,
+        -2,
+        0,
+        -1,
+        -2,
+        2,
+        1,
+        -5,
+        -7,
+        12,
+        -1,
+        -2,
+        -7,
+        7,
+        2,
+        1,
+        4,
+        -14,
+        12,
+        -2,
+        -1,
+        -2,
+        0,
+        2,
+        1,
+        2,
+        5,
+        -1,
+        -2,
+        -2,
+        -2,
+        -1,
+        -2,
+        0,
+        2,
+        1,
+        2,
+        2,
+        -2,
+        -2,
+        2,
+        -2,
+        -1,
+        1,
+        -1,
+        -2,
+        2,
+        -2,
+        -2,
+        -2,
+        -1,
+        3,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -5,
+        0,
+        5,
+        -5,
+        -3,
+        -4,
+        7,
+        12,
+        -12,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        -2,
+        -1,
+        -2,
+        2,
+        -2,
+        -2,
+        -1,
+        1,
+        9,
+        -2,
+        -2,
+        -5,
+        -3,
+        3,
+        5,
+        -5,
+        7,
+        -2,
+        -1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -15,
+        8,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        -2,
+        2,
+        -2,
+        -2,
+        2,
+        -2,
+        0,
+        -1,
+        -2,
+        2,
+        1,
+        -5,
+        -7
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky7/horetzky7.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky7/horetzky7.ly",
+        "blobSha": "8480f8ea5d415092382b7d68f4f101daa42c37ab",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 161,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 328
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-08",
+      "title": "Nº. 8. Russian Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 1.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 1.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 2.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 2.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 3.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 4.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 68,
+          "start": 4.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 5.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 68,
+          "start": 5.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 6.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 68,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 7.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 7.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 68,
+          "start": 8.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 8.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 9.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 9.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 10.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 10.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 11.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 11.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 12.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 68,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 13.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 13.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 14.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 14.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 16.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 16.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 72,
+          "start": 17.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 17.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 72,
+          "start": 18.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 19.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 20.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 59,
+          "start": 21.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 22.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 22.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 23.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 23.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 24.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 24.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 25.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 25.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 69,
+          "start": 26.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 26.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 27.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 27.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 28.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 68,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 29.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 29.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 30.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 30.5,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        3,
+        -1,
+        -2,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        -2,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        -1,
+        -2,
+        -1,
+        3,
+        5,
+        -8,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        4,
+        -2,
+        -2,
+        -1,
+        0,
+        -12,
+        12,
+        0,
+        0,
+        3,
+        -2,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        3,
+        -1,
+        -2,
+        -1,
+        3,
+        5,
+        -8,
+        1
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky8/horetzky8.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky8/horetzky8.ly",
+        "blobSha": "ca5c08c5da93ffad14d6e387f05601dde53a894c",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 44,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 105
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-09",
+      "title": "Nº. 9. Polish National Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 76,
+          "start": 0.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 73,
+          "start": 1.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 1.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 4.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 5.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 5.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 7.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 7.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 8.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 52,
+          "start": 9.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 9.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 10.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 73,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 73,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 13.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 13.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 15.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 16.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 16.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 17.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 17.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 18.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 19.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 20.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 52,
+          "start": 21.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 22.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 73,
+          "start": 24.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 25.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 25.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 26.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 52,
+          "start": 27.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 27.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 28.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 29.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 31.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 32.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 32.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 33.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 78,
+          "start": 33.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 34.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 73,
+          "start": 37.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 37.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 38.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 80,
+          "start": 38.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 39.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 39.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 40.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 41.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 73,
+          "start": 41.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 42.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 42.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 43.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 43.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 44.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 52,
+          "start": 45.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 45.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 46.0,
+          "duration": 2.0
+        }
+      ],
+      "intervals": [
+        -3,
+        1,
+        2,
+        0,
+        0,
+        -3,
+        5,
+        -2,
+        -2,
+        -1,
+        -2,
+        0,
+        5,
+        -24,
+        22,
+        0,
+        -1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        -3,
+        5,
+        -2,
+        -2,
+        -1,
+        -2,
+        0,
+        5,
+        -24,
+        16,
+        1,
+        4,
+        -2,
+        0,
+        0,
+        -19,
+        22,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        -2,
+        -3,
+        3,
+        5,
+        -1,
+        -2,
+        -2,
+        1,
+        1,
+        -5,
+        -2,
+        -2,
+        2,
+        0,
+        5,
+        -24,
+        16,
+        1
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky9/horetzky9.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky9/horetzky9.ly",
+        "blobSha": "4d8475ce7552c5335624f4166faa355d8f69ba2c",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 80,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 148
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-10",
+      "title": "Nº. 10. Untitled.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 72,
+          "start": 0.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 0.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 0.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 77,
+          "start": 1.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 1.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 56,
+          "start": 2.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 3.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 72,
+          "start": 4.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 68,
+          "start": 5.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 6.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 7.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 7.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 8.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 8.25,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 9.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 9.5,
+          "duration": 1.5
+        },
+        {
+          "pitch": 64,
+          "start": 10.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 10.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 57,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 12.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 12.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 12.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 84,
+          "start": 13.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 83,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 15.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 15.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 16.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 81,
+          "start": 16.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 17.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 60,
+          "start": 17.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 18.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 18.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 19.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 20.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 21.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 22.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 22.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 23.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 55,
+          "start": 23.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 24.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 24.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 25.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 25.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 26.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 26.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 27.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 27.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 62,
+          "start": 28.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 68,
+          "start": 29.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 30.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 30.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 31.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 31.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 32.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 32.25,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 33.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 33.5,
+          "duration": 1.5
+        },
+        {
+          "pitch": 64,
+          "start": 34.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 34.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 57,
+          "start": 35.0,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        2,
+        2,
+        1,
+        -1,
+        -2,
+        -18,
+        16,
+        -1,
+        1,
+        -3,
+        -1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        -3,
+        -3,
+        1,
+        -5,
+        -4,
+        -3,
+        15,
+        2,
+        2,
+        8,
+        -1,
+        -2,
+        -2,
+        -3,
+        5,
+        -2,
+        -19,
+        16,
+        -4,
+        -1,
+        1,
+        7,
+        -2,
+        -1,
+        -2,
+        2,
+        -4,
+        -1,
+        -16,
+        12,
+        5,
+        -1,
+        1,
+        2,
+        -2,
+        2,
+        2,
+        -7,
+        -7,
+        6,
+        0,
+        1,
+        2,
+        1,
+        2,
+        -3,
+        -3,
+        1,
+        -5,
+        -4,
+        -3
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky10/horetzky10.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky10/horetzky10.ly",
+        "blobSha": "3e8e30311c06bf784572831535341e0d4ce38c2b",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 60,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 128
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-11",
+      "title": "Nº. 11. German Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 76,
+          "start": 0.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 0.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 1.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 1.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 2.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 2.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 3.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 4.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 5.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 5.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 6.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 8.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 9.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 85,
+          "start": 9.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 85,
+          "start": 10.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 88,
+          "start": 10.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 86,
+          "start": 11.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 83,
+          "start": 11.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 12.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 13.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 85,
+          "start": 13.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 85,
+          "start": 14.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 88,
+          "start": 14.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 86,
+          "start": 15.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 83,
+          "start": 15.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 16.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 17.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 17.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 18.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 19.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 20.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 66,
+          "start": 21.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 80,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 22.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 22.5,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        5,
+        0,
+        -1,
+        -4,
+        5,
+        0,
+        -1,
+        -4,
+        2,
+        0,
+        2,
+        0,
+        1,
+        -5,
+        5,
+        0,
+        4,
+        0,
+        3,
+        -2,
+        -3,
+        -7,
+        5,
+        0,
+        4,
+        0,
+        3,
+        -2,
+        -3,
+        -2,
+        0,
+        -1,
+        -4,
+        5,
+        0,
+        -1,
+        -4,
+        2,
+        0,
+        -12,
+        14,
+        0,
+        1
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky11/horetzky11.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky11/horetzky11.ly",
+        "blobSha": "9f7aa1a376f049c0a0736b2be0a1671a3be2c0b8",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 59,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 103
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-12",
+      "title": "Nº. 12. Russian Hymn.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 74,
+          "start": 0.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 76,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 4.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 71,
+          "start": 5.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 6.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 8.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 78,
+          "start": 10.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 12.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 76,
+          "start": 14.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 72,
+          "start": 16.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 74,
+          "start": 18.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 71,
+          "start": 20.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 69,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 22.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 73,
+          "start": 23.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 24.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 73,
+          "start": 26.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 71,
+          "start": 28.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 72,
+          "start": 32.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 71,
+          "start": 34.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 36.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 69,
+          "start": 37.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 38.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 39.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 40.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 72,
+          "start": 41.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 41.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 42.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 75,
+          "start": 43.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 44.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 74,
+          "start": 46.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 79,
+          "start": 48.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 78,
+          "start": 50.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 51.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 52.0,
+          "duration": 3.0
+        },
+        {
+          "pitch": 72,
+          "start": 55.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 56.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 69,
+          "start": 58.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 67,
+          "start": 60.0,
+          "duration": 2.0
+        }
+      ],
+      "intervals": [
+        2,
+        0,
+        -2,
+        -3,
+        -4,
+        0,
+        12,
+        -1,
+        -2,
+        -2,
+        2,
+        -4,
+        2,
+        -3,
+        -2,
+        2,
+        2,
+        1,
+        -1,
+        -2,
+        1,
+        -1,
+        -2,
+        2,
+        -2,
+        2,
+        3,
+        5,
+        -7,
+        6,
+        -2,
+        -1,
+        1,
+        -2,
+        5,
+        -1,
+        -2,
+        -2,
+        -2,
+        -1,
+        -2,
+        -2
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky12/horetzky12.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky12/horetzky12.ly",
+        "blobSha": "d1e1cefc902f669b57df0dc8b29c959eac47b911",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 88,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 131
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-13",
+      "title": "Nº. 13. John Anderson, My Jo.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 76,
+          "start": 0.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 1.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 2.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 4.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 5.0,
+          "duration": 3.0
+        },
+        {
+          "pitch": 63,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 8.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 79,
+          "start": 8.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 9.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 10.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 73,
+          "start": 12.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 13.0,
+          "duration": 3.0
+        },
+        {
+          "pitch": 76,
+          "start": 16.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 17.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 18.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 20.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 21.0,
+          "duration": 3.0
+        },
+        {
+          "pitch": 63,
+          "start": 22.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 23.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 24.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 24.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 83,
+          "start": 25.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 26.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 27.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 28.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 83,
+          "start": 29.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 86,
+          "start": 31.5,
+          "duration": 1.5
+        },
+        {
+          "pitch": 83,
+          "start": 33.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 74,
+          "start": 34.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 34.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 83,
+          "start": 36.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 86,
+          "start": 37.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 67,
+          "start": 38.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 84,
+          "start": 39.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 83,
+          "start": 40.0,
+          "duration": 0.942708
+        },
+        {
+          "pitch": 83,
+          "start": 40.942708,
+          "duration": 0.054688
+        },
+        {
+          "pitch": 81,
+          "start": 41.0,
+          "duration": 1.5
+        },
+        {
+          "pitch": 74,
+          "start": 42.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 42.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 43.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 44.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 45.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 79,
+          "start": 48.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 81,
+          "start": 48.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 83,
+          "start": 49.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 50.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 51.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 78,
+          "start": 52.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 53.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 53.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 54.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 54.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 83,
+          "start": 55.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 56.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 57.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 57.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 58.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 59,
+          "start": 58.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 59.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 75,
+          "start": 60.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 61.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 59,
+          "start": 62.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 55,
+          "start": 62.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 52,
+          "start": 63.0,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        -5,
+        5,
+        -7,
+        7,
+        2,
+        1,
+        -16,
+        1,
+        17,
+        -2,
+        -1,
+        -2,
+        -2,
+        -1,
+        1,
+        2,
+        -5,
+        5,
+        -7,
+        7,
+        2,
+        1,
+        -16,
+        1,
+        -2,
+        19,
+        2,
+        -2,
+        -2,
+        2,
+        2,
+        3,
+        -3,
+        -9,
+        7,
+        -2,
+        4,
+        3,
+        -19,
+        17,
+        -1,
+        0,
+        -2,
+        -7,
+        5,
+        -1,
+        1,
+        2,
+        -2,
+        2,
+        2,
+        -4,
+        2,
+        -3,
+        1,
+        -13,
+        10,
+        -10,
+        17,
+        -7,
+        -5,
+        -9,
+        14,
+        -17,
+        17,
+        -1,
+        1,
+        -17,
+        -4,
+        -3
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky13/horetzky13.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky13/horetzky13.ly",
+        "blobSha": "59206712fa667e99bcbb3b1d757478f6a7ca29f7",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 79,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 150
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-14",
+      "title": "Nº. 14. Tyrolian Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 59,
+          "start": 0.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 1.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 64,
+          "start": 1.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 68,
+          "start": 2.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 2.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 3.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 3.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 4.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 5.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 6.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 6.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 76,
+          "start": 6.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 78,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 8.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 9.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 69,
+          "start": 9.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 75,
+          "start": 9.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 76,
+          "start": 10.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 80,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 12.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 69,
+          "start": 12.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 63,
+          "start": 12.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 64,
+          "start": 13.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 64,
+          "start": 13.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 68,
+          "start": 14.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 14.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 15.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 15.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 16.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 16.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 17.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 18.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 73,
+          "start": 18.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 77,
+          "start": 18.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 78,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 20.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 57,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 66,
+          "start": 21.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 69,
+          "start": 21.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 75,
+          "start": 21.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 76,
+          "start": 22.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 52,
+          "start": 23.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 24.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 24.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 76,
+          "start": 24.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 69,
+          "start": 25.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 25.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 75,
+          "start": 25.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 78,
+          "start": 26.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 27.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 27.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 75,
+          "start": 27.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 68,
+          "start": 28.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 28.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 76,
+          "start": 28.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 80,
+          "start": 29.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 30.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 30.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 76,
+          "start": 30.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 69,
+          "start": 31.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 31.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 75,
+          "start": 31.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 78,
+          "start": 32.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 33.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 33.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 75,
+          "start": 33.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 68,
+          "start": 34.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 71,
+          "start": 34.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 76,
+          "start": 34.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 80,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 36.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 36.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 63,
+          "start": 36.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 64,
+          "start": 37.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 64,
+          "start": 37.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 68,
+          "start": 38.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 68,
+          "start": 38.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 39.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 39.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 40.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 80,
+          "start": 40.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 41.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 68,
+          "start": 42.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 73,
+          "start": 42.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 77,
+          "start": 42.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 78,
+          "start": 43.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 44.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 57,
+          "start": 44.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 66,
+          "start": 45.0,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 69,
+          "start": 45.333333,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 75,
+          "start": 45.666667,
+          "duration": 0.333333
+        },
+        {
+          "pitch": 76,
+          "start": 46.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 52,
+          "start": 47.0,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        5,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        9,
+        -4,
+        -8,
+        3,
+        5,
+        2,
+        3,
+        -15,
+        3,
+        6,
+        1,
+        4,
+        -9,
+        -2,
+        -6,
+        1,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        9,
+        -4,
+        -8,
+        5,
+        4,
+        1,
+        3,
+        -24,
+        9,
+        3,
+        6,
+        1,
+        -24,
+        16,
+        3,
+        5,
+        -7,
+        2,
+        4,
+        3,
+        -9,
+        2,
+        4,
+        -7,
+        3,
+        5,
+        4,
+        -12,
+        3,
+        5,
+        -7,
+        2,
+        4,
+        3,
+        -9,
+        2,
+        4,
+        -7,
+        3,
+        5,
+        4,
+        -9,
+        -2,
+        -6,
+        1,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        9,
+        -4,
+        -8,
+        5,
+        4,
+        1,
+        3,
+        -24,
+        9,
+        3,
+        6,
+        1,
+        -24
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky14/horetzky14.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky14/horetzky14.ly",
+        "blobSha": "9dadfab7ecde9ddd4d24ad1971fc37b25e2e88a3",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 66,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 160
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-15",
+      "title": "Nº. 15. Danish Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 71,
+          "start": 0.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 0.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 75,
+          "start": 0.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 1.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 78,
+          "start": 1.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 79,
+          "start": 1.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 71,
+          "start": 1.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 71,
+          "start": 2.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 72,
+          "start": 2.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 71,
+          "start": 2.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 69,
+          "start": 2.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 67,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 66,
+          "start": 3.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 4.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 66,
+          "start": 4.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 67,
+          "start": 4.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 69,
+          "start": 4.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 71,
+          "start": 5.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 5.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 75,
+          "start": 5.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 5.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 7.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 8.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 54,
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 78,
+          "start": 8.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 76,
+          "start": 9.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 74,
+          "start": 9.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 74,
+          "start": 9.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 71,
+          "start": 10.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 72,
+          "start": 10.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 71,
+          "start": 10.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 69,
+          "start": 10.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 67,
+          "start": 11.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 66,
+          "start": 11.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 12.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 66,
+          "start": 12.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 67,
+          "start": 12.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 69,
+          "start": 12.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 71,
+          "start": 13.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 13.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 75,
+          "start": 13.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 13.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 78,
+          "start": 14.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 14.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 15.0,
+          "duration": 0.5
+        }
+      ],
+      "intervals": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        -8,
+        0,
+        1,
+        -1,
+        -2,
+        -2,
+        -1,
+        1,
+        -1,
+        1,
+        2,
+        2,
+        5,
+        -1,
+        1,
+        2,
+        -7,
+        5,
+        3,
+        -25,
+        24,
+        -2,
+        0,
+        -2,
+        0,
+        -3,
+        1,
+        -1,
+        -2,
+        -2,
+        -1,
+        1,
+        -1,
+        1,
+        2,
+        2,
+        5,
+        -1,
+        1,
+        2,
+        -7,
+        5
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky15/horetzky15.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky15/horetzky15.ly",
+        "blobSha": "0b42609aeceb438bc92167622d7683c3bd20bfb5",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 62,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 110
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-16",
+      "title": "Nº. 16. Cherubini's Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 72,
+          "start": 0.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 1.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 1.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 4.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 5.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 6.0,
+          "duration": 2.5
+        },
+        {
+          "pitch": 71,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 8.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 81,
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 9.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 9.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 10.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 10.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 11.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 11.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 12.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 67,
+          "start": 13.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 15.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 77,
+          "start": 15.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 16.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 17.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 17.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 18.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 19.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 71,
+          "start": 19.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 20.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 21.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 65,
+          "start": 22.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 23.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 24.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 65,
+          "start": 25.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 26.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 27.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 75,
+          "start": 28.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 67,
+          "start": 29.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 30.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 79,
+          "start": 31.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 72,
+          "start": 32.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 33.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 34.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 36.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 67,
+          "start": 37.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 64,
+          "start": 37.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 60,
+          "start": 38.0,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        4,
+        -2,
+        -2,
+        0,
+        2,
+        -7,
+        12,
+        -8,
+        1,
+        9,
+        -4,
+        -1,
+        -2,
+        3,
+        -1,
+        -2,
+        -2,
+        -5,
+        -3,
+        15,
+        -2,
+        -1,
+        0,
+        -2,
+        -2,
+        0,
+        -1,
+        -2,
+        -2,
+        -2,
+        9,
+        -3,
+        -6,
+        7,
+        5,
+        -2,
+        -8,
+        0,
+        12,
+        -7,
+        5,
+        -1,
+        -2,
+        -2,
+        -5,
+        -3,
+        -4
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky16/horetzky16.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky16/horetzky16.ly",
+        "blobSha": "066d19f2c984f76d5e39badf89e901de4884c780",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 55,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 103
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-17",
+      "title": "Nº. 17. Polish Hymn.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 0.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 1.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 2.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 3.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 4.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 5.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 55,
+          "start": 6.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 79,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 8.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 9.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 10.0,
+          "duration": 2.0
+        },
+        {
+          "pitch": 76,
+          "start": 12.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 12.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 13.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 13.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 15.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 72,
+          "start": 15.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 16.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 16.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 17.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 18.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 20.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 77,
+          "start": 21.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 21.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 22.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 22.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 23.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 24.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 24.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 25.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 60,
+          "start": 25.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 26.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 26.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 27.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 27.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 28.0,
+          "duration": 2.0
+        }
+      ],
+      "intervals": [
+        0,
+        5,
+        0,
+        -1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        -22,
+        24,
+        -2,
+        -1,
+        -2,
+        -2,
+        4,
+        -2,
+        -2,
+        -1,
+        -2,
+        5,
+        -2,
+        -1,
+        -2,
+        -2,
+        9,
+        -2,
+        -2,
+        0,
+        5,
+        -1,
+        -2,
+        -8,
+        8,
+        2,
+        1,
+        2,
+        -19,
+        17,
+        -15,
+        14,
+        -2,
+        -2
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky17/horetzky17.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky17/horetzky17.ly",
+        "blobSha": "2c22e0b7781167af7920837d5b66d1920d952ac5",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 78,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 122
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-18",
+      "title": "Nº. 18. Kelvin Grove.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 72,
+          "start": 0.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 0.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 1.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 79,
+          "start": 1.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 2.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 2.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 3.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 4.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 5.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 6.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 65,
+          "start": 7.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 8.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 79,
+          "start": 9.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 10.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 76,
+          "start": 10.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 11.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 11.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 12.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 13.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 14.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 15.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 74,
+          "start": 16.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 16.5,
+          "duration": 0.442708
+        },
+        {
+          "pitch": 79,
+          "start": 16.942708,
+          "duration": 0.054688
+        },
+        {
+          "pitch": 77,
+          "start": 17.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 17.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 18.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 20.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 79,
+          "start": 20.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 79,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 22.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 22.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 23.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 23.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 24.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 74,
+          "start": 24.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 25.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 67,
+          "start": 25.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 25.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 26.0,
+          "duration": 0.75
+        },
+        {
+          "pitch": 67,
+          "start": 26.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 26.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 27.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 27.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 28.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 29.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 72,
+          "start": 30.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 62,
+          "start": 30.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 31.0,
+          "duration": 1.0
+        }
+      ],
+      "intervals": [
+        2,
+        2,
+        3,
+        -5,
+        2,
+        -4,
+        -1,
+        -2,
+        -2,
+        2,
+        5,
+        0,
+        -9,
+        7,
+        2,
+        2,
+        3,
+        -5,
+        2,
+        -4,
+        -1,
+        -2,
+        -2,
+        2,
+        3,
+        -10,
+        10,
+        2,
+        2,
+        3,
+        -2,
+        -1,
+        1,
+        2,
+        2,
+        -5,
+        3,
+        0,
+        -3,
+        -2,
+        -2,
+        4,
+        -2,
+        -2,
+        2,
+        2,
+        -9,
+        12,
+        -5,
+        -7,
+        9,
+        -4,
+        -1,
+        -2,
+        -2,
+        2,
+        3,
+        -10,
+        10
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky18/horetzky18.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky18/horetzky18.ly",
+        "blobSha": "79c4eded92287dc653ab5c42c948266dceb0b049",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 63,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 123
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-19",
+      "title": "Nº. 19. Podolian Air.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 68,
+          "start": 0.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 1.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 1.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 2.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 2.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 3.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 3.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 4.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 4.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 5.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 5.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 5.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 7.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 7.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 8.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 9.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 77,
+          "start": 9.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 10.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 10.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 10.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 11.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 11.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 12.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 13.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 13.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 52,
+          "start": 14.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 14.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 14.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 74,
+          "start": 14.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 71,
+          "start": 15.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 72,
+          "start": 15.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 69,
+          "start": 15.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 16.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 68,
+          "start": 16.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 71,
+          "start": 16.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 17.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 17.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 72,
+          "start": 17.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 18.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 68,
+          "start": 18.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 71,
+          "start": 18.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 19.0,
+          "duration": 0.375
+        },
+        {
+          "pitch": 68,
+          "start": 19.375,
+          "duration": 0.125
+        },
+        {
+          "pitch": 69,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 20.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 71,
+          "start": 20.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 77,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 21.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 72,
+          "start": 21.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 76,
+          "start": 22.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 22.5,
+          "duration": 0.375
+        },
+        {
+          "pitch": 71,
+          "start": 22.875,
+          "duration": 0.125
+        },
+        {
+          "pitch": 77,
+          "start": 23.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 23.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 81,
+          "start": 24.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 76,
+          "start": 25.5,
+          "duration": 0.25
+        },
+        {
+          "pitch": 77,
+          "start": 25.75,
+          "duration": 0.25
+        },
+        {
+          "pitch": 76,
+          "start": 26.0,
+          "duration": 0.25
+        },
+        {
+          "pitch": 74,
+          "start": 26.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 26.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 27.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 27.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 71,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 29.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 29.5,
+          "duration": 0.75
+        },
+        {
+          "pitch": 52,
+          "start": 30.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 30.25,
+          "duration": 0.25
+        },
+        {
+          "pitch": 72,
+          "start": 30.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 31.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 31.5,
+          "duration": 0.5
+        }
+      ],
+      "intervals": [
+        5,
+        -1,
+        1,
+        2,
+        1,
+        0,
+        -1,
+        0,
+        -2,
+        3,
+        -1,
+        1,
+        2,
+        2,
+        -10,
+        8,
+        0,
+        2,
+        5,
+        -5,
+        1,
+        -1,
+        -2,
+        -2,
+        -1,
+        -2,
+        3,
+        -1,
+        0,
+        5,
+        -24,
+        22,
+        -2,
+        2,
+        -3,
+        1,
+        -3,
+        0,
+        -1,
+        3,
+        5,
+        -7,
+        3,
+        4,
+        -8,
+        3,
+        5,
+        -8,
+        1,
+        -2,
+        4,
+        6,
+        -10,
+        5,
+        4,
+        -9,
+        4,
+        6,
+        -1,
+        5,
+        -5,
+        1,
+        -1,
+        -2,
+        -2,
+        -1,
+        -2,
+        2,
+        6,
+        -1,
+        -24,
+        22,
+        -2,
+        -1,
+        -2
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky19/horetzky19.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky19/horetzky19.ly",
+        "blobSha": "9edf3f32551acd4f18e54f050ecb3d787e06a482",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 73,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 149
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    },
+    {
+      "id": "mutopia-horetzky-20",
+      "title": "Nº. 20. Fra Tante Angoscie.",
+      "composerCredit": "Felix Horetzky / traditional or credited source as indicated in edition",
+      "notes": [
+        {
+          "pitch": 76,
+          "start": 0.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 0.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 1.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 1.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 2.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 2.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 3.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 3.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 4.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 4.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 5.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 5.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 6.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 7.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 65,
+          "start": 7.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 8.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 65,
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 9.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 10.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 10.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 11.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 11.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 12.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 12.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 13.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 13.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 14.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 14.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 15.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 16.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 16.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 17.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 17.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 18.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 18.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 19.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 19.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 20.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 20.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 21.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 21.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 22.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 22.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 23.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 23.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 24.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 24.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 25.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 25.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 26.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 73,
+          "start": 26.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 27.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 27.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 75,
+          "start": 28.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 28.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 29.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 75,
+          "start": 29.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 30.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 79,
+          "start": 30.5,
+          "duration": 1.0
+        },
+        {
+          "pitch": 69,
+          "start": 31.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 31.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 32.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 32.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 33.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 33.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 34.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 34.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 35.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 35.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 36.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 64,
+          "start": 36.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 37.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 37.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 38.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 38.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 39.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 65,
+          "start": 39.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 77,
+          "start": 40.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 65,
+          "start": 40.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 76,
+          "start": 41.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 41.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 42.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 42.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 43.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 66,
+          "start": 43.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 44.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 67,
+          "start": 44.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 69,
+          "start": 45.0,
+          "duration": 0.5
+        },
+        {
+          "pitch": 71,
+          "start": 45.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 74,
+          "start": 46.0,
+          "duration": 1.0
+        },
+        {
+          "pitch": 67,
+          "start": 46.5,
+          "duration": 0.5
+        },
+        {
+          "pitch": 72,
+          "start": 47.0,
+          "duration": 0.5
+        }
+      ],
+      "intervals": [
+        -12,
+        10,
+        -2,
+        -1,
+        -2,
+        -2,
+        -3,
+        8,
+        -8,
+        10,
+        2,
+        0,
+        1,
+        -3,
+        -9,
+        12,
+        -12,
+        11,
+        -2,
+        -2,
+        -1,
+        -2,
+        -3,
+        1,
+        0,
+        2,
+        2,
+        3,
+        -7,
+        5,
+        2,
+        -7,
+        6,
+        1,
+        2,
+        -3,
+        1,
+        -7,
+        9,
+        -9,
+        5,
+        4,
+        -2,
+        -7,
+        12,
+        -12,
+        7,
+        -7,
+        6,
+        1,
+        2,
+        -3,
+        1,
+        -7,
+        8,
+        -8,
+        5,
+        3,
+        -1,
+        5,
+        -10,
+        8,
+        -1,
+        -12,
+        10,
+        -2,
+        -1,
+        -2,
+        -2,
+        -3,
+        8,
+        -8,
+        10,
+        2,
+        0,
+        1,
+        -3,
+        -9,
+        12,
+        -12,
+        11,
+        -2,
+        -2,
+        -1,
+        -2,
+        -3,
+        1,
+        0,
+        2,
+        2,
+        3,
+        -7,
+        5
+      ],
+      "durationUnit": "quarter_note_beats",
+      "provenance": {
+        "repository": "MutopiaProject/MutopiaProject",
+        "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+        "path": "ftp/HoretzkyF/horetzky20/horetzky20.ly",
+        "sourceUrl": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/cb1527be8168c8f264fab56994f2f3faf3141303/ftp/HoretzkyF/horetzky20/horetzky20.ly",
+        "blobSha": "e09f418480a54621171010e9c46de355e9d1a5fa",
+        "license": "Public Domain",
+        "licenseEvidence": "LilyPond header license/copyright field; exact Git blob hash verified",
+        "maintainer": "Stan Sanderson",
+        "originalSource": "Boije collection #268",
+        "generatedMidi": true,
+        "selectedVoice": ":A",
+        "discardedChordNotes": 138,
+        "availableTracks": [
+          {
+            "index": 1,
+            "name": ":A",
+            "noteCount": 232
+          }
+        ]
+      },
+      "limitations": "Score-derived upper-voice proxy; no recorded-vocal extraction or proof of borrowing."
+    }
+  ]
+}
