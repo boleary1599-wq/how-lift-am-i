@@ -20,10 +20,10 @@
       "maintainer": "Stan Sanderson"
     },
     {
-      "id": "mutopia-horetzky-03",
-      "path": "ftp/HoretzkyF/horetzky3/horetzky3.ly",
-      "sourceBlobSha": "7ec85128102a44f3aa5d87910c835dfd90426fe9",
-      "title": "Nº. 3. Andante by Beethoven.",
+      "id": "mutopia-horetzky-21",
+      "path": "ftp/HoretzkyF/horetzky21/horetzky21.ly",
+      "sourceBlobSha": "4aaf30395c9b32547fee65d15a337e415ab9feee",
+      "title": "Nº. 21. Au Clair De la Lune.",
       "license": "Public Domain",
       "maintainer": "Stan Sanderson"
     },
@@ -162,6 +162,13 @@
       "title": "Nº. 20. Fra Tante Angoscie.",
       "license": "Public Domain",
       "maintainer": "Stan Sanderson"
+    }
+  ],
+  "exclusions": [
+    {
+      "path": "ftp/HoretzkyF/horetzky3/horetzky3.ly",
+      "sourceBlobSha": "7ec85128102a44f3aa5d87910c835dfd90426fe9",
+      "reason": "Original Mutopia LilyPond source failed strict LilyPond 2.24 syntax compilation; not imported or altered."
     }
   ]
 }
