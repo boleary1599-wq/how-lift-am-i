@@ -1489,3 +1489,7 @@ Published referral addresses; delivery unconfirmed. Bandcamp and other discovery
 ### 2026-12-13 — Radiooooo outreach
 {"id":"1a26c157fe25356b","threadId":"1a26c157fe25356b","labelIds":["SENT"]}
 Published contact contact@radiooooo.com; no expenditure; delivery unconfirmed. AllMusic already contacted; Sonemic, Discogs and Genius pending.
+
+
+### 2026-12-13 — COO follow-up: Fazekas and Qobuz SENT
+CEO approved both replies. Gmail returned SENT: George Fazekas `1a26c95915fd493e` (thread `1a26c0e3dbf934bd`); Qobuz API team `1a26c9597b9f2f4d` (thread `1a26c104cb873b15`), addressed to original outreach mailbox api@qobuz.com rather than automated api+noreply sender. Recipient-side delivery unconfirmed. Fazekas recommends Lakh MIDI, MetaMIDI, DALI, possibly Hooktheory, MCIR, WhoSampled and ISMIR literature; warns research-only rights may preclude public prototype. Interested in funded collaboration; reply seeks externally funded grant possibilities and introductions, no personal expenditure or funding commitment. Qobuz reply requests catalogue identifiers, existing melodic features, explicit authorized analysis permission and free prototype API access. SoundHound ticket #31878 and British Library five-working-day acknowledgement await substantive replies. No licence or access granted; commercial benchmark remains UNRUN. Existing reply monitoring continues. No production change. Editor check: neither message claims validated commercial-scale discovery or commits funds.
