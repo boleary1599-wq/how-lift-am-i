@@ -1484,3 +1484,8 @@ Rick Beato and Last.fm published contacts. Other discovery targets pending. No e
 ### 2026-12-13 — Archive and discovery referrals
 [{"to":"lma@archive.org","id":"1a26c14d62bb8891","threadId":"1a26c14d62bb8891","labelIds":["SENT"]},{"to":"sound-archive@bl.uk","id":"1a26c14ddfcf128f","threadId":"1a26c14ddfcf128f","labelIds":["SENT"]},{"to":"content.music@xperi.com","id":"1a26c14e57b729cf","threadId":"1a26c14e57b729cf","labelIds":["SENT"]}]
 Published referral addresses; delivery unconfirmed. Bandcamp and other discovery platforms pending. No expenditure.
+
+
+### 2026-12-13 — Radiooooo outreach
+{"id":"1a26c157fe25356b","threadId":"1a26c157fe25356b","labelIds":["SENT"]}
+Published contact contact@radiooooo.com; no expenditure; delivery unconfirmed. AllMusic already contacted; Sonemic, Discogs and Genius pending.
