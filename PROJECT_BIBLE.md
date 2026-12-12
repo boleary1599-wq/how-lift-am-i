@@ -1410,3 +1410,7 @@ User explicitly refuses additional expenditure. File Scanning container 40617 ex
 
 ### Lakh MIDI rights enquiry
 2026-12-11: Sent licensing clarification to Colin Raffel at craffel@gmail.com, Gmail thread 1a2655388613ffae, covering automated note comparison, public candidate scores, potential commercial deployment, underlying rights and overseas cloud processing. Await reply. No dataset integration or legal clearance established. Do not repeat rejected paid scanning route.
+
+
+### 2026-12-12 — Free melodic data research
+Primary source https://www.mutopiaproject.org/index.html explicitly permits download, modification, distribution and performance; select public-domain or appropriately licensed individual MIDI editions and record provenance. https://zenodo.org/records/18956266 JSMel contains 547 public-domain Japanese songs as pitch/duration sequences, dataset CC BY-NC 4.0; noncommercial internal calibration candidate with attribution. Nottingham and PDMX are leads only, pending per-file and source terms checks. Lakh underlying song rights remain unresolved; existing enquiry pending. Separate internal public-domain algorithm calibration from five commercial benchmark pairs, which remain blocked. No download, integration, benchmark execution or commercial licensing clearance claimed. Next: select rights-checked Mutopia files, generate transposition/tempo variants and unrelated controls, test interval matching and record false positives. Zero personal expenditure; no paid scanning or manual uploads.
