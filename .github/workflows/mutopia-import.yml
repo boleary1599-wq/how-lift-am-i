@@ -1,0 +1,43 @@
+name: Mutopia rights-gated note import
+on:
+  push:
+    paths:
+      - 'lab/import-mutopia.py'
+      - 'lab/mutopia-sources.json'
+      - 'lab/mutopia-audit.mjs'
+      - '.github/workflows/mutopia-import.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install notation and MIDI parsers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lilypond
+          python -m pip install 'mido==1.3.3'
+      - name: Import 20 source-verified scores
+        run: python lab/import-mutopia.py
+      - name: Audit actual source note events with existing matcher
+        run: node lab/mutopia-audit.mjs
+      - name: Publish derived catalogue and audit to repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add lab/mutopia-catalogue.json lab/mutopia-audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: import 20 verified Mutopia note sequences and real-score audit'
+            git push
+          fi

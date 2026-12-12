@@ -1,0 +1,167 @@
+{
+  "sourceRepository": "MutopiaProject/MutopiaProject",
+  "sourceCommit": "cb1527be8168c8f264fab56994f2f3faf3141303",
+  "scope": "Twenty individually source-header-checked editions, one Horetzky collection; laboratory only, not representative of popular recordings.",
+  "pieces": [
+    {
+      "id": "mutopia-horetzky-01",
+      "path": "ftp/HoretzkyF/horetzky1/horetzky1.ly",
+      "sourceBlobSha": "da6ab4888c7896f2f265dae2d0c44dd5cd81b66f",
+      "title": "Nº. 1. March by Rossini.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-02",
+      "path": "ftp/HoretzkyF/horetzky2/horetzky2.ly",
+      "sourceBlobSha": "5d47f5a4f4f705cf37d1e8f1153d4a2eb615ea1c",
+      "title": "Nº. 2. Russian Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-03",
+      "path": "ftp/HoretzkyF/horetzky3/horetzky3.ly",
+      "sourceBlobSha": "7ec85128102a44f3aa5d87910c835dfd90426fe9",
+      "title": "Nº. 3. Andante by Beethoven.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-04",
+      "path": "ftp/HoretzkyF/horetzky4/horetzky4.ly",
+      "sourceBlobSha": "adab115cd579a9ca0a8387a68aaf7c1503940b3c",
+      "title": "Nº. 4. The Last Rose of Summer.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-05",
+      "path": "ftp/HoretzkyF/horetzky5/horetzky5.ly",
+      "sourceBlobSha": "5a86e7c1e0d8628a3b58929c43071667e8e8118a",
+      "title": "Nº. 5. French Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-06",
+      "path": "ftp/HoretzkyF/horetzky6/horetzky6.ly",
+      "sourceBlobSha": "0a7ae886130f35e2f62de6ac435b257ebc7d1d9e",
+      "title": "Nº. 6. Un Noel.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-07",
+      "path": "ftp/HoretzkyF/horetzky7/horetzky7.ly",
+      "sourceBlobSha": "8480f8ea5d415092382b7d68f4f101daa42c37ab",
+      "title": "Nº. 7. Le Petit Tambour.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-08",
+      "path": "ftp/HoretzkyF/horetzky8/horetzky8.ly",
+      "sourceBlobSha": "ca5c08c5da93ffad14d6e387f05601dde53a894c",
+      "title": "Nº. 8. Russian Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-09",
+      "path": "ftp/HoretzkyF/horetzky9/horetzky9.ly",
+      "sourceBlobSha": "4d8475ce7552c5335624f4166faa355d8f69ba2c",
+      "title": "Nº. 9. Polish National Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-10",
+      "path": "ftp/HoretzkyF/horetzky10/horetzky10.ly",
+      "sourceBlobSha": "3e8e30311c06bf784572831535341e0d4ce38c2b",
+      "title": "Nº. 10. Untitled.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-11",
+      "path": "ftp/HoretzkyF/horetzky11/horetzky11.ly",
+      "sourceBlobSha": "9f7aa1a376f049c0a0736b2be0a1671a3be2c0b8",
+      "title": "Nº. 11. German Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-12",
+      "path": "ftp/HoretzkyF/horetzky12/horetzky12.ly",
+      "sourceBlobSha": "d1e1cefc902f669b57df0dc8b29c959eac47b911",
+      "title": "Nº. 12. Russian Hymn.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-13",
+      "path": "ftp/HoretzkyF/horetzky13/horetzky13.ly",
+      "sourceBlobSha": "59206712fa667e99bcbb3b1d757478f6a7ca29f7",
+      "title": "Nº. 13. John Anderson, My Jo.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-14",
+      "path": "ftp/HoretzkyF/horetzky14/horetzky14.ly",
+      "sourceBlobSha": "9dadfab7ecde9ddd4d24ad1971fc37b25e2e88a3",
+      "title": "Nº. 14. Tyrolian Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-15",
+      "path": "ftp/HoretzkyF/horetzky15/horetzky15.ly",
+      "sourceBlobSha": "0b42609aeceb438bc92167622d7683c3bd20bfb5",
+      "title": "Nº. 15. Danish Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-16",
+      "path": "ftp/HoretzkyF/horetzky16/horetzky16.ly",
+      "sourceBlobSha": "066d19f2c984f76d5e39badf89e901de4884c780",
+      "title": "Nº. 16. Cherubini's Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-17",
+      "path": "ftp/HoretzkyF/horetzky17/horetzky17.ly",
+      "sourceBlobSha": "2c22e0b7781167af7920837d5b66d1920d952ac5",
+      "title": "Nº. 17. Polish Hymn.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-18",
+      "path": "ftp/HoretzkyF/horetzky18/horetzky18.ly",
+      "sourceBlobSha": "79c4eded92287dc653ab5c42c948266dceb0b049",
+      "title": "Nº. 18. Kelvin Grove.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-19",
+      "path": "ftp/HoretzkyF/horetzky19/horetzky19.ly",
+      "sourceBlobSha": "9edf3f32551acd4f18e54f050ecb3d787e06a482",
+      "title": "Nº. 19. Podolian Air.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    },
+    {
+      "id": "mutopia-horetzky-20",
+      "path": "ftp/HoretzkyF/horetzky20/horetzky20.ly",
+      "sourceBlobSha": "e09f418480a54621171010e9c46de355e9d1a5fa",
+      "title": "Nº. 20. Fra Tante Angoscie.",
+      "license": "Public Domain",
+      "maintainer": "Stan Sanderson"
+    }
+  ]
+}
