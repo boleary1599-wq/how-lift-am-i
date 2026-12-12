@@ -1479,3 +1479,8 @@ Contacts from Folk Tune Finder manifesto, Tunepal app support, cross-corpus melo
 ### 2026-12-13 — Music discovery and educator outreach
 [{"to":"rickbeato1@gmail.com","id":"1a26c141be37351e","threadId":"1a26c141be37351e","labelIds":["SENT"]},{"to":"partners@last.fm","id":"1a26c1420dbe5d49","threadId":"1a26c1420dbe5d49","labelIds":["SENT"]}]
 Rick Beato and Last.fm published contacts. Other discovery targets pending. No expenditure; delivery unconfirmed.
+
+
+### 2026-12-13 — Archive and discovery referrals
+[{"to":"lma@archive.org","id":"1a26c14d62bb8891","threadId":"1a26c14d62bb8891","labelIds":["SENT"]},{"to":"sound-archive@bl.uk","id":"1a26c14ddfcf128f","threadId":"1a26c14ddfcf128f","labelIds":["SENT"]},{"to":"content.music@xperi.com","id":"1a26c14e57b729cf","threadId":"1a26c14e57b729cf","labelIds":["SENT"]}]
+Published referral addresses; delivery unconfirmed. Bandcamp and other discovery platforms pending. No expenditure.
