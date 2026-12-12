@@ -50,7 +50,7 @@ def midi_tracks(path):
 
 def choose_lead(tracks):
     # LilyPond's named Voice A is the upper voice in this particular collection.
-    candidates = [t for t in tracks if re.search(r'(^|[ /])A($|[ /])|upper', t['trackName'], re.I)]
+    candidates = [t for t in tracks if re.search(r'(^|[ /:])A($|[ /:])|upper', t['trackName'], re.I)]
     if len(candidates) != 1:
         raise ValueError('No unique upper-voice track; inspect MIDI track names: ' + str([(t['trackIndex'], t['trackName'], len(t['notes'])) for t in tracks]))
     lead = candidates[0]
