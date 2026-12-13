@@ -1,3 +1,9 @@
+# LIFTED — CURRENT OPERATING INDEX (2026-12-14 JST)
+
+- [Techman restart checkpoint](TECHMAN_CHECKPOINT.md)
+- [Research and partnerships — latest Fazekas advice](RESEARCH_PARTNERSHIPS.md)
+- Historical record and governing rules follow in full. Do not discard prior evidence. New operational checkpoints should be maintained in the linked files; consult historical rules before engineering or outreach.
+
 ## OWNER DIRECTIVE — Small datasets are the laboratory, not the library (2026-12-12)
 The product objective is universal song investigation and scalable melodic discovery across popular music, not an archive of folk or classical melodies. Stage 1: use a small rights-checked dataset only for rapid controlled validation of transposition, tempo and rhythm robustness, with unrelated negatives and measured false positives. Do not expand the dataset or repeat experiments without a specific unresolved engineering question. Stage 2: execute the existing five-pair commercial benchmark once permitted data access is established; report actual results and limitations. Stage 3: pursue scalable automated catalogue access (YouTube or alternative providers only where extraction, analysis and intended output are permitted) in parallel from the outset, not after prolonged calibration. Small-dataset success is not evidence of commercial catalogue coverage. No manual downloads/uploads, no personal expenditure, no paid route without approved Maudecast Patreon funding. Licensing remains UNVERIFIED; no integration or benchmark completion claimed by this directive.
 
