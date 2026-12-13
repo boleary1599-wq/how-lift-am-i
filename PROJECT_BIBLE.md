@@ -1497,3 +1497,7 @@ CEO approved both replies. Gmail returned SENT: George Fazekas `1a26c95915fd493e
 
 ### 2026-12-13 — SoundHound technical follow-up SENT
 CEO approved the draft. Gmail returned SENT for message `1a26cfdc0a53a852`, thread `1a26c0b70ec20361`, replying to ticket #31878 at verified Reply-To support@soundhound.com. Requested ranked cross-composition melodic fragment similarity, complimentary research access, explicit permission for free public prototype and research/partnership referral. No expenditure or commitment. Recipient delivery, licensing and capability remain unverified; await substantive reply.
+
+
+### 2026-12-13 — MetaMIDI/GigaMIDI outreach SENT
+CEO authorized action 1. Master Index and Bible consulted; prior sent-mail check found no direct outreach. Professor Philippe Pasquier verified at https://www.sfu.ca/siat/people/research-faculty/philippe-pasquier.html. Gmail SENT `1a26d39a3020b33d` to pasquier@sfu.ca. Requested complimentary independent research access, automated retrieval and analysis, private derived features and free public prototype display of identifiers and similarity findings without source MIDI redistribution. MetaMIDI restricted: https://zenodo.org/records/5142664 ; GigaMIDI gated noncommercial research: https://huggingface.co/datasets/Metacreation/GigaMIDI . Editor check: no unsupported validation claims, no institutional affiliation asserted, no funding commitment; underlying music rights distinguished from dataset access. Delivery and permissions unconfirmed. No production change.
