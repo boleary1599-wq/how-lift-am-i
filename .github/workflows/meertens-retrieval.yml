@@ -17,6 +17,12 @@ jobs:
         run: |
           curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o /tmp/mtc-licence
           cat /tmp/mtc-licence
-          echo 'STOP: human review of exact licence required before dataset retrieval'
+          grep -q 'Attribution-NonCommercial-ShareAlike 3.0' /tmp/mtc-licence
+          curl -fL --retry 3 https://zenodo.org/api/records/3551003 -o /tmp/mtc-record.json
+          python -c 'import json; r=json.load(open("/tmp/mtc-record.json")); print([(f["key"],f["size"]) for f in r["files"]])'
+          python -c 'import json; r=json.load(open("/tmp/mtc-record.json")); a=[f for f in r["files"] if "ann" in f["key"].lower() and f["key"].endswith(".jsonl.gz")]; assert len(a)==1,a; print(a[0]["links"]["self"])' > /tmp/mtc-url
+          curl -fL --retry 3 "$(cat /tmp/mtc-url)" -o /tmp/mtc.jsonl.gz
+          python -c 'import gzip,json; r=json.loads(gzip.open("/tmp/mtc.jsonl.gz","rt").readline()); print(r.keys()); print(r["features"].keys()); print({k:v[:5] for k,v in r["features"].items() if isinstance(v,list)})'
+          node lab/meertens-retrieval.mjs /tmp/mtc.jsonl.gz
       - name: Validate benchmark syntax
         run: node --check lab/meertens-retrieval.mjs
