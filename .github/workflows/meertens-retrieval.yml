@@ -1,0 +1,22 @@
+name: Meertens retrieval lab
+on:
+  push:
+    paths:
+      - '.github/workflows/meertens-retrieval.yml'
+      - 'lab/meertens-retrieval.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve and inspect licence before data
+        run: |
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o /tmp/mtc-licence
+          cat /tmp/mtc-licence
+          echo 'STOP: human review of exact licence required before dataset retrieval'
+      - name: Validate benchmark syntax
+        run: node --check lab/meertens-retrieval.mjs
