@@ -8,3 +8,6 @@
 - Research advice and source correspondence: RESEARCH_PARTNERSHIPS.md. Historical engineering evidence: PROJECT_BIBLE.md.
 
 Editor challenge: documentary evidence, symbolic similarity and audio measurement are distinct; cover labels and documented disputes are not ground truth for fragment-level similarity. No new engineering result is claimed here.
+
+## Meertens lab update
+GitHub Actions run 49147514131 verified Zenodo connectivity, dataset-specific CC BY-NC-SA 3.0 licence and benchmark syntax. Noncommercial lab only, attribute Meertens/MTCFeatures, no source redistribution. Follow-up workflow committed ca35a990558998023def863eda6cb29c6a7fca12 to inspect actual schema and execute retrieval. Results pending; no accuracy claim. Editor caveat: family labels are proxy relevance, not fragment ground truth; schema adapter and runtime not yet validated.
