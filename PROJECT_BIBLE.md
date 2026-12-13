@@ -1505,3 +1505,7 @@ CEO authorized action 1. Master Index and Bible consulted; prior sent-mail check
 
 ### 2026-12-13 — DALI outreach SENT
 CEO authorized action 2. Master Index consulted in preceding outreach; current Bible checked and Gmail duplicate search returned no direct DALI outreach. Official project contact dali.dataset@gmail.com from https://github.com/gabolsgabs/DALI ; v2 restricted access and noncommercial terms at https://zenodo.org/records/3576083 . Gmail SENT `1a26d3a07a724059`. Requested free independent research access, automated vocal note and metadata analysis, private derived features, explicit free public prototype permission, attribution/share-alike and underlying rights clarification. Editor check: no funding commitment, no unsupported validation claims, no redistribution proposed. Delivery and permission unconfirmed; no dataset imported or production change.
+
+
+### 2026-12-13 — DALI formal access route verified
+Zenodo v2 record https://zenodo.org/records/3576083 explicitly provides restricted-file access request after login, requiring affiliation and planned application. Free noncommercial research under CC BY-NC-SA 4.0 with educational-use wording; public prototype and underlying rights remain unresolved. Apply truthfully as independent researcher, no institutional affiliation claimed. Login required; application not submitted. No expenditure or data retrieval.
