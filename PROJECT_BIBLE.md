@@ -1516,3 +1516,7 @@ CEO authorized three sends. Gmail duplicate check found only original Benetos ou
 
 ### 2026-12-13 — Fazekas second follow-up SENT
 CEO approved draft and dataset question. Gmail SENT 1a26f5ad3f69f1b0, thread 1a26c0e3dbf934bd. Mentioned Benetos referrals and Covers80, Covers1000, SHS100k; asked whether useful for cross-composition melodic fragment discovery or better alternatives exist. Expressed conditional interest in organizational partnership and suitable funding calls; no commitment or expenditure. Editor check: no licence or capability claims, no implied existing partnership. Delivery and dataset suitability unverified.
+
+
+### 2026-12-13 — Bounce recovery
+Klaus Frieler alternative professional contact kf@omniversum.de published at https://www.mu-on.org/frieler/; Max Planck affiliation https://www.ae.mpg.de/en/the-institute/people/klaus-frieler.html. Gmail SENT 1a26f793edc93080, duplicate check clear. Requested melodic fragment methods, benchmarks and permitted catalogue access; no expenditure or capability claims. Editor check: discovery not enforcement, no unsupported affiliation or licence. Delivery unconfirmed. Innsbruck still publishes both failed Mayerl/Peintner addresses at https://dbis-informatik.uibk.ac.at/music-information-retrieval; group lead Eva Zangerle already contacted (1a26c0f0334d4d3a), no duplicate. Florian Henkel published Spotify address matches bounce; no verified alternative. No retries to blocked servers. No production change.
