@@ -1618,3 +1618,8 @@ First establish whether the matcher retrieves independently sourced variants and
 ## 15 December 2026 — R01 selection registered
 
 [Ten recognition cases](lab/recognition-01/register.json) registered at 0c962f114010faf46840de69d5c98d209f34634b. Verified ten distinct target IDs against catalogue blob 085fb20ee12ec11427554e9214d7a2a4b11fd202. Registration IDs identify answer-key rows only. No independent inputs admitted or scored. Next obtain independent notation and document permissions for each entry before anonymisation. Keep the answer key away from transcribers and matcher inputs. Preserve exclusions and amendments.
+
+
+## 15 December 2026 — [R01 historical score alternatives](lab/recognition-01/sources.md)
+
+Ten candidates located. Prefer existing notation where permitted. Chambers permission request drafted, unsent. Zero new inputs admitted. Check source editions and reuse scope before transcription or sharing. No matcher runs.
