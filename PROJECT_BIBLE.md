@@ -1590,3 +1590,10 @@ Imported lab/openhymnal/stille-nacht.json from published public-domain Open Hymn
 
 ## 2026-12-14 — Fifth external query
 Imported lab/external/jingle-bells-query.json; 12 chorus note events derived from John Chambers G-major ABC, including dotted pair. Actual unchanged matcher: [{"title":"Jingle Bells (chorus)","distance":0.04454545454545455},{"title":"Jolly Old Saint Nicholas","distance":0.23738551138002625},{"title":"America (God Save the King)","distance":0.24181818181818182}]. Exact readback verified. Editor challenge: same-tune retrieval only, modern transcription rights not confirmed, UI integration pending. Five-query engineering target evaluated; formal Step 2 remains open.
+
+
+## 15 December 2026 JST — Private research bench v1
+
+Owner-only Sites deployment verified, source 891bd6dcbd25fed051dd1045f58b2acf69288246. Matcher lab/melodic-analysis.mjs blob b1dee7838e7fd90b58cec5c722a9ff2c72dd393c unchanged. Browser-local records require private backup. Research handoff via Share results after recording a labelled run. Export HTML report and results JSON. Check evidence, follow-ups and sources for disclosure. Only distribute offline replication HTML or set JSON with permission for every transcription. Starter basis US only. Never share private backup. Ask collaborators to run the kit independently, return JSON and compare SHA-256, engine, rankings, distances and discrepancies. Preserve original reports before revising evidence.
+
+Starter set c236bd0f30… has 20 independently encoded familiar excerpts. Five generated +3 semitone controls ranked originals uniquely first in preview and offline kit logic. Wrong-target challenge failed as expected and pending rights blocked. Private-note sentinel absent from partner exports. No independent replication yet. These checks reuse source notation and cannot estimate generalisation. No audio analysis, commercial benchmark, borrowing verdict or calibrated confidence. Next freeze independent permitted queries, unrelated controls and decision rules before evaluation. Rival exclusions alone cannot estimate open-set false positives. Step 2 remains open.
