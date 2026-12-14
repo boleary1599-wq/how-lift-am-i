@@ -1613,3 +1613,8 @@ Node verify.mjs passed twice including five generated controls, offline rerun, c
 ## 15 December 2026 JST — Priority decision superseding the previous queue
 
 First establish whether the matcher retrieves independently sourced variants and how unrelated passages rank. Freeze permitted queries, targets, unrelated controls and evaluation criteria before looking at results. Report rankings and errors. Estimate false-positive rates only with a predefined acceptance rule and held-out negatives. Five generated transpositions cannot answer this question. Both source copies matched at last verification. Compare fingerprints before testing. Prioritise shared engine delivery if the copies diverge, a matcher change is imminent or version differences prevent reproduction. Public deployment parity remains unconfirmed.
+
+
+## 15 December 2026 — R01 selection registered
+
+[Ten recognition cases](lab/recognition-01/register.json) registered at 0c962f114010faf46840de69d5c98d209f34634b. Verified ten distinct target IDs against catalogue blob 085fb20ee12ec11427554e9214d7a2a4b11fd202. Registration IDs identify answer-key rows only. No independent inputs admitted or scored. Next obtain independent notation and document permissions for each entry before anonymisation. Keep the answer key away from transcribers and matcher inputs. Preserve exclusions and amendments.
