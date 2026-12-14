@@ -4,6 +4,15 @@
 - [Research and partnerships — latest Fazekas advice](RESEARCH_PARTNERSHIPS.md)
 - Historical record and governing rules follow in full. Do not discard prior evidence. New operational checkpoints should be maintained in the linked files; consult historical rules before engineering or outreach.
 
+
+## 14 December 2026 • Step 2 • Recognisable melodies
+
+[Engineering commit](https://github.com/boleary1599-wq/how-lift-am-i/commit/ce400a3431512535a2482c5eec2d7a8f7e3c09ea) adds 20 familiar excerpts (330 events) and preserves the separate 20-piece Horetzky collection and matcher unchanged. [Source review](lab/familiar.md) and [ABC](lab/familiar.abc). US public-domain basis only. The 1927 index identifies titles. Modern ABC reuse permission was unverified, so fresh simplified ABC variants were encoded independently. No claim of facsimile accuracy or listener recognition.
+
+Editor separately reconstructed the initial events and challenged provenance and playback timing. Clarified source scope, corrected Happy Birthday's unit and extended sustained-note playback for songs. Final build --check passed. All 1,440 available 5–12 note song windows produced at least one finite comparison locally. This establishes coverage only. Next Step 3 must investigate genuine musical relationships. Controls, paired playback acceptance, independent final audit and demonstration remain open. No commercial recording analysis, score calibration, spending or outreach.
+
+[Pages deployment](https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/49289647068) and [public Chrome test](https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/49289649391) passed. Deployed HTML and familiar.json byte-checked. Songs 20 → guitar 20 → songs 20, rankings for each selection, both playback controls exercised per collection, unmatched filter cleared results, no page errors. Audible fidelity untested. Step 2 engineering gate passed.
+
 ## OWNER DIRECTIVE — Small datasets are the laboratory, not the library (2026-12-12)
 The product objective is universal song investigation and scalable melodic discovery across popular music, not an archive of folk or classical melodies. Stage 1: use a small rights-checked dataset only for rapid controlled validation of transposition, tempo and rhythm robustness, with unrelated negatives and measured false positives. Do not expand the dataset or repeat experiments without a specific unresolved engineering question. Stage 2: execute the existing five-pair commercial benchmark once permitted data access is established; report actual results and limitations. Stage 3: pursue scalable automated catalogue access (YouTube or alternative providers only where extraction, analysis and intended output are permitted) in parallel from the outset, not after prolonged calibration. Small-dataset success is not evidence of commercial catalogue coverage. No manual downloads/uploads, no personal expenditure, no paid route without approved Maudecast Patreon funding. Licensing remains UNVERIFIED; no integration or benchmark completion claimed by this directive.
 

@@ -21,3 +21,11 @@ CEO scope: a small library that demonstrably computes real comparisons, not univ
 
 ## Live acceptance — Step 1, 2026-12-14
 CEO directly tested the public Lifted lab and confirmed all five checks passed: tune selection, audible source playback, ranked comparison results, audible candidate playback, and stale results cleared by unmatched search xyzxyz. User-reported browser verification, not independently automated browser testing. Step 1 functional gate passed; musical accuracy and commercial discovery remain unvalidated. Next Step 2: 20–30 recognisable rights-cleared melodies with provenance.
+
+## 14 December 2026 • Step 2 • Recognisable melodies
+
+[Engineering commit](https://github.com/boleary1599-wq/how-lift-am-i/commit/ce400a3431512535a2482c5eec2d7a8f7e3c09ea) adds 20 familiar excerpts (330 events) and preserves the separate 20-piece Horetzky collection and matcher unchanged. [Source review](lab/familiar.md) and [ABC](lab/familiar.abc). US public-domain basis only. The 1927 index identifies titles. Modern ABC reuse permission was unverified, so fresh simplified ABC variants were encoded independently. No claim of facsimile accuracy or listener recognition.
+
+Editor separately reconstructed the initial events and challenged provenance and playback timing. Clarified source scope, corrected Happy Birthday's unit and extended sustained-note playback for songs. Final build --check passed. All 1,440 available 5–12 note song windows produced at least one finite comparison locally. This establishes coverage only. Next Step 3 must investigate genuine musical relationships. Controls, paired playback acceptance, independent final audit and demonstration remain open. No commercial recording analysis, score calibration, spending or outreach.
+
+[Pages deployment](https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/49289647068) and [public Chrome test](https://github.com/boleary1599-wq/how-lift-am-i/actions/runs/49289649391) passed. Deployed HTML and familiar.json byte-checked. Songs 20 → guitar 20 → songs 20, rankings for each selection, both playback controls exercised per collection, unmatched filter cleared results, no page errors. Audible fidelity untested. Step 2 engineering gate passed.
