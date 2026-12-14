@@ -37,3 +37,6 @@ On Sun, 13 Dec 2026 18:00:31 +0000, George Fazekas <george.fazekas@qmul.ac.uk> w
 
 ## Operational interpretation
 Prioritize rights-checked symbolic melody tracks and annotated tune families for fragment validation; use documented borrowing as imperfect positive references, not definitive musical ground truth. Cover datasets are secondary controls, not cross-composition fragment labels. No dataset access, public rights, integration or funding confirmed. Earlier correspondence and rejected routes remain in PROJECT_BIBLE.md.
+
+## 2026-12-14 — ACRCloud follow-up sent
+Gmail SENT https://mail.google.com/mail/u/0/#all/1a2740d4098eb451. CEO approved reply to Peng Dong requesting three months complimentary Derivative Works Detection credits, estimated 100–500 requests/month, noncommercial research and attribution subject to guidelines. Prototype link deliberately omitted pending controlled testing. No funding or permission granted yet.
