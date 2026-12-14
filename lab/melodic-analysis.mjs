@@ -76,3 +76,6 @@ export function bestLocalMatch(query,target){
  }
  return best;
 }
+
+export const matcherSource="const median="+median.toString()+";"+[ordered,features,localCost,dynamicDistance,compareMelodies,sequenceDistance,bestLocalMatch].map(f=>f.toString()).join('\n')
+export const matcherVersion=async()=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(matcherSource)))).map(b=>b.toString(16).padStart(2,'0')).join('')
