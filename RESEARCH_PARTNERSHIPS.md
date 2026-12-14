@@ -40,3 +40,7 @@ Prioritize rights-checked symbolic melody tracks and annotated tune families for
 
 ## 2026-12-14 — ACRCloud follow-up sent
 Gmail SENT https://mail.google.com/mail/u/0/#all/1a2740d4098eb451. CEO approved reply to Peng Dong requesting three months complimentary Derivative Works Detection credits, estimated 100–500 requests/month, noncommercial research and attribution subject to guidelines. Prototype link deliberately omitted pending controlled testing. No funding or permission granted yet.
+
+
+## 2026-12-14 — COO outreach sent and confirmed
+CEO approved both drafts. Gmail returned SENT for Professor Simon Dixon (Tim Crawford referral; large-scale melodic indexes and datasets): https://mail.google.com/mail/u/0/#all/1a274c5951dbe114 and Alexander Lerch (thanks for MIDI2vec, jSymbolic and dataset directory; question about precomputed popular-music melodic indexes): https://mail.google.com/mail/u/0/#all/1a274c59fa6dd707 . Both drafts sent unchanged. Peng Dong follow-up held pending technical milestone; earlier request already sent. No financial commitments or commercial discovery claims. Await replies; no duplicate outreach.
