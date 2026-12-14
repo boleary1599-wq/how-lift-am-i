@@ -114,3 +114,8 @@ First establish whether the matcher retrieves independently sourced variants and
 ## 15 December 2026 — [R01 historical score alternatives](lab/recognition-01/sources.md)
 
 Ten candidates located. Prefer existing notation where permitted. Chambers permission request drafted, unsent. Zero new inputs admitted. Check source editions and reuse scope before transcription or sharing. No matcher runs.
+
+
+## 15 December 2026 — Prefer the simplest valid route
+
+Use existing independently encoded scores with suitable research permissions before requesting access or re-entering music. [Six MIDI sources verified](lab/recognition-01/sources.md) and hashed. Five single-track files plus Open Hymnal 064. Validate voice and provenance before admission. Four cases pending. No blind runs or new performance evidence. Chambers draft remains unsent.
