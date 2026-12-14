@@ -1,0 +1,103 @@
+{
+  "study": "Lifted R01 — independent same-tune recognition",
+  "registeredJST": "2026-12-15",
+  "stage": "Selection only",
+  "catalogue": "lab/familiar.json",
+  "catalogueGitBlob": "085fb20ee12ec11427554e9214d7a2a4b11fd202",
+  "sourceLead": "https://trillian.mit.edu/~jc/music/book/EverydaySongBook/",
+  "edition": "The Everyday Song Book, 12th edition, 1927",
+  "scope": "One independent query per title. Use only one version of entry 021. Record exclusions or amendments before examining results. These positive cases alone cannot measure false positives.",
+  "blinding": "This register contains the answer key. Keep it out of matcher inputs. Assign unrelated anonymous IDs later. Prior catalogue exposure is known. Verify query independence and permissions before admission.",
+  "cases": [
+    {
+      "registrationId": "R01-01",
+      "entry": "003",
+      "title": "Yankee Doodle",
+      "expectedTarget": "song-3",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-02",
+      "entry": "006",
+      "title": "My Bonnie Lies Over the Ocean",
+      "expectedTarget": "song-6",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-03",
+      "entry": "010",
+      "title": "Did You Ever See a Lassie?",
+      "expectedTarget": "song-10",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-04",
+      "entry": "018",
+      "title": "London Bridge Is Falling Down",
+      "expectedTarget": "song-18",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-05",
+      "entry": "021",
+      "title": "Jolly Old Saint Nicholas",
+      "expectedTarget": "song-21",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-06",
+      "entry": "075",
+      "title": "Row, Row, Row Your Boat",
+      "expectedTarget": "song-75",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-07",
+      "entry": "077",
+      "title": "Mary Had a Little Lamb",
+      "expectedTarget": "song-77",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-08",
+      "entry": "097",
+      "title": "Lightly Row",
+      "expectedTarget": "song-97",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-09",
+      "entry": "109",
+      "title": "Three Blind Mice",
+      "expectedTarget": "song-109",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    },
+    {
+      "registrationId": "R01-10",
+      "entry": "194",
+      "title": "Hark! The Herald Angels Sing",
+      "expectedTarget": "song-194",
+      "querySource": null,
+      "rights": "pending",
+      "result": null
+    }
+  ]
+}
