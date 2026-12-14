@@ -104,3 +104,8 @@ First establish whether the matcher retrieves independently sourced variants and
 ## 15 December 2026 — Independent recognition source audit
 
 20 targets, 11 external excerpts including five previously tested same-tune positives. Six exploratory queries have no independent negative labels. Zero fresh blind positives admitted. The 1927 Everyday Song Book index https://trillian.mit.edu/~jc/music/book/EverydaySongBook/ lists ten further candidate entries 003, 006, 010, 018, 021, 075, 077, 097, 109, 194. Use one version per tune. Verify permissions or independently transcribe from permitted historical scores. Isolate transcribers from targets and past rankings, flag previous tune exposure and freeze labels before testing. No new imports or tests in this audit.
+
+
+## 15 December 2026 — R01 selection registered
+
+[Ten recognition cases](lab/recognition-01/register.json) registered at 0c962f114010faf46840de69d5c98d209f34634b. Verified ten distinct target IDs against catalogue blob 085fb20ee12ec11427554e9214d7a2a4b11fd202. Registration IDs identify answer-key rows only. No independent inputs admitted or scored. Next obtain independent notation and document permissions for each entry before anonymisation. Keep the answer key away from transcribers and matcher inputs. Preserve exclusions and amendments.
