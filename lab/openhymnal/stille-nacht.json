@@ -1,0 +1,152 @@
+{
+  "id": "openhymnal-stille-nacht",
+  "title": "Stille Nacht",
+  "source": "https://thewordalone.org/worship/silent-night-stille-nacht",
+  "edition": "Open Hymnal Project; Concordia Kinderchöre 1908",
+  "license": "Public domain",
+  "abc": "M:3/4\nL:1/16\nK:Bb\nF3 G F2 D6 | F3 G F2 D6 | c4 c2 A6 | B4",
+  "notes": [
+    {
+      "pitch": 65,
+      "start": 0,
+      "duration": 1.5
+    },
+    {
+      "pitch": 67,
+      "start": 1.5,
+      "duration": 0.5
+    },
+    {
+      "pitch": 65,
+      "start": 2,
+      "duration": 1
+    },
+    {
+      "pitch": 62,
+      "start": 3,
+      "duration": 3
+    },
+    {
+      "pitch": 65,
+      "start": 6,
+      "duration": 1.5
+    },
+    {
+      "pitch": 67,
+      "start": 7.5,
+      "duration": 0.5
+    },
+    {
+      "pitch": 65,
+      "start": 8,
+      "duration": 1
+    },
+    {
+      "pitch": 62,
+      "start": 9,
+      "duration": 3
+    },
+    {
+      "pitch": 72,
+      "start": 12,
+      "duration": 2
+    },
+    {
+      "pitch": 72,
+      "start": 14,
+      "duration": 1
+    },
+    {
+      "pitch": 69,
+      "start": 15,
+      "duration": 3
+    },
+    {
+      "pitch": 70,
+      "start": 18,
+      "duration": 2
+    }
+  ],
+  "ranking": [
+    {
+      "title": "Silent Night",
+      "distance": 0.10692412742686998
+    },
+    {
+      "title": "We Three Kings",
+      "distance": 0.23972527818569062
+    },
+    {
+      "title": "Three Blind Mice",
+      "distance": 0.26678400977303957
+    },
+    {
+      "title": "Frère Jacques (Are You Sleeping?)",
+      "distance": 0.2760418973742275
+    },
+    {
+      "title": "My Bonnie Lies Over the Ocean",
+      "distance": 0.2963944034730116
+    },
+    {
+      "title": "London Bridge Is Falling Down",
+      "distance": 0.3282877678800888
+    },
+    {
+      "title": "Deck the Halls",
+      "distance": 0.33098428576673344
+    },
+    {
+      "title": "Happy Birthday to You",
+      "distance": 0.34764867293386315
+    },
+    {
+      "title": "America (God Save the King)",
+      "distance": 0.3497949472812345
+    },
+    {
+      "title": "Auld Lang Syne",
+      "distance": 0.34993165182013314
+    },
+    {
+      "title": "Hark! The Herald Angels Sing",
+      "distance": 0.35437536749082066
+    },
+    {
+      "title": "Row, Row, Row Your Boat",
+      "distance": 0.3591460842197313
+    },
+    {
+      "title": "Good King Wenceslas",
+      "distance": 0.36588175736255946
+    },
+    {
+      "title": "Mary Had a Little Lamb",
+      "distance": 0.3747095048996317
+    },
+    {
+      "title": "Yankee Doodle",
+      "distance": 0.3783219481043958
+    },
+    {
+      "title": "Did You Ever See a Lassie?",
+      "distance": 0.3807655560507463
+    },
+    {
+      "title": "Twinkle, Twinkle, Little Star",
+      "distance": 0.38468558446803214
+    },
+    {
+      "title": "Lightly Row",
+      "distance": 0.4036637094516422
+    },
+    {
+      "title": "Jolly Old Saint Nicholas",
+      "distance": 0.41416268265445494
+    },
+    {
+      "title": "Jingle Bells (chorus)",
+      "distance": 0.4297881087826236
+    }
+  ]
+}
