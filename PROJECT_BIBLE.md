@@ -1586,3 +1586,7 @@ Website source commit 382b4e91c4a65a6b5b35cf4c9e96450e521fee4d integrates nine i
 
 ## 2026-12-14 — Fourth external query
 Imported lab/openhymnal/stille-nacht.json from published public-domain Open Hymnal-derived ABC, 12 notes, normalized to eighth-note units. Actual unchanged matcher ranking: [{"title":"Silent Night","distance":0.10692412742686998},{"title":"We Three Kings","distance":0.23972527818569062},{"title":"Three Blind Mice","distance":0.26678400977303957}]. Exact file readback verified. Editor challenge: known same tune, not borrowing detection or independent target transcription; public UI integration pending.
+
+
+## 2026-12-14 — Fifth external query
+Imported lab/external/jingle-bells-query.json; 12 chorus note events derived from John Chambers G-major ABC, including dotted pair. Actual unchanged matcher: [{"title":"Jingle Bells (chorus)","distance":0.04454545454545455},{"title":"Jolly Old Saint Nicholas","distance":0.23738551138002625},{"title":"America (God Save the King)","distance":0.24181818181818182}]. Exact readback verified. Editor challenge: same-tune retrieval only, modern transcription rights not confirmed, UI integration pending. Five-query engineering target evaluated; formal Step 2 remains open.
