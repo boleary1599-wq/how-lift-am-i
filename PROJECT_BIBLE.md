@@ -1628,3 +1628,10 @@ Ten candidates located. Prefer existing notation where permitted. Chambers permi
 ## 15 December 2026 — Prefer the simplest valid route
 
 Use existing independently encoded scores with suitable research permissions before requesting access or re-entering music. [Six MIDI sources verified](lab/recognition-01/sources.md) and hashed. Five single-track files plus Open Hymnal 064. Validate voice and provenance before admission. Four cases pending. No blind runs or new performance evidence. Chambers draft remains unsent.
+
+
+## 15 December 2026 — R01 pilot inputs prepared, no results
+
+Private Lifted-R01-queries.zip SHA-256 86b0ed66ae6b94ca37fb8d1b268ddb5841c03a72864f7e90374f4e95652e7b98 contains ten anonymous MIDI files and queries.json. Answer mapping and source hashes held separately. Do not add queries as catalogue targets. Original registration unchanged. Six MIDI hashes and melody-track counts checked. Open Hymnal S1V1 matches 12 soprano pitches and onsets after eight introductory notes. Four new manual score readings from the historical shortlist, US public-domain basis. 03 treble with pickup p.52, 05 [McCaskey 1881 p.80, PDF 85](https://archive.org/download/franklinsquares04mccagoog/franklinsquares04mccagoog.pdf#page=85) upper voice, 08 Morning p.10 upper voice, 09 Three Little Boys p.23 first round voice with rests. Preserve this historical variant even if it fails. Twelve attacks each in quarter-note units. All ten round-tripped exactly through MIDI. No title metadata, no scores, no audio analysis. Transcriber knew titles. Independent source review pending. Keep private.
+
+Next verify hand readings independently, specify time-unit handling and freeze scoring rules before ranking against the 20 original targets. Separate negative controls still needed. No performance claim.
