@@ -69,3 +69,7 @@ Imported nine 12-note opening excerpts from Jukedeck Nottingham ABC_cleaned/xmas
 
 ## 2026-12-14 — Nottingham playable research mode
 Website source commit 382b4e91c4a65a6b5b35cf4c9e96450e521fee4d integrates nine imported excerpts as queries against familiar catalogue, reusing existing A/B playback and unchanged matcher. Source and licence links, rights uncertainty and three known matches disclosed. Syntax and exact readback verified. Editor challenge: upstream individual rights unresolved, only three known positive comparisons, browser deployment and audible verification pending. Step 2 remains open.
+
+
+## 2026-12-14 — Fourth external query
+Imported lab/openhymnal/stille-nacht.json from published public-domain Open Hymnal-derived ABC, 12 notes, normalized to eighth-note units. Actual unchanged matcher ranking: [{"title":"Silent Night","distance":0.10692412742686998},{"title":"We Three Kings","distance":0.23972527818569062},{"title":"Three Blind Mice","distance":0.26678400977303957}]. Exact file readback verified. Editor challenge: known same tune, not borrowing detection or independent target transcription; public UI integration pending.
