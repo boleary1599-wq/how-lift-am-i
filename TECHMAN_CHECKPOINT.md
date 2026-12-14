@@ -100,3 +100,7 @@ Node verify.mjs passed twice including five generated controls, offline rerun, c
 ## 15 December 2026 JST — Priority decision superseding the previous queue
 
 First establish whether the matcher retrieves independently sourced variants and how unrelated passages rank. Freeze permitted queries, targets, unrelated controls and evaluation criteria before looking at results. Report rankings and errors. Estimate false-positive rates only with a predefined acceptance rule and held-out negatives. Five generated transpositions cannot answer this question. Both source copies matched at last verification. Compare fingerprints before testing. Prioritise shared engine delivery if the copies diverge, a matcher change is imminent or version differences prevent reproduction. Public deployment parity remains unconfirmed.
+
+## 15 December 2026 — Independent recognition source audit
+
+20 targets, 11 external excerpts including five previously tested same-tune positives. Six exploratory queries have no independent negative labels. Zero fresh blind positives admitted. The 1927 Everyday Song Book index https://trillian.mit.edu/~jc/music/book/EverydaySongBook/ lists ten further candidate entries 003, 006, 010, 018, 021, 075, 077, 097, 109, 194. Use one version per tune. Verify permissions or independently transcribe from permitted historical scores. Isolate transcribers from targets and past rankings, flag previous tune exposure and freeze labels before testing. No new imports or tests in this audit.
