@@ -22,3 +22,26 @@
 | R01-10 | Hark! The Herald Angels Sing | [In Excelsis for School and Chapel, 1900, no. 89, MENDELSSOHN](https://hymnary.org/hymn/IESC1900/89) |
 
 Choose a source before inspecting match distances. Check each edition and permitted uses separately. Record page, voice, passage boundaries, attribution, transcriber and rights evidence. Give the transcriber only the score and extraction instructions. Retain mismatches and document exclusions. Use one query per case.
+
+
+## R01 ready-made notation audit · 15 December 2026 JST
+
+Six MIDI downloads verified as Standard MIDI with 480 ticks per quarter. No matching, ranking or blind admission. Filenames disclose identities. Keep originals private and separate from eventual anonymous inputs.
+
+[MIDI Player Online](https://midiplayeronline.com/songs/public-domain/) states it generated single-track arrangements from its own notes and allows downloads, study, arrangement and linking for research. Link to source for partner retrieval. Public redistribution of originals has not been confirmed. [Open Hymnal](https://openhymnal.org/) entry 064 in the 2026.11 MIDI archive has five tracks. Its matching ABC header marks the 1857 Cummings setting public domain. Verify the lead voice before extraction.
+
+| Case | Source | SHA-256 of MIDI |
+|---|---|---|
+| R01-10 | [064.Hark_The_Herald_Angels_Sing-Mendelssohn.mid](https://openhymnal.org/OpenHymnal2026.11-midi.zip) | c46c8b42ce209564a7f20b373529eb36633edd4eb46614b0792cd92f3c5ebddc |
+| R01-04 | [london-bridge.mid](https://midiplayeronline.com/songs/london-bridge/melody.mid) | c4a296367bdbd51191b26fc5912f041664fb8c30bc3dad31f21f58de4062ee41 |
+| R01-07 | [mary-had-a-little-lamb.mid](https://midiplayeronline.com/songs/mary-had-a-little-lamb/melody.mid) | 4f60c07053272b3ea145501983af4f83a0bb57caca212f8c3375d45511503141 |
+| R01-02 | [my-bonnie.mid](https://midiplayeronline.com/songs/my-bonnie/melody.mid) | a9a9b252069794d532efec7a338630b645b117e2518e2c31772f907d5875349b |
+| R01-06 | [row-row-row-your-boat.mid](https://midiplayeronline.com/songs/row-row-row-your-boat/melody.mid) | e480542796039bcece16fa8f13e438c4f27dc3b18f01ecfafab767844d9c665a |
+| R01-01 | [yankee-doodle.mid](https://midiplayeronline.com/songs/yankee-doodle/melody.mid) | 1e3642a7351dba49d7e9981f2fe4af6da53099e5ad8bf6ccd26dda0836ba658d |
+
+Remaining leads, pending source and reuse checks
+
+- R01-03 [Lassie](https://www.roovemusic.com/scoreflip/scores/did-you-ever-see-a-lassie) has an introduction. Check tune boundaries.
+- R01-05 [St Nicholas](https://musicedmagic.com/music/free-christmas-and-sacred-sheet-music/jolly-old-saint-nicholas) offers Sibelius editions.
+- R01-08 [Lightly Row](https://www.roovemusic.com/scoreflip/scores/lightly-row) has a playable score.
+- R01-09 [Three Blind Mice](https://ww.mfiles.co.uk/scores/three-blind-mice.htm) has a MIDI, with reuse terms unresolved.
