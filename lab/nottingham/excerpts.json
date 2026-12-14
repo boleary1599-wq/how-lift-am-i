@@ -1,0 +1,611 @@
+{
+  "type": "nottingham-excerpts",
+  "source": "https://github.com/jukedeck/nottingham-dataset/blob/master/ABC_cleaned/xmas.abc",
+  "sourceBlob": "bd56dd137583e7bf19ea3653b99be8630d92af75",
+  "license": "GPL-3.0",
+  "pieces": [
+    {
+      "id": "nmd-1",
+      "title": "The Boar's Head",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 67,
+          "start": 0,
+          "duration": 2
+        },
+        {
+          "pitch": 72,
+          "start": 2,
+          "duration": 4
+        },
+        {
+          "pitch": 72,
+          "start": 6,
+          "duration": 2
+        },
+        {
+          "pitch": 72,
+          "start": 8,
+          "duration": 2
+        },
+        {
+          "pitch": 71,
+          "start": 10,
+          "duration": 2
+        },
+        {
+          "pitch": 72,
+          "start": 12,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 14,
+          "duration": 3
+        },
+        {
+          "pitch": 64,
+          "start": 17,
+          "duration": 1
+        },
+        {
+          "pitch": 65,
+          "start": 18,
+          "duration": 2
+        },
+        {
+          "pitch": 65,
+          "start": 20,
+          "duration": 2
+        },
+        {
+          "pitch": 69,
+          "start": 22,
+          "duration": 2
+        },
+        {
+          "pitch": 65,
+          "start": 24,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "nmd-2",
+      "title": "Ding Dong",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 70,
+          "start": 0,
+          "duration": 2
+        },
+        {
+          "pitch": 70,
+          "start": 2,
+          "duration": 2
+        },
+        {
+          "pitch": 72,
+          "start": 4,
+          "duration": 1
+        },
+        {
+          "pitch": 70,
+          "start": 5,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 6,
+          "duration": 1
+        },
+        {
+          "pitch": 67,
+          "start": 7,
+          "duration": 1
+        },
+        {
+          "pitch": 65,
+          "start": 8,
+          "duration": 6
+        },
+        {
+          "pitch": 65,
+          "start": 14,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 16,
+          "duration": 2
+        },
+        {
+          "pitch": 70,
+          "start": 18,
+          "duration": 2
+        },
+        {
+          "pitch": 70,
+          "start": 20,
+          "duration": 2
+        },
+        {
+          "pitch": 69,
+          "start": 22,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "nmd-3",
+      "title": "GKW",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 67,
+          "start": 0,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 2,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 4,
+          "duration": 2
+        },
+        {
+          "pitch": 69,
+          "start": 6,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 8,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 10,
+          "duration": 2
+        },
+        {
+          "pitch": 62,
+          "start": 12,
+          "duration": 4
+        },
+        {
+          "pitch": 64,
+          "start": 16,
+          "duration": 2
+        },
+        {
+          "pitch": 62,
+          "start": 18,
+          "duration": 2
+        },
+        {
+          "pitch": 64,
+          "start": 20,
+          "duration": 2
+        },
+        {
+          "pitch": 66,
+          "start": 22,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 24,
+          "duration": 4
+        }
+      ]
+    },
+    {
+      "id": "nmd-4",
+      "title": "God rest you, merry gentlemen",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 64,
+          "start": 0,
+          "duration": 2
+        },
+        {
+          "pitch": 64,
+          "start": 2,
+          "duration": 2
+        },
+        {
+          "pitch": 71,
+          "start": 4,
+          "duration": 2
+        },
+        {
+          "pitch": 71,
+          "start": 6,
+          "duration": 2
+        },
+        {
+          "pitch": 69,
+          "start": 8,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 10,
+          "duration": 2
+        },
+        {
+          "pitch": 66,
+          "start": 12,
+          "duration": 2
+        },
+        {
+          "pitch": 64,
+          "start": 14,
+          "duration": 2
+        },
+        {
+          "pitch": 62,
+          "start": 16,
+          "duration": 2
+        },
+        {
+          "pitch": 64,
+          "start": 18,
+          "duration": 2
+        },
+        {
+          "pitch": 66,
+          "start": 20,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 22,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "nmd-5",
+      "title": "Good Christian Men Rejoice",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 65,
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "pitch": 65,
+          "start": 1,
+          "duration": 2
+        },
+        {
+          "pitch": 65,
+          "start": 3,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 4,
+          "duration": 2
+        },
+        {
+          "pitch": 70,
+          "start": 6,
+          "duration": 1
+        },
+        {
+          "pitch": 72,
+          "start": 7,
+          "duration": 2
+        },
+        {
+          "pitch": 74,
+          "start": 9,
+          "duration": 1
+        },
+        {
+          "pitch": 72,
+          "start": 10,
+          "duration": 2
+        },
+        {
+          "pitch": 72,
+          "start": 12,
+          "duration": 1
+        },
+        {
+          "pitch": 65,
+          "start": 13,
+          "duration": 2
+        },
+        {
+          "pitch": 65,
+          "start": 15,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 16,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "nmd-8",
+      "title": "Nos Galan",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 72,
+          "start": 0,
+          "duration": 3
+        },
+        {
+          "pitch": 70,
+          "start": 3,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 4,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 6,
+          "duration": 2
+        },
+        {
+          "pitch": 65,
+          "start": 8,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 10,
+          "duration": 2
+        },
+        {
+          "pitch": 69,
+          "start": 12,
+          "duration": 2
+        },
+        {
+          "pitch": 65,
+          "start": 14,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 16,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 17,
+          "duration": 1
+        },
+        {
+          "pitch": 70,
+          "start": 18,
+          "duration": 1
+        },
+        {
+          "pitch": 67,
+          "start": 19,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "nmd-9",
+      "title": "On Christmas Night",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 74,
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "pitch": 74,
+          "start": 1,
+          "duration": 2
+        },
+        {
+          "pitch": 71,
+          "start": 3,
+          "duration": 1
+        },
+        {
+          "pitch": 72,
+          "start": 4,
+          "duration": 2
+        },
+        {
+          "pitch": 74,
+          "start": 6,
+          "duration": 1
+        },
+        {
+          "pitch": 71,
+          "start": 7,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 8,
+          "duration": 1
+        },
+        {
+          "pitch": 67,
+          "start": 9,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 10,
+          "duration": 2
+        },
+        {
+          "pitch": 66,
+          "start": 12,
+          "duration": 1
+        },
+        {
+          "pitch": 67,
+          "start": 13,
+          "duration": 2
+        },
+        {
+          "pitch": 67,
+          "start": 15,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "nmd-11",
+      "title": "Wassail 2",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 62,
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "pitch": 62,
+          "start": 1,
+          "duration": 2
+        },
+        {
+          "pitch": 69,
+          "start": 3,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 4,
+          "duration": 2
+        },
+        {
+          "pitch": 71,
+          "start": 6,
+          "duration": 1
+        },
+        {
+          "pitch": 69,
+          "start": 7,
+          "duration": 2
+        },
+        {
+          "pitch": 66,
+          "start": 9,
+          "duration": 1
+        },
+        {
+          "pitch": 62,
+          "start": 10,
+          "duration": 2
+        },
+        {
+          "pitch": 61,
+          "start": 12,
+          "duration": 1
+        },
+        {
+          "pitch": 62,
+          "start": 13,
+          "duration": 2
+        },
+        {
+          "pitch": 64,
+          "start": 15,
+          "duration": 1
+        },
+        {
+          "pitch": 66,
+          "start": 16,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "nmd-13",
+      "title": "W3KOOA",
+      "composerCredit": "Nottingham Music Database · Jukedeck cleaned ABC · GPLv3",
+      "notes": [
+        {
+          "pitch": 71,
+          "start": 0,
+          "duration": 2
+        },
+        {
+          "pitch": 69,
+          "start": 2,
+          "duration": 1
+        },
+        {
+          "pitch": 67,
+          "start": 3,
+          "duration": 2
+        },
+        {
+          "pitch": 64,
+          "start": 5,
+          "duration": 1
+        },
+        {
+          "pitch": 66,
+          "start": 6,
+          "duration": 1
+        },
+        {
+          "pitch": 67,
+          "start": 7,
+          "duration": 1
+        },
+        {
+          "pitch": 66,
+          "start": 8,
+          "duration": 1
+        },
+        {
+          "pitch": 64,
+          "start": 9,
+          "duration": 3
+        },
+        {
+          "pitch": 71,
+          "start": 12,
+          "duration": 2
+        },
+        {
+          "pitch": 69,
+          "start": 14,
+          "duration": 1
+        },
+        {
+          "pitch": 67,
+          "start": 15,
+          "duration": 2
+        },
+        {
+          "pitch": 64,
+          "start": 17,
+          "duration": 1
+        }
+      ]
+    }
+  ]
+}
