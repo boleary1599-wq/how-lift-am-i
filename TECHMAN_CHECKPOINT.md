@@ -1,5 +1,10 @@
 # Lifted — Techman restart checkpoint (2026-12-14 JST)
 
+## Standing priority check — 15 December 2026 JST
+
+Before recommending or starting each next step, ask **“Is this the most vital thing to do for Lifted right now?”** Compare it with the strongest alternative against the goal of finding shared melodic passages across popular music. Name the biggest unresolved question or blocker, explain what the proposed work will establish, and state what would change the priority. Reconsider the previous queue at every checkpoint. If the priority is blocked, advance the most useful available work and keep permitted catalogue access moving in parallel.
+
+
 - Documentary borrowing research: working in documented cases with limitations; generic live recall and Worker access not fully verified.
 - Controlled melodic comparison: implemented interval, contour and relative rhythm comparisons; controlled tests passed, not proof of reliable commercial recording extraction or discovery.
 - Next: inspect existing code and tests, select a rights-checked small symbolic dataset (Meertens tune families or melody tracks from MetaMIDI/Lakh MIDI) for a specific unresolved fragment-validation question; measure positive retrieval and unrelated false positives without weakening existing thresholds. Do not repeat completed controls without reason.
@@ -91,3 +96,7 @@ Starter set c236bd0f30… has 20 independently encoded familiar excerpts. Five g
 Private Bench 14ebf6f0f0e97cfa77147d8824bd78f45b5285f7 deployment succeeded. Public symbolic laboratory source 99433721b6cbf3cdb5225035a9c14e5066722ff5 verified by GitHub readback. Public Pages rendering unconfirmed. Both engine modules match Git blob 409a0700eea28e7fdf08eb0528aaf66a3e1f531a. New runs and partner outputs record engineSha256 89125538fb8645239627a0d2ef889a639c0b70b8197f7cc93a985bf69c363fc5 over runtime function source including median, distinct from the set checksum. Compare both before replication. Legacy runs retain labels without inferred checksums. Reuse their inputs for a fresh verified kit.
 
 Node verify.mjs passed twice including five generated controls, offline rerun, changed-weight rejection and legacy export checks. An initial missing median helper was corrected. No new accuracy evidence. Keep newly introduced helpers in fingerprint scope. Next consolidate engine delivery and add automated parity checks. Copies still deployed separately.
+
+## 15 December 2026 JST — Priority decision superseding the previous queue
+
+First establish whether the matcher retrieves independently sourced variants and how unrelated passages rank. Freeze permitted queries, targets, unrelated controls and evaluation criteria before looking at results. Report rankings and errors. Estimate false-positive rates only with a predefined acceptance rule and held-out negatives. Five generated transpositions cannot answer this question. Both source copies matched at last verification. Compare fingerprints before testing. Prioritise shared engine delivery if the copies diverge, a matcher change is imminent or version differences prevent reproduction. Public deployment parity remains unconfirmed.
