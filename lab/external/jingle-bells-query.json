@@ -1,0 +1,150 @@
+{
+  "title": "Jingle Bells",
+  "source": "https://abcnotation.com/tunePage?a=trillian.mit.edu%2F~jc%2Fmusic%2Fabc%2Fprogram%2FJingleBells%2F0002",
+  "credit": "James Lord Pierpont; John Chambers transcription",
+  "rights": "Historical melody public domain; modern transcription licence not verified. Only melody note events, no arrangement.",
+  "notes": [
+    {
+      "pitch": 71,
+      "start": 0,
+      "duration": 1
+    },
+    {
+      "pitch": 71,
+      "start": 1,
+      "duration": 1
+    },
+    {
+      "pitch": 71,
+      "start": 2,
+      "duration": 2
+    },
+    {
+      "pitch": 71,
+      "start": 4,
+      "duration": 1
+    },
+    {
+      "pitch": 71,
+      "start": 5,
+      "duration": 1
+    },
+    {
+      "pitch": 71,
+      "start": 6,
+      "duration": 2
+    },
+    {
+      "pitch": 71,
+      "start": 8,
+      "duration": 1
+    },
+    {
+      "pitch": 74,
+      "start": 9,
+      "duration": 1
+    },
+    {
+      "pitch": 67,
+      "start": 10,
+      "duration": 1.5
+    },
+    {
+      "pitch": 69,
+      "start": 11.5,
+      "duration": 0.5
+    },
+    {
+      "pitch": 71,
+      "start": 12,
+      "duration": 4
+    },
+    {
+      "pitch": 72,
+      "start": 16,
+      "duration": 1
+    }
+  ],
+  "ranking": [
+    {
+      "title": "Jingle Bells (chorus)",
+      "distance": 0.04454545454545455
+    },
+    {
+      "title": "Jolly Old Saint Nicholas",
+      "distance": 0.23738551138002625
+    },
+    {
+      "title": "America (God Save the King)",
+      "distance": 0.24181818181818182
+    },
+    {
+      "title": "Mary Had a Little Lamb",
+      "distance": 0.25148667208447806
+    },
+    {
+      "title": "Lightly Row",
+      "distance": 0.25556732956184447
+    },
+    {
+      "title": "Frère Jacques (Are You Sleeping?)",
+      "distance": 0.25615174514626005
+    },
+    {
+      "title": "Row, Row, Row Your Boat",
+      "distance": 0.26972317371768867
+    },
+    {
+      "title": "Good King Wenceslas",
+      "distance": 0.2756971996917146
+    },
+    {
+      "title": "Auld Lang Syne",
+      "distance": 0.28121668021119517
+    },
+    {
+      "title": "Deck the Halls",
+      "distance": 0.30738551138002634
+    },
+    {
+      "title": "Hark! The Herald Angels Sing",
+      "distance": 0.326804513000125
+    },
+    {
+      "title": "London Bridge Is Falling Down",
+      "distance": 0.32764525163976654
+    },
+    {
+      "title": "Did You Ever See a Lassie?",
+      "distance": 0.3316438839400444
+    },
+    {
+      "title": "Happy Birthday to You",
+      "distance": 0.3515140138101743
+    },
+    {
+      "title": "Twinkle, Twinkle, Little Star",
+      "distance": 0.35296992696444185
+    },
+    {
+      "title": "Yankee Doodle",
+      "distance": 0.3712611079594625
+    },
+    {
+      "title": "We Three Kings",
+      "distance": 0.41368421267872757
+    },
+    {
+      "title": "Three Blind Mice",
+      "distance": 0.42407724027285226
+    },
+    {
+      "title": "My Bonnie Lies Over the Ocean",
+      "distance": 0.4891011647940342
+    },
+    {
+      "title": "Silent Night",
+      "distance": null
+    }
+  ]
+}
