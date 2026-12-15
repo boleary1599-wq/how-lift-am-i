@@ -9,7 +9,7 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -129,7 +129,66 @@ jobs:
           assert p.read_bytes()==original
           assert hashlib.sha256(json.dumps(records,sort_keys=True).encode()).hexdigest()==fingerprint
           print('Combined coverage:',dict(counts),'index keys:',len(index),'cross-source patterns:',cross,'fingerprint:',fingerprint)
+          Path('/tmp/combined-catalogue.json').write_bytes(evidence)
           PY
+      - name: Install runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sbcl sqlite3 libsqlite3-dev
+          sbcl --version
+      - name: Retrieve pinned IDyOM
+        run: |
+          git init /tmp/idyom
+          git -C /tmp/idyom remote add origin https://github.com/mtpearce/idyom.git
+          git -C /tmp/idyom fetch --depth=1 origin 3da4b9998f6b40110d9c8195b68741b55aa5a185
+          git -C /tmp/idyom checkout --detach FETCH_HEAD
+          git -C /tmp/idyom rev-parse HEAD
+      - name: Bootstrap Quicklisp
+        run: |
+          curl --fail --location --retry 2 https://beta.quicklisp.org/quicklisp.lisp -o /tmp/quicklisp.lisp
+          sbcl --non-interactive --load /tmp/quicklisp.lisp --eval '(quicklisp-quickstart:install :path "/tmp/quicklisp/")'
+      - name: Prepare pitch-only comparison passages
+        run: |
+          python - <<'PY'
+          import json,mido,hashlib
+          from pathlib import Path
+          records=json.loads(Path('/tmp/combined-catalogue.json').read_bytes())
+          def passage(title,artist,start):
+              r=next(r for r in records if r['title']==title and r['artist']==artist)
+              p=[e[1] for e in r['events'][start:start+12]]
+              assert len(p)==12
+              print('Passage provenance:',r['id'],start,hashlib.sha256(bytes(p)).hexdigest())
+              return p
+          a=passage('Mona Lisa','Nat King Cole',24)
+          b=passage('So What','John Coltrane',461)
+          assert [y-x for x,y in zip(a,a[1:])]==[y-x for x,y in zip(b,b[1:])]
+          other=next(r for r in records if r['title'] not in ('Mona Lisa','So What') and len(r['events'])>=12 and len({e[1] for e in r['events'][:12]})>=5)
+          c=[e[1] for e in other['events'][:12]]
+          print('Unrelated control (not independently adjudicated):',other['id'],other['title'])
+          Path('/tmp/idyom-passages').mkdir()
+          for name,pitches in [('a',a),('b',b),('self',a),('repeat',[a[0]]*12),('other',c)]:
+              mid=mido.MidiFile(type=0,ticks_per_beat=480)
+              t=mido.MidiTrack();mid.tracks.append(t)
+              for p in pitches:
+                  t.append(mido.Message('note_on',note=p,velocity=80,time=0))
+                  t.append(mido.Message('note_off',note=p,velocity=0,time=480))
+              mid.save('/tmp/idyom-passages/'+name+'.mid')
+          PY
+      - name: Run native IDyOM comparison
+        run: |
+          cat > /tmp/compare.lisp <<'LISP'
+          (clsql:connect '("/tmp/lifted-idyom.sqlite") :database-type :sqlite3)
+          (idyom-db::initialise-database)
+          (loop for name in '("a" "b" "self" "repeat" "other")
+                for id from 1
+                do (idyom-db::import-data :mid (pathname (format nil "/tmp/idyom-passages/~A.mid" name)) name id)
+                   (assert (= 12 (idyom-db::count-events id))))
+          (let ((results (similarity:idyom-dissimilarity '(1) '(2 3 4 5) '(viewpoints::cpitch) '(viewpoints::cpint) :symmetric t :normalised nil)))
+            (assert (= 4 (length results)))
+            (assert (every (lambda (r) (realp (fifth r))) results))
+            (format t "~&LIFTED IDYOM RESULTS ~S~%" results))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --eval '(push #p"/tmp/idyom/" asdf:*central-registry*)' --eval '(defparameter cl-user::*idyom-root* #p"/tmp/idyom/")' --eval '(ql:quickload :idyom)' --load /tmp/compare.lisp
       - name: Cleanup
         if: always()
-        run: rm -rf /tmp/bimmuda /tmp/bimmuda-index.json /tmp/wjazzd.db
+        run: rm -rf /tmp/bimmuda /tmp/bimmuda-index.json /tmp/wjazzd.db /tmp/combined-catalogue.json /tmp/idyom-passages /tmp/lifted-idyom.sqlite /tmp/compare.lisp
