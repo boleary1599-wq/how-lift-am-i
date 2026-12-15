@@ -1,0 +1,16 @@
+name: Cultural discovery R7
+on:
+  push:
+    paths:
+      - '.github/workflows/cultural-discovery.yml'
+      - 'lab/cultural_discovery.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python lab/cultural_discovery.py "The Fall"
