@@ -18,6 +18,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Validate benchmark syntax
+        run: |
+          python -m py_compile lab/run-frozen-benchmark.py
+          node --check lab/benchmark-merlin.mjs
       - name: Install reproducible audio stack
         run: |
           sudo apt-get update
@@ -43,6 +47,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lifted-frozen-benchmark-v1-results
-          path: benchmark-output/
+          path: benchmark-output/benchmark-results.json
           if-no-files-found: error
           retention-days: 90
