@@ -1,0 +1,53 @@
+name: FluidSynth jazz rendering pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fluidsynth-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install synthesizer and sound bank
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth fluid-soundfont-gm python3-mido
+          fluidsynth --version
+          test -s /usr/share/sounds/sf2/FluidR3_GM.sf2
+      - name: Render registered catalogue phrase
+        run: |
+          curl -fL --max-time 90 https://jazzomat.hfm-weimar.de/download/downloads/wjazzd.db -o wjazzd.db
+          echo 'af6a0d9debf042c3581565bd75baad591d32e166cd2ec7298519883de614bf12  wjazzd.db' | sha256sum -c -
+          /usr/bin/python3 - <<'PY'
+          import sqlite3,mido
+          con=sqlite3.connect('wjazzd.db')
+          rows=con.execute('SELECT onset,pitch,duration FROM melody WHERE melid=1 AND pitch>0 ORDER BY onset LIMIT 12').fetchall()
+          assert len(rows)==12
+          midi=mido.MidiFile(ticks_per_beat=480)
+          track=midi.add_track()
+          track.append(mido.Message('program_change',program=65,time=0))
+          events=[]
+          for onset,pitch,duration in rows:
+              start=round((onset-rows[0][0])*960)
+              end=start+max(1,round(duration*960))
+              events.extend([(start,1,round(pitch)),(end,0,round(pitch))])
+          last=0
+          for tick,on,pitch in sorted(events):
+              track.append(mido.Message('note_on' if on else 'note_off',note=pitch,velocity=80 if on else 0,time=tick-last))
+              last=tick
+          midi.save('query.mid')
+          print('Rendered source: WJAZD 1, 12 attacks, original timing')
+          PY
+          fluidsynth -ni -F query.wav -r 44100 /usr/share/sounds/sf2/FluidR3_GM.sf2 query.mid
+          python3 - <<'PY'
+          import wave,array,math
+          with wave.open('query.wav','rb') as w:
+              assert w.getsampwidth()==2
+              samples=array.array('h',w.readframes(w.getnframes()))
+              rms=math.sqrt(sum(x*x for x in samples)/len(samples))
+              print('WAV duration:',w.getnframes()/w.getframerate(),'RMS:',rms)
+              assert rms>10
+          PY
