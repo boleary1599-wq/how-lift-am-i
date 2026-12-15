@@ -44,3 +44,19 @@ Gmail SENT https://mail.google.com/mail/u/0/#all/1a2740d4098eb451. CEO approved 
 
 ## 2026-12-14 — COO outreach sent and confirmed
 CEO approved both drafts. Gmail returned SENT for Professor Simon Dixon (Tim Crawford referral; large-scale melodic indexes and datasets): https://mail.google.com/mail/u/0/#all/1a274c5951dbe114 and Alexander Lerch (thanks for MIDI2vec, jSymbolic and dataset directory; question about precomputed popular-music melodic indexes): https://mail.google.com/mail/u/0/#all/1a274c59fa6dd707 . Both drafts sent unchanged. Peng Dong follow-up held pending technical milestone; earlier request already sent. No financial commitments or commercial discovery claims. Await replies; no duplicate outreach.
+
+## 2026-12-15 — Hamilton permission and contributor acknowledgements
+Madeline Ann Hamilton explicitly permits use of her BiMMuDa dataset provided Lifted is not monetized (Gmail message 1a279d88cc27edd6). Source https://github.com/madelinehamilton/BiMMuDa ; paper https://doi.org/10.5334/tismir.168 (Hamilton, Ana Clemente, Edward Hall, Marcus Pearce, 2024): 371 full melody transcriptions and 1,133 section MIDIs, 1950–2022. Priority: private noncommercial symbolic catalogue pilot, verify repository version, terms, metadata, unique identities and MIDI parsing before indexing. Permission is not a blanket grant of underlying composition rights or commercial/public redistribution rights. No scraping. Other leads: POP909 (909 arrangements, MELODY track, repository MIT software license; verify data rights), CoCoPops (Humdrum melody/harmony, Billboard subset 214 complete melodic transcriptions; verify terms), Lakh (large mixed-quality full arrangements, melody selection needed), Beach Clark research https://emusicology.org/article/id/4639/ (dataset not public per Hamilton). No dataset ingested yet.
+
+### Standing acknowledgement register (initial, not exhaustive)
+Record every substantive helper, contribution, source, permission scope, thank-you status, required citations and agreed public credit. Thank people personally; check Sent before follow-ups. Public acknowledgements must not imply endorsement or partnership; confirm preferred attribution and logo placement. Cite dataset/tool authors separately. Review register before release and every publication. No private correspondence published.
+- Madeline Ann Hamilton: dataset permission and leads; thank-you pending; cite Hamilton, Clemente, Hall, Pearce.
+- Philippe Pasquier: Metacreation access/collaboration introduction; Keon Lee: MetaMIDI/GigaMIDI access guidance; Shakir: developer of proposed browser/search tool (referred, direct contribution not yet confirmed).
+- Simon Dixon: Dig That Lick, coverage and symbolic data advice; Tim Crawford: referral to Dixon (referenced in sent correspondence; original referral to verify).
+- George Fazekas: tune families, symbolic datasets, cover-control distinction and funding advice.
+- Emmanouil Benetos: infringement literature, cover datasets, referrals to Aditya Bhattacharjee and Yuke Liu (referrals only, not confirmed contributors).
+- Meinard Müller: literature and dataset pointers.
+- Alexander Lerch: dataset directory, MIDI2vec and jSymbolic.
+- Peng Dong / ACRCloud: complimentary evaluation offer and API guidance; logo acknowledgement subject to agreement, no rights grant for third-party audio.
+- Dataset/tool credits to track: WJAZD/Jazzomat, Solokit, FluidSynth, MedleyDB, librosa, Essentia, Demucs, mir_eval; verify exact authors and licenses before publication.
+Initial register based on reviewed correspondence, not exhaustive; reconcile remaining outreach and Sent before public credit. No new emails sent in this review.
