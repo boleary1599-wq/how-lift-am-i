@@ -1,0 +1,47 @@
+name: Lifted frozen 20-example benchmark v1
+on:
+  push:
+    paths:
+      - 'lab/frozen-benchmark-v1.json'
+      - 'lab/run-frozen-benchmark.py'
+      - '.github/workflows/frozen-benchmark-v1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install reproducible audio stack
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
+          python -m pip install --upgrade pip
+          python -m pip install 'numpy<2' 'librosa==0.11.0' 'mido==1.3.3' essentia mir_eval
+          fluidsynth --version
+          python - <<'PY'
+          import librosa, essentia, mir_eval, mido, numpy
+          print('librosa',librosa.__version__,'numpy',numpy.__version__,'mido',mido.__version__,'essentia',essentia.__version__,'mir_eval',mir_eval.__version__)
+          PY
+      - name: Retrieve and verify pinned MedleyDB sample
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --max-time 600 'https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz?download=1' -o /tmp/medley.tar.gz
+          echo 'dbb5b4ff5122233915d04cab4486ead1  /tmp/medley.tar.gz' | md5sum -c -
+          mkdir /tmp/medley
+          tar -xzf /tmp/medley.tar.gz -C /tmp/medley
+      - name: Generate and evaluate all 20 cases
+        run: python lab/run-frozen-benchmark.py /tmp/medley/MedleyDB_sample benchmark-output
+      - name: Upload complete report (audio remains ephemeral)
+        uses: actions/upload-artifact@v4
+        with:
+          name: lifted-frozen-benchmark-v1-results
+          path: benchmark-output/
+          if-no-files-found: error
+          retention-days: 90
