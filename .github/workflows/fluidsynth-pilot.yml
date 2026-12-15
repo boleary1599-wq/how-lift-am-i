@@ -68,14 +68,20 @@ jobs:
           y,sr=librosa.load('query.wav',sr=22050,mono=True)
           hop=128
           f,v,p=librosa.pyin(y,fmin=librosa.note_to_hz('C2'),fmax=librosa.note_to_hz('C7'),sr=sr,frame_length=1024,hop_length=hop)
-          pitches=np.where(v & np.isfinite(f),np.rint(librosa.hz_to_midi(f)), -1)
+          onset=librosa.onset.onset_detect(y=y,sr=sr,hop_length=hop,backtrack=True,units='frames')
+          boundaries=np.unique(np.r_[0,onset,len(f)])
           notes=[]
-          start=0
-          for i in range(1,len(pitches)+1):
-              if i==len(pitches) or pitches[i]!=pitches[start]:
-                  if pitches[start]>=0 and (i-start)*hop/sr>=0.045:
-                      notes.append(int(pitches[start]))
-                  start=i
+          for a,b in zip(boundaries[:-1],boundaries[1:]):
+              if (b-a)*hop/sr<0.045:
+                  continue
+              lo=a+int((b-a)*0.2)
+              hi=max(lo+1,b-int((b-a)*0.2))
+              valid=v[lo:hi] & np.isfinite(f[lo:hi])
+              if valid.sum()<3 or valid.mean()<0.5:
+                  continue
+              midi=librosa.hz_to_midi(f[lo:hi][valid])
+              notes.append(int(np.rint(np.median(midi))))
+          print('Detected onset times:',librosa.frames_to_time(onset,sr=sr,hop_length=hop).tolist())
           print('Extracted notes:',notes)
           json.dump(notes,open('merlin-notes.json','w'))
           PY
