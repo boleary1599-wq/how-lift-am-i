@@ -29,4 +29,4 @@ jobs:
           sbcl --non-interactive --load /tmp/quicklisp.lisp --eval '(quicklisp-quickstart:install :path "/tmp/quicklisp/")'
       - name: Load original IDyOM and verify similarity entry point
         run: |
-          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --eval '(push #p"/tmp/idyom/" asdf:*central-registry*)' --eval '(ql:quickload :idyom)' --eval '(assert (fboundp (find-symbol "IDYOM-DISSIMILARITY" "SIMILARITY")))' --eval '(format t "~&IDyOM similarity entry point loaded successfully.~%")'
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --eval '(push #p"/tmp/idyom/" asdf:*central-registry*)' --eval '(defparameter cl-user::*idyom-root* #p"/tmp/idyom/")' --eval '(ql:quickload :idyom)' --eval '(assert (fboundp (find-symbol "IDYOM-DISSIMILARITY" "SIMILARITY")))' --eval '(format t "~&IDyOM similarity entry point loaded successfully.~%")'
