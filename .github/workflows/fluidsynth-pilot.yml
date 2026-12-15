@@ -71,6 +71,7 @@ jobs:
           onset=librosa.onset.onset_detect(y=y,sr=sr,hop_length=hop,backtrack=True,units='frames')
           boundaries=np.unique(np.r_[0,onset,len(f)])
           notes=[]
+          events=[]
           for a,b in zip(boundaries[:-1],boundaries[1:]):
               if (b-a)*hop/sr<0.045:
                   continue
@@ -81,9 +82,48 @@ jobs:
                   continue
               midi=librosa.hz_to_midi(f[lo:hi][valid])
               notes.append(int(np.rint(np.median(midi))))
+              events.append([float(a*hop/sr),notes[-1]])
           print('Detected onset times:',librosa.frames_to_time(onset,sr=sr,hop_length=hop).tolist())
           print('Extracted notes:',notes)
           json.dump(notes,open('merlin-notes.json','w'))
+          json.dump({'raw':librosa.frames_to_time(onset,sr=sr,hop_length=hop).tolist(),'events':events},open('merlin-events.json','w'))
+          PY
+      - name: Audit attacks against MIDI at 50 ms
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json,mido,functools
+          ref=[]
+          t=0
+          for msg in mido.MidiFile('query.mid'):
+              t+=msg.time
+              if msg.type=='note_on' and msg.velocity>0:
+                  ref.append((t,msg.note))
+          data=json.load(open('merlin-events.json'))
+          def audit(label,det):
+              @functools.lru_cache(None)
+              def match(i,j):
+                  if i==len(ref) or j==len(det):
+                      return (0,0,())
+                  choices=[match(i+1,j),match(i,j+1)]
+                  err=abs(ref[i][0]-det[j][0])
+                  if err<=0.050+1e-9:
+                      n,c,pairs=match(i+1,j+1)
+                      choices.append((n+1,c-err,((i,j),)+pairs))
+                  return max(choices,key=lambda x:(x[0],x[1]))
+              tp,_,pairs=match(0,0)
+              ri={i for i,j in pairs}
+              dj={j for i,j in pairs}
+              fp=len(det)-tp
+              fn=len(ref)-tp
+              print(label,'TP',tp,'FP',fp,'FN',fn,'precision',tp/max(1,len(det)),'recall',tp/max(1,len(ref)),'F1',2*tp/max(1,len(ref)+len(det)))
+              print('Missed:',[r for i,r in enumerate(ref) if i not in ri])
+              print('False:',[r for j,r in enumerate(det) if j not in dj])
+              print('Timing errors ms:',[round(1000*(det[j][0]-ref[i][0]),2) for i,j in pairs])
+              if label=='emitted notes':
+                  print('Pitch correct among matched:',sum(ref[i][1]==det[j][1] for i,j in pairs),'/',tp)
+                  print('Pitch mismatches:',[(ref[i],det[j]) for i,j in pairs if ref[i][1]!=det[j][1]])
+          audit('raw onsets',[(t,None) for t in data['raw']])
+          audit('emitted notes',data['events'])
           PY
       - name: Spock exact interval catalogue search
         run: |
