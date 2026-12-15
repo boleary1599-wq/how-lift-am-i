@@ -69,7 +69,25 @@ jobs:
           hop=128
           f,v,p=librosa.pyin(y,fmin=librosa.note_to_hz('C2'),fmax=librosa.note_to_hz('C7'),sr=sr,frame_length=1024,hop_length=hop)
           onset=librosa.onset.onset_detect(y=y,sr=sr,hop_length=hop,backtrack=True,units='frames')
-          boundaries=np.unique(np.r_[0,onset,len(f)])
+          # Stable pitch runs provide independent boundary candidates.
+          q=np.where(v & np.isfinite(f),np.rint(librosa.hz_to_midi(f)),-1)
+          stable=[]
+          a=0
+          for b in range(1,len(q)+1):
+              if b==len(q) or q[b]!=q[a]:
+                  if q[a]>=0 and (b-a)*hop/sr>=0.060:
+                      stable.append((a,int(q[a])))
+                  a=b
+          # Prefer stable pitch boundaries when acoustic evidence is nearby.
+          # Retain isolated acoustic attacks for repeated pitches.
+          merge=int(round(0.040*sr/hop))
+          candidates=[a for a,pitch in stable]
+          for a in onset:
+              if not any(abs(int(a)-b)<=merge for b in candidates):
+                  candidates.append(int(a))
+          boundaries=np.unique(np.r_[sorted(candidates),len(f)]).astype(int)
+          print('Stable pitch candidates:',stable)
+          print('Hybrid boundaries:',librosa.frames_to_time(boundaries,sr=sr,hop_length=hop).tolist())
           notes=[]
           events=[]
           for a,b in zip(boundaries[:-1],boundaries[1:]):
