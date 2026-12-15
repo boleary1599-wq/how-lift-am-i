@@ -288,7 +288,11 @@ export default {
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
   if(request.method!=="POST")return reply({error:"POST required"},405);
   if(new URL(request.url).pathname==='/cultural'){
-   try{return reply(await culturalSearch(await request.json()));}
+   try{
+    if(!env.RATE_LIMITER)return reply({error:"Service not configured"},503);
+    if(!(await env.RATE_LIMITER.limit({key:"global"})).success)return reply({error:"Research quota reached"},429);
+    return reply(await culturalSearch(await request.json()));
+   }
    catch(e){return reply({error:String(e.message||e)},502);}
   }
   if(!env.GEMINI_API_KEY||!env.GEMINI_MODEL||!env.RATE_LIMITER)return reply({error:"Service not configured"},503);
