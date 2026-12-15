@@ -1,0 +1,95 @@
+{
+  "benchmark": "Lifted frozen musical-example benchmark",
+  "version": "1.0-candidate",
+  "status": "FREEZE CANDIDATE — execution and independent editorial audit required before acceptance",
+  "purpose": "Evaluate melody extraction across controlled simple phrases, rapid/rhythmically complex phrases, instrumental timbres, and challenging real recordings. This is not a commercial lift-discovery accuracy claim.",
+  "source": {
+    "dataset": "MedleyDB Sample",
+    "version": "Zenodo record 1438309",
+    "url": "https://zenodo.org/records/1438309",
+    "archive": "MedleyDB_Sample.tar.gz",
+    "md5": "dbb5b4ff5122233915d04cab4486ead1",
+    "license": "CC BY-NC-SA 4.0; non-commercial research only; do not redistribute audio"
+  },
+  "groups": [
+    {
+      "id": "S",
+      "name": "Straightforward",
+      "count": 5,
+      "method": "Fresh MIDI generated from fixed, independently known 12-note monophonic phrases; clean GM piano lead with quiet bass accompaniment.",
+      "cases": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "id": "R",
+      "name": "Rapid and rhythmically complicated",
+      "count": 5,
+      "method": "Fresh MIDI generated from fixed 16-note phrases with short notes, syncopation, rests and repeated-note rearticulation; fixed tempo and accompaniment.",
+      "cases": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T",
+      "name": "Instrumental timbres",
+      "count": 5,
+      "method": "Same fixed melody rendered with five General MIDI lead programs, plus identical accompaniment.",
+      "cases": [
+        "T01-piano",
+        "T02-electric-guitar",
+        "T03-flute",
+        "T04-trumpet",
+        "T05-violin"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Challenging recordings",
+      "count": 5,
+      "method": "Five distinct MedleyDB Sample mixes with published melody annotations; selected deterministically from the checksum-verified archive and recorded in the run manifest.",
+      "cases": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ]
+    }
+  ],
+  "freezeRules": [
+    "Do not change source phrases, MIDI generation, tempo, instrument programs, audio rendering settings, dataset archive checksum, extraction versions, or metrics after freeze.",
+    "Any change creates a new benchmark version; preserve v1 unchanged.",
+    "Keep expected synthetic MIDI events and real-recording annotation files out of the extractor's input.",
+    "Report every case, including failures; no threshold tuning on this benchmark.",
+    "Synthetic controls and real recordings are separate strata and must never be collapsed into one headline score.",
+    "MedleyDB is non-commercial research material; this benchmark is for non-commercial lab evaluation only."
+  ],
+  "metrics": {
+    "synthetic": [
+      "raw pitch accuracy",
+      "overall accuracy",
+      "voicing recall",
+      "voicing false alarm",
+      "note-event precision/recall/F1",
+      "onset tolerance ±50 ms"
+    ],
+    "real": [
+      "raw pitch accuracy",
+      "raw chroma accuracy",
+      "overall accuracy",
+      "voicing recall",
+      "voicing false alarm"
+    ],
+    "report": "Per-case and per-stratum metrics, exact source identity, archive checksum, software versions and failures."
+  },
+  "acceptance": "No pass threshold is assigned until the first untouched baseline has been run and independently reviewed. Preserve raw measurements; do not retrofit thresholds."
+}
