@@ -101,6 +101,33 @@ jobs:
               midi=librosa.hz_to_midi(f[lo:hi][valid])
               notes.append(int(np.rint(np.median(midi))))
               events.append([float(a*hop/sr),notes[-1]])
+          # Validate same-pitch rearticulations using audio only.
+          rms=librosa.feature.rms(y=y,frame_length=1024,hop_length=hop)[0]
+          flux=librosa.onset.onset_strength(y=y,sr=sr,hop_length=hop,n_fft=1024)
+          w=max(1,round(0.035*sr/hop))
+          flux_floor=float(np.percentile(flux,90))
+          kept=[]
+          for t,pitch in events:
+              if kept and pitch==kept[-1][1]:
+                  i=round(t*sr/hop)
+                  prev=round(kept[-1][0]*sr/hop)
+                  before=rms[max(prev,i-3*w):max(prev+1,i-w)]
+                  valley=rms[max(0,i-w):i+1]
+                  after=rms[i:min(len(rms),i+2*w+1)]
+                  prior=float(np.max(before)) if len(before) else 0.0
+                  low=float(np.min(valley)) if len(valley) else 0.0
+                  peak=float(np.max(after)) if len(after) else 0.0
+                  fresh=float(np.max(flux[max(0,i-w):i+2*w+1]))
+                  dip=prior>0 and low<0.75*prior and peak>1.25*max(low,1e-9)
+                  transient=fresh>max(1e-9,1.5*flux_floor)
+                  established=t-kept[-1][0]>=0.080
+                  accept=established and (dip or transient)
+                  print('Repeat validation:',t,pitch,'dip',dip,'transient',transient,'established',established,'accepted',accept)
+                  if not accept:
+                      continue
+              kept.append([t,pitch])
+          events=kept
+          notes=[pitch for t,pitch in events]
           print('Detected onset times:',librosa.frames_to_time(onset,sr=sr,hop_length=hop).tolist())
           print('Extracted notes:',notes)
           json.dump(notes,open('merlin-notes.json','w'))
