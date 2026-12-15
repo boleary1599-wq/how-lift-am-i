@@ -89,6 +89,45 @@ jobs:
           print('Labelled self-retrieval:',target['song_id'],'found:',target['song_id'] in hits,'distinct candidates:',len(hits))
           assert target['song_id'] in hits
           PY
+      - name: Spock cross-song exact interval discovery
+        run: |
+          python - <<'PY'
+          import json, collections, itertools, hashlib
+          from pathlib import Path
+          blob=Path('/tmp/bimmuda-index.json').read_bytes()
+          assert hashlib.sha256(blob).hexdigest()=='1eeb2f5310f1ffa11ab28cff288dd38967cff242acd090abddc5fe11dbe32794'
+          songs=[r for r in json.loads(blob) if r['section']=='full']
+          byid={r['song_id']:r for r in songs}
+          assert len(byid)==len(songs)==363
+          def search_index(records):
+              index=collections.defaultdict(list)
+              for r in records:
+                  iv=r['intervals']
+                  for i in range(len(iv)-10):
+                      index[tuple(iv[i:i+11])].append((r['song_id'],i))
+              return index
+          index=search_index(songs)
+          pairs={}
+          for pattern,locations in index.items():
+              if len({a for a,b in locations})<2: continue
+              for (a,i),(b,j) in itertools.combinations(locations,2):
+                  if a==b: continue
+                  x,y=byid[a],byid[b]
+                  if (x['artist'].casefold(),x['title'].casefold())==(y['artist'].casefold(),y['title'].casefold()): continue
+                  u,v=x['intervals'],y['intervals']
+                  while i>0 and j>0 and u[i-1]==v[j-1]: i-=1; j-=1
+                  n=11
+                  while i+n<len(u) and j+n<len(v) and u[i+n]==v[j+n]: n+=1
+                  key=tuple(sorted((a,b)))
+                  if key not in pairs or n>pairs[key][0]:
+                      pairs[key]=(n,a,i,b,j)
+          ranked=sorted(pairs.values(),key=lambda r:(-r[0],r[1],r[2],r[3],r[4]))
+          print('Distinct chart-entry pairs with exact 12+ note interval matches:',len(ranked))
+          for n,a,i,b,j in ranked[:20]:
+              x,y=byid[a],byid[b]
+              print(json.dumps(dict(notes=n+1,first=dict(artist=x['artist'],title=x['title'],year=x['year'],attack_index=i),second=dict(artist=y['artist'],title=y['title'],year=y['year'],attack_index=j),status='unreviewed interval resemblance')))
+          print('Exploratory scan only; no lift classification, no accuracy or independent benchmark claim.')
+          PY
       - name: Remove research data
         if: always()
         run: rm -rf /tmp/bimmuda /tmp/bimmuda-index.json
