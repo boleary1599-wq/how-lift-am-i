@@ -202,3 +202,5 @@ Created .github/workflows/solokit-test.yml, commit 3b83b023d62c3128bd2ed761152ca
 
 ## FluidSynth rendering pilot — 15 December 2026
 Solokit run 49505508404 verified from logs: 456 solos, Art Pepper Anthropology rank 1, sole exact match, labelled self-retrieval only. FluidSynth workflow .github/workflows/fluidsynth-pilot.yml committed 934efcf37a43a233430d97c7ee341c8120844d51; installs free synth and GM soundfont, renders 12 attacks from hash-verified WJAZD source 1 and checks non-silent WAV. Installation/render pending log verification. Editor limitation: synthesized monophonic audio is not commercial recording or stem separation proof; no matcher acceptance claimed.
+
+FluidSynth result verified: run 49507935831 completed success, runtime 2.4.8, database SHA verified, 12 attacks rendered to 7.3346-second WAV, RMS 239.6423. PipeWire/GLib warnings nonfatal. Runner-local WAV not retained as artifact; regenerate in integrated workflow. Next: Merlin WAV-only extraction then Spock catalogue search; no real recording or lift discovery claim.
