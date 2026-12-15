@@ -229,12 +229,68 @@ function validateInfluences(items,sources,target){
  }
  return out;
 }
+
+// Cultural metadata route: independent of AI research.
+const culturalCache=new Map();
+let culturalQueue=Promise.resolve();
+async function culturalGet(path,params){
+ const url='https://musicbrainz.org/ws/2/'+path+'?'+new URLSearchParams({...params,fmt:'json'});
+ const cached=culturalCache.get(url);
+ if(cached&&Date.now()-cached.time<3600000)return cached.data;
+ const task=culturalQueue.catch(()=>{}).then(async()=>{
+  for(const delay of [1100,3000,6000]){
+   await new Promise(r=>setTimeout(r,delay));
+   try{
+    const response=await fetch(url,{headers:{'User-Agent':'LiftedResearch/0.1 (https://github.com/boleary1599-wq/how-lift-am-i)'},signal:AbortSignal.timeout(8000)});
+    if(!response.ok)continue;
+    const data=await response.json();
+    if(culturalCache.size>=128)culturalCache.delete(culturalCache.keys().next().value);
+    culturalCache.set(url,{time:Date.now(),data});return data;
+   }catch{}
+  }
+  throw Error('MusicBrainz unavailable');
+ });
+ culturalQueue=task;return task;
+}
+async function culturalSearch(body){
+ const name=String(body.artist||'').trim();
+ if(!name||name.length>150)throw Error('Artist required');
+ if(!body.selection){
+  const data=await culturalGet('artist/',{query:'artist:"'+name.replace(/"/g,'')+'"',limit:'25'});
+  const exact=(data.artists||[]).filter(a=>a.name.toLowerCase()===name.toLowerCase()).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+  return {status:exact.length?'choose':'not found',candidates:exact.map((a,i)=>({id:a.id,label:a.name+(i?' ('+(i+1)+')':''),description:a.disambiguation,country:a.country,type:a.type}))};
+ }
+ const id=String(body.selection);
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error('Invalid artist ID');
+ const seed=await culturalGet('artist/'+id,{inc:'artist-rels'});
+ if(seed.name.toLowerCase()!==name.toLowerCase())throw Error('Artist selection mismatch');
+ const members=new Map((seed.relations||[]).filter(r=>r.type==='member of band'&&r.direction==='backward'&&r.artist).map(r=>[r.artist.id,r.artist.name]));
+ const edges=new Map(),failures=[];
+ for(const [mid,via] of [...members].sort().slice(0,3)){
+  try{
+   const m=await culturalGet('artist/'+mid,{inc:'artist-rels'});
+   for(const r of m.relations||[]){
+    const b=r.artist;if(r.type!=='member of band'||b?.type!=='Group'||b.id===id)continue;
+    const key=mid+'|'+b.id;
+    const e=edges.get(key)||{via,band:b.name,band_id:b.id,source:'https://musicbrainz.org/artist/'+mid,periods:[]};
+    const p=[r.begin||null,r.end||null];if(!e.periods.some(x=>JSON.stringify(x)===JSON.stringify(p)))e.periods.push(p);edges.set(key,e);
+   }
+  }catch{failures.push(via)}
+ }
+ const counts=new Map();for(const e of edges.values())counts.set(e.band_id,(counts.get(e.band_id)||0)+1);
+ return {status:failures.length||members.size>3?'partial':'ok',members_total:members.size,members_attempted:Math.min(3,members.size),failures,edges:[...edges.values()].sort((a,b)=>counts.get(b.band_id)-counts.get(a.band_id)||a.band.localeCompare(b.band))};
+}
+
 export default {
  async fetch(request,env){
   const headers={"Access-Control-Allow-Origin":"https://boleary1599-wq.github.io","Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Content-Type":"application/json"};
   const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
   if(request.method!=="POST")return reply({error:"POST required"},405);
+  if(new URL(request.url).pathname==='/cultural'){
+   try{return reply(await culturalSearch(await request.json()));}
+   catch(e){return reply({error:String(e.message||e)},502);}
+  }
   if(!env.GEMINI_API_KEY||!env.GEMINI_MODEL||!env.RATE_LIMITER)return reply({error:"Service not configured"},503);
   let stage="request";
   try{
