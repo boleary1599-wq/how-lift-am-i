@@ -1,4 +1,4 @@
-name: Isolated public domain audio probe
+name: Isolated public domain audio probe — live comparison acceptance
 on:
   workflow_dispatch:
   push:
