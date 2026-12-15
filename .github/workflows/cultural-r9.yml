@@ -1,0 +1,32 @@
+name: Cultural R9 unfamiliar artists
+on:
+  push:
+    paths:
+      - '.github/workflows/cultural-r9.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          PYTHONPATH=lab python - <<'PY'
+          from cultural_discovery import discover
+          import json
+          failed=[]
+          for name in ['Stereolab','Tortoise','The Raincoats']:
+              try:
+                  r=discover(name,limit=3)
+                  print(name,json.dumps(r,ensure_ascii=False),flush=True)
+                  edges=r.get('edges',[])
+                  assert edges and not r.get('failures')
+                  assert len({(e['via'],e['band_id']) for e in edges})==len(edges)
+                  assert all(e['source'].startswith('https://musicbrainz.org/artist/') for e in edges)
+              except Exception as e:
+                  failed.append(name)
+                  print(name,'FAIL',repr(e),flush=True)
+          assert not failed,failed
+          PY
