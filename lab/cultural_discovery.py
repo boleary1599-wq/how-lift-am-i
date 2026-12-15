@@ -11,12 +11,17 @@ def get(path, **params):
         except (urllib.error.URLError,TimeoutError) as e:
             print('Retry:',e,flush=True)
     raise RuntimeError('Metadata unavailable: '+path)
-def discover(name, limit=5):
+def discover(name, limit=5, selection=None):
     candidates=get('artist/',query='artist:"'+name.replace('"','')+'"',limit=25)['artists']
     exact=[a for a in candidates if a['name'].casefold()==name.casefold()]
-    if len(exact)!=1:
-        return {'status':'ambiguous' if exact else 'not found','candidates':exact or candidates}
-    seed=exact[0]
+    exact.sort(key=lambda a:(-a.get('score',0),a['id']))
+    choices=[{'id':a['id'],'label':a['name']+(f' ({i+1})' if i else ''),'country':a.get('country'),'description':a.get('disambiguation'),'type':a.get('type')} for i,a in enumerate(exact)]
+    if selection is not None:
+        seed=next((a for a in exact if a['id']==selection),None)
+        if seed is None: return {'status':'invalid selection','candidates':choices}
+    elif len(exact)!=1:
+        return {'status':'ambiguous' if exact else 'not found','candidates':choices}
+    else: seed=exact[0]
     a=get('artist/'+seed['id'],inc='artist-rels')
     members={r['artist']['id']:r['artist']['name'] for r in a.get('relations',[]) if r['type']=='member of band' and r.get('artist') and r.get('direction')=='backward'}
     edges={}
@@ -39,6 +44,6 @@ def discover(name, limit=5):
     return {'status':'partial' if failures or len(members)>limit else 'ok','seed':seed['id'],'members_total':len(members),'members_attempted':min(limit,len(members)),'failures':failures,'edges':sorted(edges.values(),key=lambda e:(-counts[e['band_id']],e['band'],e['via']))}
 if __name__=='__main__':
     import sys
-    result=discover(sys.argv[1])
+    result=discover(sys.argv[1],selection=sys.argv[2] if len(sys.argv)>2 else None)
     print(json.dumps(result,ensure_ascii=False,indent=2))
     assert result.get('edges') and not result.get('failures'), 'Live relationship test failed'
