@@ -1,4 +1,4 @@
-name: pYIN melody extraction benchmark
+name: pYIN melody extraction benchmark — annotated real audio
 on:
   workflow_dispatch:
   push:
