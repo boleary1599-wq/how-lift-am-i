@@ -13,4 +13,5 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: python lab/cultural_discovery.py "The Fall"
+      - run: PYTHONPATH=lab python -c "from cultural_discovery import discover; r=discover('The Fall'); assert r['status']=='ambiguous'; print(r); assert len({c['label'] for c in r['candidates']})==len(r['candidates']); assert discover('The Fall',selection='invalid')['status']=='invalid selection'"
+      - run: python lab/cultural_discovery.py "The Fall" d5da1841-9bc8-4813-9f89-11098090148e
