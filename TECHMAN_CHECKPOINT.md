@@ -198,3 +198,7 @@ Next execution: expanded the same Demucs + pYIN/MELODIA comparison to two distin
 
 ## 15 December 2026 — Solokit isolated pilot
 Created .github/workflows/solokit-test.yml, commit 3b83b023d62c3128bd2ed761152ca6ab124d7925. Core MIT software and WJAZD ODbL database, research only for this pilot. One exact interval query from first catalogue solo, source ID withheld from search; top-five self-retrieval criterion. Editor challenge: same-corpus self-retrieval is a smoke test, not independent discovery, no negative controls or commercial audio evidence. No acceptance or installation success claimed until logs verified. No production changes or paid services authorized.
+
+
+## FluidSynth rendering pilot — 15 December 2026
+Solokit run 49505508404 verified from logs: 456 solos, Art Pepper Anthropology rank 1, sole exact match, labelled self-retrieval only. FluidSynth workflow .github/workflows/fluidsynth-pilot.yml committed 934efcf37a43a233430d97c7ee341c8120844d51; installs free synth and GM soundfont, renders 12 attacks from hash-verified WJAZD source 1 and checks non-silent WAV. Installation/render pending log verification. Editor limitation: synthesized monophonic audio is not commercial recording or stem separation proof; no matcher acceptance claimed.
