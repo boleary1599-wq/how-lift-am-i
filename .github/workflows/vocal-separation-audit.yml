@@ -1,4 +1,4 @@
-name: Vocal separation melody experiment
+name: Vocal separation melody experiment — direct musical-goal acceptance
 on:
   workflow_dispatch:
   push:
