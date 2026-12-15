@@ -101,7 +101,7 @@ for i,(tid,mix,ann) in enumerate(chosen,1):
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(mix),'-t','30','-ac','1','-ar','44100',str(wav)],check=True)
     # Use the existing published MELODY1 annotation, clipped to the 30-second segment.
     ref=OUT/f'C{i:02}.csv'
-    a=np.loadtxt(ann,delimiter=',',ndmin=2); a=a[(a[:,0]>=0)&(a[:,0]<30)]
+    rows=[]\n    with open(ann,newline='') as fh:\n        for row in csv.reader(fh):\n            if len(row)<2: continue\n            try: rows.append((float(row[0]),float(row[1])))\n            except ValueError: continue\n    a=np.asarray(rows,dtype=float).reshape((-1,2)); a=a[(a[:,0]>=0)&(a[:,0]<30)]
     np.savetxt(ref,a,delimiter=',',fmt='%.6f')
     results.append(evaluate(str(wav),str(ref),f'C{i:02}:{tid}'))
     cases.append({'id':f'C{i:02}','track':tid,'audio':str(wav),'reference':str(ref),'type':'real-MedleyDB','annotation':'MELODY1'})
