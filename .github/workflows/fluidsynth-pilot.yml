@@ -9,7 +9,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Install synthesizer and sound bank
         run: |
@@ -50,4 +50,58 @@ jobs:
               rms=math.sqrt(sum(x*x for x in samples)/len(samples))
               print('WAV duration:',w.getnframes()/w.getframerate(),'RMS:',rms)
               assert rms>10
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Merlin and Spock dependencies
+        run: |
+          python -m pip install librosa==0.11.0
+          git clone --depth 1 https://github.com/kajica2/solokit.git
+          git -C solokit rev-parse HEAD
+          python -m pip install -e solokit
+          sha256sum query.wav
+      - name: Merlin WAV-only melody extraction
+        run: |
+          python - <<'PY'
+          import librosa,numpy as np,json
+          y,sr=librosa.load('query.wav',sr=22050,mono=True)
+          hop=128
+          f,v,p=librosa.pyin(y,fmin=librosa.note_to_hz('C2'),fmax=librosa.note_to_hz('C7'),sr=sr,frame_length=1024,hop_length=hop)
+          pitches=np.where(v & np.isfinite(f),np.rint(librosa.hz_to_midi(f)), -1)
+          notes=[]
+          start=0
+          for i in range(1,len(pitches)+1):
+              if i==len(pitches) or pitches[i]!=pitches[start]:
+                  if pitches[start]>=0 and (i-start)*hop/sr>=0.045:
+                      notes.append(int(pitches[start]))
+                  start=i
+          print('Extracted notes:',notes)
+          json.dump(notes,open('merlin-notes.json','w'))
+          PY
+      - name: Spock exact interval catalogue search
+        run: |
+          python - <<'PY'
+          import json
+          from solokit.corpora import WJAZDCorpus
+          notes=json.load(open('merlin-notes.json'))
+          assert len(notes)>=12, 'Merlin extracted fewer than 12 notes'
+          pattern=[b-a for a,b in zip(notes[:12],notes[1:12])]
+          corpus=WJAZDCorpus('wjazzd.db')
+          assert len(corpus)==456
+          results=corpus.search(pattern,transformation='interval',min_similarity=1.0,max_length_difference=0,limit=50)
+          print('Query intervals:',pattern,'matches:',len(results))
+          ranked=[dict(id=r.melid,artist=r.performer,title=r.title,similarity=r.match.similarity) for r in results]
+          print(ranked[:5])
+          json.dump(ranked,open('spock-results.json','w'))
+          PY
+      - name: Evaluate registered target after search
+        run: |
+          python - <<'PY'
+          import json
+          results=json.load(open('spock-results.json'))
+          ranks=[i for i,r in enumerate(results,1) if r['id']=='wjazzd-1']
+          print('Target rank:',ranks)
+          assert ranks and ranks[0]<=5, 'Controlled audio retrieval failed'
+          print('PASS: labelled synthesized audio retrieval only')
           PY
