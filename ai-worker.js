@@ -74,22 +74,27 @@ function excerptEvidence(source,target,candidate){
  if(!has(context,target.artist)||!has(context,candidate.artist))return null;
  const sentences=raw.split(/(?<=[.!?])\s+|\n+/);
  const candidateArticle=norm(source.title).startsWith(norm(candidate.title)+" ")&&has(source.title,candidate.artist);
+ // An adjacent sentence may name an earlier song and the next name the target,
+ // but ONLY if the second states an explicit musical reuse of the preceding song.
+ // This preserves the song-pair gate; simple co-mentions never qualify.
+ const bridgeCue=/\b(?:contains?|borrows?|reuses?|adapts?|repurposes?|lifts?|incorporates?)\b.{0,95}\b(?:melody|riff|hook|bassline|chord progression)\b/i;
+ const specificMusic=/\b(?:vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signatures?|metres?|meters?|mixed meters?|syncopation|song structure|musical structure)\b/i;
  for(let i=0;i<sentences.length;i++){
-  const excerpt=sentences[i];
-  // Two song titles and the relationship must share one sentence; a nearby sentence can identify its musical dimension.
-  const nearby=excerpt+" "+(sentences[i+1]||"");
-  // Keep this local: documentary excerpt controls intentionally load this function
-  // separately from the broader candidate-discovery ranking constants.
-  const specificMusic=/\b(?:vocal melody|melodic|melody|riff|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signatures?|metres?|meters?|mixed meters?|syncopation|song structure|musical structure)\b/i;
-  const candidatePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(excerpt.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(excerpt);
-  if(!titleInSource(excerpt,target.title,source)||!(titleInSource(excerpt,candidate.title,source)||candidatePronoun))continue;
-  if((/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt))||excerpt.includes('?'))continue;
-  if(!specificMusic.test(nearby))continue;
-  if(!(/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same|based on|derived from|adapted from|taken from|modeled on|modelled on|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i.test(excerpt)||/\b(?:us(?:e|ed|es|ing)|reus(?:e|ed|es|ing)|built around|draws? on)\b.{0,65}\b(?:its|the|their|original)\b.{0,30}\b(?:riffs?|melod(?:y|ies)|basslines?|chord progression|musical hook)\b/i.test(excerpt)))continue;
-  return {excerpt:specificMusic.test(excerpt)?excerpt:nearby,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
+  const sentence=sentences[i],next=sentences[i+1]||'';
+  const bridge=!!next&&titleInSource(sentence,candidate.title,source)&&titleInSource(next,target.title,source)&&bridgeCue.test(next);
+  for(const excerpt of [sentence,...(bridge?[sentence+' '+next]:[])]){
+   const nearby=excerpt+' '+next;
+   const candidatePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(excerpt.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(excerpt);
+   if(!titleInSource(excerpt,target.title,source)||!(titleInSource(excerpt,candidate.title,source)||candidatePronoun))continue;
+   if((/\b(not|never|denied|denies|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|whether|might|could|may)\b/i.test(excerpt)&&!explicitResemblanceAfterDispute(excerpt))||excerpt.includes('?'))continue;
+   if(!specificMusic.test(nearby))continue;
+   if(!(/\b(sample|sampled|samples|sampling|interpolated|borrowed|copied|copies|lifted|ripped off|stole|stolen|steals|resembles|similar|influenced|inspired|compared|same|based on|derived from|adapted from|taken from|modeled on|modelled on|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by|mutated version of)\b/i.test(excerpt)||/\b(?:us(?:e|ed|es|ing)|reus(?:e|ed|es|ing)|built around|draws? on)\b.{0,65}\b(?:its|the|their|original)\b.{0,30}\b(?:riffs?|melod(?:y|ies)|basslines?|chord progression|musical hook)\b/i.test(excerpt)))continue;
+   return {excerpt:specificMusic.test(excerpt)?excerpt:nearby,url:u.href,status:'EXCERPT_SUPPORT_ONLY',host:u.hostname};
+  }
  }
  return null;
 }
+
 
 // Evidence-aware ranking for documentary musical candidate discovery.
 // A source is not support unless it names both recordings and both artists.
@@ -128,7 +133,7 @@ function titleInSource(excerpt,title,source){
  return attestedTitleForms(source,title).some(form=>context.includes(" "+form+" "));
 }
 
-const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|based on|derived from|adapted from|taken from|modeled on|modelled on|same riff|same melody|same chord progression|shared chord progression|identical chord progression|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
+const directCue = /\b(sampled|interpolat\w*|borrow\w*|stole|stolen|steals|lifted|ripped off|copied|based on|derived from|adapted from|taken from|modeled on|modelled on|same riff|same melody|same chord progression|shared chord progression|identical chord progression|mutated version of|melodic similarity|similar melody|compared(?: with| to)?|resembles|resemblance|sounds like)\b/i;
 const lineageCue = /\b(influenc\w*|inspir\w*|influenced by|inspired by|in debt to|ripped straight from|rhythmic debt to|in the style of|reminiscent of|precursor|forerunner|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
 const featureCue = /\b(vocal melody|melodic|melody|riffs?|bassline|bass line|chord progression|harmony|rhythmic|rhythm|drum pattern|guitar figure|hook|sample|interpolation|time signatures?|metres?|meters?|mixed meters?|syncopation|song structure|musical structure)\b/i;
 const weakDomain = /(^|\.)(reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|tiktok\.com|pinterest\.com)$/i;
@@ -323,7 +328,7 @@ export default {
    const research=async(extraQueries=null,validatedAliases=[])=>{
     if(!env.TAVILY_API_KEY)throw Error("Research not configured");
     const queries=extraQueries||[
-     '"'+artist+'" "'+discoveryTitle+'" "rip off" OR "ripped off" OR "rip-off"',
+     '"'+artist+'" "'+discoveryTitle+'" ("borrowed melody" OR "verse melody" OR "mutated melody" OR "ripped off")',
      '"'+discoveryTitle+'" "'+artist+'" (sampled OR interpolated OR "used its riff" OR "used its melody" OR "reused its riff")',
      '"'+artist+'" "'+discoveryTitle+'" ("same chord progression" OR "same riff" OR "sounds like" OR "similar melody")',
      '"'+discoveryTitle+'" "'+artist+'" ("musical analysis" OR "song structure" OR "chord progression" OR "instrumental melody" OR "rhythmic pattern")',
@@ -396,7 +401,7 @@ export default {
     }
     const genericRecovery=[ [quote(artist),quote(discoveryTitle),'("melodic similarity" OR "musical comparison" OR "based on" OR "derived from" OR "later songs" OR "borrowed the melody")'].join(" "), [quote(discoveryTitle),quote(artist),'("later songs" OR "adapted from" OR "borrowed the melody" OR "reuses the riff")'].join(" ") ];
     const influenceRecovery=[quote(discoveryTitle),quote(artist),'("influences" OR "inspiration" OR "influenced by") ("interview" OR "bass" OR "guitar" OR "songwriting")'].join(" ");
-    const riffRecovery=[quote(artist),quote(discoveryTitle),'(riff OR bassline OR "guitar figure") (borrowed OR stole OR lifted OR "based on" OR reworking)'].join(" ");
+    const riffRecovery=[quote(artist),quote(discoveryTitle),'(riff OR melody OR "verse melody" OR "guitar figure") (borrowed OR adapted OR "mutated version" OR lifted OR "based on")'].join(" ");
     const listenerRecovery=[quote(artist),quote(discoveryTitle),'("reminds me of" OR "sounds like" OR "similar melody") (verse OR chorus OR riff OR melody)'].join(" ");
     const guided=m.status==="fulfilled"?candidateQueries({title,artist},m.value):[];
     const historyRecovery=[quote(discoveryTitle),quote(artist),'song recording history songwriting interview'].join(" ");
