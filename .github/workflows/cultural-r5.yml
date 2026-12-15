@@ -1,0 +1,41 @@
+name: Cultural R5 recording credits
+on:
+  push:
+    paths:
+      - '.github/workflows/cultural-r5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  credits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          PYTHONPATH=lab python - <<'PY'
+          from cultural_discovery import get
+          import json
+          rows=get('recording/',query='recording:"Yesterday" AND artist:"The Beatles"',limit=50)['recordings']
+          exact=[r for r in rows if r['title'].casefold()=='yesterday' and any(c.get('artist',{}).get('name')=='The Beatles' for c in r.get('artist-credit',[]))]
+          assert exact,'No exact recording'
+          exact.sort(key=lambda r:(r.get('first-release-date') or '9999',-r.get('score',0),r['id']))
+          seed=exact[0]
+          print('Selected recording',seed['id'],seed.get('first-release-date'),'from',len(exact),'exact candidates',flush=True)
+          rec=get('recording/'+seed['id'],inc='artist-rels+work-rels')
+          credits=[]
+          for rel in rec.get('relations',[]):
+              if rel.get('artist'):
+                  credits.append({'type':rel['type'],'artist':rel['artist']['name'],'source':'https://musicbrainz.org/recording/'+seed['id']})
+          works=[]
+          for rel in rec.get('relations',[]):
+              if not rel.get('work'): continue
+              wid=rel['work']['id']
+              work=get('work/'+wid,inc='artist-rels+recording-rels')
+              writers=[{'type':r['type'],'artist':r['artist']['name']} for r in work.get('relations',[]) if r.get('artist')]
+              recordings=[{'id':r['recording']['id'],'title':r['recording']['title']} for r in work.get('relations',[]) if r.get('recording')]
+              works.append({'title':work['title'],'source':'https://musicbrainz.org/work/'+wid,'credits':writers,'recording_count':len(recordings),'sample_recordings':recordings[:10]})
+          print(json.dumps({'recording_credits':credits,'works':works},ensure_ascii=False,indent=2),flush=True)
+          assert any(w['credits'] and w['recording_count']>1 for w in works),'No credited work with multiple recordings'
+          assert any(c['type']=='producer' for c in credits),'Producer credit absent on selected recording'
+          PY
