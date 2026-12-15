@@ -1,0 +1,50 @@
+name: Solokit catalogue retrieval pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/solokit-test.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install upstream core
+        run: |
+          git clone --depth 1 https://github.com/kajica2/solokit.git
+          cd solokit
+          git rev-parse HEAD
+          python -m pip install -e .
+          if [ ! -f data/wjazzd.db ]; then
+            mkdir -p data
+            curl --fail --location --max-time 90 https://jazzomat.hfm-weimar.de/download/downloads/wjazzd.db -o data/wjazzd.db
+          fi
+          sha256sum data/wjazzd.db
+      - name: Labelled catalogue self-retrieval pilot
+        working-directory: solokit
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from solokit.corpora import WJAZDCorpus
+          db = 'data/wjazzd.db'
+          con = sqlite3.connect(db)
+          target = con.execute('SELECT melid FROM solo_info ORDER BY melid LIMIT 1').fetchone()[0]
+          pitches = [round(r[0]) for r in con.execute('SELECT pitch FROM melody WHERE melid=? AND pitch>0 ORDER BY onset LIMIT 12', (target,))]
+          assert len(pitches)==12
+          pattern = [b-a for a,b in zip(pitches,pitches[1:])]
+          corpus = WJAZDCorpus(db)
+          print('Catalogue size:',len(corpus),'query intervals:',pattern,flush=True)
+          assert len(corpus)>=456
+          results = corpus.search(pattern, transformation='interval', min_similarity=1.0, max_length_difference=0, limit=50)
+          for i,r in enumerate(results[:5],1):
+              print(i,r.melid,r.performer,r.title,r.match.similarity)
+          ranks = [i for i,r in enumerate(results,1) if r.melid==f'wjazzd-{target}']
+          print('Expected source ID:',target,'rank:',ranks,'returned matches:',len(results))
+          assert ranks and ranks[0]<=5, 'Source not in top five'
+          print('PASS: labelled self-retrieval only; not independent lift discovery')
+          PY
