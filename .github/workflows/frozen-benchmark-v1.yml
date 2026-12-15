@@ -26,8 +26,9 @@ jobs:
           python -m pip install 'numpy<2' 'librosa==0.11.0' 'mido==1.3.3' essentia mir_eval
           fluidsynth --version
           python - <<'PY'
+          import importlib.metadata as md
           import librosa, essentia, mir_eval, mido, numpy
-          print('librosa',librosa.__version__,'numpy',numpy.__version__,'mido',mido.__version__,'essentia',essentia.__version__,'mir_eval',mir_eval.__version__)
+          print({name:md.version(name) for name in ['librosa','numpy','mido','essentia','mir_eval']})
           PY
       - name: Retrieve and verify pinned MedleyDB sample
         run: |
