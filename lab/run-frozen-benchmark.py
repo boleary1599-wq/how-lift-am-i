@@ -59,7 +59,9 @@ def evaluate(audio, refpath, label):
     pitch,conf=es.PredominantPitchMelodia(frameSize=2048,hopSize=128,sampleRate=44100)(librosa.resample(y,orig_sr=sr,target_sr=44100).astype(np.float32))
     mt=np.arange(len(pitch))*128/44100
     me=mir_eval.melody.evaluate(r[:,0],r[:,1],mt,pitch)
-    merlin_raw=subprocess.run(['node','lab/benchmark-merlin.mjs',audio,refpath],check=True,capture_output=True,text=True)\n    merlin=json.loads(merlin_raw.stdout.strip().splitlines()[-1])\n    return {'case':label,'Merlin_current_engine':merlin,'pYIN':{k:round(float(v),5) for k,v in py.items()},'MELODIA':{k:round(float(v),5) for k,v in me.items()},'audio_seconds':round(len(y)/sr,3)}
+    merlin_raw=subprocess.run(['node','lab/benchmark-merlin.mjs',audio,refpath],check=True,capture_output=True,text=True)
+    merlin=json.loads(merlin_raw.stdout.strip().splitlines()[-1])
+    return {'case':label,'Merlin_current_engine':merlin,'pYIN':{k:round(float(v),5) for k,v in py.items()},'MELODIA':{k:round(float(v),5) for k,v in me.items()},'audio_seconds':round(len(y)/sr,3)}
 # Fixed, frozen 12-note phrases; intervals deliberately varied, all within comfortable register.
 simple=[
 [60,62,64,65,67,65,64,62,60,64,67,72],
@@ -101,7 +103,13 @@ for i,(tid,mix,ann) in enumerate(chosen,1):
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(mix),'-t','30','-ac','1','-ar','44100',str(wav)],check=True)
     # Use the existing published MELODY1 annotation, clipped to the 30-second segment.
     ref=OUT/f'C{i:02}.csv'
-    rows=[]\n    with open(ann,newline='') as fh:\n        for row in csv.reader(fh):\n            if len(row)<2: continue\n            try: rows.append((float(row[0]),float(row[1])))\n            except ValueError: continue\n    a=np.asarray(rows,dtype=float).reshape((-1,2)); a=a[(a[:,0]>=0)&(a[:,0]<30)]
+    rows=[]
+    with open(ann,newline='') as fh:
+        for row in csv.reader(fh):
+            if len(row)<2: continue
+            try: rows.append((float(row[0]),float(row[1])))
+            except ValueError: continue
+    a=np.asarray(rows,dtype=float).reshape((-1,2)); a=a[(a[:,0]>=0)&(a[:,0]<30)]
     np.savetxt(ref,a,delimiter=',',fmt='%.6f')
     results.append(evaluate(str(wav),str(ref),f'C{i:02}:{tid}'))
     cases.append({'id':f'C{i:02}','track':tid,'audio':str(wav),'reference':str(ref),'type':'real-MedleyDB','annotation':'MELODY1'})
