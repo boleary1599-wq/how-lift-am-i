@@ -13,5 +13,17 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: PYTHONPATH=lab python -c "from cultural_discovery import discover; r=discover('The Fall'); assert r['status']=='ambiguous'; print(r); assert len({c['label'] for c in r['candidates']})==len(r['candidates']); assert discover('The Fall',selection='invalid')['status']=='invalid selection'"
-      - run: python lab/cultural_discovery.py "The Fall" d5da1841-9bc8-4813-9f89-11098090148e
+      - run: |
+          PYTHONPATH=lab python - <<'PY'
+          from cultural_discovery import discover
+          import json
+          r=discover('The Fall')
+          assert r['status']=='ambiguous'
+          print(r,flush=True)
+          assert len({c['label'] for c in r['candidates']})==len(r['candidates'])
+          assert discover('The Fall',selection='invalid')['status']=='invalid selection'
+          selected=next(c for c in r['candidates'] if c['country']=='GB' and c['type']=='Group')
+          result=discover('The Fall',selection=selected['id'])
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert result.get('edges') and not result.get('failures')
+          PY
