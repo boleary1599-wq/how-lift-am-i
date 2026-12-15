@@ -121,7 +121,10 @@ jobs:
                   dip=prior>0 and low<0.75*prior and peak>1.25*max(low,1e-9)
                   transient=fresh>max(1e-9,1.5*flux_floor)
                   established=t-kept[-1][0]>=0.080
-                  accept=established and (dip or transient)
+                  strong_transient=fresh>max(1e-9,2.5*flux_floor)
+                  strong_dip=prior>0 and low<0.60*prior and peak>1.5*max(low,1e-9)
+                  accept=(dip or transient) if established else (strong_transient and strong_dip)
+                  print('Rapid repeat evidence:',not established,'strong flux',strong_transient,'strong rebound',strong_dip)
                   print('Repeat validation:',t,pitch,'dip',dip,'transient',transient,'established',established,'accepted',accept)
                   if not accept:
                       continue
