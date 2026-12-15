@@ -1,0 +1,94 @@
+name: BiMMuDa private-runtime catalogue audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bimmuda-import.yml'
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Retrieve pinned source
+        run: |
+          git init /tmp/bimmuda
+          git -C /tmp/bimmuda remote add origin https://github.com/madelinehamilton/BiMMuDa.git
+          git -C /tmp/bimmuda fetch --depth=1 origin d9b2222f723432ab1b6474cf059d9c9c1e1f73fe
+          git -C /tmp/bimmuda checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/bimmuda rev-parse HEAD)" = d9b2222f723432ab1b6474cf059d9c9c1e1f73fe
+          pip install mido==1.3.3
+      - name: Build ephemeral index and audit coverage
+        run: |
+          python - <<'PY'
+          import csv, collections, hashlib, json, re
+          from pathlib import Path
+          import mido
+          root=Path('/tmp/bimmuda')
+          def rows(name):
+              with (root/'metadata'/name).open(encoding='utf-8-sig',newline='') as f:
+                  return list(csv.DictReader(f))
+          songs={}
+          for r in rows('bimmuda_per_song_metadata.csv'):
+              if not r['Year'].isdigit() or not r['Position'].isdigit(): continue
+              key=f"{int(r['Year']):04}_{int(r['Position']):02}"
+              if key in songs: raise ValueError('duplicate song metadata key')
+              songs[key]=r
+          sections={r['Melody ID']:r for r in rows('bimmuda_per_melody_metadata.csv') if r['Melody ID']}
+          records=[]; issues=collections.Counter(); skipped=[]; seen=set()
+          files=sorted((root/'bimmuda_dataset').rglob('*.mid'))
+          for p in files:
+              try:
+                  match=re.fullmatch(r'(\d{4}_\d{2})_(full|\d+)',p.stem)
+                  if not match: raise ValueError('unexpected filename')
+                  key,section=match.groups()
+                  if key not in songs: raise ValueError('missing song metadata')
+                  if p.stem in seen: raise ValueError('duplicate melody id')
+                  mid=mido.MidiFile(p)
+                  if mid.type==2 or mid.ticks_per_beat<=0: raise ValueError('unsupported MIDI timing')
+                  active={}; events=[]; tick=0
+                  for msg in mido.merge_tracks(mid.tracks):
+                      tick+=msg.time
+                      if msg.type not in ('note_on','note_off') or msg.channel==9: continue
+                      k=(msg.channel,msg.note)
+                      if msg.type=='note_on' and msg.velocity>0:
+                          if k in active: raise ValueError('overlapping same pitch')
+                          active[k]=tick
+                      else:
+                          if k not in active: raise ValueError('unmatched note off')
+                          start=active.pop(k)
+                          if tick<=start: raise ValueError('nonpositive duration')
+                          events.append([start,msg.note,tick-start])
+                  if active: raise ValueError('unclosed notes')
+                  events.sort()
+                  if not events: raise ValueError('empty melody')
+                  if any(a[0]+a[2]>b[0] for a,b in zip(events,events[1:])): raise ValueError('polyphonic or overlapping melody')
+                  pitches=[e[1] for e in events]
+                  r=songs[key]
+                  records.append(dict(id=p.stem,song_id=key,title=r['Title'],artist=r['Artist'],year=int(r['Year']),section=section,section_type=sections.get(p.stem,{}).get('Type'),ticks_per_beat=mid.ticks_per_beat,events=events,intervals=[b-a for a,b in zip(pitches,pitches[1:])],source=str(p.relative_to(root)),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+                  seen.add(p.stem)
+              except Exception as e:
+                  issues[str(e) if isinstance(e,ValueError) else type(e).__name__]+=1
+                  skipped.append(p.stem)
+          blob=json.dumps(records,sort_keys=True,separators=(',',':')).encode()
+          Path('/tmp/bimmuda-index.json').write_bytes(blob)
+          full=[r for r in records if r['section']=='full']
+          index=collections.defaultdict(set)
+          for r in full:
+              iv=r['intervals']
+              for i in range(len(iv)-10): index[tuple(iv[i:i+11])].add(r['song_id'])
+          print(json.dumps(dict(source_revision='d9b2222f723432ab1b6474cf059d9c9c1e1f73fe',metadata_songs=len(songs),midi_files=len(files),imported=len(records),full_songs=len(full),section_files=len(records)-len(full),distinct_song_ids=len({r['song_id'] for r in records}),missing_full_song_ids=sorted(set(songs)-{r['song_id'] for r in full}),skipped_ids=skipped,issues=dict(issues),index_keys=len(index),catalogue_sha256=hashlib.sha256(blob).hexdigest()),indent=2))
+          assert len(full)>0 and len(index)>0 and len(records)+len(skipped)==len(files)
+          # Known-answer exact interval lookup, no artist/title input.
+          target=next(r for r in full if len(r['intervals'])>=11)
+          hits=index[tuple(target['intervals'][:11])]
+          print('Labelled self-retrieval:',target['song_id'],'found:',target['song_id'] in hits,'distinct candidates:',len(hits))
+          assert target['song_id'] in hits
+          PY
+      - name: Remove research data
+        if: always()
+        run: rm -rf /tmp/bimmuda /tmp/bimmuda-index.json
