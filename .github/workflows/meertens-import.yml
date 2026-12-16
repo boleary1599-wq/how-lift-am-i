@@ -9,7 +9,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Download and verify pinned files
         run: |
@@ -41,6 +41,56 @@ jobs:
               for k in ('chromaticinterval','IOI','duration','phrase_ix'):
                   assert len(f[k])==len(p),(r['id'],k)
           print('R6B schema audit passed; licence review required before matching')
+          PY
+      - name: Blind leave-one-out family retrieval
+        run: |
+          python3 - <<'PY'
+          import gzip,json,collections,math
+          with gzip.open('/tmp/meertens/melodies.gz','rt',encoding='utf-8') as f:
+              rows=[json.loads(line) for line in f if line.strip()]
+          labels={r['id']:r['tunefamily'] for r in rows}
+          music={r['id']:tuple(b-a for a,b in zip(r['features']['midipitch'],r['features']['midipitch'][1:])) for r in rows}
+          assert len(music)==360 and len(set(labels.values()))==26
+          def windows(v,n): return {v[i:i+n] for i in range(len(v)-n+1)}
+          # Exact window baseline versus normalized full-sequence edit distance.
+          patterns={k:windows(v,11) for k,v in music.items()}
+          assert all(patterns.values())
+          def distance(a,b):
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return row[-1]
+          # Full melody interval edit distance, normalized by longer sequence.
+          # Exact baseline: Jaccard overlap of exact 11-interval windows.
+          # Approximate full-sequence model is a separate experimental variant.
+          ids=sorted(music); scores={k:{} for k in ids}
+          for i,a in enumerate(ids):
+              for b in ids[i+1:]:
+                  x,y=patterns[a],patterns[b]
+                  exact=1-len(x&y)/len(x|y)
+                  approx=distance(music[a],music[b])/max(len(music[a]),len(music[b]))
+                  scores[a][b]=scores[b][a]=(exact,approx)
+          assert all(len(v)==359 and k not in v for k,v in scores.items())
+          # Labels enter only after all pair scores have been computed.
+          for m,name in enumerate(('exact_window_jaccard','normalized_full_interval_edit')):
+              results=[]
+              for q in ids:
+                  positives=[s[m] for k,s in scores[q].items() if labels[k]==labels[q]]
+                  assert positives
+                  best=min(positives)
+                  # Conservative first relevant rank: all tied negatives precede it.
+                  rank=1+sum(s[m]<=best for k,s in scores[q].items() if labels[k]!=labels[q])
+                  results.append((labels[q],rank))
+              def metrics(rs):
+                  return dict(n=len(rs),top1=sum(r==1 for _,r in rs)/len(rs),top5=sum(r<=5 for _,r in rs)/len(rs),mrr=sum(1/r for _,r in rs)/len(rs))
+              per={f:metrics([r for r in results if r[0]==f]) for f in sorted(set(labels.values()))}
+              macro={k:sum(v[k] for v in per.values())/len(per) for k in ('top1','top5','mrr')}
+              print('R6B RESULT',name,json.dumps(metrics(results),sort_keys=True),flush=True)
+              print('R6B MACRO',name,json.dumps(macro,sort_keys=True),flush=True)
+              print('R6B FAMILIES',name,json.dumps(per,sort_keys=True),flush=True)
+          print('R6B completed 360 queries; 64620 unique pair comparisons')
           PY
       - name: Cleanup
         if: always()
