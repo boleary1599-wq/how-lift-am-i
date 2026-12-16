@@ -123,6 +123,33 @@ jobs:
           hard=[min(scores[a][b][1] for b in qs if labels[b]!=labels[a]) for a in qs]
           print('R7 HARD NEGATIVES',json.dumps(dict(n=len(hard),accepted=sum(s<=threshold for s in hard))),flush=True)
 
+          # R7B: extract real accepted cross-family pairs and matched positive controls.
+          assert tr['fp']==103 and tr['tp']==521
+          raw={r['id']:r['features'] for r in rows}
+          def contour(v): return tuple((x>0)-(x<0) for x in v)
+          def shared(a,b,n): return len(windows(a,n)&windows(b,n))
+          def rhythm(k):
+              return tuple(round(float(x),6) if isinstance(x,(int,float)) else None for x in raw[k]['IOI'])
+          def rhythm_windows(k,n):
+              v=rhythm(k)
+              return {tuple(round(x/t[0],4) for x in t) for i in range(len(v)-n+1) for t in [v[i:i+n]] if all(x is not None and x>0 for x in t)}
+          freq=collections.Counter(p for k in ids if labels[k] in cal for p in windows(music[k],5))
+          def describe(a,b):
+              x,y=music[a],music[b]; common=windows(x,5)&windows(y,5)
+              return dict(a=a,b=b,distance=scores[a][b][1],shared_six_note_patterns=len(common),
+                  max_calibration_document_frequency=max((freq[p] for p in common),default=0),
+                  shared_contour_windows=shared(contour(x),contour(y),5),
+                  shared_rhythm_windows=len(rhythm_windows(a,5)&rhythm_windows(b,5)),
+                  shared_repeated_note_windows=sum(all(z==0 for z in p) for p in common),
+                  shared_scale_windows=sum(all(0<z<=2 for z in p) or all(-2<=z<0 for z in p) for p in common))
+          negatives=[(a,b) for i,a in enumerate(qs) for b in qs[i+1:] if labels[a]!=labels[b] and scores[a][b][1]<=threshold]
+          positives=[(a,b) for i,a in enumerate(qs) for b in qs[i+1:] if labels[a]==labels[b]]
+          assert len(negatives)==103 and len(positives)==1142
+          # Previously inspected held-out families become diagnostic only, not fresh validation.
+          for a,b in negatives:
+              print('R7B NEGATIVE',json.dumps(describe(a,b),sort_keys=True),flush=True)
+          print('R7B SUMMARY',json.dumps(dict(negative_pairs=len(negatives),positive_pairs=len(positives),positive_accepted=sum(scores[a][b][1]<=threshold for a,b in positives),calibration_melodies=sum(labels[k] in cal for k in ids))),flush=True)
+
           PY
       - name: Cleanup
         if: always()
