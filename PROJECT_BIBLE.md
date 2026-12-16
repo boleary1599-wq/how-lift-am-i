@@ -1739,3 +1739,7 @@ Run 49743499130 job 153237487225 failed: all eight imports and R1/R2 regressions
 
 ## 16 December 2026 — Spock R3 PASS
 Run 49744213514 job 153239854972 successful, actual logs inspected. R1/R2 reproduced exactly. R3 cpitch target contour source scores S01–S07: 3.6630373, 3.942695, 3.6630373, 4.5628734, 7.1616416, 3.6630373, 4.332255. Independent sign mismatch counts 0,0,0,7,10,0,10 of 11. Original assertions passed. Editor challenge: IDyOM contour-conditioned pitch prediction is not purely transposition invariant; direct contour test uses generated arrays; single constructed reference cannot establish catalogue discrimination. R3 controlled gate passed, advance R4 distinctiveness. No production acceptance. CEO backlog: standalone Spock stem splitting using Demucs deferred until current cycle ends; no implementation authorized now.
+
+
+## 16 December 2026 — Spock R4 structural distinctiveness pilot
+Commit efd086997a52158f6ca74b1ac6206ac5e4d19cbe retains R1–R3 and adds interval Shannon entropy in bits for flat, alternating, constant-step chromatic scale, reference and transposed reference. Gates: flat and constant-step zero, reference greater than alternating greater than flat, transposition invariant. Source readback verified. Editor challenge: entropy ignores ordering and corpus frequency; random melodies may score high, and low entropy does not imply uninteresting music. This is only a structural-information pilot, not corpus rarity or lift probability; broader catalogue calibration remains outstanding. Runtime pending.
