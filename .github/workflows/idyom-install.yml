@@ -64,6 +64,24 @@ jobs:
           assert scores['flat']==scores['scale']==0
           assert scores['reference']>scores['alternating']>scores['flat']
           assert scores['reference']==scores['transposed']
+          # R5 interval edit distance, independent of absolute pitch.
+          def intervals(notes): return [b-a for a,b in zip(notes,notes[1:])]
+          def edit_distance(a,b):
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1):
+                      nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return row[-1]
+          altered=p.copy()
+          altered[5]+=1
+          queries={'identity':p,'transposed':[n+5 for n in p],'substitution':altered,'insertion':p[:5]+[p[4]+1]+p[5:],'deletion':p[:5]+p[6:],'unrelated':cases['S04'][0],'flat':[60]*12}
+          r5={k:edit_distance(intervals(p),intervals(v)) for k,v in queries.items()}
+          print('R5 INTERVAL EDIT DISTANCES',r5)
+          assert r5['identity']==r5['transposed']==0
+          assert all(0<r5[k]<=2 for k in ('substitution','insertion','deletion'))
+          assert max(r5[k] for k in ('substitution','insertion','deletion'))<min(r5['unrelated'],r5['flat'])
           for name,(notes,durations) in cases.items():
               folder=root/name; folder.mkdir()
               midi=mido.MidiFile(type=0,ticks_per_beat=480)
