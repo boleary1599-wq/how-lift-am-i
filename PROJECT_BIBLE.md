@@ -1755,3 +1755,7 @@ Commit c317b5543a7dfcfd9d7881b062e9be9cdf8f80aa: interval Levenshtein distance o
 
 ## 16 December 2026 — R5 controlled PASS
 Run 49765051698 job 153309262151, all assertions passed. 2026-12-16T09:33:36.2688048Z R5 INTERVAL EDIT DISTANCES {'identity': 0, 'transposed': 0, 'substitution': 2, 'insertion': 2, 'deletion': 1, 'unrelated': 9, 'flat': 10}. Unit-cost interval edit distance on constructed controls only; no perceptual or catalogue validation. Advance R6 positive controls.
+
+
+## R6A protocol — 16 December 2026
+Recovered verified universal catalogue workflow from e6da838e69f8c9812bc5da893a28b71b75ab78f8. Commit 390db45a564c1a47645ca8e124197b555c6238f8 adds deterministic first ten eligible records per source, first 12 notes, at least five distinct pitches and strictly increasing onsets. 100 queries: transpose +5, tempo x1.5, alternate onset perturbation, one substitution, one deletion. Exact 11-interval baseline versus bounded unit-cost edit distance <=2 across 10–12 interval windows; worst-case tied rank, absent target unranked. Timing transformations are generated but pitch-only search ignores timing; not rhythm validation. Editor: selection not random, no independent relationships, exhaustive scan may time out, no aggregate acceptance threshold yet; exploratory pilot only. No raw audio or MIDI redistributed. Runtime pending.
