@@ -1727,3 +1727,7 @@ Workflow 7e7fe8b7232b19f5090d7d0f4e0b404c633edf0a retains R1 controls and adds B
 
 ## 16 December 2026 — Spock R2 rhythmic similarity PASS
 Run 49740185378 job 153226756727 completed successfully; actual logs verified. R1 CPITCH and CPINT results reproduced exactly. BIOI scores S01–S05: 0.5075734, 0.5075734, 4.3716445, 0.5075734, 0.5075734. Identity lower than altered timing; R2 gate passed. Editor challenge: rhythm-only ties for unrelated and repeated pitches are expected given identical onset patterns; one synthetic reference, no tempo invariance or combined ranking validated, raw scores across models not directly comparable. No production acceptance or threshold change. Advance to R3 melodic contour.
+
+
+## 16 December 2026 — Spock R3 contour experiment
+Pinned upstream viewpoints/melody/pitch.lisp inspected: contour is signum of cpint (-1,0,1). Commit 01f4fd7bb93bda398d2291ee2831c06807432c79 retains R1/R2 and adds S06 same contour with all nonzero steps magnitude 2, S07 inverted contour. Seven contour results required; S06 must tie identity within 0.0001 and beat S07 and flat S05. Source verified. Editor challenge: same contour is deliberately constructed, inverted direction may be musically related, and short contours can collide; no generalization or combined ranking claimed. Runtime pending.
