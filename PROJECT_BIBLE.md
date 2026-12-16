@@ -1723,3 +1723,7 @@ Run 49739358845 job 153224088779 completed successfully; actual logs inspected. 
 
 ## 16 December 2026 — Spock R2 rhythmic similarity pilot
 Workflow 7e7fe8b7232b19f5090d7d0f4e0b404c633edf0a retains R1 controls and adds BIOI onset-interval target/source comparison, five returned rows required, identity dissimilarity must be lower than alternating timing case. Source readback verified. Editor challenge: equal rhythm alone cannot establish melodic identity; synthetic uniform timing and one reference are limited; no combined ranking or tempo invariance established. Upstream onset source lookup returned 404; BIOI runtime support must be verified. R2 pending runtime; no production changes.
+
+
+## 16 December 2026 — Spock R2 rhythmic similarity PASS
+Run 49740185378 job 153226756727 completed successfully; actual logs verified. R1 CPITCH and CPINT results reproduced exactly. BIOI scores S01–S05: 0.5075734, 0.5075734, 4.3716445, 0.5075734, 0.5075734. Identity lower than altered timing; R2 gate passed. Editor challenge: rhythm-only ties for unrelated and repeated pitches are expected given identical onset patterns; one synthetic reference, no tempo invariance or combined ranking validated, raw scores across models not directly comparable. No production acceptance or threshold change. Advance to R3 melodic contour.
