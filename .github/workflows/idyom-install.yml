@@ -70,5 +70,10 @@ jobs:
             (let ((results (similarity:idyom-dissimilarity '(1) '(2 3 4 5 6) '(viewpoints::cpitch) (list source))))
               (assert (= 5 (length results)))
               (format t "~&RESULT ~S~%" results)))
+          (format t "~&R2 RHYTHM BIOI~%")
+          (let ((results (similarity:idyom-dissimilarity '(1) '(2 3 4 5 6) '(viewpoints::bioi) '(viewpoints::bioi))))
+            (assert (= 5 (length results)))
+            (format t "~&R2 RESULT ~S~%" results)
+            (assert (< (fifth (first results)) (fifth (third results)))))
           LISP
           sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/spock-test.lisp
