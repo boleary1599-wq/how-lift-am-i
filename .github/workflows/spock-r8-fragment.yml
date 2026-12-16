@@ -1,0 +1,156 @@
+name: Spock R8 local fragment diagnostic
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r8-fragment.yml'
+permissions:
+  contents: read
+jobs:
+  fragment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Download and verify audited Meertens files
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/meertens-r8
+          cd /tmp/meertens-r8
+          curl -fL --retry 3 --max-time 120 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 --max-time 120 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python3 --version
+      - name: Run local alignment, calibration and diagnostic evaluation
+        run: |
+          python3 - /tmp/meertens-r8/melodies.gz <<'PY'
+          import argparse, collections, gzip, hashlib, itertools, json, math
+          
+          # R8 is a symbolic known-origin experiment, not a borrowing benchmark.
+          def local_edit_reference(q,t):
+              prev=[0]*(len(t)+1)
+              for i,a in enumerate(q,1):
+                  row=[i]
+                  for j,b in enumerate(t,1):
+                      row.append(min(prev[j]+1,row[-1]+1,prev[j-1]+(a!=b)))
+                  prev=row
+              return min(prev)
+          
+          def get_matcher(q):
+              # Myers-style bit-vector Levenshtein with free target prefix/suffix.
+              # Costs: insertion/deletion/substitution = 1; exact interval = 0.
+              m=len(q); mask=(1<<m)-1; hi=1<<(m-1)
+              eq={}
+              for i,x in enumerate(q): eq[x]=eq.get(x,0)|(1<<i)
+              def distance(t):
+                  pv=mask; mv=0; score=m; best=m
+                  for x in t:
+                      e=eq.get(x,0); xv=e|mv
+                      xh=(((e&pv)+pv)^pv)|e
+                      ph=mv|~(xh|pv); mh=pv&xh
+                      score+=bool(ph&hi)-bool(mh&hi)
+                      ph=(ph<<1)&mask; mh=(mh<<1)&mask
+                      pv=(mh|~(xv|ph))&mask; mv=ph&xv
+                      best=min(best,score)
+                      if best==0: break
+                  return best
+              return distance
+          
+          def intervals(p): return tuple(b-a for a,b in zip(p,p[1:]))
+          
+          def self_test():
+              n=0
+              for m in range(1,6):
+                  for q in itertools.product(range(2),repeat=m):
+                      distance=get_matcher(q)
+                      for k in range(7):
+                          for t in itertools.product(range(2),repeat=k):
+                              assert distance(t)==local_edit_reference(q,t),(q,t)
+                              n+=1
+              q=(2,-3,5,0,-1)
+              assert get_matcher(q)((8,8)+q+(7,7))==0
+              assert get_matcher(q)((8,8,2,-3,5,-1,7,7))==1
+              assert get_matcher(q)((0,)*20)>0
+              print('R8 SELF_TEST',n,flush=True)
+          
+          def metrics(rs, threshold):
+              n=len(rs)
+              if not n: return {'n':0}
+              return dict(n=n,
+                  known_origin_unique_top1=sum(r['rank']==1 for r in rs)/n,
+                  known_origin_top5=sum(r['rank']<=5 for r in rs)/n,
+                  source_accepted=sum(r['origin']<=threshold for r in rs)/n,
+                  cross_family_any=sum(r['cross']<=threshold for r in rs)/n,
+                  exact_cross_family_any=sum(r['cross']==0 for r in rs)/n,
+                  alternate_family_top1=sum(r['other_same']<r['cross'] for r in rs)/n,
+                  alternate_family_available=sum(r['other_same']<math.inf for r in rs),
+                  source_accepted_without_cross=sum(r['origin']<=threshold<r['cross'] for r in rs)/n)
+          
+          def main(path):
+              with gzip.open(path,'rt',encoding='utf-8') as f:
+                  rows=[json.loads(line) for line in f if line.strip()]
+              pitches={r['id']:tuple(r['features']['midipitch']) for r in rows}
+              labels={r['id']:r['tunefamily'] for r in rows}
+              assert len(rows)==len(pitches)==360 and len(set(labels.values()))==26
+              assert all(p and all(type(x)==int and 0<=x<=127 for x in p) for p in pitches.values())
+              music={k:intervals(p) for k,p in pitches.items()}
+              families=sorted(set(labels.values()),key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+              groups={'calibration':set(families[:13]),'diagnostic':set(families[13:])}
+              # This reused corpus is diagnostic only. Labels never enter musical distance.
+              for length in (5,10,18,25):
+                  all_results={}
+                  for group,fams in groups.items():
+                      ids=sorted(k for k in music if labels[k] in fams)
+                      eligible=[k for k in ids if len(pitches[k])>=length]
+                      rs=[]
+                      for k in eligible:
+                          p=pitches[k]
+                          seed=int(hashlib.sha256(('R8-v1:'+str(length)+':'+k).encode()).hexdigest(),16)
+                          start=seed%(len(p)-length+1)
+                          crop=p[start:start+length]
+                          shift=5 if max(crop)<=122 else -5
+                          assert min(crop)+shift>=0 and max(crop)+shift<=127
+                          transposed=tuple(x+shift for x in crop)
+                          assert intervals(crop)==intervals(transposed)
+                          altered=list(transposed)
+                          j=length//2
+                          altered[j]+=1 if altered[j]<127 else -1
+                          assert intervals(altered)!=intervals(transposed)
+                          for variant,q in [('transposition',intervals(transposed)),('one_pitch_change',intervals(altered))]:
+                              d=get_matcher(q)
+                              scored={b:d(music[b]) for b in ids}
+                              origin=scored[k]
+                              assert origin<=2 and (variant!='transposition' or origin==0)
+                              cross=min(v for b,v in scored.items() if labels[b]!=labels[k])
+                              other_same=min((v for b,v in scored.items() if b!=k and labels[b]==labels[k]),default=math.inf)
+                              rank=1+sum(v<=origin for b,v in scored.items() if b!=k)
+                              rs.append(dict(variant=variant,origin=origin,cross=cross,other_same=other_same,rank=rank))
+                      assert len(rs)==2*len(eligible)
+                      print('R8 COVERAGE',json.dumps(dict(length=length,group=group,candidates=len(ids),eligible=len(eligible),queries=len(rs))),flush=True)
+                      all_results[group]=rs
+                  # Predeclared 5% query-level cross-family acceptance budget on calibration.
+                  # Choose largest nonnegative integer edit cutoff satisfying it; reject-all (-1) is valid.
+                  cal=all_results['calibration']
+                  assert cal
+                  threshold=max([-1]+[t for t in range(length-1) if sum(r['cross']<=t for r in cal)*20<=len(cal)])
+                  print('R8 THRESHOLD',json.dumps(dict(length=length,edit_cutoff=threshold,calibration_budget=0.05)),flush=True)
+                  for group,rs in all_results.items():
+                      for variant in ('pooled','transposition','one_pitch_change'):
+                          subset=rs if variant=='pooled' else [r for r in rs if r['variant']==variant]
+                          result=metrics(subset,threshold)
+                          result.update(length=length,group=group,variant=variant,edit_cutoff=threshold)
+                          print('R8 RESULT',json.dumps(result,sort_keys=True),flush=True)
+                  assert metrics(cal,threshold)['cross_family_any']<=0.05
+              print('R8 COMPLETE: exploratory local edit benchmark; no borrowing or production threshold',flush=True)
+          
+          if __name__=='__main__':
+              parser=argparse.ArgumentParser()
+              parser.add_argument('path',nargs='?')
+              args=parser.parse_args()
+              self_test()
+              if args.path: main(args.path)
+          
+          PY
+      - name: Remove research data
+        if: always()
+        run: rm -rf /tmp/meertens-r8
