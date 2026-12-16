@@ -91,6 +91,38 @@ jobs:
               print('R6B MACRO',name,json.dumps(macro,sort_keys=True),flush=True)
               print('R6B FAMILIES',name,json.dumps(per,sort_keys=True),flush=True)
           print('R6B completed 360 queries; 64620 unique pair comparisons')
+          # R7: deterministic family split, threshold selected on calibration only.
+          import hashlib
+          families=sorted(set(labels.values()),key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          cal=set(families[:13]); held=set(families[13:])
+          def pairs(group):
+              return [(scores[a][b][1],labels[a]==labels[b]) for i,a in enumerate(ids) for b in ids[i+1:] if labels[a] in group and labels[b] in group]
+          def rates(rows,t):
+              pos=sum(y for _,y in rows); neg=len(rows)-pos
+              tp=sum(y and s<=t for s,y in rows); fp=sum(not y and s<=t for s,y in rows)
+              return dict(tp=tp,fp=fp,fn=pos-tp,tn=neg-fp,tpr=tp/pos,fpr=fp/neg)
+          calibration=pairs(cal); test=pairs(held)
+          assert cal.isdisjoint(held) and len(cal)==len(held)==13
+          # Predeclared exploratory operating point: <=1% calibration pair FPR.
+          # Include reject-all option. No tuning on held-out scores.
+          negatives=sorted(s for s,y in calibration if not y)
+          limit=len(negatives)//100
+          boundary=negatives[limit]
+          threshold=max([-1.0]+[s for s,y in calibration if s<boundary])
+          cr=rates(calibration,threshold); tr=rates(test,threshold)
+          assert cr['fpr']<=0.01
+          print('R7 SPLIT',json.dumps(dict(calibration=sorted(cal),heldout=sorted(held))),flush=True)
+          print('R7 THRESHOLD',threshold,flush=True)
+          print('R7 CALIBRATION',json.dumps(cr),flush=True)
+          print('R7 HELDOUT',json.dumps(tr),flush=True)
+          # Query-level false alarms: any cross-family candidate accepted.
+          qs=[a for a in ids if labels[a] in held]
+          false_queries=sum(any(scores[a][b][1]<=threshold for b in qs if labels[b]!=labels[a]) for a in qs)
+          print('R7 QUERY FALSE ALARMS',json.dumps(dict(n=len(qs),false_queries=false_queries,rate=false_queries/len(qs))),flush=True)
+          # Hard negatives: closest different-family candidate for each held-out query.
+          hard=[min(scores[a][b][1] for b in qs if labels[b]!=labels[a]) for a in qs]
+          print('R7 HARD NEGATIVES',json.dumps(dict(n=len(hard),accepted=sum(s<=threshold for s in hard))),flush=True)
+
           PY
       - name: Cleanup
         if: always()
