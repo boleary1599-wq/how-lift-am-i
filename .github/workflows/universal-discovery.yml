@@ -242,7 +242,7 @@ jobs:
             (assert (every (lambda (r) (realp (fifth r))) results))
             (format t "~&LIFTED IDYOM RESULTS ~S~%" results))
           LISP
-          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --eval '(push #p"/tmp/idyom/" asdf:*central-registry*)' --eval '(defparameter cl-user::*idyom-root* #p"/tmp/idyom/")' --eval '(ql:quickload :idyom)' --load /tmp/compare.lisp
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --eval '(push #p"/tmp/idyom/" asdf:*central-registry*)' --eval '(defparameter cl-user::*idyom-root* #p"/tmp/idyom/")' --eval '(defparameter cl-user::*idyom-message-detail-level* 3)' --eval '(ql:quickload :idyom)' --load /tmp/compare.lisp
       - name: Cleanup
         if: always()
         run: rm -rf /tmp/bimmuda /tmp/bimmuda-index.json /tmp/wjazzd.db /tmp/combined-catalogue.json /tmp/idyom-passages /tmp/lifted-idyom.sqlite /tmp/compare.lisp
