@@ -1763,3 +1763,7 @@ Recovered verified universal catalogue workflow from e6da838e69f8c9812bc5da893a2
 
 ## R6A measured retrieval — 16 December 2026
 Run 49786460343 job 153382677477: all 100 query log rows inspected, exact top1/top5 60/100,60/100, MRR .600; approximate 91/100,100/100, MRR .9483333333, worst-case ties. Catalogue stage passed. Overall job failed at native IDyOM import: unbound *IDYOM-MESSAGE-DETAIL-LEVEL*. Fix dfda4a57aac9ec4283d5921ab448bc81f5b02271 initializes 3 before quickload; source verified, retry pending. Editor: baseline fixed 11-interval index structurally cannot match shorter deletion queries; timing ignored, only 20 selected passages and correlated queries, no independent positives or predeclared aggregate gate. Improvement applies to this pitch-only pilot, not generalization. R6 remains open.
+
+
+## R6A retry verified — 16 December 2026
+Run 49787621469 job 153386666220 all stages successful. 100 query rows: {"exact":{"top1":60,"top5":60,"mrr":0.6},"approx":{"top1":91,"top5":100,"mrr":0.9483333333333333}}. Native IDyOM output: 2026-12-16T11:43:18.7436737Z LIFTED IDYOM RESULTS ((0 "a" 0 "b" 0.9759534) (0 "a" 0 "self" 0.9759534) 2026-12-16T11:43:18.7437256Z                       (0 "a" 0 "repeat" 7.286215) (0 "a" 0 "other" 3.897751)). Mona Lisa/So What exact interval resemblance is not independently documented borrowing; native pitch-only comparison is exploratory. R6A runtime complete, R6B independent positive controls outstanding. No generalization or production acceptance.
