@@ -1,0 +1,61 @@
+name: R9B6b Meertens timing units
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b6b-units.yml'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify source and extract deterministic fragment
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip,json,hashlib,math
+          rows=[json.loads(l) for l in gzip.open('melodies.gz','rt') if l.strip()]
+          assert len(rows)==len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          from collections import Counter
+          from fractions import Fraction
+          r=next(r for r in rows if r['id']=='NLB070053_01')
+          print('UNIT TOP LEVEL KEYS',sorted(r))
+          print('UNIT FEATURE KEYS',sorted(r['features']))
+          for k,v in r.items():
+              if k!='features' and isinstance(v,(int,float)): print('UNIT METADATA',k,v)
+          f=r['features']
+          for k in f:
+              if any(x in k.lower() for x in ('onset','duration','tick','beat')):
+                  v=f[k]
+                  if isinstance(v,list):
+                      print('UNIT FIELD',k,'types',dict(Counter(type(x).__name__ for x in v)),'length',len(v))
+                      if all(isinstance(x,(int,float)) for x in v):
+                          print('UNIT RANGE',k,min(v),max(v))
+          t=f['onsettick']; gaps=[b-a for a,b in zip(t[14:24],t[15:24])]
+          print('UNIT GAP RANGE',min(gaps),max(gaps))
+          print('UNIT CLAMP COUNT',sum(round(x)<2 for x in gaps))
+          for k in ('onset','onsetbeat','beat','duration','duration_frac'):
+              v=f.get(k)
+              if isinstance(v,list) and len(v)==len(t):
+                  try:
+                      z=[Fraction(str(x)) for x in v]
+                      ratios=[Fraction(str(b-a))/(y-x) for a,b,x,y in zip(t,t[1:],z,z[1:]) if y!=x]
+                      print('UNIT RATIO',k,dict(Counter(str(x) for x in ratios)))
+                  except (ValueError,TypeError,ZeroDivisionError): pass
+          PY
+          curl -fL --retry 2 'https://zenodo.org/api/records/3551003' -o record.json
+          python - <<'PY'
+          import json
+          r=json.load(open('record.json'))
+          print('UNIT DOCUMENTATION',r.get('metadata',{}).get('description',''))
+          print('UNIT RECORD FILES',[f.get('key') for f in r.get('files',[])])
+          PY
