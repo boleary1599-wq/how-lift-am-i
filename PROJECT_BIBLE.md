@@ -1747,3 +1747,7 @@ Commit efd086997a52158f6ca74b1ac6206ac5e4d19cbe retains R1–R3 and adds interva
 
 ## 16 December 2026 — R4 controlled PASS
 Run 49745168947 job 153242934759 successful. 2026-12-16T07:36:18.3900674Z R4 INTERVAL ENTROPY BITS {'flat': -0.0, 'alternating': 0.9940302114769565, 'scale': -0.0, 'reference': 2.913977073182752, 'transposed': 2.913977073182752} All workflow assertions passed. Structural entropy only; no corpus rarity or production acceptance. Advance R5 approximate matching.
+
+
+## 16 December 2026 — R5 approximate matching pilot
+Commit c317b5543a7dfcfd9d7881b062e9be9cdf8f80aa: interval Levenshtein distance on generated note arrays; identity/transposition zero, single note substitution/insertion/deletion 1–2 edits and closer than synthetic scale and flat controls. R1–R4 retained. Editor challenge: unit-cost interval edits are not perceptual equivalence; one pitch edit can change two intervals; no catalogue retrieval or independent negatives yet. Runtime pending. CEO requests researcher-facing technical specification with reproducible methods, raw results, failures and limitations.
