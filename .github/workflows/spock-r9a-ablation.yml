@@ -1,0 +1,171 @@
+name: Spock R9A short-fragment feature ablation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9a-ablation.yml'
+permissions:
+  contents: read
+jobs:
+  ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numeric dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Download and verify audited Meertens files
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/meertens-r9a
+          cd /tmp/meertens-r9a
+          curl -fL --retry 3 --max-time 120 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 --max-time 120 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python --version
+      - name: Run paired feature ablation
+        run: |
+          python - /tmp/meertens-r9a/melodies.gz <<'PY'
+          import collections, gzip, hashlib, itertools, json, math, sys
+          import numpy as np
+          
+          def local_edit_reference(q,t):
+              prev=[0]*(len(t)+1)
+              for i,a in enumerate(q,1):
+                  row=[i]
+                  for j,b in enumerate(t,1):
+                      row.append(min(prev[j]+1,row[-1]+1,prev[j-1]+(a!=b)))
+                  prev=row
+              return min(prev)
+          
+          def get_matcher(q):
+              # Myers-style bit-vector Levenshtein with free target prefix/suffix.
+              # Costs: insertion/deletion/substitution = 1; exact interval = 0.
+              m=len(q); mask=(1<<m)-1; hi=1<<(m-1)
+              eq={}
+              for i,x in enumerate(q): eq[x]=eq.get(x,0)|(1<<i)
+              def distance(t):
+                  pv=mask; mv=0; score=m; best=m
+                  for x in t:
+                      e=eq.get(x,0); xv=e|mv
+                      xh=(((e&pv)+pv)^pv)|e
+                      ph=mv|~(xh|pv); mh=pv&xh
+                      score+=bool(ph&hi)-bool(mh&hi)
+                      ph=(ph<<1)&mask; mh=(mh<<1)&mask
+                      pv=(mh|~(xv|ph))&mask; mv=ph&xv
+                      best=min(best,score)
+                      if best==0: break
+                  return best
+              return distance
+          
+          
+          def windows(v,n):
+              return np.lib.stride_tricks.sliding_window_view(v,n)
+          def norms(w):
+              return w/w.sum(axis=-1,keepdims=True)
+          def metrics(rs,t):
+              n=len(rs)
+              return dict(n=n,source_accepted=sum(r[0]<=t for r in rs)/n,
+                cross_family_any=sum(r[1]<=t for r in rs)/n,
+                known_origin_unique_top1=sum(r[2]==1 for r in rs)/n,
+                known_origin_top5=sum(r[2]<=5 for r in rs)/n,
+                source_accepted_without_cross=sum(r[0]<=t<r[1] for r in rs)/n)
+          def report(tag,d):
+              print(tag,json.dumps(d,sort_keys=True),flush=True)
+          
+          def main(path):
+              with gzip.open(path,'rt',encoding='utf-8') as f:
+                  rows=[json.loads(line) for line in f if line.strip()]
+              labels={r['id']:r['tunefamily'] for r in rows}
+              assert len(rows)==len(labels)==360 and len(set(labels.values()))==26
+              notes={}; gaps={}; skipped=collections.Counter()
+              for r in rows:
+                  k=r['id']; f=r['features']; p=f['midipitch']; t=f.get('onsettick')
+                  if not isinstance(t,list) or len(t)!=len(p) or any(type(x) not in (int,float) or not math.isfinite(x) for x in t):
+                      skipped['invalid_or_missing_onsettick']+=1; continue
+                  dt=np.diff(np.asarray(t,dtype=float))
+                  if len(p)<10 or (dt<=0).any():
+                      skipped['short_or_nonmonotone']+=1; continue
+                  assert all(type(x)==int and 0<=x<=127 for x in p)
+                  notes[k]=np.asarray(p,dtype=np.int16); gaps[k]=dt
+              report('R9A TIMING AUDIT',dict(eligible=len(notes),skipped=dict(skipped),numpy=np.__version__))
+              assert len(notes)>=300,'Timing coverage inadequate; inspect source schema before proceeding'
+              families=sorted(set(labels.values()),key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+              groups={'calibration':set(families[:13]),'diagnostic':set(families[13:])}
+              intervals={k:np.diff(v) for k,v in notes.items()}
+              cal_ids=[k for k in notes if labels[k] in groups['calibration']]
+              freq=collections.Counter(w for k in cal_ids for w in set(map(tuple,windows(intervals[k],3))))
+              # All measures below share candidate IDs and query crops. Only local edit can
+              # align varying-length target subsequences; other measures use the same fixed-length window.
+              names=('interval_exact','interval_hamming','local_edit','contour','rhythm','pitch_rhythm','pitch_rhythm_rarity')
+              for length in (5,10):
+                  m=length-1; results={}
+                  for group,fams in groups.items():
+                      ids=sorted(k for k in notes if labels[k] in fams)
+                      chunks=[windows(intervals[k],m) for k in ids]
+                      starts=np.cumsum([0]+[len(x) for x in chunks[:-1]])
+                      pitch=np.concatenate(chunks)
+                      contour=np.sign(pitch)
+                      rhythm=norms(np.concatenate([windows(gaps[k],m) for k in ids]))
+                      assert pitch.shape==contour.shape==rhythm.shape
+                      out={name:[] for name in names}
+                      for i,k in enumerate(ids):
+                          start=int(hashlib.sha256(('R8-v1:'+str(length)+':'+k).encode()).hexdigest(),16)%(len(notes[k])-length+1)
+                          p=notes[k][start:start+length].copy()
+                          shift=5 if int(p.max())<=122 else -5
+                          p+=shift
+                          assert p.min()>=0 and p.max()<=127
+                          g=gaps[k][start:start+m]*1.5
+                          altered=p.copy(); j=length//2; altered[j]+=1 if altered[j]<127 else -1
+                          warped=g*np.where(np.arange(m)%2==0,1.4,0.7)
+                          variants=(('transposition',p,g),('one_pitch_change',altered,g),
+                                    ('timing_warp',p,warped),('pitch_and_timing',altered,warped))
+                          cross=np.asarray([labels[b]!=labels[k] for b in ids])
+                          assert cross.any()
+                          for variant,qp,qg in variants:
+                              q=np.diff(qp); qr=norms(qg)
+                              ph=np.mean(pitch!=q,axis=1)
+                              ch=np.mean(contour!=np.sign(q),axis=1)
+                              rh=np.abs(rhythm-qr).sum(axis=1)/2
+                              # Predeclared exploratory weights, not learned/validated perceptual weights.
+                              combined=.75*ph+.25*rh
+                              commonness=np.mean([freq[tuple(w)]/len(cal_ids) for w in windows(q,3)])
+                              weighted=.9*combined+.1*commonness
+                              matcher=get_matcher(tuple(map(int,q)))
+                              local=np.asarray([matcher(tuple(map(int,intervals[b])))/m for b in ids])
+                              vals={'interval_exact':np.minimum.reduceat((ph>0).astype(float),starts),
+                                    'interval_hamming':np.minimum.reduceat(ph,starts),
+                                    'local_edit':local,'contour':np.minimum.reduceat(ch,starts),
+                                    'rhythm':np.minimum.reduceat(rh,starts),'pitch_rhythm':np.minimum.reduceat(combined,starts),
+                                    'pitch_rhythm_rarity':np.minimum.reduceat(weighted,starts)}
+                              for name,v in vals.items():
+                                  v=np.round(v,6); source=float(v[i]); neg=float(v[cross].min())
+                                  rank=int(np.sum(v<=source))
+                                  assert rank>=1
+                                  if variant=='transposition' and name!='pitch_rhythm_rarity': assert source==0,(name,source)
+                                  out[name].append((source,neg,rank,variant))
+                      results[group]=out
+                      report('R9A COVERAGE',dict(length=length,group=group,candidates=len(ids),query_variants=len(out[names[0]])))
+                  for name in names:
+                      cal=results['calibration'][name]
+                      negatives=sorted(r[1] for r in cal); boundary=negatives[len(negatives)//20]
+                      t=max([-1]+[s for r in cal for s in r[:2] if s<boundary])
+                      assert metrics(cal,t)['cross_family_any']<=.05
+                      for group,out in results.items():
+                          for variant in ('pooled','transposition','one_pitch_change','timing_warp','pitch_and_timing'):
+                              rs=out[name] if variant=='pooled' else [r for r in out[name] if r[3]==variant]
+                              report('R9A RESULT',dict(length=length,method=name,group=group,variant=variant,cutoff=t,**metrics(rs,t)))
+              print('R9A COMPLETE: same-window ablation, not IDyOM or independent fragment ground truth',flush=True)
+          
+          if __name__=='__main__':
+              assert np.allclose(norms(np.array([2.,4.,2.])),norms(np.array([1.,2.,1.])))
+              assert get_matcher((2,-3,5))((0,2,-3,5,0))==local_edit_reference((2,-3,5),(0,2,-3,5,0))==0
+              if len(sys.argv)>1: main(sys.argv[1])
+          
+          PY
+      - name: Remove research data
+        if: always()
+        run: rm -rf /tmp/meertens-r9a
