@@ -1,0 +1,50 @@
+name: R9B6b exact timing reconciliation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b6b-reconcile.yml'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify source and extract deterministic fragment
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip,json,hashlib,math
+          rows=[json.loads(l) for l in gzip.open('melodies.gz','rt') if l.strip()]
+          assert len(rows)==len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          from fractions import Fraction as F
+          from collections import Counter
+          scales=Counter(); failures=[]; total=0
+          for r in rows:
+              f=r['features']; t=f['onsettick']; q=f['IOI_frac']
+              try:
+                  assert len(t)==len(q)
+                  ratios=[F(b-a)/F(x) for a,b,x in zip(t,t[1:],q)]
+                  assert ratios and len(set(ratios))==1 and ratios[0]>0
+                  scales[str(ratios[0])]+=1; total+=len(ratios)
+              except (AssertionError,ValueError,TypeError,ZeroDivisionError):
+                  failures.append(r['id'])
+          print('RECONCILE CORPUS',len(rows)-len(failures),'intervals',total,'scales',dict(scales),'failures',len(failures))
+          r=next(r for r in rows if r['id']=='NLB070053_01')
+          f=r['features']; t=f['onsettick']; q=list(map(F,f['IOI_frac'][14:23]))
+          ratios=[F(b-a)/x for a,b,x in zip(t[14:23],t[15:24],q)]
+          assert len(q)==9 and len(set(ratios))==1
+          a=[x*F(3,2) for x in q]; c=[x*(F(7,5) if i%2==0 else F(7,10)) for i,x in enumerate(a)]
+          ppq=480
+          assert all((x*ppq).denominator==1 for x in q+a+c)
+          assert sum(x!=y for x,y in zip(a,c))==9
+          print('RECONCILE PILOT scale',str(ratios[0]),'intervals',len(q),'PPQ',ppq,'exact',True,'alterations',9)
+          PY
