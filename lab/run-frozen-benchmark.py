@@ -65,6 +65,7 @@ def evaluate(audio, refpath, label):
 # Preflight: preserve original eligibility criteria, report every decision.
 audio_root=ROOT/'Audio'; ann_root=ROOT/'Annotations'/'Melody_Annotations'/'MELODY1'
 eligible=[]
+seen_tracks=set()
 for mix in sorted(audio_root.glob('*/*_MIX.wav')):
     tid=mix.parent.name; ann=ann_root/f'{tid}_MELODY1.csv'
     if not ann.exists():
@@ -75,6 +76,10 @@ for mix in sorted(audio_root.glob('*/*_MIX.wav')):
         voiced=int(np.count_nonzero(a[:,1]>0))
         print(f'INVENTORY {tid}: rows={len(a)} voiced={voiced}', flush=True)
         if len(a)>100 and voiced>100:
+            if tid in seen_tracks:
+                print(f'DUPLICATE {tid}: {mix}; already represented', flush=True)
+                continue
+            seen_tracks.add(tid)
             eligible.append((tid,mix,ann))
             print(f'ELIGIBLE {tid}', flush=True)
         else:
