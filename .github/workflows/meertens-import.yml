@@ -1,0 +1,47 @@
+name: Meertens R6B source audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/meertens-import.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify pinned files
+        run: |
+          mkdir -p /tmp/meertens
+          cd /tmp/meertens
+          curl -fL --retry 3 --max-time 120 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 --max-time 120 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo 'd1989177c584e410ee00fe6e670946ca  LICENCE_Data' | md5sum -c -
+          echo '1a15615a4f7222702276565a0253e329  melodies.gz' | md5sum -c -
+          sha256sum LICENCE_Data melodies.gz
+          cat LICENCE_Data
+      - name: Audit annotation schema and coverage
+        run: |
+          python3 - <<'PY'
+          import gzip,json,collections
+          with gzip.open('/tmp/meertens/melodies.gz','rt',encoding='utf-8') as f:
+              rows=[json.loads(line) for line in f if line.strip()]
+          ids=[r['id'] for r in rows]
+          families=collections.Counter(r['tunefamily'] for r in rows)
+          print('Melodies:',len(rows),'Unique IDs:',len(set(ids)))
+          print('Family counts:',dict(sorted(families.items())))
+          print('Metadata fields:',sorted(set().union(*(r.keys() for r in rows))))
+          print('Feature fields:',sorted(set().union(*(r['features'].keys() for r in rows))))
+          assert len(rows)==len(set(ids))==360
+          assert len(families)==26 and all(families)
+          for r in rows:
+              f=r['features']; p=f['midipitch']
+              assert p and all(type(x)==int and 0<=x<=127 for x in p),r['id']
+              for k in ('chromaticinterval','IOI','duration','phrase_ix'):
+                  assert len(f[k])==len(p),(r['id'],k)
+          print('R6B schema audit passed; licence review required before matching')
+          PY
+      - name: Cleanup
+        if: always()
+        run: rm -rf /tmp/meertens
