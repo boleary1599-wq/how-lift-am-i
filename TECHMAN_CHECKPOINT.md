@@ -240,3 +240,7 @@ R1 original IDyOM CPITCH and CPINT: run 49739358845; S01–S05 pitch distances 1
 
 ## 16 December 2026 — R5 controlled PASS
 Run 49765051698 job 153309262151, all assertions passed. 2026-12-16T09:33:36.2688048Z R5 INTERVAL EDIT DISTANCES {'identity': 0, 'transposed': 0, 'substitution': 2, 'insertion': 2, 'deletion': 1, 'unrelated': 9, 'flat': 10}. Unit-cost interval edit distance on constructed controls only; no perceptual or catalogue validation. Advance R6 positive controls.
+
+
+## R6A measured retrieval — 16 December 2026
+Run 49786460343 job 153382677477: all 100 query log rows inspected, exact top1/top5 60/100,60/100, MRR .600; approximate 91/100,100/100, MRR .9483333333, worst-case ties. Catalogue stage passed. Overall job failed at native IDyOM import: unbound *IDYOM-MESSAGE-DETAIL-LEVEL*. Fix dfda4a57aac9ec4283d5921ab448bc81f5b02271 initializes 3 before quickload; source verified, retry pending. Editor: baseline fixed 11-interval index structurally cannot match shorter deletion queries; timing ignored, only 20 selected passages and correlated queries, no independent positives or predeclared aggregate gate. Improvement applies to this pitch-only pilot, not generalization. R6 remains open.
