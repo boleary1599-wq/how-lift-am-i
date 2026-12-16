@@ -1,0 +1,54 @@
+name: Spock R9B3 variants
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b3-variants.yml'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify source and extract deterministic fragment
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip,json,hashlib,math
+          rows=[json.loads(l) for l in gzip.open('melodies.gz','rt') if l.strip()]
+          assert len(rows)==len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          for r in sorted(rows,key=lambda r:r['id']):
+              if r['tunefamily'] not in families[:13]: continue
+              p=r['features']['midipitch']; t=r['features'].get('onsettick')
+              if not isinstance(t,list) or len(t)!=len(p) or len(p)<10: continue
+              if any(type(x) not in (int,float) or not math.isfinite(x) for x in t): continue
+              if any(b<=a for a,b in zip(t,t[1:])): continue
+              assert all(type(x)==int and 0<=x<=127 for x in p)
+              s=int(hashlib.sha256(('R8-v1:10:'+r['id']).encode()).hexdigest(),16)%(len(p)-9)
+              assert len(p[s:s+10])==10
+              print('R9B2 VERIFIED EXTRACTION',json.dumps({'id':r['id'],'family':r['tunefamily'],'start':s,'note_count':10,'source_note_count':len(p),'split':'calibration','pitch_and_timing_extracted':True}))
+              assert r['id']=='NLB070053_01' and s==14
+              p=p[s:s+10]; g=[(b-a)*1.5 for a,b in zip(t[s:s+10],t[s+1:s+10])]
+              shift=5 if max(p)<=122 else -5
+              q=[n+shift for n in p]
+              a=q.copy(); a[5]+=1 if a[5]<127 else -1
+              w=[x*(1.4 if i%2==0 else .7) for i,x in enumerate(g)]
+              variants=[('transposition',q,g),('one_pitch_change',a,g),('timing_warp',q,w),('pitch_and_timing',a,w)]
+              assert all(y-x==shift for x,y in zip(p,q))
+              assert sum(x!=y for x,y in zip(q,a))==1
+              assert all(x!=y for x,y in zip(g,w))
+              for name,notes,gaps in variants:
+                  assert len(notes)==10 and len(gaps)==9 and min(gaps)>0 and min(notes)>=0 and max(notes)<=127
+                  print('R9B3 VARIANT',json.dumps({'name':name,'notes':len(notes),'gaps':len(gaps),'pitch_changes_vs_A':sum(x!=y for x,y in zip(q,notes)),'timing_changes_vs_A':sum(x!=y for x,y in zip(g,gaps)),'shift':shift}))
+              print('R9B3 COMPLETE: four controlled variants validated in memory')
+              break
+          else: raise RuntimeError('No eligible melody')
+          PY
