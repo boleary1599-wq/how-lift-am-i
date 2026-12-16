@@ -126,6 +126,60 @@ jobs:
                       a=next((k,i) for k,i in hits if k.startswith('bimmuda:'))
                       b=next((k,i) for k,i in hits if k.startswith('jazzomat:'))
                       print('Unreviewed cross-catalogue resemblance:',[(byid[k]['artist'],byid[k]['title'],i) for k,i in (a,b)])
+          # R6A: deterministic source-balanced passage selection.
+          selected=[]
+          for source in ('bimmuda','jazzomat'):
+              eligible=[r for r in sorted(records,key=lambda r:r['id']) if r['source']==source and len(r['events'])>=12 and len(set(r['events'][i][1] for i in range(12)))>=5 and all(x[0]<y[0] for x,y in zip(r['events'][:12],r['events'][1:12]))]
+              selected.extend(eligible[:10])
+          assert len(selected)==20
+          print('R6A frozen selection', [r['id'] for r in selected])
+          def iv(p): return tuple(b-a for a,b in zip(p,p[1:]))
+          def ed(a,b):
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return row[-1]
+          # Candidate windows of lengths 11, 12, 13 notes.
+          windows=collections.defaultdict(set)
+          for r in records:
+              v=iv([e[1] for e in r['events']])
+              for n in (10,11,12):
+                  for i in range(len(v)-n+1): windows[v[i:i+n]].add(r['id'])
+          # Exhaustive edit-distance search within two edits via deletion signatures.
+          def signatures(v):
+              out={v}
+              for _ in range(2): out |= {s[:i]+s[i+1:] for s in list(out) for i in range(len(s))}
+              return out
+          queries=[]
+          for r in selected:
+              events=r['events'][:12]; pitches=[e[1] for e in events]
+              altered=pitches.copy(); altered[5]+=1
+              for kind,notes,times in [('transpose',[x+5 for x in pitches],[e[0] for e in events]),('tempo',pitches,[e[0]*1.5 for e in events]),('rhythm',pitches,[e[0]+(0.1*(events[i+1][0]-e[0]) if i%2 and i<11 else 0) for i,e in enumerate(events)]),('substitution',altered,[e[0] for e in events]),('deletion',pitches[:5]+pitches[6:],[e[0] for i,e in enumerate(events) if i!=5])]:
+                  queries.append((r['id'],kind,iv(notes)))
+          # Scan unique windows with bounded edit distance; length and multiset lower bounds.
+          cache={}
+          for target,kind,q in queries:
+              if q not in cache:
+                  exact=set(k for k,i in index.get(q,[]))
+                  best={}
+                  qc=collections.Counter(q)
+                  for w,ids in windows.items():
+                      if abs(len(w)-len(q))>2: continue
+                      wc=collections.Counter(w)
+                      if max(sum((qc-wc).values()),sum((wc-qc).values()))>2: continue
+                      d=ed(q,w)
+                      if d<=2:
+                          for k in ids: best[k]=min(best.get(k,3),d)
+                  cache[q]=(exact,best)
+              exact,best=cache[q]
+              def rank(scores):
+                  if target not in scores: return None
+                  return sum(v<=scores[target] for v in scores.values())
+              print('R6A QUERY',target,kind,'exact_worst_tie_rank',rank(dict.fromkeys(exact,0)),'approx_worst_tie_rank',rank(best))
+          assert len(queries)==100
+          print('R6A completed',len(queries),'queries')
           assert p.read_bytes()==original
           assert hashlib.sha256(json.dumps(records,sort_keys=True).encode()).hexdigest()==fingerprint
           print('Combined coverage:',dict(counts),'index keys:',len(index),'cross-source patterns:',cross,'fingerprint:',fingerprint)
