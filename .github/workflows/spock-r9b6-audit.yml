@@ -1,0 +1,183 @@
+name: R9B6 IDyOM internal event audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b6-audit.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sbcl sqlite3 libsqlite3-dev
+          sbcl --version
+      - name: Retrieve pinned IDyOM
+        run: |
+          git init /tmp/idyom
+          git -C /tmp/idyom remote add origin https://github.com/mtpearce/idyom.git
+          git -C /tmp/idyom fetch --depth=1 origin 3da4b9998f6b40110d9c8195b68741b55aa5a185
+          git -C /tmp/idyom checkout --detach FETCH_HEAD
+          git -C /tmp/idyom rev-parse HEAD
+      - name: Bootstrap Quicklisp
+        run: |
+          curl --fail --location --retry 2 https://beta.quicklisp.org/quicklisp.lisp -o /tmp/quicklisp.lisp
+          sbcl --non-interactive --load /tmp/quicklisp.lisp --eval '(quicklisp-quickstart:install :path "/tmp/quicklisp/")'
+      - name: Verify source and extract deterministic fragment
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python -m pip install mido==1.3.3
+          python - <<'PY'
+          import gzip,json,hashlib,math
+          rows=[json.loads(l) for l in gzip.open('melodies.gz','rt') if l.strip()]
+          assert len(rows)==len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          for r in sorted(rows,key=lambda r:r['id']):
+              if r['tunefamily'] not in families[:13]: continue
+              p=r['features']['midipitch']; t=r['features'].get('onsettick')
+              if not isinstance(t,list) or len(t)!=len(p) or len(p)<10: continue
+              if any(type(x) not in (int,float) or not math.isfinite(x) for x in t): continue
+              if any(b<=a for a,b in zip(t,t[1:])): continue
+              assert all(type(x)==int and 0<=x<=127 for x in p)
+              s=int(hashlib.sha256(('R8-v1:10:'+r['id']).encode()).hexdigest(),16)%(len(p)-9)
+              assert len(p[s:s+10])==10
+              print('R9B2 VERIFIED EXTRACTION',json.dumps({'id':r['id'],'family':r['tunefamily'],'start':s,'note_count':10,'source_note_count':len(p),'split':'calibration','pitch_and_timing_extracted':True}))
+              assert r['id']=='NLB070053_01' and s==14
+              p=p[s:s+10]; g=[(b-a)*1.5 for a,b in zip(t[s:s+10],t[s+1:s+10])]
+              shift=5 if max(p)<=122 else -5
+              q=[n+shift for n in p]
+              a=q.copy(); a[5]+=1 if a[5]<127 else -1
+              w=[x*(1.4 if i%2==0 else .7) for i,x in enumerate(g)]
+              variants=[('transposition',q,g),('one_pitch_change',a,g),('timing_warp',q,w),('pitch_and_timing',a,w)]
+              assert all(y-x==shift for x,y in zip(p,q))
+              assert sum(x!=y for x,y in zip(q,a))==1
+              assert all(x!=y for x,y in zip(g,w))
+              for name,notes,gaps in variants:
+                  assert len(notes)==10 and len(gaps)==9 and min(gaps)>0 and min(notes)>=0 and max(notes)<=127
+                  print('R9B3 VARIANT',json.dumps({'name':name,'notes':len(notes),'gaps':len(gaps),'pitch_changes_vs_A':sum(x!=y for x,y in zip(q,notes)),'timing_changes_vs_A':sum(x!=y for x,y in zip(g,gaps)),'shift':shift}))
+              print('R9B3 COMPLETE: four controlled variants validated in memory')
+              import mido
+              from pathlib import Path
+              def emit(name,notes,gaps):
+                  folder=Path('/tmp/spock')/name; folder.mkdir(parents=True)
+                  midi=mido.MidiFile(type=0,ticks_per_beat=480)
+                  track=mido.MidiTrack(); midi.tracks.append(track)
+                  track.append(mido.MetaMessage('set_tempo',tempo=500000))
+                  for n,d in zip(notes,list(gaps)+[240]):
+                      d=max(2,round(d))
+                      track.append(mido.Message('note_on',note=n,velocity=80,time=0))
+                      track.append(mido.Message('note_off',note=n,velocity=0,time=d-1))
+                      track.append(mido.MetaMessage('marker',text='',time=1))
+                  midi.save(folder/(name+'.mid'))
+                  cases[name]=(notes,list(gaps))
+              cases={}
+              emit('C01',p,[b-a for a,b in zip(t[s:s+10],t[s+1:s+10])])
+              seen={r['tunefamily']}; count=1
+              for other in sorted(rows,key=lambda z:z['id']):
+                  if other['tunefamily'] not in families[:13] or other['tunefamily'] in seen: continue
+                  op=other['features']['midipitch']; ot=other['features'].get('onsettick')
+                  if not isinstance(ot,list) or len(ot)!=len(op) or len(op)<10 or any(type(x) not in (int,float) or not math.isfinite(x) for x in ot) or any(y<=x for x,y in zip(ot,ot[1:])): continue
+                  k=int(hashlib.sha256(('R8-v1:10:'+other['id']).encode()).hexdigest(),16)%(len(op)-9)
+                  count+=1; seen.add(other['tunefamily'])
+                  emit(f'C{count:02}',op[k:k+10],[y-x for x,y in zip(ot[k:k+10],ot[k+1:k+10])])
+                  print('CANDIDATE',count,other['id'],k)
+                  if count==10: break
+              assert count==10
+              for i,(_,notes,gaps) in enumerate(variants,1): emit(f'Q{i:02}',notes,gaps)
+              def intervals(p): return [b-a for a,b in zip(p,p[1:])]
+              def edit(a,b):
+                  row=list(range(len(b)+1))
+                  for i,x in enumerate(a,1):
+                      nxt=[i]
+                      for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                      row=nxt
+                  return row[-1]
+              def norm(g): return [x/(sum(g)/len(g)) for x in g]
+              import time
+              for qname in sorted(k for k in cases if k.startswith('Q')):
+                  qp,qg=cases[qname]; qg=[max(2,round(x)) for x in qg]; scores={}
+                  start=time.perf_counter()
+                  for cname in sorted(k for k in cases if k.startswith('C')):
+                      cp,cg=cases[cname]; cg=[max(2,round(x)) for x in cg]
+                      a,b=intervals(qp),intervals(cp)
+                      h=sum(x!=y for x,y in zip(a,b))/9
+                      rhythm=sum(abs(x-y) for x,y in zip(norm(qg),norm(cg)))/18
+                      scores[cname]=[round(edit(a,b)/9,6),round(h,6),round(.75*h+.25*rhythm,6)]
+                  assert len(scores)==10
+                  print('R9B5 SPOCK',json.dumps({'query':qname,'scores':scores,'elapsed_seconds':time.perf_counter()-start}))
+              # Audit the actual MIDI files against expected rounded event onsets and pitches.
+              for name,(notes,gaps) in cases.items():
+                  mf=mido.MidiFile(Path('/tmp/spock')/name/(name+'.mid'))
+                  tick=0; actual=[]
+                  for msg in mf.tracks[0]:
+                      tick+=msg.time
+                      if msg.type=='note_on' and msg.velocity>0: actual.append((msg.note,tick))
+                  assert [n for n,_ in actual]==notes
+                  assert [b[1]-a[1] for a,b in zip(actual,actual[1:])]==[max(2,round(x)) for x in gaps]
+              print('R9B5 MIDI ROUNDTRIP PASS',len(cases))
+              break
+          else: raise RuntimeError('No eligible melody')
+          PY
+      - name: Native IDyOM scoring
+        run: |
+          cat > /tmp/pilot.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/pilot.sqlite") :database-type :sqlite3)
+          (db:initialise-database)
+          (loop for name in '("C01" "C02" "C03" "C04" "C05" "C06" "C07" "C08" "C09" "C10" "Q01" "Q02" "Q03" "Q04")
+                for id from 1 do
+                (db:import-data :mid (pathname (format nil "/tmp/spock/~A/" name)) name id)
+                (assert (= 1 (db:count-compositions id)))
+                (assert (= 10 (db:count-events id))))
+          (format t "~&R9B6 DATABASE TABLES ~S~%" (clsql:query "SELECT name,sql FROM sqlite_master WHERE type='table'"))
+          (loop for q from 11 to 14 do
+            (dolist (source '(viewpoints::cpitch viewpoints::cpint viewpoints::bioi))
+              (let ((results (similarity:idyom-dissimilarity (list q) '(1 2 3 4 5 6 7 8 9 10) (list (if (eq source 'viewpoints::bioi) 'viewpoints::bioi 'viewpoints::cpitch)) (list source))))
+                (assert (= 10 (length results)))
+                (format t "~&R9B4 QUERY ~A MODEL ~A RESULTS ~S~%" q source results))))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/pilot.lisp
+      - name: Audit stored event values without exposing melodies
+        run: |
+          python - <<'PY'
+          import sqlite3,mido
+          from pathlib import Path
+          db=sqlite3.connect('/tmp/pilot.sqlite')
+          tables=[r[0] for r in db.execute("select name from sqlite_master where type='table'")]
+          for table in tables:
+              cols=[r[1] for r in db.execute('pragma table_info("'+table+'")')]
+              print('R9B6 SCHEMA',table,cols)
+              lower={c.lower():c for c in cols}
+              did=next((lower[k] for k in ('dataset_id','dataset-id','did','dataset') if k in lower),None)
+              pitch=next((lower[k] for k in ('cpitch','pitch','chromatic_pitch') if k in lower),None)
+              onset=next((lower[k] for k in ('onset','onset_time','onset-time') if k in lower),None)
+              if not all((did,pitch,onset)): continue
+              def quote(x): return '"'+x.replace('"','""')+'"'
+              def events(i):
+                  return list(db.execute('select '+quote(pitch)+','+quote(onset)+' from '+quote(table)+' where '+quote(did)+'=? order by '+quote(onset),(i,)))
+              def gaps(e): return [b[1]-a[1] for a,b in zip(e,e[1:])]
+              es=[events(i) for i in range(11,15)]
+              assert all(len(e)==10 for e in es)
+              print('R9B6 INTERNAL pitch changes',sum(a[0]!=b[0] for a,b in zip(es[0],es[1])))
+              print('R9B6 INTERNAL rhythm changes',sum(a!=b for a,b in zip(gaps(es[0]),gaps(es[2]))))
+              print('R9B6 INTERNAL combined pitch changes',sum(a[0]!=b[0] for a,b in zip(es[0],es[3])))
+              print('R9B6 INTERNAL combined rhythm changes',sum(a!=b for a,b in zip(gaps(es[0]),gaps(es[3]))))
+              assert sum(a[0]!=b[0] for a,b in zip(es[0],es[1]))==1
+              assert gaps(es[0])!=gaps(es[2])
+              print('R9B6 INTERNAL AUDIT PASS')
+              break
+          else: raise RuntimeError('Event schema requires explicit mapping')
+          PY
