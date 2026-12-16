@@ -1690,3 +1690,7 @@ Mandatory standing rule: maintain the contributor acknowledgement register in RE
 
 ## 16 December 2026 — CEO-approved Lifted governance
 Tunde (Lighthouse Family-inspired avatar) is dedicated Lifted Project Manager and reports directly to C-3PO, Chief Project Officer (CPO). Brendan is CEO. Alvin Techman, the robotic chipmunk avatar, is CTO and works closely with Tunde on engineering, algorithms, testing and infrastructure; this is technical collaboration, not a second reporting line. Holmes handles cultural/documentary investigation, Merlin musical extraction, and Spock melodic analysis/comparison under Tunde. Cooper (pigeon COO) is outside the dedicated Lifted chart; involve him only as needed for wider operational matters, budgets, contracts or administration. CPO, CTO and COO are executive peers reporting to Brendan. These are functional AI roles, not autonomous employees. Existing scientific gates, evidence requirements and CEO approval rules remain unchanged. This supersedes conflicting reporting depictions.
+
+
+## 16 December 2026 — Merlin benchmark preflight
+Run 49551240914 failed after synthetic evaluation: only four eligible MELODY1 recordings. Logs verified. Commit 17fdfde33ff0570c98b46f6b74d62f8e14ba6bdb moves unchanged eligibility checks before synthesis and logs track IDs, missing annotations, row/voiced counts and exception type/message. Readback verified. Editor challenge: diagnostic only, no fifth track identified, no eligibility or musical thresholds changed; runtime and full baseline pending. 
