@@ -62,6 +62,29 @@ def evaluate(audio, refpath, label):
     merlin_raw=subprocess.run(['node','lab/benchmark-merlin.mjs',audio,refpath],check=True,capture_output=True,text=True)
     merlin=json.loads(merlin_raw.stdout.strip().splitlines()[-1])
     return {'case':label,'Merlin_current_engine':merlin,'pYIN':{k:round(float(v),5) for k,v in py.items()},'MELODIA':{k:round(float(v),5) for k,v in me.items()},'audio_seconds':round(len(y)/sr,3)}
+# Preflight: preserve original eligibility criteria, report every decision.
+audio_root=ROOT/'Audio'; ann_root=ROOT/'Annotations'/'Melody_Annotations'/'MELODY1'
+eligible=[]
+for mix in sorted(audio_root.glob('*/*_MIX.wav')):
+    tid=mix.parent.name; ann=ann_root/f'{tid}_MELODY1.csv'
+    if not ann.exists():
+        print(f'REJECT {tid}: missing annotation {ann}', flush=True)
+        continue
+    try:
+        a=np.loadtxt(ann,delimiter=',',ndmin=2)
+        voiced=int(np.count_nonzero(a[:,1]>0))
+        print(f'INVENTORY {tid}: rows={len(a)} voiced={voiced}', flush=True)
+        if len(a)>100 and voiced>100:
+            eligible.append((tid,mix,ann))
+            print(f'ELIGIBLE {tid}', flush=True)
+        else:
+            print(f'REJECT {tid}: insufficient rows or voiced frames', flush=True)
+    except Exception as exc:
+        print(f'REJECT {tid}: {type(exc).__name__}: {exc}', flush=True)
+print(f'Eligible recordings: {len(eligible)}', flush=True)
+if len(eligible)<5: raise RuntimeError(f'Only {len(eligible)} eligible annotated real recordings; need five')
+chosen=eligible[:5]
+
 # Fixed, frozen 12-note phrases; intervals deliberately varied, all within comfortable register.
 simple=[
 [60,62,64,65,67,65,64,62,60,64,67,72],
@@ -86,18 +109,6 @@ for i,(name,program) in enumerate(timbres,1):
     cases.append(midi_case(f'T{i:02}-{name}',[60,62,64,67,65,64,62,60,64,67,69,72],[1.0]*12,program=program,bpm=110))
 for c in cases:
     results.append(evaluate(c['audio'],c['reference'],c['id']))
-# Select exactly five distinct, eligible real recordings deterministically from the pinned sample.
-audio_root=ROOT/'Audio'; ann_root=ROOT/'Annotations'/'Melody_Annotations'/'MELODY1'
-eligible=[]
-for mix in sorted(audio_root.glob('*/*_MIX.wav')):
-    tid=mix.parent.name; ann=ann_root/f'{tid}_MELODY1.csv'
-    if ann.exists():
-        try:
-            a=np.loadtxt(ann,delimiter=',',ndmin=2)
-            if len(a)>100 and np.count_nonzero(a[:,1]>0)>100: eligible.append((tid,mix,ann))
-        except Exception: pass
-if len(eligible)<5: raise RuntimeError(f'Only {len(eligible)} eligible annotated real recordings; need five')
-chosen=eligible[:5]
 for i,(tid,mix,ann) in enumerate(chosen,1):
     wav=OUT/f'C{i:02}.wav'
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(mix),'-t','30','-ac','1','-ar','44100',str(wav)],check=True)
