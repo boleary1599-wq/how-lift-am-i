@@ -51,6 +51,19 @@ jobs:
           print('R3 INDEPENDENT CONTOUR DISTANCES',distances)
           assert distances['S06']==distances['S01']==0
           assert distances['S06']<distances['S07'] and distances['S06']<distances['S05']
+          # R4 exploratory structural information, not corpus rarity.
+          from collections import Counter
+          from math import log2
+          def distinctiveness(notes):
+              steps=[b-a for a,b in zip(notes,notes[1:])]
+              counts=Counter(steps)
+              return -sum((n/len(steps))*log2(n/len(steps)) for n in counts.values())
+          controls={'flat':[60]*12,'alternating':[60,62]*6,'scale':list(range(60,72)), 'reference':p,'transposed':[n+5 for n in p]}
+          scores={name:distinctiveness(notes) for name,notes in controls.items()}
+          print('R4 INTERVAL ENTROPY BITS',scores)
+          assert scores['flat']==scores['scale']==0
+          assert scores['reference']>scores['alternating']>scores['flat']
+          assert scores['reference']==scores['transposed']
           for name,(notes,durations) in cases.items():
               folder=root/name; folder.mkdir()
               midi=mido.MidiFile(type=0,ticks_per_beat=480)
