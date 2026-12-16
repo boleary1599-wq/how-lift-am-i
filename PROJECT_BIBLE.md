@@ -1743,3 +1743,7 @@ Run 49744213514 job 153239854972 successful, actual logs inspected. R1/R2 reprod
 
 ## 16 December 2026 — Spock R4 structural distinctiveness pilot
 Commit efd086997a52158f6ca74b1ac6206ac5e4d19cbe retains R1–R3 and adds interval Shannon entropy in bits for flat, alternating, constant-step chromatic scale, reference and transposed reference. Gates: flat and constant-step zero, reference greater than alternating greater than flat, transposition invariant. Source readback verified. Editor challenge: entropy ignores ordering and corpus frequency; random melodies may score high, and low entropy does not imply uninteresting music. This is only a structural-information pilot, not corpus rarity or lift probability; broader catalogue calibration remains outstanding. Runtime pending.
+
+
+## 16 December 2026 — R4 controlled PASS
+Run 49745168947 job 153242934759 successful. 2026-12-16T07:36:18.3900674Z R4 INTERVAL ENTROPY BITS {'flat': -0.0, 'alternating': 0.9940302114769565, 'scale': -0.0, 'reference': 2.913977073182752, 'transposed': 2.913977073182752} All workflow assertions passed. Structural entropy only; no corpus rarity or production acceptance. Advance R5 approximate matching.
