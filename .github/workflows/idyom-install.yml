@@ -30,3 +30,44 @@ jobs:
       - name: Load original IDyOM and verify similarity entry point
         run: |
           sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --eval '(push #p"/tmp/idyom/" asdf:*central-registry*)' --eval '(defparameter cl-user::*idyom-root* #p"/tmp/idyom/")' --eval '(ql:quickload :idyom)' --eval '(assert (fboundp (find-symbol "IDYOM-DISSIMILARITY" "SIMILARITY")))' --eval '(format t "~&IDyOM similarity entry point loaded successfully.~%")'
+      - name: Generate six controlled MIDI files (reference plus five queries)
+        run: |
+          python -m pip install mido==1.3.3
+          python - <<'PY'
+          import mido
+          from pathlib import Path
+          root=Path('/tmp/spock'); root.mkdir()
+          p=[65,63,58,61,63,58,58,50,57,60,58,55]
+          cases={'reference':(p,[240]*12),'S01':(p,[240]*12),'S02':([n+5 for n in p],[240]*12),'S03':(p,[120,360]*6),'S04':([60,62,64,65,67,69,71,72,71,69,67,65],[240]*12),'S05':([60]*12,[240]*12)}
+          for name,(notes,durations) in cases.items():
+              folder=root/name; folder.mkdir()
+              midi=mido.MidiFile(type=0,ticks_per_beat=480)
+              track=mido.MidiTrack(); midi.tracks.append(track)
+              track.append(mido.MetaMessage('set_tempo',tempo=500000))
+              for n,d in zip(notes,durations):
+                  track.append(mido.Message('note_on',note=n,velocity=80,time=0))
+                  track.append(mido.Message('note_off',note=n,velocity=0,time=d-20))
+                  track.append(mido.MetaMessage('marker',text='',time=20))
+              midi.save(folder/(name+'.mid'))
+              print(name, 'notes',len(notes))
+          PY
+      - name: Import and calculate original IDyOM dissimilarities
+        run: |
+          cat > /tmp/spock-test.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/spock-test.sqlite") :database-type :sqlite3)
+          (db:initialise-database)
+          (loop for name in '("reference" "S01" "S02" "S03" "S04" "S05")
+                for id from 1 do
+                (db:import-data :mid (pathname (format nil "/tmp/spock/~A/" name)) name id)
+                (assert (= 1 (db:count-compositions id)))
+                (assert (= 12 (db:count-events id))))
+          (dolist (source '(viewpoints::cpitch viewpoints::cpint))
+            (format t "~&MODEL ~A~%" source)
+            (let ((results (similarity:idyom-dissimilarity '(1) '(2 3 4 5 6) '(viewpoints::cpitch) (list source))))
+              (assert (= 5 (length results)))
+              (format t "~&RESULT ~S~%" results)))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/spock-test.lisp
