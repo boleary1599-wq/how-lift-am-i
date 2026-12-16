@@ -1731,3 +1731,7 @@ Run 49740185378 job 153226756727 completed successfully; actual logs verified. R
 
 ## 16 December 2026 — Spock R3 contour experiment
 Pinned upstream viewpoints/melody/pitch.lisp inspected: contour is signum of cpint (-1,0,1). Commit 01f4fd7bb93bda398d2291ee2831c06807432c79 retains R1/R2 and adds S06 same contour with all nonzero steps magnitude 2, S07 inverted contour. Seven contour results required; S06 must tie identity within 0.0001 and beat S07 and flat S05. Source verified. Editor challenge: same contour is deliberately constructed, inverted direction may be musically related, and short contours can collide; no generalization or combined ranking claimed. Runtime pending.
+
+
+## 16 December 2026 — R3 retry
+Run 49743499130 job 153237487225 failed: all eight imports and R1/R2 regressions passed; contour target unsupported, flat distribution NIL division by zero. Commit 0ebb6c2577b8b5c7265dc5034c0ae940e239ebf4 restores cpitch target with contour source and adds independent sign-sequence Hamming distance on generated notes, with identity/same-shape zero and lower than inversion/flat assertions. Original IDyOM score assertions retained unchanged; runtime pending. Editor challenge: pitch prediction conditioned on contour is not pure contour distance and may fail equality despite identical shapes; report separately, do not silently relax gate. Independent check uses generated note arrays, not decoded MIDI. Source readback verified.
