@@ -1711,3 +1711,7 @@ Pinned upstream MIDI importer and pitch viewpoint source inspected. Workflow com
 
 ## 16 December 2026 — CEO-approved R10 comparative review protocol
 Each ten-round development cycle ends with a CEO-facing comparative performance review of Merlin (melody extraction), Holmes (documentary discovery), and Spock (melodic comparison). Report previous verified baseline, current measured performance on comparable tests, difference (improvement/regression/no change/not tested), tangible demonstration of at least one tested component, and independent Editor challenge. Full end-to-end Lifted release is not required; not all three agents need improve in every cycle. No invented scores or weakened scientific gates. Internal rounds need not require CEO testing. Current Spock cycle R1 remains open: IDyOM five-case workflow run 49730526300 completed with failure; investigate logs before advancing. No measured improvement claimed.
+
+
+## 16 December 2026 — Spock R1 diagnostic initialization fix
+Run 49730526300 job 153195293010 verified: MIDI generation passed, reference decoded, database insertion aborted on unbound CL-USER::*IDYOM-MESSAGE-DETAIL-LEVEL*. Pinned upstream utils/utils.lisp confirms level 3 is debugging verbosity. Workflow commit d1e77a981d5f95e9aeefcf90e52af1ba91e04637 initializes this variable before loading IDyOM in experiment process; source readback verified. No algorithm or thresholds changed. Editor challenge: this addresses only observed exception; successful import and similarity results still require runtime verification. R1 remains open.
