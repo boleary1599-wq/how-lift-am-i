@@ -1751,3 +1751,7 @@ Run 49745168947 job 153242934759 successful. 2026-12-16T07:36:18.3900674Z R4 INT
 
 ## 16 December 2026 — R5 approximate matching pilot
 Commit c317b5543a7dfcfd9d7881b062e9be9cdf8f80aa: interval Levenshtein distance on generated note arrays; identity/transposition zero, single note substitution/insertion/deletion 1–2 edits and closer than synthetic scale and flat controls. R1–R4 retained. Editor challenge: unit-cost interval edits are not perceptual equivalence; one pitch edit can change two intervals; no catalogue retrieval or independent negatives yet. Runtime pending. CEO requests researcher-facing technical specification with reproducible methods, raw results, failures and limitations.
+
+
+## 16 December 2026 — R5 controlled PASS
+Run 49765051698 job 153309262151, all assertions passed. 2026-12-16T09:33:36.2688048Z R5 INTERVAL EDIT DISTANCES {'identity': 0, 'transposed': 0, 'substitution': 2, 'insertion': 2, 'deletion': 1, 'unrelated': 9, 'flat': 10}. Unit-cost interval edit distance on constructed controls only; no perceptual or catalogue validation. Advance R6 positive controls.
