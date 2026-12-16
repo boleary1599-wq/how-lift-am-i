@@ -56,6 +56,7 @@ jobs:
           cat > /tmp/spock-test.lisp <<'LISP'
           (push #p"/tmp/idyom/" asdf:*central-registry*)
           (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
           (ql:quickload :idyom)
           (clsql:connect '("/tmp/spock-test.sqlite") :database-type :sqlite3)
           (db:initialise-database)
