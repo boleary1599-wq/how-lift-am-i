@@ -1,0 +1,183 @@
+name: Spock R9B native IDyOM paired crop benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b-idyom.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sbcl sqlite3 libsqlite3-dev
+          python -m pip install mido==1.3.3 numpy==2.3.5
+          sbcl --version
+      - name: Retrieve pinned native engine
+        run: |
+          git init /tmp/idyom
+          git -C /tmp/idyom remote add origin https://github.com/mtpearce/idyom.git
+          git -C /tmp/idyom fetch --depth=1 origin 3da4b9998f6b40110d9c8195b68741b55aa5a185
+          git -C /tmp/idyom checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/idyom rev-parse HEAD)" = 3da4b9998f6b40110d9c8195b68741b55aa5a185
+          curl --fail --location --retry 2 https://beta.quicklisp.org/quicklisp.lisp -o /tmp/quicklisp.lisp
+          sbcl --non-interactive --load /tmp/quicklisp.lisp --eval '(quicklisp-quickstart:install :path "/tmp/quicklisp/")'
+      - name: Download and verify licensed source
+        run: |
+          mkdir -p /tmp/spock-r9b
+          cd /tmp/spock-r9b
+          curl -fL --retry 3 --max-time 120 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 --max-time 120 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+      - name: Prepare paired fixed crops and decoded MIDI classical metrics
+        run: |
+          python - <<'PY'
+          import collections,gzip,hashlib,json,math,sys
+          from pathlib import Path
+          import mido, numpy as np
+          root=Path('/tmp/spock-r9b')
+          rows=[json.loads(x) for x in gzip.open(root/'melodies.gz','rt') if x.strip()]
+          assert len(rows)==360 and len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          def norm(x): return np.array(x,dtype=float)/sum(x)
+          def midi(folder,name,p,g):
+              folder.mkdir(parents=True,exist_ok=True)
+              # Normalise total onset span to 9 beats of 240 ticks, preserving relative timing approximately.
+              gt=[max(2,round(x)) for x in norm(g)*2160]
+              f=mido.MidiFile(type=0,ticks_per_beat=480); tr=mido.MidiTrack();f.tracks.append(tr)
+              tr.append(mido.MetaMessage('set_tempo',tempo=500000))
+              for i,n in enumerate(p):
+                  tr.append(mido.Message('note_on',note=int(n),velocity=80,time=0 if i==0 else 1))
+                  tr.append(mido.Message('note_off',note=int(n),velocity=0,time=(gt[i]-1 if i<len(gt) else 239)))
+              path=folder/(name+'.mid');f.save(path)
+              tick=0; pitches=[]; starts=[]
+              for msg in mido.MidiFile(path).tracks[0]:
+                  tick+=msg.time
+                  if msg.type=='note_on' and msg.velocity:
+                      pitches.append(msg.note);starts.append(tick)
+              assert pitches==list(p) and list(np.diff(starts))==gt
+              return np.asarray(pitches),np.asarray(gt)
+          def measures(q,c):
+              a,b=np.diff(q[0]),np.diff(c[0]); ph=np.mean(a!=b)
+              rh=np.abs(norm(q[1])-norm(c[1])).sum()/2
+              dp=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  row=[i]
+                  for j,y in enumerate(b,1):row.append(min(dp[j]+1,row[-1]+1,dp[j-1]+(x!=y)))
+                  dp=row
+              return {'exact':float(ph>0),'hamming':float(ph),'global_interval_edit':dp[-1]/max(len(a),len(b)),'contour':float(np.mean(np.sign(a)!=np.sign(b))),'rhythm':float(rh),'pitch_rhythm':float(.75*ph+.25*rh)}
+          variants=['transposition','one_pitch_change','timing_warp','pitch_and_timing']
+          out=[]
+          for group,fams in [('cal',families[:13]),('diag',families[13:])]:
+              # Frozen small paired crop sample: first eight SHA-ordered families, one hashed ID each.
+              chosen=[min((r for r in rows if r['tunefamily']==fam),key=lambda r:hashlib.sha256(('R9B-v1:'+r['id']).encode()).hexdigest()) for fam in fams[:8]]
+              C={}; Q={}
+              for i,r in enumerate(chosen):
+                  p=np.asarray(r['features']['midipitch'],dtype=int); t=np.asarray(r['features']['onsettick'],dtype=float)
+                  assert len(p)>=10 and len(p)==len(t) and np.isfinite(t).all() and (np.diff(t)>0).all()
+                  k=int(hashlib.sha256(('R8-v1:10:'+r['id']).encode()).hexdigest(),16)%(len(p)-9)
+                  p=p[k:k+10]; g=np.diff(t[k:k+10]); n='c%02d'%i
+                  C[n]=midi(root/group/'candidates',n,p,g)
+                  qp=p+(5 if p.max()<=122 else -5)
+                  altered=qp.copy();altered[5]+=1 if altered[5]<127 else -1
+                  warp=g*np.where(np.arange(9)%2==0,1.4,.7)
+                  for v,(pp,gg) in enumerate([(qp,g),(altered,g),(qp,warp),(altered,warp)]):
+                      name='q%02d_%d'%(i,v);Q[name]=midi(root/group/'queries',name,pp,gg)
+              for q,mel in Q.items():
+                  for c,can in C.items():
+                      out.append(dict(group=group,q=q,c=c,source=q[1:3]==c[1:],variant=variants[int(q[-1])],**measures(mel,can)))
+              print('R9B COVERAGE',group,'candidates',len(C),'queries',len(Q),'pairs',len(C)*len(Q))
+          assert len(out)==512
+          (root/'paired.json').write_text(json.dumps(out))
+          
+          PY
+      - name: Run original IDyOM on identical MIDI crops
+        run: |
+          set -o pipefail
+          cat > /tmp/spock-r9b/native.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/spock-r9b/idyom.sqlite") :database-type :sqlite3)
+          (db:initialise-database)
+          (loop for group in '("cal" "diag") for cid in '(1 3) do
+            (let ((qid (+ cid 1)))
+              (db:import-data :mid (pathname (format nil "/tmp/spock-r9b/~A/candidates/" group)) (format nil "~A-candidates" group) cid)
+              (db:import-data :mid (pathname (format nil "/tmp/spock-r9b/~A/queries/" group)) (format nil "~A-queries" group) qid)
+              (assert (= 8 (db:count-compositions cid)))
+              (assert (= 32 (db:count-compositions qid)))
+              (assert (= 80 (db:count-events cid)))
+              (assert (= 320 (db:count-events qid)))
+              (dolist (model '((cpint viewpoints::cpitch viewpoints::cpint)
+                               (cpitch viewpoints::cpitch viewpoints::cpitch)
+                               (bioi viewpoints::bioi viewpoints::bioi)))
+                (handler-case
+                  (let ((results (similarity:idyom-dissimilarity (list cid) (list qid) (list (second model)) (list (third model)))))
+                    (assert (= 256 (length results)))
+                    (dolist (r results)
+                      (format t "~&R9B PAIR ~A ~A ~S ~S ~,12F~%" group (first model) (second r) (fourth r) (fifth r))))
+                  (error (e) (format t "~&R9B MODEL FAILURE ~A ~A ~A~%" group (first model) e))))))
+          
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/spock-r9b/native.lisp | tee /tmp/spock-r9b/native.log
+      - name: Audit native coverage and report paired rank and rejection
+        run: |
+          python - <<'PY'
+          import collections,json,math,re
+          from pathlib import Path
+          root=Path('/tmp/spock-r9b')
+          rows=json.loads((root/'paired.json').read_text())
+          lookup={(r['group'],r['c'],r['q']):r for r in rows}
+          seen=set(); failed=[]
+          for line in (root/'native.log').read_text().splitlines():
+              if line.startswith('R9B MODEL FAILURE'): failed.append(line)
+              m=re.match(r'R9B PAIR (cal|diag) (CPINT|CPITCH|BIOI) "([^"]+)" "([^"]+)" ([0-9.]+)\s*$',line,re.I)
+              if not m: continue
+              g,model,c,q,val=m.groups()
+              key=(g,c.lower().removesuffix('.mid'),q.lower().removesuffix('.mid'))
+              assert key in lookup,key
+              tag=key+(model.lower(),)
+              assert tag not in seen,tag
+              seen.add(tag)
+              lookup[key]['idyom_'+model.lower()]=float(val)
+          methods=['exact','hamming','global_interval_edit','contour','rhythm','pitch_rhythm','idyom_cpint','idyom_cpitch','idyom_bioi']
+          print('R9B NATIVE PAIRS',len(seen),'expected',1536,'failures',failed)
+          for method in methods:
+              if any(method not in r for r in rows):
+                  print('R9B INCOMPLETE',method);continue
+              per={}
+              for g in ('cal','diag'):
+                  cases=[]
+                  for q in sorted({r['q'] for r in rows if r['group']==g}):
+                      group=[r for r in rows if r['group']==g and r['q']==q]
+                      assert len(group)==8 and sum(r['source'] for r in group)==1
+                      # Round all methods equally for ties; native information distances are not calibrated probabilities.
+                      src=round(next(r[method] for r in group if r['source']),6)
+                      neg=min(round(r[method],6) for r in group if not r['source'])
+                      rank=sum(round(r[method],6)<=src for r in group)
+                      cases.append((src,neg,rank,group[0]['variant']))
+                  per[g]=cases
+              boundary=sorted(x[1] for x in per['cal'])[len(per['cal'])//20]
+              cutoff=max([-1]+[s for x in per['cal'] for s in x[:2] if s<boundary])
+              for g,cases in per.items():
+                  assert len(cases)==32
+                  for variant in ['pooled','transposition','one_pitch_change','timing_warp','pitch_and_timing']:
+                      rs=[x for x in cases if variant=='pooled' or x[3]==variant]
+                      print('R9B RESULT',json.dumps(dict(method=method,group=g,variant=variant,n=len(rs),cutoff=cutoff,source_accept=sum(x[0]<=cutoff for x in rs),cross_accept=sum(x[1]<=cutoff for x in rs),unique_top1=sum(x[2]==1 for x in rs),mrr=sum(1/x[2] for x in rs)/len(rs)),sort_keys=True))
+          assert len(seen)==1536 and not failed,'Native comparison incomplete; do not certify.'
+          print('R9B COMPLETE: fixed ten-note crops; no independent fragment labels or catalogue-wide inference')
+          
+          PY
+      - name: Delete licensed data
+        if: always()
+        run: rm -rf /tmp/spock-r9b
