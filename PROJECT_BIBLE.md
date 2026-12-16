@@ -1767,3 +1767,7 @@ Run 49786460343 job 153382677477: all 100 query log rows inspected, exact top1/t
 
 ## R6A retry verified — 16 December 2026
 Run 49787621469 job 153386666220 all stages successful. 100 query rows: {"exact":{"top1":60,"top5":60,"mrr":0.6},"approx":{"top1":91,"top5":100,"mrr":0.9483333333333333}}. Native IDyOM output: 2026-12-16T11:43:18.7436737Z LIFTED IDYOM RESULTS ((0 "a" 0 "b" 0.9759534) (0 "a" 0 "self" 0.9759534) 2026-12-16T11:43:18.7437256Z                       (0 "a" 0 "repeat" 7.286215) (0 "a" 0 "other" 3.897751)). Mona Lisa/So What exact interval resemblance is not independently documented borrowing; native pitch-only comparison is exploratory. R6A runtime complete, R6B independent positive controls outstanding. No generalization or production acceptance.
+
+
+## R6B Meertens source audit — 16 December 2026
+Zenodo DOI 10.5281/zenodo.3551003 and MTCFeatures 1.1 melody representation documentation inspected. Workflow .github/workflows/meertens-import.yml commit 4876bf669889a702830848a0a6e0e611a49a70ea, source readback verified. Downloads licence and archive, checks published MD5, prints licence and aggregate schema, asserts 360 unique melodies, 26 nonempty families, valid MIDI pitches and aligned interval/timing/phrase arrays. No matching or redistribution; licence contents and counts pending runtime. Editor: family labels indicate relatedness not borrowing; 26 count is expected not measured, fail visibly if discrepancy. No R6B score yet.
