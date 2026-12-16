@@ -1694,3 +1694,7 @@ Tunde (Lighthouse Family-inspired avatar) is dedicated Lifted Project Manager an
 
 ## 16 December 2026 — Merlin benchmark preflight
 Run 49551240914 failed after synthetic evaluation: only four eligible MELODY1 recordings. Logs verified. Commit 17fdfde33ff0570c98b46f6b74d62f8e14ba6bdb moves unchanged eligibility checks before synthesis and logs track IDs, missing annotations, row/voiced counts and exception type/message. Readback verified. Editor challenge: diagnostic only, no fifth track identified, no eligibility or musical thresholds changed; runtime and full baseline pending. 
+
+
+## 16 December 2026 — Merlin distinct recording gate
+Diagnostic run 49691956960 verified: LizNelson_Rainfall (49080 rows, 27658 voiced) and Phoenix_ScotchMorris (30516 rows, 14012 voiced) each appeared twice. No parsing failures. Only two distinct track IDs. Commit f5d11608b4c1ae9fa8854d5dd370d3fc10ca91ac adds track-ID deduplication and duplicate logging; source readback verified. Five distinct recordings still required. Editor challenge: track-ID deduplication does not detect aliases or identical audio under different IDs; verify source identity and hashes before freeze. Runtime pending. Dataset expansion requires three additional distinct rights-checked MELODY1 recordings; full collection access not established. No thresholds changed.
