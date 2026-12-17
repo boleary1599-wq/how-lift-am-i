@@ -18,7 +18,10 @@ console.log('Artist identity: 12 conservative typo regression assertions passed'
 const fs=require('node:fs');
 const vm=require('node:vm');
 const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
-const inline=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
+const inlineScripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1]);
+const finderScripts=inlineScripts.filter(script=>script.includes('async function findRecordings(title,artist){'));
+assert.equal(finderScripts.length,1,'exactly one production recording finder script');
+const inline=finderScripts[0];
 assert.ok(inline.includes('src="artist-identity.js"')===false);
 assert.ok(html.includes('<script src="artist-identity.js"></script>'),'browser loads identity helper');
 new Function(inline);
