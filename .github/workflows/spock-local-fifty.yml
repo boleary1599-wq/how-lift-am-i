@@ -1,0 +1,165 @@
+name: Local-window IDyOM fifty-window pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-local-fifty.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Install runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sbcl sqlite3 libsqlite3-dev
+          sbcl --version
+      - name: Retrieve pinned IDyOM
+        run: |
+          git init /tmp/idyom
+          git -C /tmp/idyom remote add origin https://github.com/mtpearce/idyom.git
+          git -C /tmp/idyom fetch --depth=1 origin 3da4b9998f6b40110d9c8195b68741b55aa5a185
+          git -C /tmp/idyom checkout --detach FETCH_HEAD
+          git -C /tmp/idyom rev-parse HEAD
+      - name: Bootstrap Quicklisp
+        run: |
+          curl --fail --location --retry 2 https://beta.quicklisp.org/quicklisp.lisp -o /tmp/quicklisp.lisp
+          sbcl --non-interactive --load /tmp/quicklisp.lisp --eval '(quicklisp-quickstart:install :path "/tmp/quicklisp/")'
+      - name: Verify source and generate complete melody panels
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python -m pip install mido==1.3.3
+          python - <<'PY'
+          import gzip,json,hashlib,math,time,mido
+          from fractions import Fraction as F
+          from pathlib import Path
+          rows=[json.loads(l) for l in gzip.open('melodies.gz','rt') if l.strip()]
+          assert len(rows)==len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          cases={}; variants={}; max_base=F(0); max_warp=F(0)
+          def emit(name,notes,gaps):
+              assert len(notes)>=5 and len(gaps)==len(notes)-1 and min(gaps)>0 and min(notes)>=0 and max(notes)<=127
+              folder=Path('/tmp/spock')/name; folder.mkdir(parents=True)
+              midi=mido.MidiFile(type=0,ticks_per_beat=480)
+              track=mido.MidiTrack(); midi.tracks.append(track)
+              track.append(mido.MetaMessage('set_tempo',tempo=500000))
+              for n,d in zip(notes,[20*x for x in gaps]+[240]):
+                  track.append(mido.Message('note_on',note=n,velocity=80,time=0))
+                  track.append(mido.Message('note_off',note=n,velocity=0,time=d-1))
+                  track.append(mido.MetaMessage('marker',text='',time=1))
+              midi.save(folder/(name+'.mid'))
+              cases[name]=(notes,gaps)
+          
+          
+          
+          rows=sorted(rows,key=lambda r:r['id'])
+          cal=set(families[:13])
+          eligible=[]
+          for r in rows:
+              if r['tunefamily'] not in cal: continue
+              p=r['features']['midipitch']
+              if len(p)<15: continue
+              g=r['features']['IOI_frac'][:len(p)-1]
+              if any(x is None for x in g): continue
+              g=[F(x)*24 for x in g]
+              if len(g)!=len(p)-1 or any(x.denominator!=1 or x<1 for x in g): continue
+              eligible.append((r['tunefamily'],p,list(map(int,g))))
+          f,p,g=eligible[0]
+          candidates=[(p[s:s+10],g[s:s+9]) for s in (1,2,3)]
+          candidates += [(p2[2:12],g2[2:11]) for f2,p2,g2 in eligible if f2!=f][:47]
+          assert len(candidates)==50
+          base=candidates[1][0]
+          q=[n+(5 if max(base)<=122 else -5) for n in base]
+          alt=q.copy(); alt[5]+=1 if alt[5]<127 else -1
+          gaps=candidates[1][1]
+          warp=[max(1,round(x*(1.4 if i%2==0 else .7))) for i,x in enumerate(gaps)]
+          assert warp!=gaps
+          queries=[(q,gaps),(alt,gaps),(q,warp),(alt,warp)]
+          for i,(p,g) in enumerate(queries,1): emit(f'M{i:04}',p,g)
+          for i,(p,g) in enumerate(candidates,5): emit(f'M{i:04}',p,g)
+          with open('/tmp/counts.lisp','w') as f: f.write('('+' '.join(['10']*54)+')')
+          with open('/tmp/counts.json','w') as f: json.dump({n:len(p) for n,(p,g) in cases.items()},f)
+          def edit(a,b):
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return row[-1]
+          def anchor(p): return [x-p[0] for x in p]
+          for i,(q,qg) in enumerate(queries,1):
+              t=time.perf_counter()
+              scores=[(edit(anchor(q),anchor(p))/10,n) for n,(p,g) in list(cases.items())[4:]]
+              for score,n in sorted(scores): print('SPOCK',i,n,score)
+              print('SPOCK_SECONDS',i,time.perf_counter()-t)
+          PY
+      - name: Import native IDyOM
+        run: |
+          cat > /tmp/import.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/pilot.sqlite") :database-type :sqlite3)
+          (defun nm (i) (format nil "M~4,'0D" i))
+          (db:initialise-database)
+          (with-open-file (in "/tmp/counts.lisp")
+            (loop for count in (read in) for id from 1 for name = (nm id) do
+                (db:import-data :mid (pathname (format nil "/tmp/spock/~A/" name)) name id)
+                (assert (= 1 (db:count-compositions id)))
+                (assert (= count (db:count-events id)))))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/import.lisp > /tmp/import.log 2>&1 || { tail -100 /tmp/import.log; exit 1; }
+          tail -10 /tmp/import.log
+      - name: Audit native event fidelity
+        run: |
+          python - <<'PY'
+          import sqlite3,mido,json
+          from pathlib import Path
+          from fractions import Fraction as F
+          db=sqlite3.connect('/tmp/pilot.sqlite')
+          counts=json.load(open('/tmp/counts.json'))
+          for name,count in counts.items():
+              i=int(name[1:])
+              mf=mido.MidiFile(Path('/tmp/spock')/name/(name+'.mid'))
+              tick=0; actual=[]
+              for msg in mf.tracks[0]:
+                  tick+=msg.time
+                  if msg.type=='note_on' and msg.velocity>0: actual.append((msg.note,tick))
+              e=list(db.execute('select CPITCH,ONSET,BIOI from MTP_EVENT where DATASET_ID=? order by ONSET',(i,)))
+              assert len(e)==len(actual)==count
+              assert [x[0] for x in e]==[x[0] for x in actual]
+              g=[b[1]-a[1] for a,b in zip(e,e[1:])]
+              m=[b[1]-a[1] for a,b in zip(actual,actual[1:])]
+              assert all(F(x)/F(y)==F(1,20) for x,y in zip(g,m))
+              assert [x[2] for x in e[1:]]==g
+              print('FIDELITY PASS',name)
+          print('R9B10 FIDELITY ALL PASS',len(counts),sum(counts.values()))
+          PY
+      - name: Score five native windows
+        run: |
+          cat > /tmp/score.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/pilot.sqlite") :database-type :sqlite3)
+          (loop for q from 1 to 4 do
+            (let* ((start (get-internal-real-time))
+                   (results (similarity:idyom-dissimilarity (list q) (loop for i from 5 to 54 collect i) '(viewpoints::cpitch) '(viewpoints::cpint))))
+              (assert (= 50 (length results)))
+              (assert (= 50 (length (remove-duplicates results :key #'fourth :test #'string=))))
+              (dolist (r results)
+                (assert (numberp (fifth r)))
+                (format t "IDYOM ~A ~A ~F~%" q (fourth r) (fifth r)))
+              (format t "IDYOM_SECONDS ~A ~F~%" q (/ (- (get-internal-real-time) start) (float internal-time-units-per-second)))))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/score.lisp
