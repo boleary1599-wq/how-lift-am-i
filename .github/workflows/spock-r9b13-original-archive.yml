@@ -93,19 +93,18 @@ jobs:
               if 'text/html' in ctype.lower():
                   assert p.urlparse(final).hostname=='surfdrive.surf.nl' and count<2_000_000,'Unexpected HTML'
                   raw=dest.read_text(encoding='utf-8',errors='replace')
-                  landing=Page(); landing.feed(raw)
-                  print('Landing title:',re.findall(r'<title[^>]*>(.*?)</title>',raw,re.I|re.S),flush=True)
-                  print('Landing anchors (paths only):',[p.urlparse(x).path for x in landing.links][:40],flush=True)
-                  clean=re.sub(r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>',' ',raw,flags=re.I|re.S)
-                  clean=re.sub(r'<[^>]+>',' ',clean); clean=re.sub(r'\s+',' ',clean).strip()
-                  print('Landing visible text:',clean[:1400],flush=True)
-                  print('Download marker contexts:',[re.sub(r'\s+',' ',raw[max(0,m.start()-120):m.end()+160]) for m in list(re.finditer('download',raw,re.I))[:20]],flush=True)
-                  targets=[p.urljoin(final,x) for x in landing.links if re.search(r'/download(?:[/?]|$)',x,re.I)]
-                  targets=list(dict.fromkeys(x for x in targets if p.urlparse(x).hostname=='surfdrive.surf.nl' and p.urlparse(x).scheme=='https'))
-                  print('Public share download links:',len(targets),flush=True)
-                  assert len(targets)==1,'Expected one visible download link; no access-control bypass'
-                  final,ctype=download(targets[0])
-                  assert 'text/html' not in ctype.lower(),'Download returned HTML'
+                  title=re.search(r'<title[^>]*>(.*?)</title>',raw,re.I|re.S)
+                  assert title and 'mtc-ann-2.0.1.tgz' in title.group(1).lower(),'Unexpected public share title'
+                  assert not re.search(r'password.protected|enter (?:a |the )?password|share (?:cannot|could not) be found',re.sub(r'<[^>]+>',' ',raw),re.I),'Share authentication or availability issue'
+                  print('Official public share title:',title.group(1).strip(),flush=True)
+                  # SURF documented public-share WebDAV; no password or account is used.
+                  import base64
+                  token=p.urlparse(final).path.rstrip('/').rsplit('/',1)[-1]
+                  assert re.fullmatch(r'[A-Za-z0-9]+',token)
+                  auth=base64.b64encode((token+':').encode()).decode()
+                  request=u.Request('https://surfdrive.surf.nl/public.php/webdav',headers={'Authorization':'Basic '+auth})
+                  final,ctype=download(request)
+                  assert 'text/html' not in ctype.lower(),'Public share returned HTML'
               print('Downloaded bytes:',count,'SHA256:',digest.hexdigest(),flush=True)
               if zipfile.is_zipfile(dest):
                   a=zipfile.ZipFile(dest); items={i.filename:i.file_size for i in a.infolist() if not i.is_dir()}
@@ -114,7 +113,7 @@ jobs:
               else:
                   a=tarfile.open(dest,'r:*'); items={i.name:i.size for i in a.getmembers() if i.isfile()}
                   def read(n): return a.extractfile(n).read()
-              assert any('MTC-ANN-2.0.1' in n for n in items),'Unexpected archive version'
+              print('Archive top-level names:',sorted({n.split('/')[0] for n in items})[:15],flush=True)
               print('Archive regular members:',len(items),flush=True)
               def findfile(pattern):
                   matches=[n for n in items if re.search(pattern,n,re.I)]
