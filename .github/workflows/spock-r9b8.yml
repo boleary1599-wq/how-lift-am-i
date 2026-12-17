@@ -195,7 +195,8 @@ jobs:
                       h=F(sum(x!=y for x,y in zip(a,b)),9)
                       rhythm=sum(abs(x-y) for x,y in zip(norm(qg),norm(cg)))/18
                       for method,score in zip(['spock_edit','spock_hamming','spock_combined'],[F(edit(a,b),9),h,F(3,4)*h+F(1,4)*rhythm]):
-                          print(method,qname,candidate,float(score),file=out,sep='\t')
+                          for condition in (['present','absent'] if candidate in panel['common'] else ['present'] if candidate==panel['origin'] else ['absent']):
+                              print(method,qname,condition,candidate,float(score),file=out,sep='\t')
           PY
       - name: Import native IDyOM
         run: |
@@ -258,13 +259,10 @@ jobs:
                       (assert (= 50 (length present) (length absent)))
                       (assert (= 50 (length (remove-duplicates present :key #'fourth :test #'string=))))
                       (assert (= 50 (length (remove-duplicates absent :key #'fourth :test #'string=))))
-                      (dolist (id common)
-                        (let ((a (fifth (find (nm id) present :key #'fourth :test #'string=)))
-                              (b (fifth (find (nm id) absent :key #'fourth :test #'string=))))
-                          (assert (and (numberp a) (numberp b) (<= (abs (- a b)) 1e-6)))))
-                      (dolist (r (append present (list (find (nm decoy) absent :key #'fourth :test #'string=))))
-                        (assert (numberp (fifth r)))
-                        (format out "idyom_~(~A~)~C~A~C~A~C~F~%" (symbol-name source) #\Tab (nm q) #\Tab (fourth r) #\Tab (fifth r)))
+                      (loop for condition in '("present" "absent") for results in (list present absent) do
+                        (dolist (r results)
+                          (assert (numberp (fifth r)))
+                          (format out "idyom_~(~A~)~C~A~C~A~C~A~C~F~%" (symbol-name source) #\Tab (nm q) #\Tab condition #\Tab (fourth r) #\Tab (fifth r))))
                       (finish-output out)))))))
           LISP
           sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/score.lisp > /tmp/score.log 2>&1 || { tail -100 /tmp/score.log; exit 1; }
@@ -276,22 +274,25 @@ jobs:
           from collections import defaultdict
           p=json.load(open('/tmp/panels.json'))
           d=defaultdict(dict)
-          for method,q,c,s in csv.reader(open('/tmp/scores.tsv'),delimiter='\t'):
+          for method,q,condition,c,s in csv.reader(open('/tmp/scores.tsv'),delimiter='\t'):
               assert math.isfinite(float(s))
-              assert c not in d[method,q]
-              d[method,q][c]=float(s)
-          methods=sorted({m for m,q in d})
-          assert len(methods)==6 and len(d)==480
+              assert c not in d[method,q,condition]
+              d[method,q,condition][c]=float(s)
+          methods=sorted({m for m,q,condition in d})
+          assert len(methods)==6 and len(d)==960
           for m in methods:
               results=[]
               for x in p:
-                  scores=d[m,x['query']]
-                  assert set(scores)==set(x['common']+[x['origin'],x['decoy']])
-                  origin=scores[x['origin']]
-                  present=min(scores[c] for c in x['common'])
-                  absent=min(present,scores[x['decoy']])
+                  ps=d[m,x['query'],'present']; ns=d[m,x['query'],'absent']
+                  assert set(ps)==set(x['common']+[x['origin']])
+                  assert set(ns)==set(x['common']+[x['decoy']])
+                  origin=ps[x['origin']]
+                  present=min(ps[c] for c in x['common'])
+                  absent=min(ns.values())
                   eps=1e-6 if m.startswith('idyom') else 1e-12
-                  results.append(dict(**x,origin_score=origin,nearest_other=present,absent_min=absent,decoy_score=scores[x['decoy']],unique=origin+eps<present))
+                  delta=max(abs(ps[c]-ns[c]) for c in x['common'])
+                  results.append(dict(**x,origin_score=origin,nearest_other=present,absent_min=absent,decoy_score=ns[x['decoy']],unique=origin+eps<present,context_shift=delta))
+              print('R9B8 CONTEXT',m,sum(x['context_shift']>1e-6 for x in results),max(x['context_shift'] for x in results))
               cal=[x for x in results if x['split']=='calibration']
               diag=[x for x in results if x['split']=='diagnostic']
               # Freeze strict cutoff at third-lowest calibration absent score: <=2/40 false acceptances, conservative ties.
@@ -307,5 +308,5 @@ jobs:
                       tn=len(r)-fp
                       print('R9B8 METRIC',json.dumps(dict(method=m,split=split,kind=typ,n=len(r),tp=tp,fn=len(r)-tp,fp=fp,tn=tn,wrong_present=wrong,decoy_accepted=decoyfp,precision=round(tp/(tp+fp+wrong),6) if tp+fp+wrong else None,recall=tp/len(r),cutoff=cutoff)))
                       if split=='calibration' and typ=='ALL': assert fp<=2
-          print('R9B8 COMPLETE 80 queries x paired 50-candidate panels x 6 methods; native common scores invariant')
+          print('R9B8 COMPLETE 80 queries x paired 50-candidate panels x 6 methods; separately measured panel scores')
           PY
