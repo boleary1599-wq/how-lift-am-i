@@ -1,0 +1,20 @@
+name: R9B13 licence audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b13-licence.yml'
+permissions:
+  contents: read
+jobs:
+  licence:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve pinned licence
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo 'LICENCE BEGIN'
+          cat LICENCE_Data
+          echo 'LICENCE END'
