@@ -63,8 +63,8 @@ jobs:
                   if any(x.denominator!=1 or x<1 for x in g): continue
                   g=list(map(int,g))
                   for j in range(len(p)-N+1):
-                  x=(r['tunefamily'],p[j:j+N],g[j:j+N-1]); pool.append(x)
-                  provenance.setdefault(str(x),[]).append((r['id'],j))
+                      x=(r['tunefamily'],p[j:j+N],g[j:j+N-1]); pool.append(x)
+                      provenance.setdefault(str(x),[]).append((r['id'],j))
               pool.sort(key=lambda x:hashlib.sha256(str(x).encode()).hexdigest())
               chosen=[]
               for x in pool:
