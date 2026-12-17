@@ -106,6 +106,7 @@ jobs:
                   final,ctype=download(request)
                   assert 'text/html' not in ctype.lower(),'Public share returned HTML'
               print('Downloaded bytes:',count,'SHA256:',digest.hexdigest(),flush=True)
+              assert count==56290191 and digest.hexdigest()=='53d5ee060c1bb345b5eb2b254f3980eac4a5e6937de5b687d054f9b220c87007','Archive differs from first verified download'
               if zipfile.is_zipfile(dest):
                   a=zipfile.ZipFile(dest); items={i.filename:i.file_size for i in a.infolist() if not i.is_dir()}
                   def read(n): return a.read(n)
@@ -113,7 +114,8 @@ jobs:
               else:
                   a=tarfile.open(dest,'r:*'); items={i.name:i.size for i in a.getmembers() if i.isfile()}
                   def read(n): return a.extractfile(n).read()
-              print('Archive top-level names:',sorted({n.split('/')[0] for n in items})[:15],flush=True)
+              assert any(n.startswith('MTC-ANN-2.0.1/') for n in items),'Wrong archive version'
+              print('Archive root verified: MTC-ANN-2.0.1',flush=True)
               print('Archive regular members:',len(items),flush=True)
               def findfile(pattern):
                   matches=[n for n in items if re.search(pattern,n,re.I)]
@@ -130,9 +132,26 @@ jobs:
               def table(kind):
                   n=findfile(r'(?:^|/)MTC-ANN[-_]'+kind+r'\.csv$')
                   raw=read(n).decode('utf-8-sig','replace')
-                  reader=csv.DictReader(io.StringIO(raw),dialect=csv.Sniffer().sniff(raw[:8192],delimiters=',;\t'))
-                  rows=list(reader)
-                  print(kind+' fields:',reader.fieldnames,'rows:',len(rows),flush=True)
+                  fn=findfile(r'(?:^|/)MTC-ANN[-_]'+kind+r'[-_]fieldnames(?:\.csv|\.txt)?
+              songs=table('songs'); sources=table('sources')
+              sm={s['source_id']:s for s in sources}
+              selected=[s for s in songs if s['songid'] in target_ids]
+              assert len(selected)==7 and {s['songid'] for s in selected}==target_ids
+              for row in sorted(selected,key=lambda r:r['songid']):
+                  src=sm.get(row['source_id'],{})
+                  assert src,'Missing source record'
+                  print('PROVENANCE',json.dumps({'song':{k:row.get(k) for k in ('songid','NLB_record_number','source_id','date_of_recording','title')},'source':{k:src.get(k) for k in ('source_id','title','dating','sorting_year','type','author')}},ensure_ascii=True),flush=True)
+              print('AUDIT PASS: Seven original melody IDs and source metadata present. No melody events or audio exported.',flush=True)
+              a.close()
+          PY
+)
+                  fields=[v.strip() for row in csv.reader(io.StringIO(read(fn).decode('utf-8-sig'))) for v in row if v.strip()]
+                  print(kind+' fieldnames:',fields,flush=True)
+                  assert 'source_id' in fields and ('songid' in fields if kind=='songs' else 'title' in fields),'Unexpected fields'
+                  records=list(csv.reader(io.StringIO(raw)))
+                  assert all(len(row)==len(fields) for row in records),'Inconsistent record width'
+                  rows=[dict(zip(fields,row)) for row in records]
+                  print(kind+' rows:',len(rows),flush=True)
                   return rows
               songs=table('songs'); sources=table('sources')
               sm={s['source_id']:s for s in sources}
