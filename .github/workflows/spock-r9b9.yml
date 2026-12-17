@@ -1,0 +1,279 @@
+name: R9B9 variable length and note edits
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b9.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Install runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sbcl sqlite3 libsqlite3-dev
+          sbcl --version
+      - name: Retrieve pinned IDyOM
+        run: |
+          git init /tmp/idyom
+          git -C /tmp/idyom remote add origin https://github.com/mtpearce/idyom.git
+          git -C /tmp/idyom fetch --depth=1 origin 3da4b9998f6b40110d9c8195b68741b55aa5a185
+          git -C /tmp/idyom checkout --detach FETCH_HEAD
+          git -C /tmp/idyom rev-parse HEAD
+      - name: Bootstrap Quicklisp
+        run: |
+          curl --fail --location --retry 2 https://beta.quicklisp.org/quicklisp.lisp -o /tmp/quicklisp.lisp
+          sbcl --non-interactive --load /tmp/quicklisp.lisp --eval '(quicklisp-quickstart:install :path "/tmp/quicklisp/")'
+      - name: Verify source and generate variable-length panels
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python -m pip install mido==1.3.3
+          python - <<'PY'
+          import gzip,json,hashlib,math,time,mido
+          from fractions import Fraction as F
+          from pathlib import Path
+          rows=[json.loads(l) for l in gzip.open('melodies.gz','rt') if l.strip()]
+          assert len(rows)==len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          cases={}; variants={}; max_base=F(0); max_warp=F(0)
+          def emit(name,notes,gaps):
+              assert len(notes)>=5 and len(gaps)==len(notes)-1 and min(gaps)>0 and min(notes)>=0 and max(notes)<=127
+              folder=Path('/tmp/spock')/name; folder.mkdir(parents=True)
+              midi=mido.MidiFile(type=0,ticks_per_beat=480)
+              track=mido.MidiTrack(); midi.tracks.append(track)
+              track.append(mido.MetaMessage('set_tempo',tempo=500000))
+              for n,d in zip(notes,[20*x for x in gaps]+[240]):
+                  track.append(mido.Message('note_on',note=n,velocity=80,time=0))
+                  track.append(mido.Message('note_off',note=n,velocity=0,time=d-1))
+                  track.append(mido.MetaMessage('marker',text='',time=1))
+              midi.save(folder/(name+'.mid'))
+              cases[name]=(notes,gaps)
+          
+          
+          panels=[]
+          def add(p,g):
+              name=f'M{len(cases)+1:04}'
+              emit(name,list(p),list(g))
+              return name
+          def iv(p): return [b-a for a,b in zip(p,p[1:])]
+          def select(r,L):
+              p=r['features']['midipitch']
+              if len(p)<L: return None
+              s=int(hashlib.sha256((f'R9B9:{L}:'+r['id']).encode()).hexdigest(),16)%(len(p)-L+1)
+              p=p[s:s+L]; raw=r['features']['IOI_frac'][s:s+L-1]
+              if len(raw)!=L-1 or any(x is None for x in raw): return None
+              g=[F(x)*24 for x in raw]
+              if any(x.denominator!=1 or x<1 for x in g): return None
+              assert all(type(n)==int and 0<=n<=127 for n in p)
+              return (r['id'],s,p,list(map(int,g)))
+          for L in (6,10,18):
+              for split,fs in [('calibration',families[:13]),('diagnostic',families[13:])]:
+                  groups={f:[] for f in fs}
+                  for r in sorted(rows,key=lambda r:hashlib.sha256(('R9B9:'+r['id']).encode()).hexdigest()):
+                      if r['tunefamily'] not in groups: continue
+                      chosen=select(r,L)
+                      if chosen is not None: groups[r['tunefamily']].append(chosen)
+                  pool0=[(f,r) for f in fs for r in groups[f]]
+                  eligible=[f for f in fs if groups[f] and len(pool0)-len(groups[f])>=100 and any(max(r[3])>=2 for r in groups[f])]
+                  assert len(eligible)>=10,(L,split,len(pool0),len(eligible))
+                  origins=[(f,next(r for r in groups[f] if max(r[3])>=2)) for f in eligible[:10]]
+                  # Use all eligible candidates; emit each once. Candidate panel has exactly 100 entries.
+                  pool=origins+[x for x in pool0 if x not in origins]
+                  refs=[(f,r,add(r[2],r[3])) for f,r in pool]
+                  print('R9B9 POOL',L,split,len(refs))
+                  for i,(family,r,origin) in enumerate(refs[:10]):
+                      _,_,p,g=r
+                      others=sorted([x for x in refs if x[0]!=family],key=lambda x:hashlib.sha256((f'panel:{L}:'+r[0]+':'+x[1][0]).encode()).hexdigest())
+                      assert len(others)>=100
+                      common=[n for f,d,n in others[:99]]
+                      donor=others[99][1]; dp,dg=donor[2],donor[3]
+                      shift=5 if max(p)<=122 else -5
+                      q=[n+shift for n in p]
+                      # Insert within a positive grid gap, keep all original onset positions apart from the added note.
+                      k=min((j for j,v in enumerate(g) if v>=2),key=lambda j:abs(j-(L-2)/2))
+                      pitch=q[k]+1 if q[k]<127 else q[k]-1
+                      if pitch==q[k+1]: pitch=q[k]-1 if q[k]>0 else q[k]+2
+                      assert 0<=pitch<=127 and pitch!=q[k] and pitch!=q[k+1]
+                      inserted=q[:k+1]+[pitch]+q[k+1:]
+                      gi=g[:k]+[g[k]//2,g[k]-g[k]//2]+g[k+1:]
+                      assert inserted[:k+1]+inserted[k+2:]==q and sum(gi)==sum(g)
+                      # Delete an internal note and merge its neighbouring onset intervals.
+                      k2=L//2; deleted=q[:k2]+q[k2+1:]; gd=g[:k2-1]+[g[k2-1]+g[k2]]+g[k2+1:]
+                      assert len(deleted)==L-1 and sum(gd)==sum(g)
+                      for kind,qp,qg in [('transpose',q,g),('insert',inserted,gi),('delete',deleted,gd)]:
+                          # Construct a short shared-prefix lure from a different-family donor.
+                          lp=list(qp[:3])+list(dp[3:])
+                          if iv(lp)==iv(p) or iv(lp)==iv(qp): lp[-1]=lp[-1]+1 if lp[-1]<127 else lp[-1]-1
+                          assert len(lp)==L and iv(lp)!=iv(p) and iv(lp)!=iv(qp)
+                          decoy=add(lp,dg); query=add(qp,qg)
+                          assert len(set(common+[origin,decoy,query]))==102
+                          panels.append(dict(split=split,length=L,kind=kind,query=query,origin=origin,decoy=decoy,common=common))
+          assert len(panels)==180
+          print('R9B9 DESIGN',json.dumps({'queries':180,'split_queries':90,'midi_files':len(cases),'panel_size':100,'base_lengths':[6,10,18]}))
+          with open('/tmp/panels.json','w') as f: json.dump(panels,f)
+          def ident(n): return int(n[1:])
+          with open('/tmp/panels.lisp','w') as f:
+              f.write('(\n')
+              for p in panels:
+                  ids=[ident(p[x]) for x in ['query','origin','decoy']]
+                  f.write('('+ ' '.join(map(str,ids))+' ('+' '.join(str(ident(n)) for n in p['common'])+'))\n')
+              f.write(')\n')
+          with open('/tmp/counts.lisp','w') as f:
+              f.write('('+' '.join(str(len(p)) for p,g in cases.values())+')\n')
+          with open('/tmp/counts.json','w') as f: json.dump({n:len(p) for n,(p,g) in cases.items()},f)
+          for name,(notes,gaps) in cases.items():
+              mf=mido.MidiFile(Path('/tmp/spock')/name/(name+'.mid'))
+              assert mf.ticks_per_beat==480
+              tick=0; actual=[]
+              for msg in mf.tracks[0]:
+                  tick+=msg.time
+                  if msg.type=='note_on' and msg.velocity>0: actual.append((msg.note,tick))
+              assert [n for n,_ in actual]==notes and actual[0][1]==0
+              assert [b[1]-a[1] for a,b in zip(actual,actual[1:])]==[20*x for x in gaps]
+          print('R9B9 MIDI ROUNDTRIP PASS',len(cases))
+          def intervals(p): return [b-a for a,b in zip(p,p[1:])]
+          def edit(a,b):
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return row[-1]
+          
+          # Full Levenshtein on intervals and anchored pitch offsets; semi-global interval edit consumes all query intervals.
+          def local(a,b):
+              row=[0]*(len(b)+1)
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return min(row)
+          def anchored(p): return [n-p[0] for n in p]
+          assert edit([1,2],[1,3,2])==1 and local([1,2],[9,1,2,9])==0
+          with open('/tmp/scores.tsv','w') as out:
+              for panel in panels:
+                  qname=panel['query']; qp,qg=cases[qname]
+                  for candidate in panel['common']+[panel['origin'],panel['decoy']]:
+                      cp,cg=cases[candidate]; a,b=iv(qp),iv(cp)
+                      vals=[edit(a,b)/max(len(a),len(b)), edit(anchored(qp),anchored(cp))/max(len(qp),len(cp)), local(a,b)/len(a)]
+                      for method,score in zip(['spock_interval_edit','spock_anchored_pitch_edit','spock_local_interval'],vals):
+                          for condition in (['present','absent'] if candidate in panel['common'] else ['present'] if candidate==panel['origin'] else ['absent']):
+                              print(method,qname,condition,candidate,score,file=out,sep='\t')
+          PY
+      - name: Import native IDyOM
+        run: |
+          cat > /tmp/import.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/pilot.sqlite") :database-type :sqlite3)
+          (defun nm (i) (format nil "M~4,'0D" i))
+          (db:initialise-database)
+          (with-open-file (in "/tmp/counts.lisp")
+            (loop for count in (read in) for id from 1 for name = (nm id) do
+                (db:import-data :mid (pathname (format nil "/tmp/spock/~A/" name)) name id)
+                (assert (= 1 (db:count-compositions id)))
+                (assert (= count (db:count-events id)))))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/import.lisp > /tmp/import.log 2>&1 || { tail -100 /tmp/import.log; exit 1; }
+          tail -10 /tmp/import.log
+      - name: Audit native event fidelity
+        run: |
+          python - <<'PY'
+          import sqlite3,mido,json
+          from pathlib import Path
+          from fractions import Fraction as F
+          db=sqlite3.connect('/tmp/pilot.sqlite')
+          counts=json.load(open('/tmp/counts.json'))
+          for name,count in counts.items():
+              i=int(name[1:])
+              mf=mido.MidiFile(Path('/tmp/spock')/name/(name+'.mid'))
+              tick=0; actual=[]
+              for msg in mf.tracks[0]:
+                  tick+=msg.time
+                  if msg.type=='note_on' and msg.velocity>0: actual.append((msg.note,tick))
+              e=list(db.execute('select CPITCH,ONSET,BIOI from MTP_EVENT where DATASET_ID=? order by ONSET',(i,)))
+              assert len(e)==len(actual)==count
+              assert [x[0] for x in e]==[x[0] for x in actual]
+              g=[b[1]-a[1] for a,b in zip(e,e[1:])]
+              m=[b[1]-a[1] for a,b in zip(actual,actual[1:])]
+              assert all(F(x)/F(y)==F(1,20) for x,y in zip(g,m))
+              assert [x[2] for x in e[1:]]==g
+              print('FIDELITY PASS',name)
+          print('R9B9 FIDELITY ALL PASS',len(counts),sum(counts.values()))
+          PY
+      - name: Score native IDyOM
+        run: |
+          cat > /tmp/score.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/pilot.sqlite") :database-type :sqlite3)
+          (defun nm (i) (format nil "M~4,'0D" i))
+          (with-open-file (in "/tmp/panels.lisp")
+            (with-open-file (out "/tmp/scores.tsv" :direction :output :if-exists :append)
+              (dolist (panel (read in))
+                (destructuring-bind (q origin decoy common) panel
+                  (dolist (source '(viewpoints::cpint))
+                    (let* ((target (list (if (eq source 'viewpoints::bioi) 'viewpoints::bioi 'viewpoints::cpitch)))
+                           (present (similarity:idyom-dissimilarity (list q) (append common (list origin)) target (list source)))
+                           (absent (similarity:idyom-dissimilarity (list q) (append common (list decoy)) target (list source))))
+                      (assert (= 100 (length present) (length absent)))
+                      (assert (= 100 (length (remove-duplicates present :key #'fourth :test #'string=))))
+                      (assert (= 100 (length (remove-duplicates absent :key #'fourth :test #'string=))))
+                      (loop for condition in '("present" "absent") for results in (list present absent) do
+                        (dolist (r results)
+                          (assert (numberp (fifth r)))
+                          (format out "idyom_~(~A~)~C~A~C~A~C~A~C~F~%" (symbol-name source) #\Tab (nm q) #\Tab condition #\Tab (fourth r) #\Tab (fifth r))))
+                      (finish-output out)))))))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/score.lisp > /tmp/score.log 2>&1 || { tail -100 /tmp/score.log; exit 1; }
+          tail -10 /tmp/score.log
+      - name: Freeze length-specific thresholds and report
+        run: |
+          python - <<'PY'
+          import csv,json,math
+          from collections import defaultdict
+          panels=json.load(open('/tmp/panels.json'))
+          d=defaultdict(dict)
+          for method,q,condition,c,s in csv.reader(open('/tmp/scores.tsv'),delimiter='\t'):
+              assert math.isfinite(float(s)) and c not in d[method,q,condition]
+              d[method,q,condition][c]=float(s)
+          methods=sorted({m for m,q,condition in d})
+          assert len(methods)==4 and len(d)==1440
+          for m in methods:
+              for L in (6,10,18):
+                  results=[]
+                  for x in panels:
+                      if x['length']!=L: continue
+                      ps=d[m,x['query'],'present']; ns=d[m,x['query'],'absent']
+                      assert set(ps)==set(x['common']+[x['origin']])
+                      assert set(ns)==set(x['common']+[x['decoy']])
+                      origin=ps[x['origin']]; nearest=min(ps[c] for c in x['common'])
+                      eps=1e-6 if m.startswith('idyom') else 1e-12
+                      rank=1+sum(ps[c]<=origin+eps for c in x['common'])
+                      results.append(dict(**x,origin_score=origin,rank=rank,absent_min=min(ns.values()),decoy_score=ns[x['decoy']],nearest=nearest))
+                  cal=[x for x in results if x['split']=='calibration']
+                  diag=[x for x in results if x['split']=='diagnostic']
+                  assert len(cal)==len(diag)==30
+                  cutoff=sorted(x['absent_min'] for x in cal)[1]
+                  for split,items in [('calibration',cal),('diagnostic',diag)]:
+                      for kind in ['ALL','transpose','insert','delete']:
+                          r=items if kind=='ALL' else [x for x in items if x['kind']==kind]
+                          tp=sum(x['rank']==1 and x['origin_score']<cutoff for x in r)
+                          fp=sum(x['absent_min']<cutoff for x in r)
+                          if split=='calibration' and kind=='ALL': assert fp<=1
+                          print('R9B9 METRIC',json.dumps(dict(method=m,length=L,split=split,kind=kind,n=len(r),tp=tp,fp=fp,tn=len(r)-fp,top1=sum(x['rank']==1 for x in r),top5=sum(x['rank']<=5 for x in r),mrr=round(sum(1/x['rank'] for x in r)/len(r),6),cutoff=cutoff,decoy_accepted=sum(x['decoy_score']<cutoff for x in r))))
+          print('R9B9 COMPLETE 180 queries x 2 panels x 100 candidates x 4 methods')
+          PY
