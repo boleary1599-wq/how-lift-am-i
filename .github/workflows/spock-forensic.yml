@@ -1,0 +1,132 @@
+name: R9B15 forensic replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-forensic.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        length: [10, 18]
+    env:
+      PHRASE_LENGTH: ${{ matrix.length }}
+    steps:
+      - name: Verify source and generate complete melody panels
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python -m pip install mido==1.3.3
+          python - <<'PY'
+          import gzip,json,hashlib,math,time,mido,os
+          N=int(os.environ['PHRASE_LENGTH'])
+          from fractions import Fraction as F
+          from pathlib import Path
+          rows=[json.loads(l) for l in gzip.open('melodies.gz','rt') if l.strip()]
+          assert len(rows)==len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          cases={}; meta={}; variants={}; max_base=F(0); max_warp=F(0)
+          def emit(name,notes,gaps):
+              assert len(notes)>=5 and len(gaps)==len(notes)-1 and min(gaps)>0 and min(notes)>=0 and max(notes)<=127
+              folder=Path('/tmp/spock')/name; folder.mkdir(parents=True)
+              midi=mido.MidiFile(type=0,ticks_per_beat=480)
+              track=mido.MidiTrack(); midi.tracks.append(track)
+              track.append(mido.MetaMessage('set_tempo',tempo=500000))
+              for n,d in zip(notes,[20*x for x in gaps]+[240]):
+                  track.append(mido.Message('note_on',note=n,velocity=80,time=0))
+                  track.append(mido.Message('note_off',note=n,velocity=0,time=d-1))
+                  track.append(mido.MetaMessage('marker',text='',time=1))
+              midi.save(folder/(name+'.mid'))
+              cases[name]=(notes,gaps)
+          
+          
+          
+          rows=sorted(rows,key=lambda r:r['id'])
+          panels=[]
+          for split,fs in [('cal',families[:13]),('test',families[13:])]:
+              pool=[]; provenance={}
+              for r in rows:
+                  if r['tunefamily'] not in fs: continue
+                  p=r['features']['midipitch']; g=r['features']['IOI_frac'][:len(p)-1]
+                  if len(p)<N+2 or len(g)!=len(p)-1 or any(x is None for x in g): continue
+                  g=[F(x)*24 for x in g]
+                  if any(x.denominator!=1 or x<1 for x in g): continue
+                  g=list(map(int,g))
+                  for j in range(len(p)-N+1):
+                  x=(r['tunefamily'],p[j:j+N],g[j:j+N-1]); pool.append(x)
+                  provenance.setdefault(str(x),[]).append((r['id'],j))
+              pool.sort(key=lambda x:hashlib.sha256(str(x).encode()).hexdigest())
+              chosen=[]
+              for x in pool:
+                  if x[0] not in {y[0] for y in chosen}: chosen.append(x)
+                  if len(chosen)==10: break
+              assert len(chosen)==10
+              def add(p,g):
+                  i=len(cases)+1; emit(f'M{i:04}',p,g); return i
+              for f,p,g in chosen:
+                  neg=[]
+                  for ff,pp,gg in [x for x in pool if x[0]!=f][:500]:
+                      k=add(pp,gg); neg.append(k); meta[k]=(ff,provenance[str((ff,pp,gg))])
+                  assert len(neg)==500
+                  origin=add(p,g); meta[origin]=(f,provenance[str((f,p,g))]); q=[n+(5 if max(p)<=122 else -5) for n in p]
+                  alt=q.copy(); alt[5]+=1 if alt[5]<127 else -1
+                  warp=[max(1,x+(1 if j%2==0 else -1)) for j,x in enumerate(g)]
+                  for v,vg in [(q,g),(alt,g),(q,warp),(alt,warp)]:
+                      i=add(v,vg)
+                      panels.append((split,i,origin,neg))
+          with open('/tmp/counts.lisp','w') as f: f.write('('+' '.join([str(N)]*len(cases))+')')
+          with open('/tmp/counts.json','w') as f: json.dump({n:len(p) for n,(p,g) in cases.items()},f)
+          with open('/tmp/panels.lisp','w') as f:
+              f.write('('+' '.join('("%s" %d %d (%s))'%(s,q,o,' '.join(map(str,n))) for s,q,o,n in panels)+')')
+          def edit(a,b):
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return row[-1]
+          def anchor(p): return [x-p[0] for x in p]
+          import statistics
+          with open('/tmp/spock.tsv','w') as out:
+              for split,i,origin,neg in panels:
+                  q=cases[f'M{i:04}'][0]
+                  for condition,ids in [('present',[origin]+neg[:-1]),('absent',neg)]:
+                      times=[]
+                      for rep in range(4):
+                          t=time.perf_counter()
+                          scores=[(edit(anchor(q),anchor(cases[f'M{j:04}'][0]))/N,j) for j in ids]
+                          times.append(time.perf_counter()-t)
+                      scores.sort()
+                      rank=sum(v<=next((s for s,j in scores if j==origin),-1) for v,j in scores)
+                      print(split,i,condition,scores[0][0],rank,statistics.median(times[1:]),sep='\t',file=out)
+          cutoff={10:0.3,18:4/9}[N]
+          def intervals(p): return [b-a for a,b in zip(p,p[1:])]
+          def sign(x): return (x>0)-(x<0)
+          def agree(a,b): return sum(x==y for x,y in zip(a,b))/len(a)
+          cal=[]; hits=0
+          for split,i,origin,neg in panels:
+              q,g=cases[f'M{i:04}']
+              scores=[(edit(anchor(q),anchor(cases[f'M{j:04}'][0]))/N,j) for j in neg]
+              best=min(v for v,j in scores)
+              if split=='cal': cal.append(best); continue
+              if best>=cutoff: continue
+              hits+=1
+              for score,j in scores:
+                  if score>=cutoff: continue
+                  p,h=cases[f'M{j:04}']
+                  a,b=intervals(q),intervals(p)
+                  print('FORENSIC',json.dumps(dict(length=N,query=i,origin=meta[origin],candidate=j,source=meta[j],score=score,best=score==best,interval_agreement=agree(a,b),contour_agreement=agree(list(map(sign,a)),list(map(sign,b))),relative_ioi_agreement=agree([F(x,sum(g)) for x in g],[F(x,sum(h)) for x in h]),variant=(i-origin-1))))
+          assert sorted(cal)[2]==cutoff
+          assert hits=={10:6,18:8}[N],hits
+          print('REPLAY PASS',N,hits)
+          PY
