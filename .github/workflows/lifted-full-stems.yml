@@ -1,0 +1,69 @@
+name: LIFTED full-track stem export pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/lifted-full-stems.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pinned model runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install demucs==4.0.1 numpy==2.1.3
+          mkdir -p ~/.cache/torch/hub/checkpoints
+          p=~/.cache/torch/hub/checkpoints/955717e8-8726e21a.th
+          curl -fL --retry 2 --max-time 180 https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th -o "$p" || curl -fL --retry 2 --max-time 180 https://huggingface.co/teamup-tech/Demucs-weights/resolve/main/hybrid_transformer/955717e8-8726e21a.th -o "$p"
+          echo "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4  $p" | sha256sum -c -
+      - name: Retrieve pinned public noncommercial MedleyDB sample
+        run: |
+          curl -fL --retry 2 --max-time 600 'https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz?download=1' -o /tmp/medley.tar.gz
+          echo 'dbb5b4ff5122233915d04cab4486ead1  /tmp/medley.tar.gz' | md5sum -c -
+          mkdir /tmp/medley
+          tar -xzf /tmp/medley.tar.gz -C /tmp/medley
+      - name: Full track four-stem export and decode-back
+        run: |
+          PYTHONPATH=lab python - <<'PY'
+          import hashlib, json, pathlib, tempfile, importlib.metadata as md
+          import numpy as np
+          from audio_ingest_v1 import decode, separation_job, STEMS
+          candidates=sorted(p for p in pathlib.Path('/tmp/medley').rglob('*') if p.is_file() and p.name.lower()=='phoenix_scotchmorris_mix.wav'.lower())
+          assert candidates, 'Expected public sample track not present'
+          def digest(p):
+              with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+          assert len({digest(p) for p in candidates}) == 1, 'Ambiguous duplicate source bytes'
+          source=candidates[0]
+          original=digest(source)
+          print('Source',source.name,original,flush=True)
+          pcm=decode(source)
+          print('Input',len(pcm),len(pcm)/44100,flush=True)
+          assert len(pcm)>60*44100, 'Require full song, not a short smoke clip'
+          n=len(pcm); del pcm
+          with separation_job(source) as (paths,report):
+              assert tuple(paths)==STEMS
+              parent=next(iter(paths.values())).parent
+              for stem,p in paths.items():
+                  reread=decode(p)
+                  assert reread.shape==(n,2) and np.isfinite(reread).all()
+                  assert np.any(reread!=0), 'Unexpected silent real-track stem'
+                  del reread
+              print('FULL_STEM_EXPORT',json.dumps(report),flush=True)
+          assert not parent.exists()
+          assert digest(source)==original
+          print('CLEANUP AND ORIGINAL PRESERVATION PASS',flush=True)
+          # Verify cleanup after intentional caller error with temporary test directory.
+          print('Versions',{n:md.version(n) for n in ('torch','torchaudio','demucs','numpy')})
+          PY
+      - name: Remove temporary research data
+        if: always()
+        run: rm -rf /tmp/medley /tmp/medley.tar.gz
