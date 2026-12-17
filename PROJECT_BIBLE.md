@@ -1839,3 +1839,7 @@ Run 49937041657 job 153915107838 actual score logs reviewed. Spock interval edit
 
 ## 17 December 2026 — exact internal fidelity gate FAIL
 Commit 43d584e53b7e7026f8ccde0f9f9da9a18350ca2a run 49938024833 job 153918472831 actual logs: checksums pass; C01–C10 and Q01/Q02 pass exact pitch, proportional onset and BIOI audit at scale 1/20 (consistent with 24 internal ticks per quarter); Q03 assertion fails at line 19 (inspect exact ratio assertion), Q04 not reached. Previous nine-change audit remains valid but exact input equivalence unproven. Investigate native quantization and use common representable grid or explicitly paired quantized inputs; do not silently alter benchmark. R9B.7 remains gated. Separate Listener failed.
+
+
+## 17 December 2026 — common timing grid fidelity PASS
+Commit 5ac50554f55b445662a36656f75a9c6d36280581 run 49939585240 job 153923822012 actual logs inspected. All 14 MIDI roundtrips and all 14 internal ten-event datasets pass pitch, proportional onset gaps and BIOI checks at common scale 1/20. All nine intended warp differences retained by asserted grid conversion; maximum interval quantization error 8 MIDI ticks (1/60 quarter note). Shared 24 PPQ grid, MIDI 480 PPQ. Editor: quantized synthetic variants differ from original exact warp; error measured per interval not cumulative onset; no production precision reduction. Separate Listener failed. R9B.7 scale-up gate cleared for pilot, require same fidelity checks for expanded set. Comparative rankings for grid run not yet reviewed.
