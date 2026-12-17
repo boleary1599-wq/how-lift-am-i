@@ -1,0 +1,56 @@
+name: R9B12 musical forensics
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b12.yml'
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Analyse original phrase pairs
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip,json,collections,math
+          from fractions import Fraction
+          rows={r['id']:r for r in map(json.loads,gzip.open('melodies.gz','rt'))}
+          pairs=[('NLB074433_01',2,'NLB075064_01',10,10),('NLB074433_01',2,'NLB073286_01',13,10),('NLB075034_01',6,'NLB076258_01',33,18),('NLB074277_01',19,'NLB070360_01',21,18)]
+          def phrase(r,s,L):
+              f=r['features']; return f['midipitch'][s:s+L],[float(Fraction(x)) for x in f['IOI_frac'][s:s+L-1]]
+          def anchor(p): return [x-p[0] for x in p]
+          def iv(p): return [b-a for a,b in zip(p,p[1:])]
+          def sign(x): return (x>0)-(x<0)
+          def dp(a,b):
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return row[-1]
+          def norm(g): return [x/sum(g) for x in g]
+          for a,s,b,t,L in pairs:
+              p,g=phrase(rows[a],s,L); q,h=phrase(rows[b],t,L)
+              x,y=anchor(p),anchor(q); u,v=iv(p),iv(q)
+              d=dp(x,y); assert d==(1 if L==10 else 5)
+              assert rows[a]['tunefamily']!=rows[b]['tunefamily']
+              hits=set(); windows=0; close=0
+              for rid,r in rows.items():
+                  if r['tunefamily']==rows[a]['tunefamily']: continue
+                  notes=r['features']['midipitch']
+                  for k in range(len(notes)-L+1):
+                      w=notes[k:k+L]
+                      if any(z is None for z in w): continue
+                      windows+=1
+                      if dp(x,anchor(w))<=d: hits.add(rid); close+=1
+              print('R9B12 PAIR',json.dumps(dict(source=a,candidate=b,length=L,source_family=rows[a]['tunefamily'],candidate_family=rows[b]['tunefamily'],edit=d,aligned_pitch_matches=sum(i==j for i,j in zip(x,y)),interval_matches=sum(i==j for i,j in zip(u,v)),contour_matches=sum(sign(i)==sign(j) for i,j in zip(u,v)),rhythm_distance=sum(abs(i-j) for i,j in zip(norm(g),norm(h)))/2,repeated_steps=[u.count(0),v.count(0)],pitch_classes=[len(set(p)),len(set(q))],range_semitones=[max(p)-min(p),max(q)-min(q)],cross_family_windows=windows,at_least_as_close_windows=close,at_least_as_close_tunes=len(hits))))
+          print('R9B12 VERIFIED',len(pairs))
+          PY
