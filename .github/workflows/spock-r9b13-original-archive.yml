@@ -132,19 +132,7 @@ jobs:
               def table(kind):
                   n=findfile(r'(?:^|/)MTC-ANN[-_]'+kind+r'\.csv$')
                   raw=read(n).decode('utf-8-sig','replace')
-                  fn=findfile(r'(?:^|/)MTC-ANN[-_]'+kind+r'[-_]fieldnames(?:\.csv|\.txt)?
-              songs=table('songs'); sources=table('sources')
-              sm={s['source_id']:s for s in sources}
-              selected=[s for s in songs if s['songid'] in target_ids]
-              assert len(selected)==7 and {s['songid'] for s in selected}==target_ids
-              for row in sorted(selected,key=lambda r:r['songid']):
-                  src=sm.get(row['source_id'],{})
-                  assert src,'Missing source record'
-                  print('PROVENANCE',json.dumps({'song':{k:row.get(k) for k in ('songid','NLB_record_number','source_id','date_of_recording','title')},'source':{k:src.get(k) for k in ('source_id','title','dating','sorting_year','type','author')}},ensure_ascii=True),flush=True)
-              print('AUDIT PASS: Seven original melody IDs and source metadata present. No melody events or audio exported.',flush=True)
-              a.close()
-          PY
-)
+                  fn=findfile(r'(?:^|/)MTC-ANN[-_]'+kind+r'[-_]fieldnames(?:\.csv|\.txt)?$')
                   fields=[v.strip() for row in csv.reader(io.StringIO(read(fn).decode('utf-8-sig'))) for v in row if v.strip()]
                   print(kind+' fieldnames:',fields,flush=True)
                   assert 'source_id' in fields and ('songid' in fields if kind=='songs' else 'title' in fields),'Unexpected fields'
