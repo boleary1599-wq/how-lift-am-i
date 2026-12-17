@@ -1,0 +1,227 @@
+name: R9B7 expanded paired retrieval
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spock-r9b7.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Install runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sbcl sqlite3 libsqlite3-dev
+          sbcl --version
+      - name: Retrieve pinned IDyOM
+        run: |
+          git init /tmp/idyom
+          git -C /tmp/idyom remote add origin https://github.com/mtpearce/idyom.git
+          git -C /tmp/idyom fetch --depth=1 origin 3da4b9998f6b40110d9c8195b68741b55aa5a185
+          git -C /tmp/idyom checkout --detach FETCH_HEAD
+          git -C /tmp/idyom rev-parse HEAD
+      - name: Bootstrap Quicklisp
+        run: |
+          curl --fail --location --retry 2 https://beta.quicklisp.org/quicklisp.lisp -o /tmp/quicklisp.lisp
+          sbcl --non-interactive --load /tmp/quicklisp.lisp --eval '(quicklisp-quickstart:install :path "/tmp/quicklisp/")'
+      - name: Verify source and generate 90 common-grid MIDIs
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/LICENCE_Data?download=1' -o LICENCE_Data
+          curl -fL --retry 3 'https://zenodo.org/records/3551003/files/MTC-ANN-2.0.1_sequences-1.1.jsonl.gz?download=1' -o melodies.gz
+          echo '472f937a32cdd607f52f3e5a6d694e7590a0ce0566d6fa0a0501d3c749ef3cab  LICENCE_Data' | sha256sum -c -
+          echo '6316ab402994ba597d5dfff265cd32ba5d7f576cc21892facda0ccffcd0c063f  melodies.gz' | sha256sum -c -
+          python -m pip install mido==1.3.3
+          python - <<'PY'
+          import gzip,json,hashlib,math,time,mido
+          from fractions import Fraction as F
+          from pathlib import Path
+          rows=[json.loads(l) for l in gzip.open('melodies.gz','rt') if l.strip()]
+          assert len(rows)==len({r['id'] for r in rows})==360
+          families=sorted({r['tunefamily'] for r in rows},key=lambda x:hashlib.sha256(x.encode()).hexdigest())
+          assert len(families)==26
+          groups={f:[] for f in families[:13]}
+          for r in sorted(rows,key=lambda r:hashlib.sha256(('R9B7:'+r['id']).encode()).hexdigest()):
+              if r['tunefamily'] not in groups: continue
+              p=r['features']['midipitch']
+              if len(p)<10: continue
+              s=int(hashlib.sha256(('R8-v1:10:'+r['id']).encode()).hexdigest(),16)%(len(p)-9)
+              p=p[s:s+10]
+              raw=r['features']['IOI_frac'][s:s+9]
+              if len(raw)!=9 or any(x is None for x in raw): continue
+              g=[F(x)*24 for x in raw]
+              # Only exact positive source grids, with all nine warp changes possible.
+              if any(x.denominator!=1 or x<2 for x in g): continue
+              g=list(map(int,g))
+              base=[round(F(3,2)*x) for x in g]
+              warp=[round(F(3,2)*x*(F(7,5) if i%2==0 else F(7,10))) for i,x in enumerate(g)]
+              if any(x==y or y<=0 for x,y in zip(base,warp)): continue
+              assert all(type(n)==int and 0<=n<=127 for n in p)
+              groups[r['tunefamily']].append((r['id'],s,p,g))
+          assert all(groups.values())
+          origins=[groups[f].pop(0) for f in families[:10]]
+          candidates=origins.copy()
+          while len(candidates)<50:
+              assert any(groups.values())
+              for f in families[:13]:
+                  if groups[f] and len(candidates)<50: candidates.append(groups[f].pop(0))
+          assert len({x[0] for x in candidates})==50
+          print('R9B7 DESIGN',json.dumps({'source_families':10,'candidate_families':13,'eligible':50+sum(map(len,groups.values())),'candidates':50,'queries':40,'source_grid_ppq':24,'midi_ppq':480}))
+          cases={}; variants={}; max_base=F(0); max_warp=F(0)
+          def emit(name,notes,gaps):
+              assert len(notes)==10 and len(gaps)==9 and min(gaps)>0 and min(notes)>=0 and max(notes)<=127
+              folder=Path('/tmp/spock')/name; folder.mkdir(parents=True)
+              midi=mido.MidiFile(type=0,ticks_per_beat=480)
+              track=mido.MidiTrack(); midi.tracks.append(track)
+              track.append(mido.MetaMessage('set_tempo',tempo=500000))
+              for n,d in zip(notes,[20*x for x in gaps]+[240]):
+                  track.append(mido.Message('note_on',note=n,velocity=80,time=0))
+                  track.append(mido.Message('note_off',note=n,velocity=0,time=d-1))
+                  track.append(mido.MetaMessage('marker',text='',time=1))
+              midi.save(folder/(name+'.mid'))
+              cases[name]=(notes,gaps)
+          for i,(rid,s,p,g) in enumerate(candidates,1):
+              emit(f'C{i:02}',p,g)
+              print('R9B7 CANDIDATE',i,rid,s)
+              if i>10: continue
+              shift=5 if max(p)<=122 else -5
+              q=[n+shift for n in p]; a=q.copy(); a[5]+=1 if a[5]<127 else -1
+              assert sum(x!=y for x,y in zip(q,a))==1
+              raw=[F(3,2)*x for x in g]; base=list(map(round,raw))
+              warped=[x*(F(7,5) if j%2==0 else F(7,10)) for j,x in enumerate(raw)]
+              w=list(map(round,warped))
+              assert all(x!=y for x,y in zip(base,w))
+              max_base=max(max_base,max(abs(x-y) for x,y in zip(raw,base)))
+              max_warp=max(max_warp,max(abs(x-y) for x,y in zip(warped,w)))
+              for j,(kind,notes,gaps) in enumerate([('transpose_tempo',q,base),('pitch_change',a,base),('timing_warp',q,w),('combined',a,w)]):
+                  name=f'Q{(i-1)*4+j+1:02}'
+                  emit(name,notes,gaps); variants[name]=(i,kind)
+          assert len(cases)==90 and len(variants)==40
+          print('R9B7 QUANTIZATION',float(max_base*20),float(max_warp*20),'MIDI ticks max; all 180 intended warped gaps changed')
+          for name,(notes,gaps) in cases.items():
+              mf=mido.MidiFile(Path('/tmp/spock')/name/(name+'.mid'))
+              assert mf.ticks_per_beat==480
+              tick=0; actual=[]
+              for msg in mf.tracks[0]:
+                  tick+=msg.time
+                  if msg.type=='note_on' and msg.velocity>0: actual.append((msg.note,tick))
+              assert [n for n,_ in actual]==notes and actual[0][1]==0
+              assert [b[1]-a[1] for a,b in zip(actual,actual[1:])]==[20*x for x in gaps]
+          print('R9B7 MIDI ROUNDTRIP PASS',len(cases))
+          def intervals(p): return [b-a for a,b in zip(p,p[1:])]
+          def edit(a,b):
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1): nxt.append(min(row[j]+1,nxt[-1]+1,row[j-1]+(x!=y)))
+                  row=nxt
+              return row[-1]
+          def norm(g): return [F(x*len(g),sum(g)) for x in g]
+          with open('/tmp/ranks.tsv','w') as out:
+              for qname,(i,kind) in sorted(variants.items()):
+                  qp,qg=cases[qname]; start=time.perf_counter()
+                  scores=[]
+                  for k in range(1,51):
+                      cp,cg=cases[f'C{k:02}']; a,b=intervals(qp),intervals(cp)
+                      h=F(sum(x!=y for x,y in zip(a,b)),9)
+                      rhythm=sum(abs(x-y) for x,y in zip(norm(qg),norm(cg)))/18
+                      scores.append((F(edit(a,b),9),h,F(3,4)*h+F(1,4)*rhythm))
+                  elapsed=time.perf_counter()-start
+                  for j,method in enumerate(['spock_edit','spock_hamming','spock_combined']):
+                      target=scores[i-1][j]
+                      rank=1+sum(k!=i-1 and s[j]<=target for k,s in enumerate(scores))
+                      ties=sum(k!=i-1 and s[j]==target for k,s in enumerate(scores))
+                      print(method,qname,rank,ties,elapsed,file=out,sep='\t')
+          PY
+      - name: Import native IDyOM
+        run: |
+          cat > /tmp/import.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/pilot.sqlite") :database-type :sqlite3)
+          (db:initialise-database)
+          (loop for id from 1 to 90
+                for name = (if (<= id 50) (format nil "C~2,'0D" id) (format nil "Q~2,'0D" (- id 50))) do
+                (db:import-data :mid (pathname (format nil "/tmp/spock/~A/" name)) name id)
+                (assert (= 1 (db:count-compositions id)))
+                (assert (= 10 (db:count-events id))))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/import.lisp > /tmp/import.log 2>&1 || { tail -100 /tmp/import.log; exit 1; }
+          tail -10 /tmp/import.log
+      - name: Audit native pitches and onsets before scoring
+        run: |
+          python - <<'PY'
+          import sqlite3,mido
+          from pathlib import Path
+          from fractions import Fraction as F
+          db=sqlite3.connect('/tmp/pilot.sqlite')
+          for i in range(1,91):
+              name=f'C{i:02}' if i<=50 else f'Q{i-50:02}'
+              mf=mido.MidiFile(Path('/tmp/spock')/name/(name+'.mid'))
+              tick=0; actual=[]
+              for msg in mf.tracks[0]:
+                  tick+=msg.time
+                  if msg.type=='note_on' and msg.velocity>0: actual.append((msg.note,tick))
+              e=list(db.execute('select CPITCH,ONSET,BIOI from MTP_EVENT where DATASET_ID=? order by ONSET',(i,)))
+              assert len(e)==len(actual)==10
+              assert [x[0] for x in e]==[x[0] for x in actual]
+              g=[b[1]-a[1] for a,b in zip(e,e[1:])]
+              m=[b[1]-a[1] for a,b in zip(actual,actual[1:])]
+              assert all(F(x)/F(y)==F(1,20) for x,y in zip(g,m))
+              assert [x[2] for x in e[1:]]==g
+              print('FIDELITY PASS',name)
+          print('R9B7 FIDELITY ALL PASS 90')
+          PY
+      - name: Score native IDyOM all pairs
+        run: |
+          cat > /tmp/score.lisp <<'LISP'
+          (push #p"/tmp/idyom/" asdf:*central-registry*)
+          (defparameter cl-user::*idyom-root* #p"/tmp/idyom/")
+          (defparameter cl-user::*idyom-message-detail-level* 3)
+          (ql:quickload :idyom)
+          (clsql:connect '("/tmp/pilot.sqlite") :database-type :sqlite3)
+          (with-open-file (out "/tmp/ranks.tsv" :direction :output :if-exists :append)
+            (loop for q from 51 to 90
+                  for origin = (format nil "C~2,'0D" (1+ (floor (- q 51) 4)))
+                  for qname = (format nil "Q~2,'0D" (- q 50)) do
+              (dolist (source '(viewpoints::cpitch viewpoints::cpint viewpoints::bioi))
+                (let* ((start (get-internal-real-time))
+                       (results (similarity:idyom-dissimilarity (list q) (loop for i from 1 to 50 collect i) (list (if (eq source 'viewpoints::bioi) 'viewpoints::bioi 'viewpoints::cpitch)) (list source)))
+                       (elapsed (/ (- (get-internal-real-time) start) (float internal-time-units-per-second)))
+                       (target (fifth (find origin results :key #'fourth :test #'string=))))
+                  (assert (= 50 (length results)))
+                  (assert (= 50 (length (remove-duplicates results :key #'fourth :test #'string=))))
+                  (assert (numberp target))
+                  (assert (every (lambda (r) (and (numberp (fifth r)) (= (fifth r) (fifth r)))) results))
+                  (let ((rank (+ 1 (count-if (lambda (r) (and (not (string= origin (fourth r))) (<= (fifth r) (+ target 1e-6)))) results)))
+                        (ties (count-if (lambda (r) (and (not (string= origin (fourth r))) (<= (abs (- (fifth r) target)) 1e-6))) results)))
+                    (format out "idyom_~(~A~)~C~A~C~D~C~D~C~,6F~%" (symbol-name source) #\Tab qname #\Tab rank #\Tab ties #\Tab elapsed)
+                    (finish-output out))))))
+          LISP
+          sbcl --non-interactive --load /tmp/quicklisp/setup.lisp --load /tmp/score.lisp > /tmp/score.log 2>&1 || { tail -100 /tmp/score.log; exit 1; }
+          tail -10 /tmp/score.log
+      - name: Report paired ranks
+        run: |
+          python - <<'PY'
+          import csv,json,math
+          from collections import defaultdict
+          d=defaultdict(list)
+          with open('/tmp/ranks.tsv') as f:
+              for method,q,rank,ties,seconds in csv.reader(f,delimiter='\t'):
+                  d[method].append((q,int(rank),int(ties),float(seconds)))
+          assert len(d)==6
+          for method,rows in sorted(d.items()):
+              assert len(rows)==len({x[0] for x in rows})==40
+              assert all(1<=x[1]<=50 and 0<=x[2]<=49 and math.isfinite(x[3]) for x in rows)
+              for k in ['ALL','transpose_tempo','pitch_change','timing_warp','combined']:
+                  group=rows if k=='ALL' else [x for x in rows if (int(x[0][1:])-1)%4==['transpose_tempo','pitch_change','timing_warp','combined'].index(k)]
+                  print('R9B7 METRIC',json.dumps(dict(method=method,variant=k,n=len(group),top1=sum(x[1]==1 for x in group),top5=sum(x[1]<=5 for x in group),mrr=round(sum(1/x[1] for x in group)/len(group),6),tied=sum(x[2]>0 for x in group),seconds=round(sum(x[3] for x in group),6),timing_scope='shared_three_method_query' if method.startswith('spock') else 'single_method_query')))
+              print('R9B7 RANKS',method,json.dumps(sorted(rows)))
+          print('R9B7 COMPLETE 40 queries x 50 candidates x 6 methods')
+          PY
