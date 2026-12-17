@@ -1,0 +1,36 @@
+name: Demucs pretrained smoke
+on:
+  push:
+    paths:
+      - '.github/workflows/demucs-smoke.yml'
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install demucs==4.0.1
+      - run: |
+          mkdir -p ~/.cache/torch/hub/checkpoints
+          p=~/.cache/torch/hub/checkpoints/955717e8-8726e21a.th
+          curl -fL --retry 2 --max-time 180 https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th -o "$p" || curl -fL --retry 2 --max-time 180 https://huggingface.co/teamup-tech/Demucs-weights/resolve/main/hybrid_transformer/955717e8-8726e21a.th -o "$p"
+          sha256sum "$p"
+          echo "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4  $p" | sha256sum -c -
+      - run: |
+          python - <<'PY'
+          import torch
+          from demucs.pretrained import get_model
+          from demucs.apply import apply_model
+          torch.set_num_threads(2)
+          model=get_model('htdemucs')
+          t=torch.arange(44100*3)/44100
+          mix=(.1*torch.sin(2*torch.pi*110*t)+.1*torch.sin(2*torch.pi*440*t)).repeat(1,2,1)
+          out=apply_model(model,mix,device='cpu',shifts=0)
+          assert out.shape==(1,4,2,132300) and torch.isfinite(out).all()
+          print('SMOKE PASS',model.sources,out.shape)
+          PY
