@@ -389,3 +389,7 @@ CEO requests standalone personal stem splitter alongside LIFTED, recreational mu
 
 ## 18 December 2026 — Demucs pretrained smoke PASS
 Run 50082728373 job 154407566541 all steps success; actual logs inspected. SHA256 8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4 verified OK; SMOKE PASS ['drums','bass','other','vocals'] torch.Size([1,4,2,132300]); CPU three-second synthetic input, finite output assertion passed. Editor: shape and finite output only, no real recording separation quality or WAV export tested, local weights retrieval still blocked, no production integration. Model weight licence distinct from code MIT; commercial/redistribution clearance unresolved. Next real recording local separation and standalone export.
+
+
+## 18 December 2026 — CEO-approved cloud-first standalone stem splitter
+Shared Demucs engine for standalone splitter and LIFTED. Process one or two songs temporarily; preview/download WAV stems, pass melodic features to LIFTED; automatically expire uploaded copies and generated stems, never delete user's originals. No permanent audio library. Retain model/software and compact research evidence only. No paid hosting commitment. Acceptance: full-song four-stem inference, playable WAV exports, cleanup verified, then deployment and integration. Cloud provider, retention window and licence clearance pending.
