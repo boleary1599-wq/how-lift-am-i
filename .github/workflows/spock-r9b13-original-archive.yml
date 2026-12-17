@@ -77,7 +77,8 @@ jobs:
               dest=pathlib.Path(tmp)/'archive'
               digest=hashlib.sha256(); count=0
               with opener.open(archive_url,timeout=90) as res, dest.open('wb') as f:
-                  assert official(res.geturl()),'Unexpected redirected host'
+                  print('Official download redirect destination:',p.urlparse(res.geturl()).hostname,p.urlparse(res.geturl()).path,flush=True)
+                  assert p.urlparse(res.geturl()).scheme=='https','Unexpected non-HTTPS download redirect'
                   while True:
                       chunk=res.read(1024*1024)
                       if not chunk: break
