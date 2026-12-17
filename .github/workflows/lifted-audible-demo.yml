@@ -1,0 +1,91 @@
+name: LIFTED audible original demo
+on:
+  push:
+    paths:
+      - '.github/workflows/lifted-audible-demo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pinned model runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install demucs==4.0.1 numpy==2.1.3
+          mkdir -p ~/.cache/torch/hub/checkpoints
+          p=~/.cache/torch/hub/checkpoints/955717e8-8726e21a.th
+          curl -fL --retry 2 --max-time 180 https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th -o "$p" || curl -fL --retry 2 --max-time 180 https://huggingface.co/teamup-tech/Demucs-weights/resolve/main/hybrid_transformer/955717e8-8726e21a.th -o "$p"
+          echo "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4  $p" | sha256sum -c -
+      - name: Make original listening fixture and split using shared core
+        run: |
+          mkdir -p demo
+          PYTHONPATH=lab python - <<'PY'
+          import wave, pathlib, subprocess, tempfile, shutil, json
+          import numpy as np
+          from audio_ingest_v1 import decode, separation_job
+          sr=44100; beat=.5; duration=16; n=int(sr*duration)
+          rng=np.random.default_rng(1599)
+          drums=np.zeros(n); bass=np.zeros(n); keys=np.zeros((n,2)); voice=np.zeros(n)
+          def add(dst, sample, sec):
+              i=int(sec*sr); m=min(len(sample),len(dst)-i)
+              if m>0: dst[i:i+m]+=sample[:m]
+          def tone(midi,t): return np.sin(2*np.pi*(440*2**((midi-69)/12))*t)
+          for k in range(32):
+              t=np.arange(int(sr*.22))/sr
+              if k%4 in (0,2):
+                  add(drums,.42*np.sin(2*np.pi*(50*t+4*(1-np.exp(-t*30))))*np.exp(-t*24),k*beat)
+              if k%4 in (1,3):
+                  add(drums,.19*rng.normal(0,1,len(t))*np.exp(-t*24)+.07*np.sin(2*np.pi*175*t)*np.exp(-t*20),k*beat)
+              for offset in (0,.25):
+                  h=rng.normal(0,1,len(t)); h=np.diff(h,prepend=0)
+                  add(drums,.045*h*np.exp(-t*55),k*beat+offset)
+              b=[40,43,45,38][(k//8)%4]
+              u=np.arange(int(sr*.42))/sr
+              env=np.minimum(u/.012,1)*np.exp(-u*3)
+              add(bass,.2*(tone(b,u)+.28*tone(b+12,u))*env,k*beat)
+              if k%2==0:
+                  v=np.arange(int(sr*.8))/sr
+                  env=np.minimum(v/.035,1)*np.exp(-v*2.8)
+                  for j,m in enumerate([b+24,b+27,b+31]):
+                      p=.055*(tone(m,v)+.2*tone(m+12,v))*env
+                      add(keys[:,j%2],p,k*beat)
+          with tempfile.TemporaryDirectory() as td:
+              voice_file=pathlib.Path(td)/'spoken.wav'
+              subprocess.run(['espeak-ng','-s','145','-p','47','-w',str(voice_file),'The night is moving. Underneath the lights.'],check=True)
+              v=decode(voice_file)[:,0]
+              v=v/max(float(np.max(np.abs(v))),.001)*.28
+              add(voice,v,2); add(voice,v,10)
+          mix=np.column_stack([drums+bass+voice,drums+bass+voice])+keys
+          mix*=.87/max(1,float(np.max(np.abs(mix))))
+          with wave.open('demo/00-original-mix.wav','wb') as f:
+              f.setnchannels(2); f.setsampwidth(2); f.setframerate(sr)
+              f.writeframes(np.rint(mix*32767).astype('<i2').tobytes())
+          with separation_job('demo/00-original-mix.wav') as (paths,report):
+              parent=next(iter(paths.values())).parent
+              for i,(stem,p) in enumerate(paths.items(),start=1):
+                  dest=pathlib.Path('demo')/f'{i:02d}-{stem}.wav'
+                  shutil.copyfile(p,dest)
+                  r=decode(dest)
+                  assert r.shape==(n,2) and np.isfinite(r).all()
+              print('LISTENING DEMO',json.dumps(report),flush=True)
+          assert not parent.exists()
+          # Five individually playable MP3 previews as well as unmodified WAV exports.
+          for p in sorted(pathlib.Path('demo').glob('*.wav')):
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-i',str(p),'-codec:a','libmp3lame','-b:a','128k',str(p.with_suffix('.mp3'))],check=True)
+          pathlib.Path('demo/README.txt').write_text('Original algorithmic demonstration generated in this workflow, with synthetic spoken voice. 00 = input mix; 01–04 = actual Demucs estimated stems, not the original component tracks. No user recordings or third-party datasets redistributed. WAV files retain common gain.\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifted-audible-demo
+          path: demo/
+          retention-days: 1
+          if-no-files-found: error
