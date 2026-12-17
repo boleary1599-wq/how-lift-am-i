@@ -76,14 +76,29 @@ jobs:
           with tempfile.TemporaryDirectory() as tmp:
               dest=pathlib.Path(tmp)/'archive'
               digest=hashlib.sha256(); count=0
-              with opener.open(archive_url,timeout=90) as res, dest.open('wb') as f:
-                  print('Official download redirect destination:',p.urlparse(res.geturl()).hostname,p.urlparse(res.geturl()).path,flush=True)
-                  assert p.urlparse(res.geturl()).scheme=='https','Unexpected non-HTTPS download redirect'
-                  while True:
-                      chunk=res.read(1024*1024)
-                      if not chunk: break
-                      count+=len(chunk); assert count<=180_000_000,'Archive size limit'
-                      digest.update(chunk); f.write(chunk)
+              def download(url):
+                  global count,digest
+                  with opener.open(url,timeout=90) as res, dest.open('wb') as f:
+                      final=res.geturl(); parsed=p.urlparse(final)
+                      assert parsed.scheme=='https' and parsed.hostname in ('www.liederenbank.nl','liederenbank.nl','surfdrive.surf.nl'),'Unexpected download host'
+                      print('Download host:',parsed.hostname,'Content-Type:',res.headers.get('Content-Type'),flush=True)
+                      count=0; digest=hashlib.sha256()
+                      while True:
+                          chunk=res.read(1024*1024)
+                          if not chunk: break
+                          count+=len(chunk); assert count<=180_000_000,'Archive size limit'
+                          digest.update(chunk); f.write(chunk)
+                      return final,res.headers.get('Content-Type','')
+              final,ctype=download(archive_url)
+              if 'text/html' in ctype.lower():
+                  assert p.urlparse(final).hostname=='surfdrive.surf.nl' and count<2_000_000,'Unexpected HTML'
+                  landing=Page(); landing.feed(dest.read_text(encoding='utf-8',errors='replace'))
+                  targets=[p.urljoin(final,x) for x in landing.links if re.search(r'/download(?:[/?]|$)',x,re.I)]
+                  targets=list(dict.fromkeys(x for x in targets if p.urlparse(x).hostname=='surfdrive.surf.nl' and p.urlparse(x).scheme=='https'))
+                  print('Public share download links:',len(targets),flush=True)
+                  assert len(targets)==1,'Expected one visible download link; no access-control bypass'
+                  final,ctype=download(targets[0])
+                  assert 'text/html' not in ctype.lower(),'Download returned HTML'
               print('Downloaded bytes:',count,'SHA256:',digest.hexdigest(),flush=True)
               if zipfile.is_zipfile(dest):
                   a=zipfile.ZipFile(dest); items={i.filename:i.file_size for i in a.infolist() if not i.is_dir()}
