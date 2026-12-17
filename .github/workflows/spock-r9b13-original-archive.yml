@@ -92,7 +92,14 @@ jobs:
               final,ctype=download(archive_url)
               if 'text/html' in ctype.lower():
                   assert p.urlparse(final).hostname=='surfdrive.surf.nl' and count<2_000_000,'Unexpected HTML'
-                  landing=Page(); landing.feed(dest.read_text(encoding='utf-8',errors='replace'))
+                  raw=dest.read_text(encoding='utf-8',errors='replace')
+                  landing=Page(); landing.feed(raw)
+                  print('Landing title:',re.findall(r'<title[^>]*>(.*?)</title>',raw,re.I|re.S),flush=True)
+                  print('Landing anchors (paths only):',[p.urlparse(x).path for x in landing.links][:40],flush=True)
+                  clean=re.sub(r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>',' ',raw,flags=re.I|re.S)
+                  clean=re.sub(r'<[^>]+>',' ',clean); clean=re.sub(r'\s+',' ',clean).strip()
+                  print('Landing visible text:',clean[:1400],flush=True)
+                  print('Download marker contexts:',[re.sub(r'\s+',' ',raw[max(0,m.start()-120):m.end()+160]) for m in list(re.finditer('download',raw,re.I))[:20]],flush=True)
                   targets=[p.urljoin(final,x) for x in landing.links if re.search(r'/download(?:[/?]|$)',x,re.I)]
                   targets=list(dict.fromkeys(x for x in targets if p.urlparse(x).hostname=='surfdrive.surf.nl' and p.urlparse(x).scheme=='https'))
                   print('Public share download links:',len(targets),flush=True)
