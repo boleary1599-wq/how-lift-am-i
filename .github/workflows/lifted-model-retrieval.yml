@@ -1,0 +1,26 @@
+name: LIFTED model retrieval
+on:
+  push:
+    paths:
+      - '.github/workflows/lifted-model-retrieval.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Retrieve and verify checkpoint
+        run: |
+          mkdir -p model
+          p=model/955717e8-8726e21a.th
+          curl -fL --retry 2 --max-time 180 https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th -o "$p" || curl -fL --retry 2 --max-time 180 https://huggingface.co/teamup-tech/Demucs-weights/resolve/main/hybrid_transformer/955717e8-8726e21a.th -o "$p"
+          echo "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4  $p" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifted-htdemucs-checkpoint
+          path: model/955717e8-8726e21a.th
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
