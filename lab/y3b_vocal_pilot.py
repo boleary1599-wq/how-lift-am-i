@@ -69,11 +69,13 @@ for method,path in [('C_yourmt3_mix',mixpath),('C_yourmt3_clean',work/'vocadito_
  start=time.monotonic()
  with torch.inference_mode(): midi=transcribe(model,{'filepath':str(path),'track_name':method})
  mid=mido.MidiFile(midi); programs={}; notes=[];t=0;counts={}
+ vocal_channels={msg.channel for track in mid.tracks if track.name=='Singing Voice' for msg in track if msg.type=='program_change'}
+ log(method=method,track_names=[track.name for track in mid.tracks],vocal_channels=sorted(vocal_channels))
  for msg in mid:
   t+=msg.time
   if msg.type=='program_change':programs[msg.channel]=msg.program
   if msg.type=='note_on' and msg.velocity>0:
    program=programs.get(msg.channel,0);counts[str(program)]=counts.get(str(program),0)+1
-   if program==100 and msg.channel!=9:notes.append((t,msg.note))
+   if msg.channel in vocal_channels and msg.channel!=9:notes.append((t,msg.note))
  log(method=method,program_counts=counts)
  score(method,np.array(notes).reshape(-1,2),time.monotonic()-start)
