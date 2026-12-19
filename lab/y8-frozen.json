@@ -1,0 +1,1 @@
+{"background_centers": [2.4417582989451225, 2.460731643870579], "cal_sha256": "270258b322587a024a80a58524be4aae2c122ca86cf7a1a425a7fa1af7f1eccb", "locks": [{"cut": 27, "method": "constant", "w": 0}, {"cut": 0, "method": "constant", "w": 0}, {"cut": 14, "method": "idf", "w": 15}, {"cut": 0, "method": "pmi", "w": 0}, {"cut": 0, "method": "combined", "w": 0}]}
