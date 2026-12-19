@@ -454,3 +454,15 @@ Decision: promising candidate for isolated zero-spend noncommercial LAB evaluati
 
 ## 20 December 2026 — Y7 historical popular song symbolic pilot executed
 [Full results, source manifest, reproducible script and Editor challenge](lab/Y7-HISTORICAL-POPULAR-SONGS-2026-12-20.md), commit b2d13113e9a884ef12ecaa9cbe48863b6a571fef, source, manifest, JSONL score logs and report exact readback verified. POP909 HOLD; JSMel download unavailable; substituted 12 historical songs from UVA CC0 Public Domain Song Anthology for LAB research. 24 base fragments, six variants, 144 paired queries, 3456 alignments. Frozen Y5 original 140/144 correct, 6/144 absent false accepts; stricter binary 80/144 correct, 0/144 absent; Y6 cap3 114/144 correct, 0/144 absent, 141/144 unique top1; 24/24 pitch changes, 9/24 missing/mixed each. All Y5 false accepts same underlying middle fragment. No tuning. Technical Editor: selected historic score-only corpus, synthetic correlated mutations, cross-title proxy absence, no contemporary pop/audio, no independent human review, no false-positive population certification or launch clearance. Retain Y6 LAB candidate, Y5 comparators, no G–5/prod changes. Next Y8 pitch motif rarity/PMI on disjoint rights-permitted background; preserve Y7 as observed pilot, then Y9 independent held-out test.
+
+
+## 20 December 2026 JST — CEO-approved strategic stretch goals
+
+- **3 years (December 2029):** Internationally recognised authority for discovering shared musical passages across popular music, extensive licensed catalogue coverage, credible research and sustainable business model.
+- **1 year (December 2027):** Working public product integrating MERLIN, SP0CK and H0LMES, song input, evidence-based melodic discoveries, playable comparisons and explanations; secure catalogue permissions and pursue independent academic validation.
+- **1 month (20 January 2027):** Integrated audio-to-discovery proof of concept on a permitted catalogue, genuine cross-song retrieval, measured false positives and independently testable research demonstration.
+- **1 week (27 December 2026):** Complete Yuke research programme, connect MERLIN to SP0CK and demonstrate actual-audio retrieval rather than manually prepared note sequences.
+- **1 day (20 December 2026):** Complete Y8 and Y9, establish strongest current SP0CK candidate and begin MERLIN–SP0CK integration.
+- **Right now:** Verify Y8, execute Y9; test distinctiveness and genuinely unseen material.
+
+Standing rules: no personal expenditure; no purposeless laboratory experimentation; catalogue access in parallel; judge progress by genuine musical discoveries, not feature counts; resemblance is not proof of plagiarism. These are approved stretch targets, not completed milestones or guaranteed dates. Existing rights, evidence, acceptance and spending gates remain unchanged. Editor challenge: catalogue permissions, independent validation and actual-audio retrieval are unresolved dependencies; do not relax tests to meet dates. Latest verified engineering checkpoint above is Y7.
