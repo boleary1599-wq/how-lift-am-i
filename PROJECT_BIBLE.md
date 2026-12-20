@@ -2010,3 +2010,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Sp0ck main-page comparison wired to Merl1n local file inputs using existing HowLiftAudio, HowLiftPitch and LiftedWorkbench functions. Per-stem audio/MIDI results show note counts, interval error, contour agreement, rhythm distance, passage offsets and windows checked. Percussion unsupported, polyphonic MIDI rejected, first 15 seconds audio, exploratory 8-note windows only. Commit 0f794caace1b1809923333371abaaebf930ee7aa exact source readback verified. Runtime and independent review pending; no calibrated verdict or automatic extraction.
+
+
+21 December 2026 — Owner requested no additional search tools in H0lmes. Manual source intake and Google links moved into collapsed Advanced research tools in footer after Datab%se; IDs preserved. Commit 62ca1398e6839eb193e04f446abac0398fd17c63 exact readback verified. Runtime verification pending; automated discovery remains disconnected.
