@@ -1,0 +1,42 @@
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),W=window.LiftedWorkbench, leads=[];
+let report=null;
+const label=()=>$('q').value.trim()+($('artist').value.trim()?' — '+$('artist').value.trim():'');
+const key=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
+function add(parent,tag,text){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+function update(){
+ const box=$('db-holmes'),sp=$('db-spock'),target=label();box.replaceChildren();sp.replaceChildren();
+ const active=leads.filter(r=>key(r.target)===key(target));
+ $('db-overview').textContent=target?target+': '+active.length+' user-supplied documentary lead(s). '+(report?'One imported experimental pattern report.':'No pattern report yet.'):'Enter the target song first.';
+ for(const l of active){
+  const p=add(box,'p',l.candidate+' — '+l.kind+' (user supplied; unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(box,'p',l.note);
+ }
+ if(!active.length)add(box,'p','No source leads for this target.');
+ if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified report. The strongest scanned window is an exploratory match, not a legal or calibrated lift finding.');}
+ const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
+ $('db-synthesis').textContent=aligned?'Same labels appear in both streams. Review the documentary source and experimental pattern measurements side by side; neither establishes copying, direction, rarity or infringement.':report?'The imported report has not been paired with a source lead for this exact target/candidate label. No combined finding.':'Documentary research and musical pattern measurement are separate. No legal conclusion or lift rating.';
+}
+function build(){
+ const links=$('google-links');links.replaceChildren();const title=$('q').value.trim(),artist=$('artist').value.trim();if(!title){update();return}
+ const query=[title,artist].filter(Boolean).join(' ');
+ const searches=[['Broad Google search',query],['Comparisons',query+' sounds like comparison'],['Influence / borrowing',query+' influenced borrowed sample interpolation'],['Credits / personnel',query+' credits musicians influences']];
+ for(const [name,q] of searches){const a=add(links,'a',name+' ↗');a.href='https://www.google.com/search?'+new URLSearchParams({q});a.target='_blank';a.rel='noopener noreferrer'}
+ $('status').textContent='Open the broad search first. Add relevant evidence in Holmes below; no results are automatically retrieved.';update()
+}
+$('search').addEventListener('submit',e=>{e.preventDefault();build()});
+for(const id of ['q','artist'])$(id).addEventListener('input',()=>{if(!$('q').value.trim())$('status').textContent='Enter a song title. Artist is optional.';build()});
+$('holmes-intake').addEventListener('submit',e=>{
+ e.preventDefault();const url=safeUrl($('lead-url').value),target=label();
+ if(!$('q').value.trim()||!url||!$('lead-candidate').value.trim()||!$('lead-note').value.trim()){ $('lead-status').textContent='Enter a target, candidate, valid public HTTP(S) URL and relevant passage.';return }
+ if(leads.length>=100){$('lead-status').textContent='Session lead limit reached.';return}
+ leads.push({target,candidate:$('lead-candidate').value.trim(),url,note:$('lead-note').value.trim(),kind:$('lead-kind').value});$('lead-status').textContent='Added to Database for this browser session only.';e.currentTarget.reset();update()
+});
+$('db-import').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>65536)throw Error('Report exceeds 64 KB');report=W.validateReport(JSON.parse(await f.text()));update()}
+ catch(err){report=null;update();$('db-spock').textContent=err.message}
+});
+update()
+})();
