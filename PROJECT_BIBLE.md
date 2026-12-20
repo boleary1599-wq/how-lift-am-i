@@ -1998,3 +1998,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Owner requested removal of visible Find sources with Google button. Commit 66fd2c15f1cec6c596b2a3866ddb53451bb00f9d verified by exact source readback. Hidden native submit retained for Enter in either field, mobile search keyboard hint, two-column desktop layout, existing Holmes submit handler unchanged. Manual Google links and catalogue workflow retained. Live keyboard/mobile/deployment checks pending.
+
+
+21 December 2026 — Owner requested Datab%se at bottom, no Research team heading, exact visible investigator names H0lmes, Merl1n, Sp0ck, Datab%se. HTML source commit 9f73e382c647a46b846554e618f2b6e95da12cb8 readback verified; evidence controls and IDs retained. Live rendering pending.
