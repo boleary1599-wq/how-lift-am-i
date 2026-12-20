@@ -2013,3 +2013,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Owner requested no additional search tools in H0lmes. Manual source intake and Google links moved into collapsed Advanced research tools in footer after Datab%se; IDs preserved. Commit 62ca1398e6839eb193e04f446abac0398fd17c63 exact readback verified. Runtime verification pending; automated discovery remains disconnected.
+
+
+21 December 2026 — Removed Merl1n introductory copy and visible redundant heading; workbench links and manual-only limitation moved to advanced footer. Two-song controls retained. Commit 7efd3ca8bbb2637dd8789ee2b60088aba9c4d55c source readback verified; live rendering pending.
