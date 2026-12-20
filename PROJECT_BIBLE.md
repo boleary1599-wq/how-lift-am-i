@@ -2034,3 +2034,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Sp0ck visual panels: each successful audio/MIDI stem comparison now shows relative melody, normalized onset timing, pitch intervals and contour agreement in a 2×2 grid; removed verbose metric prose. Actual measured windows only, no fabricated values. Commit 42714ddccc16b4c68c7f9bbf3ec08deab7f298e3 exact source readback verified. Four panels per successful comparison rather than global aggregate; live rendering and independent review pending.
+
+
+21 December 2026 — Datab%se public report simplified to exactly three sections: H0lmes findings, Sp0ck findings, Datab%se conclusions. Legacy research results and catalogue controls relocated to advanced footer, IDs retained. Conclusions explicitly uncalibrated. Commit deac364c35483c900a299fd86c44a76b9f7da8d1 exact source readback verified; live rendering and independent review pending.
