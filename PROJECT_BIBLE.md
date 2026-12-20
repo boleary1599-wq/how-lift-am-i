@@ -2001,3 +2001,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Owner requested Datab%se at bottom, no Research team heading, exact visible investigator names H0lmes, Merl1n, Sp0ck, Datab%se. HTML source commit 9f73e382c647a46b846554e618f2b6e95da12cb8 readback verified; evidence controls and IDs retained. Live rendering pending.
+
+
+21 December 2026 — H0lmes user-facing report now SUED / COPPED / LIFTED (owner replaces RUMOURS display label); optional manual intake collapsed. Empty states distinguish unfinished research from negative findings. Source commits 8d7ad52168eb9db327154624caefc9e81be04672 and a668bf19ba349074fffd54f72d23be1a371ad36d exact readback verified. Automatic research still not connected; no new claims or expenditure. Live browser and independent review pending.
