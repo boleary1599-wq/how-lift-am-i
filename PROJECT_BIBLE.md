@@ -2079,3 +2079,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Reduced investigator vertical padding from 20px to 10px per edge; Datab%se padding likewise 10px; reduced team top padding and margin. Commit c7e6f0ee1a58c8b22a740b66657a0ff553e04466 exact source readback verified. CSS-only, no control sizing or script changes. Live rendering and independent editor review pending. Zero spend.
+
+
+21 December 2026 — Standardised four investigator heading typography, margins and portrait alignment; Datab%se retains semantic h2 and accessible image, matching 116px desktop/86px mobile portrait dimensions. Commit 0cfdb1d3ae589d39f8b7f3812519a0988f3d017a exact source readback verified. CSS only; live visual and independent editor review pending. Zero spend.
