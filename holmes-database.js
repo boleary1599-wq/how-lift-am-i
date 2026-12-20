@@ -17,6 +17,8 @@ function update(){
  const active=leads.filter(r=>key(r.target)===key(target));
  $('db-overview').textContent=target?target+': '+active.length+' source lead(s) · '+(report?'Pattern report imported.':'Musical comparison pending.'):'Enter the target song first.';
  if(target){const details=active.find(l=>l.targetDescription||l.targetCover);recordingCard(box,target,details?.targetDescription,details?.targetCover);}
+ const directionGroups=[['earlier','LIFTED FROM? — Earlier possible sources'],['later','LIFTED BY? — Later possible comparisons'],['unknown','COMPARISONS — Direction unknown']];
+ for(const [direction,heading] of directionGroups){add(box,'h4',heading);const rows=active.filter(l=>window.HowLiftDirection.chronological(l.targetRelease,l.candidateRelease)===direction);if(!rows.length)add(box,'p','No submitted comparisons in this category.');for(const l of rows)add(box,'p',l.candidate+' — '+(direction==='unknown'?'Release chronology missing or overlapping.':'User-supplied release dates: '+l.candidateRelease+' / target '+l.targetRelease+'.')+' Not proof of borrowing.');}
  const groups=[['SUED',['Legal dispute / settlement / judgment']],['COPPED',['Documented influence claim','Borrowing claim']],['RUMOURS',['Comparison lead','Fan theory / rumour']],['OTHER CONTEXT',['Personnel / cultural connection']]];
  for(const [heading,kinds] of groups){
   const rows=active.filter(l=>kinds.includes(l.kind));if(heading==='OTHER CONTEXT'&&!rows.length)continue;
@@ -45,7 +47,7 @@ $('holmes-intake').addEventListener('submit',e=>{
  if(!$('q').value.trim()||!url||!$('lead-candidate').value.trim()||!$('lead-note').value.trim()){ $('lead-status').textContent='Enter a target, candidate, valid public HTTP(S) URL and relevant passage.';return }
  if(leads.length>=100){$('lead-status').textContent='Session lead limit reached.';return}
  let tc,cc;try{tc=localCover('target-cover');cc=localCover('candidate-cover')}catch(err){$('lead-status').textContent=err.message;return}
- leads.push({target,targetDescription:$('target-description').value.trim(),candidateDescription:$('candidate-description').value.trim(),targetCover:tc?URL.createObjectURL(tc):null,candidateCover:cc?URL.createObjectURL(cc):null,candidate:$('lead-candidate').value.trim(),url,note:$('lead-note').value.trim(),kind:$('lead-kind').value});$('lead-status').textContent='Added to Database for this browser session only.';e.currentTarget.reset();update()
+ leads.push({target,targetRelease:$('target-release').value.trim(),candidateRelease:$('candidate-release').value.trim(),targetDescription:$('target-description').value.trim(),candidateDescription:$('candidate-description').value.trim(),targetCover:tc?URL.createObjectURL(tc):null,candidateCover:cc?URL.createObjectURL(cc):null,candidate:$('lead-candidate').value.trim(),url,note:$('lead-note').value.trim(),kind:$('lead-kind').value});$('lead-status').textContent='Added to Database for this browser session only.';e.currentTarget.reset();update()
 });
 $('db-import').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
