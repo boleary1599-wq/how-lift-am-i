@@ -2073,3 +2073,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Merl1n empty stem cells display dash instead of Awaiting stem; existing CSS conditional hides dash when audio or MIDI available. Commit 0792db37065e7b3d465a0bda8980ab7f9c9c369f exact source readback verified. Only CSS content changed; live browser and independent editor review pending. Zero spend.
+
+
+21 December 2026 — Removed four idle No song selected strings in Merl1n header markup and name update fallbacks. Actual selected labels and controls retained. Commit 007218ae580c963240cfbc6f7f70663d4f7a2205 exact source readback verified. Static scope review only; live rendering and independent editor review pending. Zero spend.
