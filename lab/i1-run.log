@@ -1,0 +1,71 @@
+{
+  "extracted_counts": {
+    "query": 10,
+    "origin": 10,
+    "other1": 10,
+    "other2": 10,
+    "silence": 0
+  },
+  "present": {
+    "schema": "lifted-lab-note-events-v1",
+    "query_events": 10,
+    "cutoff_exclusive": 27,
+    "unique_accepted_lead": "origin",
+    "ranked": [
+      {
+        "id": "origin",
+        "event_count": 10,
+        "cost": 0,
+        "below_lab_cutoff": true
+      },
+      {
+        "id": "other1",
+        "event_count": 10,
+        "cost": null,
+        "below_lab_cutoff": false
+      },
+      {
+        "id": "other2",
+        "event_count": 10,
+        "cost": null,
+        "below_lab_cutoff": false
+      },
+      {
+        "id": "silence",
+        "event_count": 0,
+        "cost": null,
+        "below_lab_cutoff": false
+      }
+    ],
+    "rating": "UNRATED"
+  },
+  "absent": {
+    "schema": "lifted-lab-note-events-v1",
+    "query_events": 10,
+    "cutoff_exclusive": 27,
+    "unique_accepted_lead": null,
+    "ranked": [
+      {
+        "id": "other1",
+        "event_count": 10,
+        "cost": null,
+        "below_lab_cutoff": false
+      },
+      {
+        "id": "other2",
+        "event_count": 10,
+        "cost": null,
+        "below_lab_cutoff": false
+      },
+      {
+        "id": "silence",
+        "event_count": 0,
+        "cost": null,
+        "below_lab_cutoff": false
+      }
+    ],
+    "rating": "UNRATED"
+  },
+  "tie_abstained": true,
+  "sources_unchanged": true
+}
