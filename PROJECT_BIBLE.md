@@ -2076,3 +2076,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Removed four idle No song selected strings in Merl1n header markup and name update fallbacks. Actual selected labels and controls retained. Commit 007218ae580c963240cfbc6f7f70663d4f7a2205 exact source readback verified. Static scope review only; live rendering and independent editor review pending. Zero spend.
+
+
+21 December 2026 — Reduced investigator vertical padding from 20px to 10px per edge; Datab%se padding likewise 10px; reduced team top padding and margin. Commit c7e6f0ee1a58c8b22a740b66657a0ff553e04466 exact source readback verified. CSS-only, no control sizing or script changes. Live rendering and independent editor review pending. Zero spend.
