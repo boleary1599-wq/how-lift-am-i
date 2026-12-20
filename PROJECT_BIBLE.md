@@ -2052,3 +2052,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Owner requested Datab%se aligned left and Wardrobe Gruber credit directly below LIFTED banner. Source commit 780c3d35fcef754aa1eeb80580bf5598dbb5fdbf exact readback verified. Datab%se now uses same responsive investigator grid, portrait and heading left; credit moved outside black banner and spelling corrected. Static scope review: script suffix unchanged, live deployment and visual rendering not verified; no independent editor execution, no expenditure.
+
+
+21 December 2026 — Quick win 2: removed three redundant investigator role labels. Source commit 2df39548a0f3de9b159fa66a7627c1541fcf5d4d exact readback verified; script suffix unchanged. Static scope check only; live rendering and independent editor review pending. Zero spend.
