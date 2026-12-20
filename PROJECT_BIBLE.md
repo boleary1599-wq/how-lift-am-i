@@ -2070,3 +2070,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Removed header Research lab navigation; existing Advanced research tools footer link retained. Commit 019824889bf57dbf7e6c6608dd6641f49a6c482c exact source readback verified. Scripts unchanged; live rendering and independent editor review pending. Zero spend.
+
+
+21 December 2026 — Merl1n empty stem cells display dash instead of Awaiting stem; existing CSS conditional hides dash when audio or MIDI available. Commit 0792db37065e7b3d465a0bda8980ab7f9c9c369f exact source readback verified. Only CSS content changed; live browser and independent editor review pending. Zero spend.
