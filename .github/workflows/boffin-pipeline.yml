@@ -1,0 +1,21 @@
+name: Boffin research infrastructure
+on:
+  push:
+    branches: [research/boffin-pipeline]
+    paths: ['.github/workflows/boffin-pipeline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Linux runtime
+        run: |
+          set -eu
+          uname -s | grep -x Linux
+          python3 --version
+          git --version
+          curl --version | head -n 1
+          python3 -c 'import tempfile, pathlib; p=tempfile.TemporaryDirectory(); f=pathlib.Path(p.name)/"probe"; f.write_bytes(b"MThd"); assert f.read_bytes()==b"MThd"; p.cleanup(); assert not f.exists(); print("B0.2 runtime PASS")'
