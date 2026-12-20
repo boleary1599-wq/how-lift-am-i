@@ -2016,3 +2016,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Removed Merl1n introductory copy and visible redundant heading; workbench links and manual-only limitation moved to advanced footer. Two-song controls retained. Commit 7efd3ca8bbb2637dd8789ee2b60088aba9c4d55c source readback verified; live rendering pending.
+
+
+21 December 2026 — Linus software engineer role named by owner. Main page Sp0ck measured contour SVG and agreement bars, Datab%se evidence counts and measured comparison count; technical controls moved into collapsed footer, no fabricated chart values. Commit 7e6f39facd12b8f8a5f092eaaa05b7f972edd7f8 source readback verified. Live rendering, independent review, actual comparisons and calibrated verdict outstanding.
