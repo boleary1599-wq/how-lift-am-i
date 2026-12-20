@@ -2064,3 +2064,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Removed Sp0ck Compare stems button; local file change automatically schedules existing comparison after 200ms when a supported matching audio/MIDI pair exists. Generation invalidation prevents stale output; label edits cancel and reset. Existing measurement algorithm unchanged. Commit 891c1a9fcf18f30cec09f1c1375e9bace06cec63 exact source readback verified. Static challenge: actual browser execution, audio context behavior, independent review and deployment unverified; automatic commercial stem acquisition still disconnected. No expenditure.
+
+
+21 December 2026 — Removed Music discovery research header subtitle only. Commit 6468c6810de34566e258a3d1f4a6afbe82001688 exact source readback verified. Research lab link and scripts unchanged. Live rendering and independent editor review pending; zero spend.
