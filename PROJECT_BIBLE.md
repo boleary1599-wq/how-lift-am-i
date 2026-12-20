@@ -2004,3 +2004,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — H0lmes user-facing report now SUED / COPPED / LIFTED (owner replaces RUMOURS display label); optional manual intake collapsed. Empty states distinguish unfinished research from negative findings. Source commits 8d7ad52168eb9db327154624caefc9e81be04672 and a668bf19ba349074fffd54f72d23be1a371ad36d exact readback verified. Automatic research still not connected; no new claims or expenditure. Live browser and independent review pending.
+
+
+21 December 2026 — Merl1n main page replaces unrelated demo with two-song local audio/MIDI stem display: original mix, vocals, drums, bass, other instruments; playable uploaded audio and downloadable uploaded MIDI per separated stem. Commit 90f6030e0173a2a48e6b8a35d9cb9057f24fa8dd exact readback verified. Manual file loading only; automatic separation, MIDI transcription, candidate binding and runtime validation outstanding. No new claims or spending.
