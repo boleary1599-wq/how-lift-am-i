@@ -2022,3 +2022,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Compact Merl1n chunk 1: all 18 audio/MIDI file inputs relocated to collapsed manual test tools in advanced footer; original data attributes and playback elements retained. Commit 14a17936c7416fd87e2ecf640805bce84148695d exact readback verified. Runtime event binding and independent review pending; no automatic acquisition added.
+
+
+21 December 2026 — Compact Merl1n chunk 2: reduced row padding 12 to 3px, gap 20 to 8px, removed song panel decoration, reduced headings and player height, retained two columns on mobile, moved manual candidate name input to advanced footer. Commit 3779e71ff8af530ee58c14420d2bd62b4817c53d exact source readback verified. Mobile fit, actual playback and independent review pending.
