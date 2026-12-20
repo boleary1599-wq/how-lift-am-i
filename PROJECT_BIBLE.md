@@ -2082,3 +2082,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Standardised four investigator heading typography, margins and portrait alignment; Datab%se retains semantic h2 and accessible image, matching 116px desktop/86px mobile portrait dimensions. Commit 0cfdb1d3ae589d39f8b7f3812519a0988f3d017a exact source readback verified. CSS only; live visual and independent editor review pending. Zero spend.
+
+
+21 December 2026 — Added one shared Sp0ck colour key above charts, grey original and amber comparison, matching existing plot colours; removed repeated per-chart legend. Commit 834329cb14f539355401570dedeaec7d85deb9e5 exact source readback verified. Measurement unchanged; live rendering and independent editor review pending. Zero spend.
