@@ -2031,3 +2031,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Portrait sizing: H0lmes, Merl1n, Sp0ck reduced approximately 20% to 116px desktop and 86px mobile; Datab%se enlarged from previously inconsistent smaller size to match. Commit 63cf691b2fbe5eec873d9a5635d9537c46de36b0 exact readback verified. Live visual verification pending; no functional changes.
+
+
+21 December 2026 — Sp0ck visual panels: each successful audio/MIDI stem comparison now shows relative melody, normalized onset timing, pitch intervals and contour agreement in a 2×2 grid; removed verbose metric prose. Actual measured windows only, no fabricated values. Commit 42714ddccc16b4c68c7f9bbf3ec08deab7f298e3 exact source readback verified. Four panels per successful comparison rather than global aggregate; live rendering and independent review pending.
