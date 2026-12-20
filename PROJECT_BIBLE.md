@@ -2043,3 +2043,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Removed idle 'Waiting for a song.' message under H0lmes categories; retained research-incomplete notice after song selection. Commit d86aa1087d1e98462dd3abe1b57b1dad1dec0888 source readback verified; live rendering pending.
+
+
+21 December 2026 — Hid redundant LIFTED SEARCH heading, preserving accessible section naming and search form. Commit bfd089e84fc8d196ad5681317f350f2b74b9b06d exact source readback verified; live rendering pending.
