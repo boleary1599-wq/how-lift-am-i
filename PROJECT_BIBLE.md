@@ -2025,3 +2025,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Compact Merl1n chunk 2: reduced row padding 12 to 3px, gap 20 to 8px, removed song panel decoration, reduced headings and player height, retained two columns on mobile, moved manual candidate name input to advanced footer. Commit 3779e71ff8af530ee58c14420d2bd62b4817c53d exact source readback verified. Mobile fit, actual playback and independent review pending.
+
+
+21 December 2026 — Compact Merl1n chunk 3: four shared stem rows, original/comparison columns, compact audio and MIDI links, awaiting stem empty states. Original mix playback moved to advanced tools. All previous IDs retained exactly once. Commit dd90c0f3d0130eb0f2efac1b9fe811b78095e59d exact readback verified; runtime playback and independent review pending.
