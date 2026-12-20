@@ -2046,3 +2046,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Hid redundant LIFTED SEARCH heading, preserving accessible section naming and search form. Commit bfd089e84fc8d196ad5681317f350f2b74b9b06d exact source readback verified; live rendering pending.
+
+
+21 December 2026 — Fixed credit contrast on black wordmark, narrowed lighthouse silhouette, removed tagline and duplicate H0lmes category headings from Datab%se summary (article findings only). Commit 76697df96cd7a3aa3060fbf80d4f49ff6c481199 source readback verified. Live rendering and findings selector verification pending.
