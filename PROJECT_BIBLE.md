@@ -2037,3 +2037,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Datab%se public report simplified to exactly three sections: H0lmes findings, Sp0ck findings, Datab%se conclusions. Legacy research results and catalogue controls relocated to advanced footer, IDs retained. Conclusions explicitly uncalibrated. Commit deac364c35483c900a299fd86c44a76b9f7da8d1 exact source readback verified; live rendering and independent review pending.
+
+
+21 December 2026 — Wordmark simplified to minimal lighthouse silhouette with amber lantern, added small Designed by Wardrobe Rubber credit beneath title. Commit a6f65a3726d11f0762f731c9b5cf2e82370301e5 exact readback verified. Live appearance pending.
