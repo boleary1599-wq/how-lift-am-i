@@ -1995,3 +1995,6 @@ Google-first Holmes remains a specialist filter. Limited monthly search credits 
 
 ### 21 December 2026 — LIFTED readability and lighthouse wordmark
 Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b0476d75903ddd5fb5d698a6d6266b520add52b0 exact readback verified. Body 20px desktop/19px mobile, supporting text 16–19px, buttons 18px, section labels 26px; inline SVG lighthouse replaces I, standalone header image removed, accessible LIFTED heading retained. Script suffix byte-identical. Static scope challenge: wordmark fit, responsive rendering and actual deployment remain unverified; no functionality, research thresholds, network or spending changes. No independent editor execution available.
+
+
+21 December 2026 — Owner requested removal of visible Find sources with Google button. Commit 66fd2c15f1cec6c596b2a3866ddb53451bb00f9d verified by exact source readback. Hidden native submit retained for Enter in either field, mobile search keyboard hint, two-column desktop layout, existing Holmes submit handler unchanged. Manual Google links and catalogue workflow retained. Live keyboard/mobile/deployment checks pending.
