@@ -1,0 +1,296 @@
+{
+  "schema": "H2-frozen-known-origin-proxy-absence",
+  "n_songs": 12,
+  "pairs": 432,
+  "rows": [
+    {
+      "source": "1950_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 40,
+      "tied_other": 0
+    },
+    {
+      "source": "1950_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 47,
+      "tied_other": 0
+    },
+    {
+      "source": "1950_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 34,
+      "tied_other": 0
+    },
+    {
+      "source": "1957_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 60,
+      "tied_other": 0
+    },
+    {
+      "source": "1957_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 60,
+      "tied_other": 0
+    },
+    {
+      "source": "1957_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 40,
+      "tied_other": 0
+    },
+    {
+      "source": "1964_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 40,
+      "tied_other": 0
+    },
+    {
+      "source": "1964_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 34,
+      "tied_other": 0
+    },
+    {
+      "source": "1964_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 57,
+      "tied_other": 0
+    },
+    {
+      "source": "1971_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 33,
+      "tied_other": 0
+    },
+    {
+      "source": "1971_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 47,
+      "tied_other": 0
+    },
+    {
+      "source": "1971_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 28,
+      "tied_other": 0
+    },
+    {
+      "source": "1978_01",
+      "window": "opening",
+      "origin_unique": false,
+      "absent_any": true,
+      "nearest_proxy_cost": 0,
+      "tied_other": 2
+    },
+    {
+      "source": "1978_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 80,
+      "tied_other": 0
+    },
+    {
+      "source": "1978_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": true,
+      "nearest_proxy_cost": 20,
+      "tied_other": 0
+    },
+    {
+      "source": "1985_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 40,
+      "tied_other": 0
+    },
+    {
+      "source": "1985_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 37,
+      "tied_other": 0
+    },
+    {
+      "source": "1985_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 27,
+      "tied_other": 0
+    },
+    {
+      "source": "1992_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 33,
+      "tied_other": 0
+    },
+    {
+      "source": "1992_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 33,
+      "tied_other": 0
+    },
+    {
+      "source": "1992_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 53,
+      "tied_other": 0
+    },
+    {
+      "source": "1999_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 50,
+      "tied_other": 0
+    },
+    {
+      "source": "1999_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 30,
+      "tied_other": 0
+    },
+    {
+      "source": "1999_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 30,
+      "tied_other": 0
+    },
+    {
+      "source": "2006_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 33,
+      "tied_other": 0
+    },
+    {
+      "source": "2006_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 60,
+      "tied_other": 0
+    },
+    {
+      "source": "2006_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 80,
+      "tied_other": 0
+    },
+    {
+      "source": "2013_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 37,
+      "tied_other": 0
+    },
+    {
+      "source": "2013_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 46,
+      "tied_other": 0
+    },
+    {
+      "source": "2013_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 40,
+      "tied_other": 0
+    },
+    {
+      "source": "2020_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 33,
+      "tied_other": 0
+    },
+    {
+      "source": "2020_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 46,
+      "tied_other": 0
+    },
+    {
+      "source": "2020_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": true,
+      "nearest_proxy_cost": 13,
+      "tied_other": 0
+    },
+    {
+      "source": "2024_01",
+      "window": "opening",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 53,
+      "tied_other": 0
+    },
+    {
+      "source": "2024_01",
+      "window": "middle",
+      "origin_unique": true,
+      "absent_any": true,
+      "nearest_proxy_cost": 7,
+      "tied_other": 0
+    },
+    {
+      "source": "2024_01",
+      "window": "ending",
+      "origin_unique": true,
+      "absent_any": false,
+      "nearest_proxy_cost": 53,
+      "tied_other": 0
+    }
+  ],
+  "seconds": 15.31967574600003
+}
