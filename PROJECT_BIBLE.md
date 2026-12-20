@@ -2085,3 +2085,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Added one shared Sp0ck colour key above charts, grey original and amber comparison, matching existing plot colours; removed repeated per-chart legend. Commit 834329cb14f539355401570dedeaec7d85deb9e5 exact source readback verified. Measurement unchanged; live rendering and independent editor review pending. Zero spend.
+
+
+21 December 2026 — Datab%se retains three headings but removes idle documentary, measurement and conclusion placeholders. Evidence limitations still displayed when actual findings exist; no fabricated verdict. Commit 3202a88e182a346ceffb5370c7bbd27759af6736 exact source readback verified. Live execution and independent editor review pending. Zero spend.
