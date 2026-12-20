@@ -2019,3 +2019,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Linus software engineer role named by owner. Main page Sp0ck measured contour SVG and agreement bars, Datab%se evidence counts and measured comparison count; technical controls moved into collapsed footer, no fabricated chart values. Commit 7e6f39facd12b8f8a5f092eaaa05b7f972edd7f8 source readback verified. Live rendering, independent review, actual comparisons and calibrated verdict outstanding.
+
+
+21 December 2026 — Compact Merl1n chunk 1: all 18 audio/MIDI file inputs relocated to collapsed manual test tools in advanced footer; original data attributes and playback elements retained. Commit 14a17936c7416fd87e2ecf640805bce84148695d exact readback verified. Runtime event binding and independent review pending; no automatic acquisition added.
