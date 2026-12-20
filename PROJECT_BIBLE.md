@@ -2061,3 +2061,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Sp0ck idle display now four empty chart windows, Melody, Rhythm, Intervals, Contour agreement. Removed introductory and idle waiting prose; retained Compare stems button because manual comparison requires it. Empty grid deliberately lacks metric-plot class so Datab%se does not count placeholders as measurements. Commit c1d1f194d79bfe1fc5f8b704ccd308e70d418134 exact source readback verified. Static challenge: runtime and independent editor review outstanding; no fabricated values, no scoring changes or expenditure.
+
+
+21 December 2026 — Removed Sp0ck Compare stems button; local file change automatically schedules existing comparison after 200ms when a supported matching audio/MIDI pair exists. Generation invalidation prevents stale output; label edits cancel and reset. Existing measurement algorithm unchanged. Commit 891c1a9fcf18f30cec09f1c1375e9bace06cec63 exact source readback verified. Static challenge: actual browser execution, audio context behavior, independent review and deployment unverified; automatic commercial stem acquisition still disconnected. No expenditure.
