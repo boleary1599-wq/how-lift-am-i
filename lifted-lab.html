@@ -1,15 +1,67 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lifted | Controlled Melody Laboratory</title>
+<title>LIFTED | Research Lab</title>
 <style>
-:root{color-scheme:dark;--ink:#161522;--panel:#292638;--paper:#fff0db;--accent:#ffc65b;--orange:#ec694c;--muted:#c2b7c6}
-*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.5 Georgia,serif}main{max-width:1020px;margin:auto;padding:28px 24px 64px}header{border:2px solid var(--paper);padding:24px 30px;background:var(--panel);box-shadow:7px 7px var(--orange)}.eyebrow,.micro,button,select,label{font-family:'Courier New',monospace}h1{font:900 clamp(62px,12vw,132px)/.83 Impact,'Arial Black',sans-serif;letter-spacing:-.055em;margin:16px 0;color:var(--accent)}h2{font:900 36px/1 Impact,'Arial Black',sans-serif;margin:10px 0 22px}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}p{max-width:72ch}a{color:var(--accent)}section{margin:32px 0}label{font-size:13px;display:block;margin:14px 0 8px;color:var(--accent);font-weight:bold}select,input{display:block;width:100%;max-width:630px;padding:13px 14px;font:16px Georgia,serif;background:var(--paper);color:var(--ink);border:2px solid var(--orange)}button{border:0;background:var(--accent);padding:12px 19px;color:var(--ink);font-weight:bold;cursor:pointer;box-shadow:4px 4px var(--orange);margin:16px 10px 6px 0}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:var(--paper);box-shadow:none}.panel{background:var(--panel);border:1px solid #756a80;padding:18px 20px;margin:14px 0}.micro{font-size:12px;color:var(--muted)}#results{display:grid;gap:12px}.result{border-left:5px solid var(--accent);background:var(--panel);padding:17px 22px}.result h3{font-size:22px;margin:2px 0 3px}.distance{color:var(--accent);font:900 28px Impact,sans-serif}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.tag{font:700 11px 'Courier New',monospace;text-transform:uppercase;background:var(--orange);padding:4px 7px;color:white}.warning{border-left:4px solid var(--orange);padding-left:14px;color:var(--muted)}footer{border-top:1px solid #756a80;padding-top:18px;color:var(--muted);font-size:13px}.hidden{display:none}input[type=range]{padding:0;accent-color:var(--accent);background:none}output{color:var(--accent)}@media(max-width:600px){main{padding:16px}header{padding:20px}h2{font-size:30px}}
+:root{color-scheme:light;--ink:#111;--paper:#fff;--panel:#f7f7f7;--muted:#555;--line:#ccc;--accent:#111;--orange:#111}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100%,1050px);margin:0 auto;padding:32px 32px 68px}
+header{padding:0 0 30px;border-bottom:1px solid var(--ink)}
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:30px}
+.site-nav a{font-size:13px;font-weight:650;text-underline-offset:4px;white-space:nowrap}
+.eyebrow,small{display:block;font-size:12px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,p{overflow-wrap:anywhere}
+h1{font-size:clamp(65px,12vw,134px);font-weight:900;line-height:.86;letter-spacing:-.085em;margin:0 0 18px;color:var(--ink)}
+header>p{font-size:clamp(17px,2.1vw,21px);max-width:58ch;margin:12px 0}
+h2{font-size:clamp(24px,4vw,38px);line-height:1.12;letter-spacing:-.035em;margin:0 0 14px;font-weight:750}
+h3{font-size:17px;line-height:1.3;font-weight:700;margin:0 0 8px}
+p{margin:8px 0 16px}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+input,select{min-width:0;max-width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid #777;border-radius:0;padding:12px 13px}
+input::placeholder{color:#666;opacity:1}
+button{font:650 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:white;background:#111;border:1px solid #111;border-radius:0;padding:12px 17px;min-height:44px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+button:hover:not(:disabled){background:#353535}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#fff;color:#111;border-color:#777}
+button.secondary:hover:not(:disabled){background:#eee}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+summary{cursor:pointer;font-weight:650}
+details{margin:16px 0}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;color:var(--muted);font-size:13px}
+section{min-width:0}
+#stem-demo,#private-stems{margin:30px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#stem-demo h2,#private-stems h2{font-size:22px;letter-spacing:-.025em;margin-bottom:8px}
+#stem-demo p,#private-stems p{font-size:14px;color:var(--muted);max-width:72ch}
+.stem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.stem-track{min-width:0}
+.stem-track:first-child{grid-column:1/-1}
+.stem-label{display:block;font-size:13px;font-weight:650;margin:0 0 6px}
+audio{display:block;width:100%;max-width:100%;height:44px}
+@media(max-width:640px){main{padding:20px 18px 48px}.site-nav{margin-bottom:26px}header{padding-bottom:22px}.stem-grid{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(59px,17vw,95px)}}
 
-#stem-demo{margin:28px 0;padding:20px 24px;border:1px solid #f5e8d3;background:#242034;box-shadow:5px 5px #d64a35}#stem-demo h2{font:900 32px/1 Impact,'Arial Black',sans-serif;margin:0 0 10px;color:#ffc451}#stem-demo p{margin:8px 0 16px;font-size:15px;color:#e1d6c7}#stem-demo .stem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}#stem-demo .stem-track{min-width:0}#stem-demo .stem-track:first-child{grid-column:1/-1}#stem-demo .stem-label{display:block;font:700 13px 'Courier New',monospace;color:#ffc451;margin:0 0 5px}#stem-demo audio{display:block;width:100%;height:44px}#stem-demo audio:focus-visible{outline:3px solid #ffc451;outline-offset:3px}@media(max-width:600px){#stem-demo{padding:16px}#stem-demo .stem-grid{grid-template-columns:minmax(0,1fr)}}
-#private-stems{margin:28px 0;padding:20px 24px;border:1px solid #f5e8d3;background:#242034;box-shadow:5px 5px #d64a35}#private-stems h2{font:900 32px/1 Impact,'Arial Black',sans-serif;margin:0 0 10px;color:#ffc451}#private-stems p{margin:8px 0 16px;font-size:15px;color:#e1d6c7}#private-stems .stem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}#private-stems .stem-track{min-width:0}#private-stems .stem-track:first-child{grid-column:1/-1}#private-stems .stem-label{display:block;font:700 13px 'Courier New',monospace;color:#ffc451;margin:0 0 5px}#private-stems audio{display:block;width:100%;height:44px}#private-stems audio:focus-visible{outline:3px solid #ffc451;outline-offset:3px}@media(max-width:600px){#private-stems{padding:16px}#private-stems .stem-grid{grid-template-columns:minmax(0,1fr)}}
-#private-stems input[type=file]{max-width:100%;min-width:0;padding:8px;font:12px monospace;margin-bottom:8px}#private-stems audio{margin:0 0 7px}
+section{margin:32px 0}
+label{font-weight:650;font-size:14px;display:block;margin:14px 0 6px}
+select,input{display:block;width:100%;max-width:650px}
+input[type=range]{padding:0;border:0;accent-color:#111}
+button{margin:12px 0 5px}
+.panel{border:1px solid var(--line);padding:20px;margin:14px 0;background:#fff}
+.micro{font-size:13px;color:var(--muted)}
+#results{display:grid;gap:12px}
+.result{border:1px solid var(--line);padding:18px 20px}
+.result h3{font-size:22px;margin:6px 0 3px}
+.distance{font-size:26px;font-weight:850;letter-spacing:-.035em}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row>.panel{flex:1 1 185px;min-width:0}
+.tag{font-size:11px;font-weight:750;text-transform:uppercase;border:1px solid #111;padding:4px 7px}
+.warning{border-left:3px solid #111;padding-left:14px;color:var(--muted)}
+.hidden{display:none}
+#private-stems input[type=file]{max-width:100%;min-width:0;padding:8px;font-size:12px;margin-bottom:8px}
+#private-stems audio{margin-bottom:7px}
+#matcherVersion{font-size:12px;color:var(--muted)}
+@media(max-width:640px){.panel,.result{padding:14px}}
 </style></head>
-<body><main><header><div class="eyebrow">The Musical Detective Agency / Research Prototype 1</div><h1>Lifted.</h1><p>Choose a melody from a public-domain research collection. Lifted compares actual note intervals, contour and relative rhythm against the other pieces—and shows its measurements instead of inventing a borrowing verdict.</p><div class="micro">20 familiar tunes · 5 provisional test melodies · 20 separate guitar studies · no commercial catalogue or audio fingerprinting</div></header>
+<body><main><header><nav class="site-nav" aria-label="Site navigation"><small>Research lab</small><a href="./">Song investigation</a></nav><h1>LIFTED</h1><p>Choose a melody from a public-domain research collection. Lifted compares actual note intervals, contour and relative rhythm against the other pieces—and shows its measurements instead of inventing a borrowing verdict.</p><div class="micro">20 familiar tunes · 5 provisional test melodies · 20 separate guitar studies · no commercial catalogue or audio fingerprinting</div></header>
 <section id="private-stems" aria-labelledby="private-stems-title"><h2 id="private-stems-title">PRIVATE STEM LISTENING</h2><p>Listen to your own separated tracks, including the Pavement test. Choose the audio files from your device; they play in this browser and are not uploaded. This player does not separate audio.</p><div class="stem-grid"><div class="stem-track"><label for="private-original-file" class="stem-label">Original mix</label><input type="file" id="private-original-file" accept="audio/*,video/mp4"><audio id="private-original-audio" controls preload="metadata" aria-label="Original mix"></audio></div><div class="stem-track"><label for="private-vocals-file" class="stem-label">Vocals</label><input type="file" id="private-vocals-file" accept="audio/*,video/mp4"><audio id="private-vocals-audio" controls preload="metadata" aria-label="Vocals"></audio></div><div class="stem-track"><label for="private-drums-file" class="stem-label">Drums</label><input type="file" id="private-drums-file" accept="audio/*,video/mp4"><audio id="private-drums-audio" controls preload="metadata" aria-label="Drums"></audio></div><div class="stem-track"><label for="private-bass-file" class="stem-label">Bass</label><input type="file" id="private-bass-file" accept="audio/*,video/mp4"><audio id="private-bass-audio" controls preload="metadata" aria-label="Bass"></audio></div><div class="stem-track"><label for="private-other-file" class="stem-label">Other instruments</label><input type="file" id="private-other-file" accept="audio/*,video/mp4"><audio id="private-other-audio" controls preload="metadata" aria-label="Other instruments"></audio></div></div><button type="button" id="private-clear" class="secondary">Clear all local audio</button><p id="private-stems-status" role="status">No private files selected.</p></section>
 <script>(()=>{const names=['original','vocals','drums','bass','other'];const urls=new Map();const status=document.getElementById('private-stems-status');const players=names.map(n=>document.getElementById('private-'+n+'-audio'));function clear(n){const audio=document.getElementById('private-'+n+'-audio');audio.pause();audio.removeAttribute('src');audio.load();if(urls.has(n)){URL.revokeObjectURL(urls.get(n));urls.delete(n)}}for(const n of names){const input=document.getElementById('private-'+n+'-file'),audio=document.getElementById('private-'+n+'-audio');input.addEventListener('change',()=>{if(!input.files.length)return;clear(n);const file=input.files[0];const url=URL.createObjectURL(file);urls.set(n,url);audio.src=url;status.textContent=urls.size+' of 5 private tracks loaded.'});audio.addEventListener('play',()=>players.forEach(p=>{if(p!==audio)p.pause()}));audio.addEventListener('error',()=>{if(urls.has(n))status.textContent='Could not play '+n+'. Choose a supported audio file.'})}document.getElementById('private-clear').addEventListener('click',()=>{for(const n of names){clear(n);document.getElementById('private-'+n+'-file').value=''}status.textContent='No private files selected.'});})();</script>
 <section id="stem-demo" aria-labelledby="stem-demo-title"><h2 id="stem-demo-title">STEM SPLITTER — LISTEN</h2><p>16-second original electronic demo. Compare the original mix with the four actual Demucs-separated stems. This is a listening test, not live file separation.</p><div class="stem-grid"><div class="stem-track"><span class="stem-label" id="stem-label-0">Original mix</span><audio controls preload="none" aria-labelledby="stem-label-0" src="assets/stem-demo/00-original-mix.mp3"><a href="assets/stem-demo/00-original-mix.mp3">Play Original mix</a></audio></div><div class="stem-track"><span class="stem-label" id="stem-label-1">Drums</span><audio controls preload="none" aria-labelledby="stem-label-1" src="assets/stem-demo/01-drums.mp3"><a href="assets/stem-demo/01-drums.mp3">Play Drums</a></audio></div><div class="stem-track"><span class="stem-label" id="stem-label-2">Bass</span><audio controls preload="none" aria-labelledby="stem-label-2" src="assets/stem-demo/02-bass.mp3"><a href="assets/stem-demo/02-bass.mp3">Play Bass</a></audio></div><div class="stem-track"><span class="stem-label" id="stem-label-3">Other instruments</span><audio controls preload="none" aria-labelledby="stem-label-3" src="assets/stem-demo/03-other.mp3"><a href="assets/stem-demo/03-other.mp3">Play Other instruments</a></audio></div><div class="stem-track"><span class="stem-label" id="stem-label-4">Vocals</span><audio controls preload="none" aria-labelledby="stem-label-4" src="assets/stem-demo/04-vocals.mp3"><a href="assets/stem-demo/04-vocals.mp3">Play Vocals</a></audio></div></div></section>
