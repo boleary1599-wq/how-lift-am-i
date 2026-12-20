@@ -19,17 +19,19 @@ function update(){
  if(target){const details=active.find(l=>l.targetDescription||l.targetCover);recordingCard(box,target,details?.targetDescription,details?.targetCover);}
  const directionGroups=[['earlier','LIFTED FROM? — Earlier possible sources'],['later','LIFTED BY? — Later possible comparisons'],['unknown','COMPARISONS — Direction unknown']];
  for(const [direction,heading] of directionGroups){add(box,'h4',heading);const rows=active.filter(l=>window.HowLiftDirection.chronological(l.targetRelease,l.candidateRelease)===direction);if(!rows.length)add(box,'p','No submitted comparisons in this category.');for(const l of rows)add(box,'p',l.candidate+' — '+(direction==='unknown'?'Release chronology missing or overlapping.':'User-supplied release dates: '+l.candidateRelease+' / target '+l.targetRelease+'.')+' Not proof of borrowing.');}
- const groups=[['SUED',['Legal dispute / settlement / judgment']],['COPPED',['Documented influence claim','Borrowing claim']],['RUMOURS',['Comparison lead','Fan theory / rumour']],['OTHER CONTEXT',['Personnel / cultural connection']]];
+ const findings=$('holmes-findings');if(findings)findings.replaceChildren();
+ const groups=[['SUED',['Legal dispute / settlement / judgment']],['COPPED',['Documented influence claim','Borrowing claim']],['LIFTED',['Comparison lead','Fan theory / rumour']],['OTHER CONTEXT',['Personnel / cultural connection']]];
  for(const [heading,kinds] of groups){
   const rows=active.filter(l=>kinds.includes(l.kind));if(heading==='OTHER CONTEXT'&&!rows.length)continue;
-  add(box,'h4',heading);
-  if(!rows.length)add(box,'p','No submitted evidence in this category.');
-  for(const l of rows){recordingCard(box,l.candidate,l.candidateDescription,l.candidateCover);const p=add(box,'p',l.candidate+' — '+l.kind+' (user supplied; unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(box,'p',l.note);}
+  const panel=findings||box;
+  add(panel,'h3',heading);
+  if(!rows.length)add(panel,'p',!target?'Waiting for a song.':'No findings yet — research not completed.');
+  for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);}
  }
  if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
  const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
  const progress=$('department-progress');progress.replaceChildren();
- const states=[['HOLMES',!target?'Waiting for song':active.length?'Sources submitted (unverified)':'Manual research pending'],['MERLIN','Separate workbench — status not connected'],['SPOCK',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['DATA',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
+ const states=[['H0lmes',!target?'Waiting for song':active.length?'Sources submitted (unverified)':'Manual research pending'],['Merl1n','Separate workbench — status not connected'],['Sp0ck',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['Datab%se',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
  for(const [name,state] of states)add(progress,'li',name+' — '+state);
  $('db-synthesis').textContent=aligned?'Matching song labels in both reports. Copying, direction, rarity and infringement remain unestablished; no calibrated lift rating.':report?'No matching source lead for the imported song pair. No combined finding or calibrated lift rating.':'Awaiting paired evidence. No legal conclusion or calibrated lift rating.';
 }
@@ -38,7 +40,7 @@ function build(){
  const query=[title,artist].filter(Boolean).join(' ');
  const searches=[['Broad Google search',query],['Comparisons',query+' sounds like comparison'],['Influence / borrowing',query+' influenced borrowed sample interpolation'],['Credits / personnel',query+' credits musicians influences']];
  for(const [name,q] of searches){const a=add(links,'a',name+' ↗');a.href='https://www.google.com/search?'+new URLSearchParams({q});a.target='_blank';a.rel='noopener noreferrer'}
- $('status').textContent='Open the broad search first. Add relevant evidence in Holmes below; no results are automatically retrieved.';update()
+ $('status').textContent='Research links ready. Automatic investigation is not connected.';update()
 }
 async function lookup(){
  const run=++catalogueRun,title=$('q').value.trim(),artist=$('artist').value.trim(),box=$('catalogue-options'),status=$('catalogue-status');box.replaceChildren();if(!title){status.textContent='';return}
