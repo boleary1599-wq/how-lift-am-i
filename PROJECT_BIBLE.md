@@ -2028,3 +2028,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Compact Merl1n chunk 3: four shared stem rows, original/comparison columns, compact audio and MIDI links, awaiting stem empty states. Original mix playback moved to advanced tools. All previous IDs retained exactly once. Commit dd90c0f3d0130eb0f2efac1b9fe811b78095e59d exact readback verified; runtime playback and independent review pending.
+
+
+21 December 2026 — Portrait sizing: H0lmes, Merl1n, Sp0ck reduced approximately 20% to 116px desktop and 86px mobile; Datab%se enlarged from previously inconsistent smaller size to match. Commit 63cf691b2fbe5eec873d9a5635d9537c46de36b0 exact readback verified. Live visual verification pending; no functional changes.
