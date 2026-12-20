@@ -466,3 +466,7 @@ Decision: promising candidate for isolated zero-spend noncommercial LAB evaluati
 - **Right now:** Verify Y8, execute Y9; test distinctiveness and genuinely unseen material.
 
 Standing rules: no personal expenditure; no purposeless laboratory experimentation; catalogue access in parallel; judge progress by genuine musical discoveries, not feature counts; resemblance is not proof of plagiarism. These are approved stretch targets, not completed milestones or guaranteed dates. Existing rights, evidence, acceptance and spending gates remain unchanged. Editor challenge: catalogue permissions, independent validation and actual-audio retrieval are unresolved dependencies; do not relax tests to meet dates. Latest verified engineering checkpoint above is Y7.
+
+
+## 20 December 2026 — Y8 evidence reconciliation
+[Y8 report](lab/Y8-MOTIF-RARITY-2026-12-20.md) and saved results inspected. Engineering experiment executed; promotion FAIL. Frozen Y6 diagnostic 97/120 correct, 0/120 absent false accepts; IDF 91/120 correct, 1/120 absent false accept. Calibration grid flaw documented by Technical Editor; retain Y6, no production or G–5 changes. This reconciliation is a saved-evidence review, not an independent rerun. Y9 untouched rights-cleared holdout remains pending.
