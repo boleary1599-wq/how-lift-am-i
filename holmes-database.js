@@ -25,7 +25,7 @@ function update(){
   const rows=active.filter(l=>kinds.includes(l.kind));if(heading==='OTHER CONTEXT'&&!rows.length)continue;
   const panel=findings||box;
   add(panel,'h3',heading);
-  if(!rows.length)add(panel,'p',!target?'Waiting for a song.':'No findings yet — research not completed.');
+  if(!rows.length&&target)add(panel,'p','No findings yet — research not completed.');
   for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);}
  }
  if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
