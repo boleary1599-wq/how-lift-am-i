@@ -1,0 +1,428 @@
+{
+  "background": [
+    {
+      "group": "background",
+      "id": 3913,
+      "md5": "eba1c3de916ef0a9e03569e6a69c2a59",
+      "name": "ABIDE WITH ME.xml"
+    },
+    {
+      "group": "background",
+      "id": 3778,
+      "md5": "b88f050a92472e26944736e15fde3c40",
+      "name": "ANNIE LAURIE.xml"
+    },
+    {
+      "group": "background",
+      "id": 4332,
+      "md5": "d047b8cbd39a7215da9994eef5df6efb",
+      "name": "AURA LEE.xml"
+    },
+    {
+      "group": "background",
+      "id": 3972,
+      "md5": "af63938387f34084131a72aaef261fcc",
+      "name": "AULD LANG SYNE.xml"
+    },
+    {
+      "group": "background",
+      "id": 4163,
+      "md5": "ba36e5ca546db43743f3312ca0366652",
+      "name": "BATTLE HYMN OF THE REPUBLIC.xml"
+    },
+    {
+      "group": "background",
+      "id": 4191,
+      "md5": "04a00333837cc940e1c54c5c52d0aab9",
+      "name": "BILLY BOY.xml"
+    },
+    {
+      "group": "background",
+      "id": 3767,
+      "md5": "4e5acd715d4e0574873dc06c6a654acf",
+      "name": "BLOW THE MAN DOWN.xml"
+    },
+    {
+      "group": "background",
+      "id": 3679,
+      "md5": "d3db0bf6bd6f2f17b0aa18fc0b2b8c31",
+      "name": "CAMPTOWN RACES.xml"
+    },
+    {
+      "group": "background",
+      "id": 4188,
+      "md5": "cf9013d65ec4336cc04cf436f7174216",
+      "name": "DECK THE HALLS.xml"
+    },
+    {
+      "group": "background",
+      "id": 3711,
+      "md5": "3ef1da8a78f356b1d008ac3455f28952",
+      "name": "DEEP RIVER.xml"
+    },
+    {
+      "group": "background",
+      "id": 4230,
+      "md5": "a0340b9a69bd8f3251f4ba69d9a017f0",
+      "name": "FLOW GENTLY, SWEET AFTON.xml"
+    },
+    {
+      "group": "background",
+      "id": 3829,
+      "md5": "fa77f6a6aaff43f2799ab15d3f7804f8",
+      "name": "GOOBER PEAS.xml"
+    },
+    {
+      "group": "background",
+      "id": 3749,
+      "md5": "9b01ba87fe9090880e7f1f04f584b183",
+      "name": "GREENSLEEVES.xml"
+    },
+    {
+      "group": "background",
+      "id": 4059,
+      "md5": "1849081a05b558ab1478f413632aa082",
+      "name": "HAIL TO THE CHIEF.xml"
+    },
+    {
+      "group": "background",
+      "id": 3773,
+      "md5": "821e4090cb59b9a51090c0adec9c31f8",
+      "name": "HOME ON THE RANGE.xml"
+    },
+    {
+      "group": "background",
+      "id": 3678,
+      "md5": "8b6e22aee0934b802fdd15d255de3aeb",
+      "name": "JEANIE WITH THE LIGHT BROWN HAIR.xml"
+    },
+    {
+      "group": "background",
+      "id": 4004,
+      "md5": "8e36a544b0022eab74d09503124a24c6",
+      "name": "JINGLE BELLS.xml"
+    },
+    {
+      "group": "background",
+      "id": 3832,
+      "md5": "16c843d9d30a138c585f3f8181cdfe93",
+      "name": "LOCH LOMOND.xml"
+    },
+    {
+      "group": "background",
+      "id": 4031,
+      "md5": "3f39e9c611b5400f1f8e81a9920e7a6c",
+      "name": "MY OLD KENTUCKY HOME.xml"
+    },
+    {
+      "group": "background",
+      "id": 4103,
+      "md5": "7d85bd4e713599d97c506945bdae621a",
+      "name": "NEARER, MY GOD, TO THEE.xml"
+    },
+    {
+      "group": "background",
+      "id": 3851,
+      "md5": "ee14b2d5e4e865430ff61bfeb9fb75db",
+      "name": "OLD FOLKS AT HOME (SWANEE RIVER).xml"
+    },
+    {
+      "group": "background",
+      "id": 4176,
+      "md5": "3032540bc299d50ae1210eeee99b2fbb",
+      "name": "RED RIVER VALLEY.xml"
+    },
+    {
+      "group": "background",
+      "id": 4119,
+      "md5": "8875dddbde6b9ff701c7e09f70445b2c",
+      "name": "SIMPLE GIFTS.xml"
+    },
+    {
+      "group": "background",
+      "id": 3978,
+      "md5": "24e92ee21464389620d76c3c8a5c8aa1",
+      "name": "YANKEE DOODLE.xml"
+    }
+  ],
+  "conditions": [
+    "exact",
+    "pitch2",
+    "split2",
+    "missing2",
+    "mixed",
+    "pitch_and_tempo"
+  ],
+  "dataset": "doi:10.18130/V3/C4RD06 v1.1 CC0-1.0",
+  "exclude_ids": [
+    3664,
+    3678,
+    3679,
+    3684,
+    3698,
+    3711,
+    3733,
+    3737,
+    3742,
+    3746,
+    3749,
+    3767,
+    3773,
+    3778,
+    3784,
+    3805,
+    3808,
+    3819,
+    3829,
+    3832,
+    3835,
+    3847,
+    3851,
+    3853,
+    3860,
+    3894,
+    3913,
+    3946,
+    3947,
+    3972,
+    3976,
+    3978,
+    4004,
+    4017,
+    4031,
+    4059,
+    4069,
+    4077,
+    4103,
+    4119,
+    4163,
+    4176,
+    4181,
+    4188,
+    4191,
+    4204,
+    4209,
+    4212,
+    4217,
+    4229,
+    4230,
+    4240,
+    4314,
+    4323,
+    4332,
+    4357
+  ],
+  "fresh_order": [
+    {
+      "id": 4029,
+      "md5": "6941c65563ce88d8283af1044ae724a5",
+      "name": "CAROL OF THE BELLS.xml"
+    },
+    {
+      "id": 4123,
+      "md5": "701d86db408aba4cc7c76f753fe350f5",
+      "name": "CRADLE SONG (WIEGENLIED).xml"
+    },
+    {
+      "id": 4194,
+      "md5": "a2b9cd3f4ed90c4706ca5a556312884f",
+      "name": "TURKEY IN THE STRAW.xml"
+    },
+    {
+      "id": 3753,
+      "md5": "507dbe2fac2bb5aacc0736f804a4de27",
+      "name": "FOR ME AND MY GAL.xml"
+    },
+    {
+      "id": 4076,
+      "md5": "76cd1deb907350c1a8dfd8140820aade",
+      "name": "THAT_S A PLENTY.xml"
+    },
+    {
+      "id": 4158,
+      "md5": "4362daf4b56d02b0c105239e9367b658",
+      "name": "SINGIN_ THE BLUES _TIL MY DADDY COMES HOME.xml"
+    },
+    {
+      "id": 4210,
+      "md5": "af124e9f079994c9f0dbfe755902f075",
+      "name": "THAT OLD GANG OF MINE.xml"
+    },
+    {
+      "id": 3772,
+      "md5": "b8f2527055bc548b82119c6e3a80978c",
+      "name": "MARGIE.xml"
+    },
+    {
+      "id": 4184,
+      "md5": "1ac09ecd1ef1965d5ddc4e8470d1ddae",
+      "name": "YOU_D BE SURPRISED.xml"
+    },
+    {
+      "id": 4348,
+      "md5": "edbe543ebb7a4fd35b9a05d025283d55",
+      "name": "ALICE BLUE GOWN.xml"
+    },
+    {
+      "id": 4165,
+      "md5": "5f0734b08285e23ba9c195d2f71ca2a0",
+      "name": "YANKEE DOODLE BOY.xml"
+    },
+    {
+      "id": 3914,
+      "md5": "1dfa77c674aaace20f0cc24390af780d",
+      "name": "PUT YOUR ARMS AROUND ME, HONEY.xml"
+    },
+    {
+      "id": 4273,
+      "md5": "6785a00cac20b61b4cac4049718e94d6",
+      "name": "LA PALOMA.xml"
+    },
+    {
+      "id": 3916,
+      "md5": "bc52a93a601efaf8c47dcbbd30b2911e",
+      "name": "I LOVE A PIANO.xml"
+    },
+    {
+      "id": 3686,
+      "md5": "d1a0e0d1f31fd51c3bbf147c740f6870",
+      "name": "DARK EYES.xml"
+    },
+    {
+      "id": 4185,
+      "md5": "6e21b982777c090dbb6f87f64427e2ec",
+      "name": "MY GAL SAL.xml"
+    },
+    {
+      "id": 4290,
+      "md5": "c66f4dc4b72006e5486c95c46c01bf64",
+      "name": "ONWARD CHRISTIAN SOLDIERS.xml"
+    },
+    {
+      "id": 4344,
+      "md5": "7637b5f1d1b204de3f63ba4b8a60b6ce",
+      "name": "WERE YOU THERE.xml"
+    },
+    {
+      "id": 3781,
+      "md5": "f37da3803be5585fed2c0d6e0b98782e",
+      "name": "BILL BAILEY, WON_T YOU PLEASE COME HOME.xml"
+    },
+    {
+      "id": 4074,
+      "md5": "f09e53d083e93031fbb0b927f0a5e993",
+      "name": "I WANT A GIRL Just Like The Girl That Married Dear Old Dad.xml"
+    },
+    {
+      "id": 4252,
+      "md5": "b559e0b0555761f004edece8d8ed2c0d",
+      "name": "TO A WILD ROSE.xml"
+    },
+    {
+      "id": 4242,
+      "md5": "b06f1b3ba686c77619f6f59a79dbb1e0",
+      "name": "POLLY WOLLY DOODLE.xml"
+    },
+    {
+      "id": 4109,
+      "md5": "749656ce003ff0e087e6669070d3ce86",
+      "name": "MY BONNIE LIES OVER THE OCEAN.xml"
+    },
+    {
+      "id": 3705,
+      "md5": "174c34ff76847d385ec16aa3c4967ffd",
+      "name": "AIN_T WE GOT FUN.xml"
+    },
+    {
+      "id": 4342,
+      "md5": "315339f228c98095a7f1cdb482c2de85",
+      "name": "ROSE OF THE RIO GRANDE.xml"
+    },
+    {
+      "id": 4145,
+      "md5": "aa529a4569319278423de021cdaf2fd3",
+      "name": "CAISSONS GO ROLLING ALONG.xml"
+    },
+    {
+      "id": 4024,
+      "md5": "1e590ddd253179009ec77c68891a31da",
+      "name": "WHEN HEARTS ARE YOUNG.xml"
+    },
+    {
+      "id": 3954,
+      "md5": "d9bd6cfc88a564e5be994004928e0b00",
+      "name": "OH, DEAR! WHAT CAN THE MATTER BE.xml"
+    },
+    {
+      "id": 4245,
+      "md5": "fd04987a8fb3fd979b914402acf95106",
+      "name": "OLD MACDONALD HAD A FARM.xml"
+    },
+    {
+      "id": 4254,
+      "md5": "3fff05ed4b010a940e26a6d4163a5436",
+      "name": "THREE O_CLOCK IN THE MORNING.xml"
+    },
+    {
+      "id": 4286,
+      "md5": "1cb4e625a1c6baa5148c17be212e40f6",
+      "name": "IN MY MERRY OLDSMOBILE.xml"
+    },
+    {
+      "id": 3683,
+      "md5": "4d8a807d55bc55ce93c88f6a32db8d08",
+      "name": "YELLOW ROSE OF TEXAS, THE .xml"
+    },
+    {
+      "id": 4060,
+      "md5": "1ce5029f97e741605ff8697529292dcf",
+      "name": "GOOD MAN IS HARD TO FIND, A.xml"
+    },
+    {
+      "id": 3789,
+      "md5": "72062fdebacc4d3ac3e29267fb6f013a",
+      "name": "IT CAME UPON A MIDNIGHT CLEAR.xml"
+    },
+    {
+      "id": 4105,
+      "md5": "af946620059d4b6c5a3b39b71a8981cb",
+      "name": "SANTA LUCIA.xml"
+    },
+    {
+      "id": 4064,
+      "md5": "4cae92ea0a8b041613b82dfa3449293e",
+      "name": "LINGER AWHILE.xml"
+    }
+  ],
+  "methods": {
+    "Y5_original": [
+      1,
+      60
+    ],
+    "Y6_binary": [
+      1,
+      40
+    ],
+    "Y6_cap3": [
+      3,
+      27
+    ],
+    "Y8_IDF": [
+      3,
+      14,
+      15
+    ]
+  },
+  "negative_panel": "unchanged other titles; source transformed as Y7",
+  "positions": [
+    "opening",
+    "middle",
+    "end"
+  ],
+  "selection": "first 24 parser-eligible of 36 SHA256 ordered new titles",
+  "version": {
+    "numba": "0.68.1",
+    "numpy": "1.26.4",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  }
+}
