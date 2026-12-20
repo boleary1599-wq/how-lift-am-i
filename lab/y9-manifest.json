@@ -1,0 +1,304 @@
+{
+  "background_centers": [
+    2.4417582989451225,
+    2.460731643870579
+  ],
+  "excluded": [
+    {
+      "id": 4273,
+      "md5": "6785a00cac20b61b4cac4049718e94d6",
+      "name": "LA PALOMA.xml",
+      "reason": "AssertionError: "
+    }
+  ],
+  "sources": [
+    {
+      "creator": [
+        "Ukranian Christmas Carol"
+      ],
+      "events": 135,
+      "id": 4029,
+      "md5": "6941c65563ce88d8283af1044ae724a5",
+      "name": "CAROL OF THE BELLS.xml",
+      "raw_pitched": 136,
+      "rests": 0,
+      "tie_stops": 1
+    },
+    {
+      "creator": [
+        "Brahms"
+      ],
+      "events": 53,
+      "id": 4123,
+      "md5": "701d86db408aba4cc7c76f753fe350f5",
+      "name": "CRADLE SONG (WIEGENLIED).xml",
+      "raw_pitched": 53,
+      "rests": 0,
+      "tie_stops": 0
+    },
+    {
+      "creator": [
+        "American Folk Song"
+      ],
+      "events": 98,
+      "id": 4194,
+      "md5": "a2b9cd3f4ed90c4706ca5a556312884f",
+      "name": "TURKEY IN THE STRAW.xml",
+      "raw_pitched": 98,
+      "rests": 1,
+      "tie_stops": 0
+    },
+    {
+      "creator": [
+        "Meyer/Leslie & Goetz\n"
+      ],
+      "events": 94,
+      "id": 3753,
+      "md5": "507dbe2fac2bb5aacc0736f804a4de27",
+      "name": "FOR ME AND MY GAL.xml",
+      "raw_pitched": 108,
+      "rests": 3,
+      "tie_stops": 14
+    },
+    {
+      "creator": [
+        "Lew Pollack"
+      ],
+      "events": 116,
+      "id": 4076,
+      "md5": "76cd1deb907350c1a8dfd8140820aade",
+      "name": "THAT_S A PLENTY.xml",
+      "raw_pitched": 126,
+      "rests": 2,
+      "tie_stops": 10
+    },
+    {
+      "creator": [
+        "Robinson & Conrad/Lewis & Young"
+      ],
+      "events": 101,
+      "id": 4158,
+      "md5": "4362daf4b56d02b0c105239e9367b658",
+      "name": "SINGIN_ THE BLUES _TIL MY DADDY COMES HOME.xml",
+      "raw_pitched": 123,
+      "rests": 5,
+      "tie_stops": 22
+    },
+    {
+      "creator": [
+        "Henderson/Dixon & Rose"
+      ],
+      "events": 63,
+      "id": 4210,
+      "md5": "af124e9f079994c9f0dbfe755902f075",
+      "name": "THAT OLD GANG OF MINE.xml",
+      "raw_pitched": 68,
+      "rests": 0,
+      "tie_stops": 5
+    },
+    {
+      "creator": [
+        "Conrad, Robinson/Davis"
+      ],
+      "events": 76,
+      "id": 3772,
+      "md5": "b8f2527055bc548b82119c6e3a80978c",
+      "name": "MARGIE.xml",
+      "raw_pitched": 78,
+      "rests": 6,
+      "tie_stops": 2
+    },
+    {
+      "creator": [
+        "Irving Berlin"
+      ],
+      "events": 135,
+      "id": 4184,
+      "md5": "1ac09ecd1ef1965d5ddc4e8470d1ddae",
+      "name": "YOU_D BE SURPRISED.xml",
+      "raw_pitched": 160,
+      "rests": 17,
+      "tie_stops": 25
+    },
+    {
+      "creator": [
+        "McCarthy & Tierney"
+      ],
+      "events": 81,
+      "id": 4348,
+      "md5": "edbe543ebb7a4fd35b9a05d025283d55",
+      "name": "ALICE BLUE GOWN.xml",
+      "raw_pitched": 86,
+      "rests": 0,
+      "tie_stops": 5
+    },
+    {
+      "creator": [
+        "Geo. M. Cohan"
+      ],
+      "events": 71,
+      "id": 4165,
+      "md5": "5f0734b08285e23ba9c195d2f71ca2a0",
+      "name": "YANKEE DOODLE BOY.xml",
+      "raw_pitched": 75,
+      "rests": 5,
+      "tie_stops": 4
+    },
+    {
+      "creator": [
+        "von Tilzer/McCree"
+      ],
+      "events": 69,
+      "id": 3914,
+      "md5": "1dfa77c674aaace20f0cc24390af780d",
+      "name": "PUT YOUR ARMS AROUND ME, HONEY.xml",
+      "raw_pitched": 70,
+      "rests": 6,
+      "tie_stops": 1
+    },
+    {
+      "creator": [
+        "Irving Berlin"
+      ],
+      "events": 133,
+      "id": 3916,
+      "md5": "bc52a93a601efaf8c47dcbbd30b2911e",
+      "name": "I LOVE A PIANO.xml",
+      "raw_pitched": 148,
+      "rests": 4,
+      "tie_stops": 15
+    },
+    {
+      "creator": [
+        "Adalgiso Ferraris/Yevhen Hrebinka"
+      ],
+      "events": 40,
+      "id": 3686,
+      "md5": "d1a0e0d1f31fd51c3bbf147c740f6870",
+      "name": "DARK EYES.xml",
+      "raw_pitched": 48,
+      "rests": 0,
+      "tie_stops": 8
+    },
+    {
+      "creator": [
+        "Paul Dresser"
+      ],
+      "events": 63,
+      "id": 4185,
+      "md5": "6e21b982777c090dbb6f87f64427e2ec",
+      "name": "MY GAL SAL.xml",
+      "raw_pitched": 68,
+      "rests": 8,
+      "tie_stops": 5
+    },
+    {
+      "creator": [
+        "Sullivan/Baring-Gould"
+      ],
+      "events": 74,
+      "id": 4290,
+      "md5": "c66f4dc4b72006e5486c95c46c01bf64",
+      "name": "ONWARD CHRISTIAN SOLDIERS.xml",
+      "raw_pitched": 74,
+      "rests": 1,
+      "tie_stops": 0
+    },
+    {
+      "creator": [
+        "Spiritual"
+      ],
+      "events": 47,
+      "id": 4344,
+      "md5": "7637b5f1d1b204de3f63ba4b8a60b6ce",
+      "name": "WERE YOU THERE.xml",
+      "raw_pitched": 51,
+      "rests": 0,
+      "tie_stops": 4
+    },
+    {
+      "creator": [
+        "Hughie Cannon"
+      ],
+      "events": 74,
+      "id": 3781,
+      "md5": "f37da3803be5585fed2c0d6e0b98782e",
+      "name": "BILL BAILEY, WON_T YOU PLEASE COME HOME.xml",
+      "raw_pitched": 78,
+      "rests": 0,
+      "tie_stops": 4
+    },
+    {
+      "creator": [
+        "von Tilzer/Dillon"
+      ],
+      "events": 62,
+      "id": 4074,
+      "md5": "f09e53d083e93031fbb0b927f0a5e993",
+      "name": "I WANT A GIRL Just Like The Girl That Married Dear Old Dad.xml",
+      "raw_pitched": 65,
+      "rests": 2,
+      "tie_stops": 3
+    },
+    {
+      "creator": [
+        "MacDowell/Long"
+      ],
+      "events": 116,
+      "id": 4252,
+      "md5": "b559e0b0555761f004edece8d8ed2c0d",
+      "name": "TO A WILD ROSE.xml",
+      "raw_pitched": 120,
+      "rests": 0,
+      "tie_stops": 4
+    },
+    {
+      "creator": [
+        "Dan Emmett"
+      ],
+      "events": 78,
+      "id": 4242,
+      "md5": "b06f1b3ba686c77619f6f59a79dbb1e0",
+      "name": "POLLY WOLLY DOODLE.xml",
+      "raw_pitched": 78,
+      "rests": 2,
+      "tie_stops": 0
+    },
+    {
+      "creator": [
+        "Scottish Folk Song"
+      ],
+      "events": 59,
+      "id": 4109,
+      "md5": "749656ce003ff0e087e6669070d3ce86",
+      "name": "MY BONNIE LIES OVER THE OCEAN.xml",
+      "raw_pitched": 64,
+      "rests": 1,
+      "tie_stops": 5
+    },
+    {
+      "creator": [
+        "Whiting/Egan & Kahn\n"
+      ],
+      "events": 95,
+      "id": 3705,
+      "md5": "174c34ff76847d385ec16aa3c4967ffd",
+      "name": "AIN_T WE GOT FUN.xml",
+      "raw_pitched": 97,
+      "rests": 20,
+      "tie_stops": 2
+    },
+    {
+      "creator": [
+        "Warren/Gorman"
+      ],
+      "events": 56,
+      "id": 4342,
+      "md5": "315339f228c98095a7f1cdb482c2de85",
+      "name": "ROSE OF THE RIO GRANDE.xml",
+      "raw_pitched": 62,
+      "rests": 1,
+      "tie_stops": 6
+    }
+  ]
+}
