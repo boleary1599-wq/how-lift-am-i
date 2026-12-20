@@ -9,14 +9,14 @@ function add(parent,tag,text){const x=document.createElement(tag);x.textContent=
 function update(){
  const box=$('db-holmes'),sp=$('db-spock'),target=label();box.replaceChildren();sp.replaceChildren();
  const active=leads.filter(r=>key(r.target)===key(target));
- $('db-overview').textContent=target?target+': '+active.length+' user-supplied documentary lead(s). '+(report?'One imported experimental pattern report.':'No pattern report yet.'):'Enter the target song first.';
+ $('db-overview').textContent=target?target+': '+active.length+' source lead(s) · '+(report?'Pattern report imported.':'Musical comparison pending.'):'Enter the target song first.';
  for(const l of active){
   const p=add(box,'p',l.candidate+' — '+l.kind+' (user supplied; unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(box,'p',l.note);
  }
- if(!active.length)add(box,'p','No source leads for this target.');
- if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified report. The strongest scanned window is an exploratory match, not a legal or calibrated lift finding.');}
+ if(!active.length)add(box,'p','No submitted sources for this song.');
+ if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
  const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
- $('db-synthesis').textContent=aligned?'Same labels appear in both streams. Review the documentary source and experimental pattern measurements side by side; neither establishes copying, direction, rarity or infringement.':report?'The imported report has not been paired with a source lead for this exact target/candidate label. No combined finding.':'Documentary research and musical pattern measurement are separate. No legal conclusion or lift rating.';
+ $('db-synthesis').textContent=aligned?'Matching song labels in both reports. Copying, direction, rarity and infringement remain unestablished; no calibrated lift rating.':report?'No matching source lead for the imported song pair. No combined finding or calibrated lift rating.':'Awaiting paired evidence. No legal conclusion or calibrated lift rating.';
 }
 function build(){
  const links=$('google-links');links.replaceChildren();const title=$('q').value.trim(),artist=$('artist').value.trim();if(!title){update();return}
