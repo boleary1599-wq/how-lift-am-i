@@ -2058,3 +2058,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Quick win 3: removed idle search instruction and '(optional)' from Artist placeholder and accessible label. Artist remains optional functionally; status element and scripts retained. Commit a1da368b397686a456fc8f7ddadd2fa15bb53841 exact source readback verified. Static scope check only; independent editor and live rendering pending. Zero spend.
+
+
+21 December 2026 — Sp0ck idle display now four empty chart windows, Melody, Rhythm, Intervals, Contour agreement. Removed introductory and idle waiting prose; retained Compare stems button because manual comparison requires it. Empty grid deliberately lacks metric-plot class so Datab%se does not count placeholders as measurements. Commit c1d1f194d79bfe1fc5f8b704ccd308e70d418134 exact source readback verified. Static challenge: runtime and independent editor review outstanding; no fabricated values, no scoring changes or expenditure.
