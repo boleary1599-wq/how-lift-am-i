@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),W=window.LiftedWorkbench, leads=[];
-let report=null;
+let report=null, importState='idle';
 const label=()=>$('q').value.trim()+($('artist').value.trim()?' — '+$('artist').value.trim():'');
 const key=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
@@ -19,6 +19,9 @@ function update(){
  }
  if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
  const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
+ const progress=$('department-progress');progress.replaceChildren();
+ const states=[['HOLMES',!target?'Waiting for song':active.length?'Sources submitted (unverified)':'Manual research pending'],['MERLIN','Separate workbench — status not connected'],['SPOCK',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['DATA',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
+ for(const [name,state] of states)add(progress,'li',name+' — '+state);
  $('db-synthesis').textContent=aligned?'Matching song labels in both reports. Copying, direction, rarity and infringement remain unestablished; no calibrated lift rating.':report?'No matching source lead for the imported song pair. No combined finding or calibrated lift rating.':'Awaiting paired evidence. No legal conclusion or calibrated lift rating.';
 }
 function build(){
@@ -38,8 +41,9 @@ $('holmes-intake').addEventListener('submit',e=>{
 });
 $('db-import').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
- try{if(f.size>65536)throw Error('Report exceeds 64 KB');report=W.validateReport(JSON.parse(await f.text()));update()}
- catch(err){report=null;update();$('db-spock').textContent=err.message}
+ importState='reading';report=null;update();
+ try{if(f.size>65536)throw Error('Report exceeds 64 KB');report=W.validateReport(JSON.parse(await f.text()));importState='idle';update()}
+ catch(err){report=null;importState='failed';update();$('db-spock').textContent=err.message}
 });
 update()
 })();
