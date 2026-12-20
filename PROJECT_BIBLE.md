@@ -1991,3 +1991,7 @@ Google-first discovery, excellent targeted searching and rigorous filtering are 
 
 ### 21 December 2026 — Step 11 parked by 1599; proceed to 12
 Google-first Holmes remains a specialist filter. Limited monthly search credits rejected as insufficient for public scale. SearXNG local pilot candidate only; no guaranteed Google access, upstream blocking and hosting/permissions unresolved. No installation, integration, live test or Josh clearance. Steps 11C–L remain incomplete; revisit later. Next step 12 MERLIN real-file stem separation workbench verification; previous user-reported splitter success is not independent real-file acceptance. Preserve frozen thresholds and rights HOLD; zero spend.
+
+
+### 21 December 2026 — LIFTED readability and lighthouse wordmark
+Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b0476d75903ddd5fb5d698a6d6266b520add52b0 exact readback verified. Body 20px desktop/19px mobile, supporting text 16–19px, buttons 18px, section labels 26px; inline SVG lighthouse replaces I, standalone header image removed, accessible LIFTED heading retained. Script suffix byte-identical. Static scope challenge: wordmark fit, responsive rendering and actual deployment remain unverified; no functionality, research thresholds, network or spending changes. No independent editor execution available.
