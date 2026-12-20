@@ -2049,3 +2049,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Fixed credit contrast on black wordmark, narrowed lighthouse silhouette, removed tagline and duplicate H0lmes category headings from Datab%se summary (article findings only). Commit 76697df96cd7a3aa3060fbf80d4f49ff6c481199 source readback verified. Live rendering and findings selector verification pending.
+
+
+21 December 2026 — Owner requested Datab%se aligned left and Wardrobe Gruber credit directly below LIFTED banner. Source commit 780c3d35fcef754aa1eeb80580bf5598dbb5fdbf exact readback verified. Datab%se now uses same responsive investigator grid, portrait and heading left; credit moved outside black banner and spelling corrected. Static scope review: script suffix unchanged, live deployment and visual rendering not verified; no independent editor execution, no expenditure.
