@@ -1,0 +1,549 @@
+{
+  "schema": "I2b-real-vocal-known-origin",
+  "source": "vocadito_1 CC BY 4.0",
+  "model": "audio-ingest-v1 dominant events and frozen Y6 cap3",
+  "mix": {
+    "seconds": 33.21224489795918,
+    "voice_backing_db": 1.928654933106574e-15,
+    "gain": 1.0,
+    "mix_sha256": "47a19b0e927fe6855bb423db51b9f1ac30056cc6341565fafc77061614b99b75"
+  },
+  "note_event_diagnostic": {
+    "clean": {
+      "A1": {
+        "ref": 59,
+        "pred": 73,
+        "tp": 13,
+        "f1": 0.19696969696969696
+      },
+      "A2": {
+        "ref": 64,
+        "pred": 73,
+        "tp": 10,
+        "f1": 0.145985401459854
+      }
+    },
+    "mix": {
+      "A1": {
+        "ref": 59,
+        "pred": 82,
+        "tp": 9,
+        "f1": 0.1276595744680851
+      },
+      "A2": {
+        "ref": 64,
+        "pred": 82,
+        "tp": 7,
+        "f1": 0.0958904109589041
+      }
+    }
+  },
+  "negative_count": 24,
+  "rows": [
+    {
+      "audio": "clean",
+      "annotation": "A1",
+      "direction": "reference_to_audio",
+      "window": "opening",
+      "query_onset_range": [
+        0.661768707,
+        5.299954648
+      ],
+      "origin_cost": 43,
+      "origin_rank": 1,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4109",
+        "event_count": 59,
+        "cost": 53,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A1",
+      "direction": "reference_to_audio",
+      "window": "middle",
+      "query_onset_range": [
+        12.904489796,
+        17.914195011
+      ],
+      "origin_cost": 0,
+      "origin_rank": 1,
+      "unique_accepted_origin": true,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4242",
+        "event_count": 78,
+        "cost": 33,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A1",
+      "direction": "reference_to_audio",
+      "window": "ending",
+      "query_onset_range": [
+        25.634829932,
+        31.590748299
+      ],
+      "origin_cost": 27,
+      "origin_rank": 1,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4074",
+        "event_count": 62,
+        "cost": 41,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A1",
+      "direction": "audio_to_reference",
+      "window": "opening",
+      "query_onset_range": [
+        0.5108390022675737,
+        4.08671201814059
+      ],
+      "origin_cost": 73,
+      "origin_rank": 7,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_3914",
+        "event_count": 69,
+        "cost": 40,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A1",
+      "direction": "audio_to_reference",
+      "window": "middle",
+      "query_onset_range": [
+        13.374693877551021,
+        18.3437641723356
+      ],
+      "origin_cost": 0,
+      "origin_rank": 1,
+      "unique_accepted_origin": true,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4185",
+        "event_count": 63,
+        "cost": 47,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A1",
+      "direction": "audio_to_reference",
+      "window": "ending",
+      "query_onset_range": [
+        29.53578231292517,
+        32.97233560090703
+      ],
+      "origin_cost": 140,
+      "origin_rank": 19,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_3753",
+        "event_count": 94,
+        "cost": 41,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A2",
+      "direction": "reference_to_audio",
+      "window": "opening",
+      "query_onset_range": [
+        0.661768707,
+        4.462585034
+      ],
+      "origin_cost": 47,
+      "origin_rank": 2,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4342",
+        "event_count": 56,
+        "cost": 40,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A2",
+      "direction": "reference_to_audio",
+      "window": "middle",
+      "query_onset_range": [
+        13.191836735,
+        17.914195011
+      ],
+      "origin_cost": 20,
+      "origin_rank": 1,
+      "unique_accepted_origin": true,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4242",
+        "event_count": 78,
+        "cost": 40,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A2",
+      "direction": "reference_to_audio",
+      "window": "ending",
+      "query_onset_range": [
+        26.128253968,
+        31.590748299
+      ],
+      "origin_cost": 47,
+      "origin_rank": 2,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4074",
+        "event_count": 62,
+        "cost": 41,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A2",
+      "direction": "audio_to_reference",
+      "window": "opening",
+      "query_onset_range": [
+        0.5108390022675737,
+        4.08671201814059
+      ],
+      "origin_cost": 47,
+      "origin_rank": 2,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_3914",
+        "event_count": 69,
+        "cost": 40,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A2",
+      "direction": "audio_to_reference",
+      "window": "middle",
+      "query_onset_range": [
+        13.374693877551021,
+        18.3437641723356
+      ],
+      "origin_cost": 10,
+      "origin_rank": 1,
+      "unique_accepted_origin": true,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4185",
+        "event_count": 63,
+        "cost": 47,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "clean",
+      "annotation": "A2",
+      "direction": "audio_to_reference",
+      "window": "ending",
+      "query_onset_range": [
+        29.53578231292517,
+        32.97233560090703
+      ],
+      "origin_cost": 127,
+      "origin_rank": 16,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_3753",
+        "event_count": 94,
+        "cost": 41,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A1",
+      "direction": "reference_to_audio",
+      "window": "opening",
+      "query_onset_range": [
+        0.661768707,
+        5.299954648
+      ],
+      "origin_cost": 86,
+      "origin_rank": 19,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4109",
+        "event_count": 59,
+        "cost": 53,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A1",
+      "direction": "reference_to_audio",
+      "window": "middle",
+      "query_onset_range": [
+        12.904489796,
+        17.914195011
+      ],
+      "origin_cost": 87,
+      "origin_rank": 9,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4242",
+        "event_count": 78,
+        "cost": 33,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A1",
+      "direction": "reference_to_audio",
+      "window": "ending",
+      "query_onset_range": [
+        25.634829932,
+        31.590748299
+      ],
+      "origin_cost": 190,
+      "origin_rank": 24,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4074",
+        "event_count": 62,
+        "cost": 41,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A1",
+      "direction": "audio_to_reference",
+      "window": "opening",
+      "query_onset_range": [
+        0.0,
+        3.7616326530612243
+      ],
+      "origin_cost": 60,
+      "origin_rank": 2,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4194",
+        "event_count": 98,
+        "cost": 40,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A1",
+      "direction": "audio_to_reference",
+      "window": "middle",
+      "query_onset_range": [
+        13.885532879818594,
+        18.204444444444444
+      ],
+      "origin_cost": 66,
+      "origin_rank": 5,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": true,
+      "absent_unique_accepted": "title_4109",
+      "nearest_proxy": {
+        "id": "title_4109",
+        "event_count": 59,
+        "cost": 20,
+        "below_lab_cutoff": true
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A1",
+      "direction": "audio_to_reference",
+      "window": "ending",
+      "query_onset_range": [
+        28.606984126984127,
+        33.065215419501136
+      ],
+      "origin_cost": 113,
+      "origin_rank": 14,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4109",
+        "event_count": 59,
+        "cost": 53,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A2",
+      "direction": "reference_to_audio",
+      "window": "opening",
+      "query_onset_range": [
+        0.661768707,
+        4.462585034
+      ],
+      "origin_cost": 114,
+      "origin_rank": 24,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4342",
+        "event_count": 56,
+        "cost": 40,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A2",
+      "direction": "reference_to_audio",
+      "window": "middle",
+      "query_onset_range": [
+        13.191836735,
+        17.914195011
+      ],
+      "origin_cost": 66,
+      "origin_rank": 4,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4242",
+        "event_count": 78,
+        "cost": 40,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A2",
+      "direction": "reference_to_audio",
+      "window": "ending",
+      "query_onset_range": [
+        26.128253968,
+        31.590748299
+      ],
+      "origin_cost": 87,
+      "origin_rank": 17,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4074",
+        "event_count": 62,
+        "cost": 41,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A2",
+      "direction": "audio_to_reference",
+      "window": "opening",
+      "query_onset_range": [
+        0.0,
+        3.7616326530612243
+      ],
+      "origin_cost": 60,
+      "origin_rank": 2,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4194",
+        "event_count": 98,
+        "cost": 40,
+        "below_lab_cutoff": false
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A2",
+      "direction": "audio_to_reference",
+      "window": "middle",
+      "query_onset_range": [
+        13.885532879818594,
+        18.204444444444444
+      ],
+      "origin_cost": 46,
+      "origin_rank": 3,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": true,
+      "absent_unique_accepted": "title_4109",
+      "nearest_proxy": {
+        "id": "title_4109",
+        "event_count": 59,
+        "cost": 20,
+        "below_lab_cutoff": true
+      }
+    },
+    {
+      "audio": "mix",
+      "annotation": "A2",
+      "direction": "audio_to_reference",
+      "window": "ending",
+      "query_onset_range": [
+        28.606984126984127,
+        33.065215419501136
+      ],
+      "origin_cost": 113,
+      "origin_rank": 14,
+      "unique_accepted_origin": false,
+      "any_absent_below_cutoff": false,
+      "absent_unique_accepted": null,
+      "nearest_proxy": {
+        "id": "title_4109",
+        "event_count": 59,
+        "cost": 53,
+        "below_lab_cutoff": false
+      }
+    }
+  ],
+  "duration_seconds": 4.800087604999817
+}
