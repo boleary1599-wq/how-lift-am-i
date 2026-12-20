@@ -2067,3 +2067,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Removed Music discovery research header subtitle only. Commit 6468c6810de34566e258a3d1f4a6afbe82001688 exact source readback verified. Research lab link and scripts unchanged. Live rendering and independent editor review pending; zero spend.
+
+
+21 December 2026 — Removed header Research lab navigation; existing Advanced research tools footer link retained. Commit 019824889bf57dbf7e6c6608dd6641f49a6c482c exact source readback verified. Scripts unchanged; live rendering and independent editor review pending. Zero spend.
