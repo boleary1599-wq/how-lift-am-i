@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),W=window.LiftedWorkbench, leads=[];
-let report=null, importState='idle';
+let report=null, importState='idle', catalogueRun=0;
 const label=()=>$('q').value.trim()+($('artist').value.trim()?' — '+$('artist').value.trim():'');
 const key=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
@@ -40,8 +40,16 @@ function build(){
  for(const [name,q] of searches){const a=add(links,'a',name+' ↗');a.href='https://www.google.com/search?'+new URLSearchParams({q});a.target='_blank';a.rel='noopener noreferrer'}
  $('status').textContent='Open the broad search first. Add relevant evidence in Holmes below; no results are automatically retrieved.';update()
 }
-$('search').addEventListener('submit',e=>{e.preventDefault();build()});
-for(const id of ['q','artist'])$(id).addEventListener('input',()=>{if(!$('q').value.trim())$('status').textContent='Enter a song title. Artist is optional.';build()});
+async function lookup(){
+ const run=++catalogueRun,title=$('q').value.trim(),artist=$('artist').value.trim(),box=$('catalogue-options'),status=$('catalogue-status');box.replaceChildren();if(!title){status.textContent='';return}
+ status.textContent='Checking free recording catalogues…';
+ try{const rows=await findRecordings(title,artist);if(run!==catalogueRun)return;
+ status.textContent=rows.length?'Choose the intended recording. Catalogue matches are not evidence of borrowing.':'No matching recording returned. Manual research remains available.';
+ for(const row of rows.slice(0,8)){const button=add(box,'button',row.title+' — '+row.artist+(row.album?' · '+row.album:''));button.type='button';button.addEventListener('click',()=>{if(run!==catalogueRun)return;$('q').value=row.title;$('artist').value=row.artist;box.replaceChildren();status.textContent='Selected: '+row.title+' — '+row.artist+' (catalogue match; edition may differ).';build()});}
+ }catch(err){if(run===catalogueRun)status.textContent='Catalogue lookup unavailable. Continue with manual research links.';}
+}
+$('search').addEventListener('submit',e=>{e.preventDefault();build();lookup()});
+for(const id of ['q','artist'])$(id).addEventListener('input',()=>{++catalogueRun;$('catalogue-options').replaceChildren();$('catalogue-status').textContent='';if(!$('q').value.trim())$('status').textContent='Enter a song title. Artist is optional.';build()});
 $('holmes-intake').addEventListener('submit',e=>{
  e.preventDefault();const url=safeUrl($('lead-url').value),target=label();
  if(!$('q').value.trim()||!url||!$('lead-candidate').value.trim()||!$('lead-note').value.trim()){ $('lead-status').textContent='Enter a target, candidate, valid public HTTP(S) URL and relevant passage.';return }
