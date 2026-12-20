@@ -6,16 +6,23 @@ const label=()=>$('q').value.trim()+($('artist').value.trim()?' — '+$('artist'
 const key=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
 function add(parent,tag,text){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+function recordingCard(parent,name,description,cover){
+ const card=add(parent,'article','');card.className='evidence-panel';
+ add(card,'h4',name);if(cover){const img=document.createElement('img');img.src=cover;img.alt='User-supplied cover for '+name;img.width=96;img.height=96;img.style.objectFit='contain';card.append(img);}else add(card,'p','Cover unavailable.');
+ add(card,'p',description||'Description unavailable.');add(card,'small','User-supplied recording details; identity not independently verified.');
+}
+function localCover(id){const f=$(id).files[0];if(!f)return null;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>2097152)throw Error('Cover must be PNG, JPEG or WebP, up to 2 MB.');return f;}
 function update(){
  const box=$('db-holmes'),sp=$('db-spock'),target=label();box.replaceChildren();sp.replaceChildren();
  const active=leads.filter(r=>key(r.target)===key(target));
  $('db-overview').textContent=target?target+': '+active.length+' source lead(s) · '+(report?'Pattern report imported.':'Musical comparison pending.'):'Enter the target song first.';
+ if(target){const details=active.find(l=>l.targetDescription||l.targetCover);recordingCard(box,target,details?.targetDescription,details?.targetCover);}
  const groups=[['SUED',['Legal dispute / settlement / judgment']],['COPPED',['Documented influence claim','Borrowing claim']],['RUMOURS',['Comparison lead','Fan theory / rumour']],['OTHER CONTEXT',['Personnel / cultural connection']]];
  for(const [heading,kinds] of groups){
   const rows=active.filter(l=>kinds.includes(l.kind));if(heading==='OTHER CONTEXT'&&!rows.length)continue;
   add(box,'h4',heading);
   if(!rows.length)add(box,'p','No submitted evidence in this category.');
-  for(const l of rows){const p=add(box,'p',l.candidate+' — '+l.kind+' (user supplied; unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(box,'p',l.note);}
+  for(const l of rows){recordingCard(box,l.candidate,l.candidateDescription,l.candidateCover);const p=add(box,'p',l.candidate+' — '+l.kind+' (user supplied; unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(box,'p',l.note);}
  }
  if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
  const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
@@ -37,7 +44,8 @@ $('holmes-intake').addEventListener('submit',e=>{
  e.preventDefault();const url=safeUrl($('lead-url').value),target=label();
  if(!$('q').value.trim()||!url||!$('lead-candidate').value.trim()||!$('lead-note').value.trim()){ $('lead-status').textContent='Enter a target, candidate, valid public HTTP(S) URL and relevant passage.';return }
  if(leads.length>=100){$('lead-status').textContent='Session lead limit reached.';return}
- leads.push({target,candidate:$('lead-candidate').value.trim(),url,note:$('lead-note').value.trim(),kind:$('lead-kind').value});$('lead-status').textContent='Added to Database for this browser session only.';e.currentTarget.reset();update()
+ let tc,cc;try{tc=localCover('target-cover');cc=localCover('candidate-cover')}catch(err){$('lead-status').textContent=err.message;return}
+ leads.push({target,targetDescription:$('target-description').value.trim(),candidateDescription:$('candidate-description').value.trim(),targetCover:tc?URL.createObjectURL(tc):null,candidateCover:cc?URL.createObjectURL(cc):null,candidate:$('lead-candidate').value.trim(),url,note:$('lead-note').value.trim(),kind:$('lead-kind').value});$('lead-status').textContent='Added to Database for this browser session only.';e.currentTarget.reset();update()
 });
 $('db-import').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
