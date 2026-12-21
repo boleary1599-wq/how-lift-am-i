@@ -2106,3 +2106,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Owner requested a still larger almost circular lake. Replaced long shallow path with irregular near-circular shoreline, centred up to 520×460px and responsive at 94% available width. Thin monochrome stroke and three ripples retained. Commit 8d3b698aa0c898df92239279e0ea41bde01c82af exact source readback verified; scripts unchanged. Live rendering and independent review pending. Zero spend.
+
+
+21 December 2026 — Owner wanted the lake less circular and filling its space. Redrew the outline with irregular bays and a broad 940×460 viewBox filling the content width, responsive proportions, thin black stroke. Quick win 1: G–5 guide was already inside Project Information; made it an expressly collapsed nested guide rather than loose text; rating labels unchanged. Commit f898a1b479ac4d2e294997778fccfd3af0b6b5ad exact source readback verified; scripts untouched. Live appearance and independent review pending; zero spend.
