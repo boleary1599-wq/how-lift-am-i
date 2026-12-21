@@ -42,16 +42,36 @@ function build(){
  for(const [name,q] of searches){const a=add(links,'a',name+' ↗');a.href='https://www.google.com/search?'+new URLSearchParams({q});a.target='_blank';a.rel='noopener noreferrer'}
  $('status').textContent='Research links ready. Automatic investigation is not connected.';update()
 }
+function feedback(message,showResults=false){
+ const status=$('status');status.textContent=message;
+ if(showResults){
+  const link=add(status,'a','View recordings');link.href='#catalogue-options';
+  link.addEventListener('click',e=>{
+   e.preventDefault();const box=$('catalogue-options');
+   box.closest('details').open=true;
+   box.querySelector('button')?.focus();box.scrollIntoView({block:'center'});
+  });
+ }
+}
+const clear=$('clear-search');
+function syncClear(){if(clear)clear.disabled=!$('q').value&&!$('artist').value}
+clear?.addEventListener('click',()=>{
+ $('artist').value='';$('q').value='';
+ $('q').dispatchEvent(new Event('input',{bubbles:true}));
+ feedback('');$('q').focus();
+});
+syncClear();
 async function lookup(){
  const run=++catalogueRun,title=$('q').value.trim(),artist=$('artist').value.trim(),box=$('catalogue-options'),status=$('catalogue-status');box.replaceChildren();if(!title){status.textContent='';return}
- status.textContent='Checking free recording catalogues…';
+ status.textContent='Checking free recording catalogues…';feedback(status.textContent);
  try{const rows=await findRecordings(title,artist);if(run!==catalogueRun)return;
- status.textContent=rows.length?'Choose the intended recording. Catalogue matches are not evidence of borrowing.':'No matching recording returned. Manual research remains available.';
- for(const row of rows.slice(0,8)){const button=add(box,'button',row.title+' — '+row.artist+(row.album?' · '+row.album:''));button.type='button';button.addEventListener('click',()=>{if(run!==catalogueRun)return;$('q').value=row.title;$('artist').value=row.artist;box.replaceChildren();status.textContent='Selected: '+row.title+' — '+row.artist+' (catalogue match; edition may differ).';build()});}
- }catch(err){if(run===catalogueRun)status.textContent='Catalogue lookup unavailable. Continue with manual research links.';}
+ status.textContent=rows.length?'Choose the intended recording. Catalogue matches are not evidence of borrowing.':'No matching recording found. Check the spelling or try a shorter title.';
+ feedback(rows.length?'':artist?'No match found. Try the song title without the artist.':status.textContent,rows.length>0);
+ for(const row of rows.slice(0,8)){const button=add(box,'button',row.title+' — '+row.artist+(row.album?' · '+row.album:''));button.type='button';button.addEventListener('click',()=>{if(run!==catalogueRun)return;$('q').value=row.title;$('artist').value=row.artist;box.replaceChildren();status.textContent='Selected: '+row.title+' — '+row.artist+' (catalogue match; edition may differ).';build();syncClear();feedback(status.textContent)});}
+ }catch(err){if(run===catalogueRun){status.textContent='Recording search is unavailable. Try again later.';feedback(status.textContent)}}
 }
-$('search').addEventListener('submit',e=>{e.preventDefault();build();lookup()});
-for(const id of ['q','artist'])$(id).addEventListener('input',()=>{++catalogueRun;$('catalogue-options').replaceChildren();$('catalogue-status').textContent='';if(!$('q').value.trim())$('status').textContent='Enter a song title. Artist is optional.';build()});
+$('search').addEventListener('submit',e=>{e.preventDefault();if(!$('q').value.trim()){feedback('Enter a song title. Artist is optional.');$('q').focus();return}build();lookup()});
+for(const id of ['q','artist'])$(id).addEventListener('input',()=>{syncClear();++catalogueRun;$('catalogue-options').replaceChildren();$('catalogue-status').textContent='';if(!$('q').value.trim())$('status').textContent='Enter a song title. Artist is optional.';build()});
 $('holmes-intake').addEventListener('submit',e=>{
  e.preventDefault();const url=safeUrl($('lead-url').value),target=label();
  if(!$('q').value.trim()||!url||!$('lead-candidate').value.trim()||!$('lead-note').value.trim()){ $('lead-status').textContent='Enter a target, candidate, valid public HTTP(S) URL and relevant passage.';return }
