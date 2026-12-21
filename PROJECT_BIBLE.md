@@ -2118,3 +2118,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Added four yellow investigator doors linking to individual technical dossiers with method, specification, strengths, limitations and next goals. Source commit 8f6ec8bc6f64cf49cad3ee9bf80aafacdf31fe5b; exact readback verified. CSS-only target overlays; no measurement or research changes. Static challenge: keyboard focus trapping, close navigation and mobile rendering require live verification; independent editor unavailable. No new spending or calibrated claims.
+
+
+21 December 2026 — Four yellow-door dossiers linked to 18 verified existing technical resources, including source code, workbench, benchmark protocols, research preview, rights register, Project Bible and engineering checkpoint. Source commit 07bfe678e92aa330989a8021675479a17d88450a; exact readback true. README and discovery benchmark path unavailable and omitted. Live click-through and independent editor review pending. Zero spend.
