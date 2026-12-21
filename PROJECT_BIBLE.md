@@ -2115,3 +2115,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Quick jobs 3–4: lake-adjacent footer margin reduced from 8px to 4px; footer text, links, small text and summaries standardized at 14px with 1.5 line height. Commit aeb19e15edb3dd326a67402045ecc826b16a3f30 exact source readback verified. CSS-only; live rendering and independent editor review pending. Zero spend.
+
+
+21 December 2026 — Added four yellow investigator doors linking to individual technical dossiers with method, specification, strengths, limitations and next goals. Source commit 8f6ec8bc6f64cf49cad3ee9bf80aafacdf31fe5b; exact readback verified. CSS-only target overlays; no measurement or research changes. Static challenge: keyboard focus trapping, close navigation and mobile rendering require live verification; independent editor unavailable. No new spending or calibrated claims.
