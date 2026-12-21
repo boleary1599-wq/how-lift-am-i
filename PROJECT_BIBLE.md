@@ -2088,3 +2088,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Datab%se retains three headings but removes idle documentary, measurement and conclusion placeholders. Evidence limitations still displayed when actual findings exist; no fabricated verdict. Commit 3202a88e182a346ceffb5370c7bbd27759af6736 exact source readback verified. Live execution and independent editor review pending. Zero spend.
+
+
+21 December 2026 — Removed empty whitespace beneath song search fields: compact header spacing on desktop and mobile, hide empty status only, retain active status and all existing HTML/script logic. Commit 46e84f71957e88a0453884250cde54689fe128ee exact source readback verified. Live rendering and independent editor review pending. Zero spend.
