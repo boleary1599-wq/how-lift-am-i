@@ -2112,3 +2112,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Quick win 2: added self-contained SVG favicon matching the white lighthouse silhouette and amber lantern in the LIFTED wordmark. Commit 23d8a6cd7787cb74c9ed397d7eb4d1cb34e2d7bf exact readback verified; scripts unchanged. Browser favicon display pending. Zero spend.
+
+
+21 December 2026 — Quick jobs 3–4: lake-adjacent footer margin reduced from 8px to 4px; footer text, links, small text and summaries standardized at 14px with 1.5 line height. Commit aeb19e15edb3dd326a67402045ecc826b16a3f30 exact source readback verified. CSS-only; live rendering and independent editor review pending. Zero spend.
