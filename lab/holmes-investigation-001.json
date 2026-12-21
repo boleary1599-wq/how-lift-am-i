@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "scope": "isolated known-case documentary pilot; not discovery benchmark result or production data",
+  "records": [
+    {
+      "id": "[[\"my sweet lord\",\"george harrison\"],[\"he's so fine\",\"the chiffons\"]]",
+      "target": [
+        "My Sweet Lord",
+        "George Harrison"
+      ],
+      "candidate": [
+        "He's So Fine",
+        "The Chiffons"
+      ],
+      "claim": "Copyright infringement of the Ronald Mack composition",
+      "claimant": "Bright Tunes Music Corp.",
+      "feature": "Repeated melodic motifs, matching grace note and harmony, as found by district court",
+      "response": "Harrison described independent composition with Billy Preston; defendants disputed similarity and later challenged subconscious copying and access",
+      "outcome": "1976 infringement established; 1983 liability affirmed. Final financial remedy not established in this pilot.",
+      "sources": [
+        {
+          "field": "claim",
+          "url": "https://law.justia.com/cases/federal/district-courts/FSupp/420/177/1738901/",
+          "passage": "Opening paragraph: copyright owner alleges plagiarism from the Ronald Mack composition.",
+          "passage_type": "paraphrase",
+          "status": "unverified",
+          "review": "Manually checked against published judicial opinion excerpt, not independently authenticated"
+        },
+        {
+          "field": "claimant",
+          "url": "https://law.justia.com/cases/federal/district-courts/FSupp/420/177/1738901/",
+          "passage": "Opening paragraph identifies Bright Tunes Music Corp. as plaintiff and copyright owner.",
+          "passage_type": "paraphrase",
+          "status": "unverified",
+          "review": "Manually checked against published judicial opinion excerpt, not independently authenticated"
+        },
+        {
+          "field": "feature",
+          "url": "https://law.justia.com/cases/federal/district-courts/FSupp/420/177/1738901/",
+          "passage": "Musical findings: four A motifs, three versus four B motifs, matching grace note and harmony.",
+          "passage_type": "paraphrase",
+          "status": "unverified",
+          "review": "Manually checked against published judicial opinion excerpt, not independently authenticated"
+        },
+        {
+          "field": "response",
+          "url": "https://law.justia.com/cases/federal/district-courts/FSupp/420/177/1738901/",
+          "passage": "Harrison describes composition with Billy Preston; defense experts argued musical differences.",
+          "passage_type": "paraphrase",
+          "status": "unverified",
+          "review": "Manually checked against published judicial opinion excerpt, not independently authenticated"
+        },
+        {
+          "field": "outcome",
+          "url": "https://law.justia.com/cases/federal/district-courts/FSupp/420/177/1738901/",
+          "passage": "Court finds copyright infringement despite lack of deliberate copying; damages reserved.",
+          "passage_type": "paraphrase",
+          "status": "unverified",
+          "review": "Manually checked against published judicial opinion excerpt, not independently authenticated"
+        },
+        {
+          "field": "outcome",
+          "url": "https://law.justia.com/cases/federal/appellate-courts/F2/722/988/50990/",
+          "passage": "Appeal rejects remoteness of access and subconscious-copying objections and affirms liability.",
+          "passage_type": "paraphrase",
+          "status": "unverified",
+          "review": "Manually checked against published judicial opinion excerpt, not independently authenticated"
+        }
+      ]
+    }
+  ]
+}
