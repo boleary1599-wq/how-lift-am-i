@@ -2109,3 +2109,6 @@ Owner requested larger text and the I in LIFTED as a lighthouse. Source commit b
 
 
 21 December 2026 — Owner wanted the lake less circular and filling its space. Redrew the outline with irregular bays and a broad 940×460 viewBox filling the content width, responsive proportions, thin black stroke. Quick win 1: G–5 guide was already inside Project Information; made it an expressly collapsed nested guide rather than loose text; rating labels unchanged. Commit f898a1b479ac4d2e294997778fccfd3af0b6b5ad exact source readback verified; scripts untouched. Live appearance and independent review pending; zero spend.
+
+
+21 December 2026 — Quick win 2: added self-contained SVG favicon matching the white lighthouse silhouette and amber lantern in the LIFTED wordmark. Commit 23d8a6cd7787cb74c9ed397d7eb4d1cb34e2d7bf exact readback verified; scripts unchanged. Browser favicon display pending. Zero spend.
