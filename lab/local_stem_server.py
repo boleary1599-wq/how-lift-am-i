@@ -10,6 +10,7 @@ import sys
 import tempfile
 import threading
 import zipfile
+import math
 
 HOST = "127.0.0.1"
 PORT = 8765
@@ -56,7 +57,7 @@ button.onclick=async()=>{
  try{
  const r=await fetch('/split',{method:'POST',headers:{'X-Lifted-Token':token,'Content-Type':'application/octet-stream'},body:f});
  if(!r.ok)throw Error(await r.text());
- const blob=await r.blob();let pos=0, found=new Set();
+ const blob=await r.blob();let pos=0, found=new Set(), diagnostics={}, labels=new Map();
  while(pos+30<=blob.size){
  const h=new DataView(await blob.slice(pos,pos+30).arrayBuffer());
  if(h.getUint32(0,true)!==0x04034b50)break;
@@ -66,14 +67,33 @@ button.onclick=async()=>{
  const start=pos+30+n+extra;if(start+size>blob.size)throw Error('Incomplete audio.');
  if(['vocals.wav','drums.wav','bass.wav','other.wav'].includes(name)&&!found.has(name)){
  found.add(name);const u=url(blob.slice(start,start+size,'audio/wav'));const item=document.createElement('article'),label=document.createElement('strong'),audio=document.createElement('audio'),a=document.createElement('a');
- label.textContent=name.replace('.wav','').toUpperCase();audio.controls=true;audio.preload='metadata';audio.src=u;audio.onplay=()=>tracks.querySelectorAll('audio').forEach(x=>{if(x!==audio)x.pause()});a.href=u;a.download=name;a.textContent='Download WAV';item.append(label,audio,a);tracks.append(item)
- }pos=start+size;
+ label.textContent=name.replace('.wav','').toUpperCase();audio.controls=true;audio.preload='metadata';audio.src=u;audio.onplay=()=>tracks.querySelectorAll('audio').forEach(x=>{if(x!==audio)x.pause()});a.href=u;a.download=name;a.textContent='Download WAV';const quality=document.createElement('p');quality.className='meta';quality.textContent='Signal diagnostic unavailable';labels.set(name,quality);item.append(label,quality,audio,a);tracks.append(item)
+ }else if(name==="diagnostics.json"){try{diagnostics=JSON.parse(await blob.slice(start,start+size).text())||{}}catch(e){diagnostics={}}}pos=start+size;
  }
  if(found.size!==4)throw Error('Missing stems.');
- zip.href=url(blob);zip.download='lifted-stems.zip';results.hidden=false;status.textContent='Finished. All four stems are ready.';
+ for(const [name,element] of labels){const d=diagnostics[name];if(d)element.textContent=d.status+' · RMS '+d.rms+' dBFS · peak '+d.peak+' dBFS';}
+ zip.href=url(blob);zip.download='lifted-stems.zip';results.hidden=false;status.textContent='Finished. Four stems available. Signal warnings are advisory, not separation accuracy scores.';
  }catch(e){reset();status.textContent='Error: '+e.message}finally{button.disabled=false;input.disabled=false}
 };
 </script></html>"""
+
+def stem_diagnostic(path):
+    import numpy as np
+    import soundfile as sf
+    total = count = peak = loudest = 0
+    with sf.SoundFile(path) as audio:
+        for block in audio.blocks(blocksize=audio.samplerate, dtype="float64", always_2d=True):
+            energy = float(np.sum(block * block))
+            total += energy
+            count += block.size
+            peak = max(peak, float(np.max(np.abs(block))))
+            loudest = max(loudest, math.sqrt(energy / block.size))
+    def db(x):
+        return round(20 * math.log10(max(x, 1e-12)), 1)
+    rms = db(math.sqrt(total / max(count, 1)))
+    strongest = db(loudest)
+    status = "Near silence" if strongest < -60 else "Weak signal" if rms < -40 else "Signal present"
+    return {"status": status, "rms": rms, "peak": db(peak), "loudest": strongest}
 
 def separate(source, folder):
     wav = folder / "mix.wav"
@@ -84,12 +104,18 @@ def separate(source, folder):
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file,pipe", "-i", str(source), "-map", "0:a:0", "-t", str(MAX_SECONDS), "-ac", "2", "-ar", "44100", str(wav)], check=True, timeout=120, capture_output=True)
     subprocess.run([sys.executable, "-m", "demucs", "-n", "htdemucs", "-d", "cpu", "-o", str(folder / "output"), str(wav)], check=True, timeout=1800)
     out = folder / "stems.zip"
+    diagnostics = {}
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_STORED) as archive:
         for stem in STEMS:
             path = folder / "output" / "htdemucs" / "mix" / (stem + ".wav")
             if path.stat().st_size <= 44:
                 raise ValueError("Missing or empty stem.")
             archive.write(path, stem + ".wav")
+            try:
+                diagnostics[stem + ".wav"] = stem_diagnostic(path)
+            except Exception as exc:
+                print(f"Diagnostic unavailable for {stem}: {exc}", file=sys.stderr)
+        archive.writestr("diagnostics.json", json.dumps(diagnostics))
     return out
 
 class Handler(BaseHTTPRequestHandler):
