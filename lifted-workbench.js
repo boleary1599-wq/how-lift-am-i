@@ -94,9 +94,13 @@ function compare(a,b,n=8){
   const intervalError=x.steps.reduce((s,v,l)=>s+Math.abs(v-y.steps[l]),0)/k;
   const contourAgreement=x.contour.reduce((s,v,l)=>s+Number(v===y.contour[l]),0)/k;
   const rhythmDistance=x.gaps.reduce((s,v,l)=>s+Math.abs(v-y.gaps[l]),0)/2;
+  const patternFlags=[];
+  if(new Set(x.steps).size<=2||new Set(y.steps).size<=2)patternFlags.push('limited interval vocabulary');
+  if(x.contour.every(v=>v>=0)||x.contour.every(v=>v<=0)||y.contour.every(v=>v>=0)||y.contour.every(v=>v<=0))patternFlags.push('unidirectional contour');
+  if(rhythmDistance>0.25)patternFlags.push('substantial onset rhythm difference');
   // Heuristic ordering, not empirical score; report component measurements individually.
   const rank=intervalError/12+(1-contourAgreement)+rhythmDistance;
-  if(!best||rank<best.rank)best={rank,intervalError,contourAgreement,rhythmDistance,indexA:i,indexB:j,startA:x.start,startB:y.start,stepsA:x.steps,stepsB:y.steps,tempoRatio:y.total/x.total,transpose:b[j].pitch-a[i].pitch,windowsCompared:0,notes:n};
+  if(!best||rank<best.rank)best={rank,intervalError,contourAgreement,rhythmDistance,patternFlags,indexA:i,indexB:j,startA:x.start,startB:y.start,stepsA:x.steps,stepsB:y.steps,tempoRatio:y.total/x.total,transpose:b[j].pitch-a[i].pitch,windowsCompared:0,notes:n};
  }
  if(!best)throw Error("No eligible windows with at least three distinct pitches in each passage.");
  const {rank,...result}=best;result.windowsCompared=checked;return result;
