@@ -51,6 +51,7 @@ function reset(){tracks.replaceChildren();urls.forEach(URL.revokeObjectURL);urls
 document.querySelector('#clear').onclick=()=>{reset();input.value='';status.textContent='Ready.'};
 input.onchange=()=>{reset();status.textContent=input.files.length?'Recording selected: '+input.files[0].name:'Ready.'};
 function url(blob){const u=URL.createObjectURL(blob);urls.push(u);return u}
+function recordingStemName(name){const base=name.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,100);return (base||'recording')+'-lifted-stems.zip'}
 button.onclick=async()=>{
  const f=input.files[0];if(!f){status.textContent='Choose a recording first.';return}
  if(!f.size||f.size>104857600){status.textContent='Choose a nonempty file under 100 MB.';return}
@@ -73,7 +74,7 @@ button.onclick=async()=>{
  }
  if(found.size!==4)throw Error('Missing stems.');
  for(const [name,element] of labels){const d=diagnostics[name];if(d)element.textContent=d.status+' · RMS '+d.rms+' dBFS · peak '+d.peak+' dBFS';}
- zip.href=url(blob);zip.download='lifted-stems.zip';results.hidden=false;status.textContent='Finished. Four stems available. Signal warnings are advisory, not separation accuracy scores.';
+ zip.href=url(blob);zip.download=recordingStemName(f.name);results.hidden=false;status.textContent='Finished. Four stems available. Signal warnings are advisory, not separation accuracy scores.';
  }catch(e){reset();status.textContent='Error: '+e.message}finally{button.disabled=false;input.disabled=false}
 };
 </script></html>"""
