@@ -105,6 +105,50 @@ function compare(a,b,n=8){
  if(!best)throw Error("No eligible windows with at least three distinct pitches in each passage.");
  const {rank,...result}=best;result.windowsCompared=checked;return result;
 }
+// Bounded single-note omission on either side, inspired by gap-tolerant alignment.
+// Compare the intervals between retained note onsets, including the net interval
+// across a skipped ornament. Penalty is heuristic; this does not replace baseline.
+function compareGap(a,b,n=8){
+ a=normalize(a);b=normalize(b);
+ if(!Number.isInteger(n)||n<6||n>12||a.length<n||b.length<n)throw Error('Both passages need at least '+n+' notes.');
+ function variants(seq,allowSkip){
+  const out=[];
+  for(let i=0;i<=seq.length-n;i++){
+   for(let skip=-1;skip<(allowSkip&&i+n<seq.length?n:0);skip++){
+    if(skip===0)continue; // never delete the initial anchor
+    const notes=seq.slice(i,i+n+(skip>=0?1:0)).filter((_,j)=>j!==skip);
+    if(notes.length!==n||new Set(notes.map(z=>z.pitch)).size<3)continue;
+    const total=notes.at(-1).start-notes[0].start;
+    if(total<=0)continue;
+    const steps=notes.slice(1).map((z,j)=>z.pitch-notes[j].pitch);
+    const times=notes.map(z=>(z.start-notes[0].start)/total);
+    out.push({index:i,skip,steps,times,start:notes[0].start,end:notes.at(-1).start});
+   }
+  }return out;
+ }
+ const A=variants(a,true),B=variants(b,true);let best=null,checked=0;
+ for(const x of A)for(const y of B){
+  if(x.skip>=0&&y.skip>=0)continue;
+  let err=0,contour=0,rhythm=0;
+  for(let j=0;j<n-1;j++){
+   err+=Math.abs(x.steps[j]-y.steps[j]);contour+=Number(Math.sign(x.steps[j])===Math.sign(y.steps[j]));
+   rhythm+=Math.abs((x.times[j+1]-x.times[j])-(y.times[j+1]-y.times[j]));
+  }
+  checked++;
+  const intervalError=err/(n-1),contourAgreement=contour/(n-1),rhythmDistance=rhythm/2;
+  const gapSide=x.skip>=0?'target':y.skip>=0?'candidate':null;
+  const rank=intervalError/12+1-contourAgreement+rhythmDistance+(gapSide?0.15:0);
+  if(!best||rank<best.rank-1e-10)best={rank,intervalError,contourAgreement,rhythmDistance,gapSide,skippedIndex:gapSide==='target'?x.index+x.skip:gapSide==='candidate'?y.index+y.skip:null,startA:x.start,startB:y.start,endA:x.end,endB:y.end,notes:n};
+ }
+ if(!best)throw Error('No eligible gap comparison');
+ const {rank,...result}=best;return {...result,windowsCompared:checked};
+}
+function demoPair(){
+ const melody=[61,65,62,69,64,71,68,63].map((pitch,i)=>({pitch,start:i*.5,duration:.15}));
+ const variant=melody.map(e=>({...e,pitch:e.pitch+5,start:e.start*1.2,duration:e.duration*1.2}));
+ variant.splice(4,0,{pitch:80,start:2.1,duration:.1});
+ return {target:encodeMidi(melody),candidate:encodeMidi(variant)};
+}
 function comparePassages(a,b,n=8){
  let best=null,windows=0,eligible=0;
  for(const x of a)for(const y of b){
@@ -124,6 +168,6 @@ function validateReport(r){
  return r;
 }
 function summary(r){const x=validateReport(r).result;return x.notes+'-note windows · mean interval difference '+x.intervalError.toFixed(2)+' semitones · contour agreement '+(100*x.contourAgreement).toFixed(0)+'% · normalized onset-rhythm distance '+x.rhythmDistance.toFixed(3)+' (0 = identical) · '+x.windowsCompared+' windows checked.'}
-root.LiftedWorkbench={framesToEvents,encodeMidi,parseMidi,compare,comparePassages,validateReport,summary,MAX_SECONDS};
+root.LiftedWorkbench={framesToEvents,encodeMidi,parseMidi,compare,compareGap,demoPair,comparePassages,validateReport,summary,MAX_SECONDS};
 if(typeof module!=='undefined')module.exports=root.LiftedWorkbench;
 })(typeof window!=='undefined'?window:globalThis);
