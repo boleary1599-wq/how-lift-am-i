@@ -76,22 +76,54 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
  return {leads:[...found.values()],catalogueFailures:failures};
 }
 async function search(target,{fetcher=fetch,lookup,validator,stillCurrent=()=>true}={}){
- // No authorization header, account, credentials, retry, paid lane or scraping.
- const query='"'+target.title.replace(/["“”]/g,'')+'" '+target.artist+' sounds like comparison borrowed riff influence';
- let res;
- try{
-  res=await fetcher('https://api.firecrawl.dev/v2/search',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,limit:10,lane:'instant'}),signal:AbortSignal.timeout(20000)});
- }catch{throw Error('Free web search unavailable (network or browser access)')}
- if(!res.ok){
-  if(res.status===403||res.status===401)throw Error('Free anonymous web search refused access (HTTP '+res.status+')');
-  if([402,429,432].includes(res.status))throw Error('Free search quota unavailable (HTTP '+res.status+')');
-  throw Error('Free web search returned HTTP '+res.status);
+ // Public MediaWiki text retrieval; no key, billing, audio or scraping.
+ const title=String(target.title||'').replace(/["“”]/g,'').trim(),artist=String(target.artist||'').replace(/["“”]/g,'').trim();
+ if(!title||!artist)throw Error('Enter a song and artist');
+ const endpoint='https://en.wikipedia.org/w/api.php';
+ const request=async params=>{
+  const url=endpoint+'?'+new URLSearchParams({format:'json',formatversion:'2',origin:'*',...params});
+  const res=await fetcher(url,{credentials:'omit',signal:AbortSignal.timeout(12000)});
+  if(!res.ok)throw Error('Wikipedia returned HTTP '+res.status);
+  const data=await res.json();if(data.error)throw Error('Wikipedia search rejected the request');return data;
+ };
+ const sources=new Map();
+ let searchFailures=0;
+ for(const query of ['"'+title+'" "'+artist+'"','"'+title+'" "'+artist+'" (riff OR melody OR similar OR borrowed OR sampled)']){
+  if(!stillCurrent())return {sources:[],leads:[],catalogueFailures:0,searchFailures};
+  try{
+   const data=await request({action:'query',list:'search',srsearch:query,srlimit:'6',srprop:'snippet'});
+   if(!Array.isArray(data.query?.search))throw Error('Invalid Wikipedia response');
+   for(const row of data.query.search){
+    if(!Number.isInteger(row.pageid)||row.pageid<=0||sources.has(row.pageid))continue;
+    const name=clean(row.title).slice(0,300),content=clean(row.snippet).slice(0,1200);
+    if(name||content)sources.set(row.pageid,{url:'https://en.wikipedia.org/?curid='+row.pageid,title:name,content});
+   }
+  }catch{searchFailures++}
  }
- const data=await res.json();
- if(data.success===false)throw Error('Free web search did not complete');
- const sources=normalizeResults(data);
- if(!stillCurrent())return {sources:[],leads:[],catalogueFailures:0};
- return {sources,...await extract(sources,target,lookup,validator,stillCurrent)};
+ if(searchFailures===2)throw Error('Public encyclopedia search unavailable');
+ // Expand a few relevant article leads; preserve actual sentences only.
+ // Article lead/header context is not a substitute for an explicit comparison.
+ const ids=[...sources.keys()].slice(0,4);
+ if(ids.length&&stillCurrent()){
+  // TextExtracts supports a single full-article extract per request. Bound both
+  // the request count and the text inspected locally; avoid exchars overlimits.
+  const settled=await Promise.allSettled(ids.map(async id=>{
+   if(!stillCurrent())return;
+   const data=await request({action:'query',prop:'extracts',pageids:String(id),explaintext:'1'});
+   if(!Array.isArray(data.query?.pages))throw Error('Invalid Wikipedia article response');
+   for(const p of data.query.pages){
+    const src=sources.get(p.pageid);if(!src||typeof p.extract!=='string')continue;
+    const sentences=p.extract.slice(0,40000).split(/\n+|(?<=[.!?])\s+/).filter(x=>x.length<=650);
+    const relevant=sentences.filter(x=>has(x,title)&&cue.test(x)).slice(0,6);
+    const context=sentences.filter(x=>has(x,title)&&has(x,artist)).slice(0,2);
+    src.content=[...new Set([...context,...relevant,src.content])].join('\n').slice(0,4500);
+   }
+  }));
+  searchFailures+=settled.filter(x=>x.status==='rejected').length;
+ }
+ if(!stillCurrent())return {sources:[],leads:[],catalogueFailures:0,searchFailures};
+ const rows=[...sources.values()];
+ return {sources:rows,...await extract(rows,target,lookup,validator,stillCurrent),searchFailures};
 }
 const api={search,extract,normalizeResults,headingPair};
 root.HowLiftSearch=api;
