@@ -2158,3 +2158,7 @@ Fixed stale displayed stems when a new local recording is selected: lab/local_st
 
 ## 26 December — restarted preparation round 02: recording-labelled stem exports
 Commit ce4bd6ad7b903e419d430a5b12c4fcb15d4da8ab changes local Merl1n browser ZIP download names to sanitized source filename plus -lifted-stems.zip. Exact source readback and four isolated naming controls passed (two distinct song names, non-ASCII fallback, path punctuation). Editor challenge: filename is not verified recording identity; collisions and non-ASCII fallback remain possible, and live download and full stem-to-Sp0ck integration remain unverified. No scoring changes or expenditure.
+
+
+## 26 December — restarted preparation round 03: bulk stem import
+Index commit 61209ac64b65a7a8054eb860fc86909a64fa4fc9 adds original/comparison local stored-ZIP import, four required named WAVs, basic header and bounds checks, and DataTransfer assignment to existing stem inputs with change events. Exact source readback, JS syntax parse, eight input selectors and existing analysis listener verified. Editor challenge: no actual browser or archive execution yet; CRC not validated, filename/owner confirmation not identity proof, concurrent imports cancel earlier pending import, current Sp0ck audio analysis remains first 15 seconds and excludes percussion. One ZIP per side still manually selected; not direct automatic transfer. No expenditure or verdict.
