@@ -2162,3 +2162,7 @@ Commit ce4bd6ad7b903e419d430a5b12c4fcb15d4da8ab changes local Merl1n browser ZIP
 
 ## 26 December — restarted preparation round 03: bulk stem import
 Index commit 61209ac64b65a7a8054eb860fc86909a64fa4fc9 adds original/comparison local stored-ZIP import, four required named WAVs, basic header and bounds checks, and DataTransfer assignment to existing stem inputs with change events. Exact source readback, JS syntax parse, eight input selectors and existing analysis listener verified. Editor challenge: no actual browser or archive execution yet; CRC not validated, filename/owner confirmation not identity proof, concurrent imports cancel earlier pending import, current Sp0ck audio analysis remains first 15 seconds and excludes percussion. One ZIP per side still manually selected; not direct automatic transfer. No expenditure or verdict.
+
+
+## 26 December — restarted preparation round 04: arbitrary passage offsets
+local-audio.js commit c13493e2ff77d2b0ee76492bfbb9eda5523a3e4c adds bounded start offset, four controls executed against fetched implementation passed (default, later, partial end, beyond end). index.html commit 38de61fe08b3530ad4c39a781f124bfd625f3944 exposes independent original/comparison offsets, triggers existing analysis and preserves absolute event timestamps. Exact readbacks and inline JS syntax verified. Editor challenge: this is manual 15-second passage selection, not automated full-song search; browser execution, pitch accuracy and full-song coverage remain unverified. Zero expenditure, no verdict.
