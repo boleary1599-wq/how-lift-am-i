@@ -2154,3 +2154,7 @@ New hypothesis (not benchmark ground truth): Minutemen — D.'s Car Jam / Anxiou
 
 ## 26 December — restarted preparation round 01: Merl1n recording selection
 Fixed stale displayed stems when a new local recording is selected: lab/local_stem_server.py commit 24cdc2f264e3a56e1ea9ed20fc4f34430169cc69. Exact source readback verified; two isolated handler logic controls passed (new selection and empty selection). Editor challenge: controls are not live DOM/browser tests; existing split disables file input, but full browser regression and actual separation remain pending. No scoring changes, no expenditure, no end-to-end acceptance. Round 01 implementation checkpoint, not full acceptance.
+
+
+## 26 December — restarted preparation round 02: recording-labelled stem exports
+Commit ce4bd6ad7b903e419d430a5b12c4fcb15d4da8ab changes local Merl1n browser ZIP download names to sanitized source filename plus -lifted-stems.zip. Exact source readback and four isolated naming controls passed (two distinct song names, non-ASCII fallback, path punctuation). Editor challenge: filename is not verified recording identity; collisions and non-ASCII fallback remain possible, and live download and full stem-to-Sp0ck integration remain unverified. No scoring changes or expenditure.
