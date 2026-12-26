@@ -2174,3 +2174,7 @@ Workbench commit e443ecd1076dfff6661b27f2b736b52a74efc27b adds cross-passage ran
 
 ## 26 December — restarted preparation round 06: transcription frame guard
 Commit ae1f070bcaa18bccebf4cf208750742513a1fee7 rejects invalid/out-of-range pitch, time and confidence frames and breaks note groups on invalid or non-increasing timestamps. Confidence floor 0.85 matches existing pitch extractor, not a calibrated accuracy probability. Five controls against fetched implementation passed: valid notes, low confidence rejection, interruption, pitch bounds and separate groups. Exact readback verified. Editor challenge: defensive guard, not demonstrated real-audio transcription improvement; pitch extractor already filters low confidence, polyphony and bass range remain limitations. No expenditure or verdict.
+
+
+## 26 December — round 07 pattern caution controls
+Engine 373eb56510dcb01698855e64dffefdcfd90f4a6a and UI 7cbd7f43e48ba653965ff7b225ed2b7d53c6682f add advisory flags for limited interval vocabulary, unidirectional contour and normalized rhythm distance >0.25. Four executed synthetic controls passed; exact source readback verified. Editor challenge: thresholds heuristic, flags do not change ranking or establish false-positive reduction; real audio and browser acceptance pending. Zero expenditure.
