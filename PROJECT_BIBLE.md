@@ -2170,3 +2170,7 @@ local-audio.js commit c13493e2ff77d2b0ee76492bfbb9eda5523a3e4c adds bounded star
 
 ## 26 December — restarted preparation round 05: automatic passage search
 Workbench commit e443ecd1076dfff6661b27f2b736b52a74efc27b adds cross-passage ranking and counts. Five controls against fetched implementation passed, recovering transposed synthetic match at 30s versus 90s over distractor. Index commit 1f6c05bb07e6023573848edd2dc217f7d37e553f adds default automatic 15s windows at 10s stride, absolute timestamps and window count; exact readback and syntax checked. Editor challenge: browser execution and runtime cost unverified; exhaustive pair comparisons can be slow, window boundaries and 192-note cap may miss patterns, no percussion/polyphonic validation or calibrated verdict. Zero expenditure.
+
+
+## 26 December — restarted preparation round 06: transcription frame guard
+Commit ae1f070bcaa18bccebf4cf208750742513a1fee7 rejects invalid/out-of-range pitch, time and confidence frames and breaks note groups on invalid or non-increasing timestamps. Confidence floor 0.85 matches existing pitch extractor, not a calibrated accuracy probability. Five controls against fetched implementation passed: valid notes, low confidence rejection, interruption, pitch bounds and separate groups. Exact readback verified. Editor challenge: defensive guard, not demonstrated real-audio transcription improvement; pitch extractor already filters low confidence, polyphony and bass range remain limitations. No expenditure or verdict.
