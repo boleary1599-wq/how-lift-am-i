@@ -23,7 +23,8 @@ function framesToEvents(frames,hop=.032){
   group=[];
  }
  for(const f of frames){
-  if(!Number.isFinite(f.time)||!Number.isFinite(f.midi)||!Number.isFinite(f.confidence))continue;
+  if(!Number.isFinite(f.time)||f.time<0||!Number.isFinite(f.midi)||f.midi<0||f.midi>127||!Number.isFinite(f.confidence)||f.confidence<0.85||f.confidence>1.000001){flush();continue;}
+  if(group.length&&f.time<=group.at(-1).time){flush();continue;}
   if(group.length&&(f.time-group.at(-1).time>hop*1.6||Math.abs(f.midi-median(group.map(x=>x.midi)))>.75))flush();
   group.push(f);
  }
