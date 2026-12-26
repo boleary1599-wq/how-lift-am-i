@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),W=window.LiftedWorkbench, leads=[];
-let report=null, importState='idle', catalogueRun=0;
+let report=null, importState='idle', catalogueRun=0, researchRun=0, researchState='idle';
 const label=()=>{const title=$('q').value.trim(),artist=$('artist').value.trim();return title?title+(artist?' — '+artist:''):''};
 const key=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 // Pair labels are user-supplied, never proof of recording identity.
@@ -20,7 +20,7 @@ function clearPairFiles(side){
 function syncTarget(){
  const next=key(label());
  if(next===boundTarget)return;
- boundTarget=next;
+ boundTarget=next; ++researchRun; researchState='idle';
  // Changing target invalidates both recordings, including old comparison files.
  clearPairFiles('target');
  clearPairFiles('candidate');
@@ -56,7 +56,7 @@ function update(){
   const rows=active.filter(l=>kinds.includes(l.kind));if(heading==='OTHER CONTEXT'&&!rows.length)continue;
   const panel=findings||box;
   add(panel,'h3',heading);
-  if(!rows.length&&target)add(panel,'p','No findings yet — research not completed.');
+  if(!rows.length&&target)add(panel,'p',researchState==='running'?'Searching documentary sources…':researchState==='done'?'No supported findings in this category.':researchState==='failed'?'Research unavailable — not a negative finding.':'No findings yet — research not completed.');
   for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);
    const candidateKey=key(l.candidate);
    if(comparable(l)&&!shownCandidates.has(candidateKey)){
@@ -71,7 +71,7 @@ function update(){
  if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
  const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
  const progress=$('department-progress');progress.replaceChildren();
- const states=[['H0lmes',!target?'Waiting for song':active.length?'Sources submitted (unverified)':'No documentary leads submitted — musical investigation can continue'],['Merl1n',candidateField.value.trim()?'Comparison selected — local workflow':'Enter comparison song in Merl1n; documentary lead not required'],['Sp0ck',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['Datab%se',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
+ const states=[['H0lmes',!target?'Waiting for song':active.length?'Sources submitted (unverified)':researchState==='running'?'Searching sources…':researchState==='done'?'Research returned; no supported comparison leads':researchState==='failed'?'Research unavailable':'No documentary leads submitted — musical investigation can continue'],['Merl1n',candidateField.value.trim()?'Comparison selected — local workflow':'Enter comparison song in Merl1n; documentary lead not required'],['Sp0ck',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['Datab%se',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
  for(const [name,state] of states)add(progress,'li',name+' — '+state);
  $('db-synthesis').textContent=aligned?'Matching song labels in both reports. Copying, direction, rarity and infringement remain unestablished; no calibrated lift rating.':report?'No matching source lead for the imported song pair. No combined finding or calibrated lift rating.':'Musical investigation can proceed without documentary leads. No legal conclusion or calibrated lift rating.';
 }
@@ -81,7 +81,7 @@ function build(){
  const query=[title,artist].filter(Boolean).join(' ');
  const searches=[['Broad Google search',query],['Comparisons',query+' sounds like comparison'],['Influence / borrowing',query+' influenced borrowed sample interpolation'],['Credits / personnel',query+' credits musicians influences']];
  for(const [name,q] of searches){const a=add(links,'a',name+' ↗');a.href='https://www.google.com/search?'+new URLSearchParams({q});a.target='_blank';a.rel='noopener noreferrer'}
- $('status').textContent='Research links ready. Enter a comparison song in Merl1n to continue even without documentary findings. Automatic documentary investigation is not connected.';update()
+ $('status').textContent='Research links ready. Enter a comparison song in Merl1n to continue even without documentary findings. Select the recording to run H0lmes research.';update()
 }
 function feedback(message,showResults=false){
  const status=$('status');status.textContent=message;
@@ -102,13 +102,40 @@ clear?.addEventListener('click',()=>{
  feedback('');$('q').focus();
 });
 syncClear();
+
+async function investigate(){
+ const title=$('q').value.trim(),artist=$('artist').value.trim(),target=label();
+ if(!title||!artist)return;
+ const run=++researchRun;researchState='running';update();feedback('H0lmes is searching documentary sources…');
+ try{
+ const response=await fetch('https://how-lift-am-i.boleary1599.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,artist}),signal:AbortSignal.timeout(120000)});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ const data=await response.json();if(run!==researchRun||key(target)!==key(label()))return;
+ if(data.routeStatus?.documentary!=='fulfilled')throw Error('Documentary route unavailable');
+ for(const x of [...(data.lifts||[]),...(data.lineage||[])]){
+ if(typeof x.title!=='string'||typeof x.artist!=='string')continue;
+ for(const s of x.sources||[]){
+ const url=safeUrl(s.url);if(!url||!s.content)continue;
+ const candidate=x.title+' — '+x.artist;
+ if(leads.some(l=>key(l.target)===key(target)&&key(l.candidate)===key(candidate)&&l.url===url))continue;
+ leads.push({target,candidate,url,note:String(s.content).slice(0,1400),kind:'Comparison lead'});
+ }}
+ researchState='done';update();
+ const active=leads.filter(l=>key(l.target)===key(target));
+ if(!candidateField.value.trim()&&active.length)selectCandidate(active[0]);
+ feedback(active.length?'H0lmes returned '+active.length+' source lead(s).':'Research returned no supported comparisons. Retrieved sources: '+(data.sources||[]).length+'.');
+ const panel=$('holmes-findings');
+ if((data.sources||[]).length){add(panel,'h3','Retrieved sources — not verified comparisons');for(const s of data.sources.slice(0,12)){const url=safeUrl(s.url);if(!url)continue;const p=add(panel,'p','');const a=add(p,'a',String(s.title||url));a.href=url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',String(s.content||'').slice(0,500));}}
+ }catch(err){if(run!==researchRun)return;researchState='failed';update();feedback('H0lmes research unavailable: '+err.message);}
+}
+
 async function lookup(){
  const run=++catalogueRun,title=$('q').value.trim(),artist=$('artist').value.trim(),box=$('catalogue-options'),status=$('catalogue-status');box.replaceChildren();if(!title){status.textContent='';return}
  status.textContent='Checking free recording catalogues…';feedback(status.textContent);
  try{const rows=await findRecordings(title,artist);if(run!==catalogueRun)return;
  status.textContent=rows.length?'Choose the intended recording. Catalogue matches are not evidence of borrowing.':'No matching recording found. Check the spelling or try a shorter title.';
  feedback(rows.length?'':artist?'No match found. Try the song title without the artist.':status.textContent,rows.length>0);
- for(const row of rows.slice(0,8)){const button=add(box,'button',row.title+' — '+row.artist+(row.album?' · '+row.album:''));button.type='button';button.addEventListener('click',()=>{if(run!==catalogueRun)return;$('q').value=row.title;$('artist').value=row.artist;box.replaceChildren();status.textContent='Selected: '+row.title+' — '+row.artist+' (catalogue match; edition may differ).';build();syncClear();feedback(status.textContent)});}
+ for(const row of rows.slice(0,8)){const button=add(box,'button',row.title+' — '+row.artist+(row.album?' · '+row.album:''));button.type='button';button.addEventListener('click',()=>{if(run!==catalogueRun)return;$('q').value=row.title;$('artist').value=row.artist;box.replaceChildren();status.textContent='Selected: '+row.title+' — '+row.artist+' (catalogue match; edition may differ).';build();syncClear();investigate()});}
  }catch(err){if(run===catalogueRun){status.textContent='Recording search is unavailable. Try again later.';feedback(status.textContent)}}
 }
 $('search').addEventListener('submit',e=>{e.preventDefault();if(!$('q').value.trim()){feedback('Enter a song title. Artist is optional.');$('q').focus();return}build();lookup()});
