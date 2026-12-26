@@ -49,6 +49,7 @@ const token = "__TOKEN__", input=document.querySelector('#file'), button=documen
 let urls=[];
 function reset(){tracks.replaceChildren();urls.forEach(URL.revokeObjectURL);urls=[];zip.removeAttribute('href');results.hidden=true}
 document.querySelector('#clear').onclick=()=>{reset();input.value='';status.textContent='Ready.'};
+input.onchange=()=>{reset();status.textContent=input.files.length?'Recording selected: '+input.files[0].name:'Ready.'};
 function url(blob){const u=URL.createObjectURL(blob);urls.push(u);return u}
 button.onclick=async()=>{
  const f=input.files[0];if(!f){status.textContent='Choose a recording first.';return}
