@@ -119,10 +119,10 @@ async function investigate(){
   if(leads.some(l=>key(l.target)===key(target)&&key(l.candidate)===key(candidate)&&l.url===url))continue;
   leads.push({target,candidate,url,note:x.source.content,kind:x.kind});
  }
- researchState=data.catalogueFailures?'failed':'done';update();
+ researchState=(data.catalogueFailures||data.searchFailures)?'failed':'done';update();
  const active=leads.filter(l=>key(l.target)===key(target)&&comparable(l));
  if(!candidateField.value.trim()&&active.length)selectCandidate(active[0]);
- feedback((data.catalogueFailures?'Some candidate lookups failed. ':'')+'Retrieved web sources: '+retrievedSources.length+'; linked comparison leads: '+active.length+'.'+(!active.length?' No song-specific evidence passed the checks.':''));
+ feedback(((data.catalogueFailures||data.searchFailures)?'Some source or candidate lookups failed. ':'')+'Retrieved encyclopedia sources: '+retrievedSources.length+'; linked comparison leads: '+active.length+'.'+(!active.length?' No song-specific evidence passed the checks. Broad web search links are available; enter a candidate manually if needed.':''));
  }catch(err){if(run!==researchRun)return;researchState='failed';update();feedback('H0lmes research unavailable: '+err.message+'. The free manual research links remain available.');}
 }
 
