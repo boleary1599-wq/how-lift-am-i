@@ -2194,3 +2194,7 @@ Owner terminal two HTTP 200 responses, 11/11 queries successful each, 12 retaine
 
 ## 26 December — automatic Search correction
 Commit 1d14dffd0b03f16b1e7777587c0f0ce0b1a5a4b1 starts research directly for title plus artist, or automatically resolves the first exact normalized title catalogue match. Alternatives remain selectable. Syntax and exact source readback verified. Editor challenge: first exact title can select wrong artist; live browser, Pages deployment, quota and end-to-end results remain unverified. No live API test or expenditure.
+
+
+## 26 December — quota workaround
+Owner live test exposed Tavily HTTP 432. Frontend now uses anonymous Wikipedia search directly instead of Worker, with raw excerpts explicitly not verified comparisons. Syntax and source readback verified. Editor challenge: narrower coverage, no automatic comparison extraction on this route, browser deployment unverified. No paid calls. Prior partial-results diagnostic patch also banked here.
