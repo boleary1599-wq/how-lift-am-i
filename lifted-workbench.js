@@ -100,6 +100,18 @@ function compare(a,b,n=8){
  if(!best)throw Error("No eligible windows with at least three distinct pitches in each passage.");
  const {rank,...result}=best;result.windowsCompared=checked;return result;
 }
+function comparePassages(a,b,n=8){
+ let best=null,windows=0,eligible=0;
+ for(const x of a)for(const y of b){
+  if(x.length<n||y.length<n)continue;
+  let m;try{m=compare(x,y,n)}catch(e){if(e.message.startsWith('No eligible windows'))continue;throw e}
+  eligible++;windows+=m.windowsCompared;
+  const rank=m.intervalError/12+1-m.contourAgreement+m.rhythmDistance;
+  if(!best||rank<best.rank)best={rank,...m};
+ }
+ if(!best)throw Error('No eligible passage pairs');
+ const {rank,...result}=best;return {...result,windowsCompared:windows,passagePairsCompared:eligible};
+}
 function validateReport(r){
  if(!r||r.schema!=='lifted-spock-pattern-v1'||!['audio','midi'].includes(r.inputA)||!['audio','midi'].includes(r.inputB)||typeof r.target!=='string'||typeof r.candidate!=='string'||!r.target.trim()||!r.candidate.trim()||r.target.length>250||r.candidate.length>250)throw Error('Not a recognized Spock report');
  const x=r.result;
@@ -107,6 +119,6 @@ function validateReport(r){
  return r;
 }
 function summary(r){const x=validateReport(r).result;return x.notes+'-note windows · mean interval difference '+x.intervalError.toFixed(2)+' semitones · contour agreement '+(100*x.contourAgreement).toFixed(0)+'% · normalized onset-rhythm distance '+x.rhythmDistance.toFixed(3)+' (0 = identical) · '+x.windowsCompared+' windows checked.'}
-root.LiftedWorkbench={framesToEvents,encodeMidi,parseMidi,compare,validateReport,summary,MAX_SECONDS};
+root.LiftedWorkbench={framesToEvents,encodeMidi,parseMidi,compare,comparePassages,validateReport,summary,MAX_SECONDS};
 if(typeof module!=='undefined')module.exports=root.LiftedWorkbench;
 })(typeof window!=='undefined'?window:globalThis);
