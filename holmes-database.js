@@ -108,8 +108,11 @@ async function investigate(){
  if(!title||!artist)return;
  const run=++researchRun;researchState='running';update();feedback('H0lmes is searching documentary sources…');
  try{
- const response=await fetch('https://how-lift-am-i.boleary1599.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,artist}),signal:AbortSignal.timeout(120000)});
- const data=await response.json();if(run!==researchRun||key(target)!==key(label()))return;
+ const params=new URLSearchParams({action:'query',list:'search',srsearch:'"'+title+'" "'+artist+'"',srlimit:'8',format:'json',origin:'*'});
+ const response=await fetch('https://en.wikipedia.org/w/api.php?'+params,{signal:AbortSignal.timeout(20000)});
+ const wiki=await response.json();if(run!==researchRun||key(target)!==key(label()))return;
+ if(!response.ok||wiki.error)throw Error('Wikipedia search unavailable: HTTP '+response.status);
+ const data={routeStatus:{documentary:'fulfilled'},sources:(wiki.query?.search||[]).map(x=>({title:x.title,url:'https://en.wikipedia.org/?curid='+x.pageid,content:String(x.snippet||'').replace(/<[^>]*>/g,'')}))};
  const diagnostic=String(data.routeDiagnostics?.documentary||data.error||'No diagnostic supplied').slice(0,500);
  if(!response.ok&&!(data.sources||[]).length)throw Error('HTTP '+response.status+' — '+diagnostic);
  const partial=data.routeStatus?.documentary!=='fulfilled';
