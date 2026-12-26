@@ -109,9 +109,10 @@ async function investigate(){
  const run=++researchRun;researchState='running';update();feedback('H0lmes is searching documentary sources…');
  try{
  const response=await fetch('https://how-lift-am-i.boleary1599.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,artist}),signal:AbortSignal.timeout(120000)});
- if(!response.ok)throw Error('HTTP '+response.status);
  const data=await response.json();if(run!==researchRun||key(target)!==key(label()))return;
- if(data.routeStatus?.documentary!=='fulfilled')throw Error('Documentary route unavailable');
+ const diagnostic=String(data.routeDiagnostics?.documentary||data.error||'No diagnostic supplied').slice(0,500);
+ if(!response.ok&&!(data.sources||[]).length)throw Error('HTTP '+response.status+' — '+diagnostic);
+ const partial=data.routeStatus?.documentary!=='fulfilled';
  for(const x of [...(data.lifts||[]),...(data.lineage||[])]){
  if(typeof x.title!=='string'||typeof x.artist!=='string')continue;
  for(const s of x.sources||[]){
@@ -120,10 +121,10 @@ async function investigate(){
  if(leads.some(l=>key(l.target)===key(target)&&key(l.candidate)===key(candidate)&&l.url===url))continue;
  leads.push({target,candidate,url,note:String(s.content).slice(0,1400),kind:'Comparison lead'});
  }}
- researchState='done';update();
+ researchState=partial?'failed':'done';update();
  const active=leads.filter(l=>key(l.target)===key(target));
  if(!candidateField.value.trim()&&active.length)selectCandidate(active[0]);
- feedback(active.length?'H0lmes returned '+active.length+' source lead(s).':'Research returned no supported comparisons. Retrieved sources: '+(data.sources||[]).length+'.');
+ feedback((partial?'Documentary extraction incomplete — '+diagnostic+'. ':'')+'Retrieved sources: '+(data.sources||[]).length+'; linked comparison leads: '+active.length+'.');
  const panel=$('holmes-findings');
  if((data.sources||[]).length){add(panel,'h3','Retrieved sources — not verified comparisons');for(const s of data.sources.slice(0,12)){const url=safeUrl(s.url);if(!url)continue;const p=add(panel,'p','');const a=add(p,'a',String(s.title||url));a.href=url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',String(s.content||'').slice(0,500));}}
  }catch(err){if(run!==researchRun)return;researchState='failed';update();feedback('H0lmes research unavailable: '+err.message);}
