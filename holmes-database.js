@@ -135,10 +135,13 @@ async function lookup(){
  try{const rows=await findRecordings(title,artist);if(run!==catalogueRun)return;
  status.textContent=rows.length?'Choose the intended recording. Catalogue matches are not evidence of borrowing.':'No matching recording found. Check the spelling or try a shorter title.';
  feedback(rows.length?'':artist?'No match found. Try the song title without the artist.':status.textContent,rows.length>0);
- for(const row of rows.slice(0,8)){const button=add(box,'button',row.title+' — '+row.artist+(row.album?' · '+row.album:''));button.type='button';button.addEventListener('click',()=>{if(run!==catalogueRun)return;$('q').value=row.title;$('artist').value=row.artist;box.replaceChildren();status.textContent='Selected: '+row.title+' — '+row.artist+' (catalogue match; edition may differ).';build();syncClear();investigate()});}
+ if(rows.length&&key(rows[0].title.replace(/[^\p{L}\p{N}]/gu,''))===key(title.replace(/[^\p{L}\p{N}]/gu,''))){
+ const row=rows[0];$('q').value=row.title;$('artist').value=row.artist;status.textContent='Automatically selected: '+row.title+' — '+row.artist+' (first exact-title catalogue match; verify artist).';build();syncClear();investigate();
+ }
+ for(const row of rows.slice(0,8)){const button=add(box,'button',row.title+' — '+row.artist+(row.album?' · '+row.album:''));button.type='button';button.addEventListener('click',()=>{if(run!==catalogueRun)return;$('q').value=row.title;$('artist').value=row.artist;box.replaceChildren();status.textContent='Selected: '+row.title+' — '+row.artist+' (catalogue match; edition may differ).';build();syncClear();if(researchState==='idle'||researchState==='failed')investigate()});}
  }catch(err){if(run===catalogueRun){status.textContent='Recording search is unavailable. Try again later.';feedback(status.textContent)}}
 }
-$('search').addEventListener('submit',e=>{e.preventDefault();if(!$('q').value.trim()){feedback('Enter a song title. Artist is optional.');$('q').focus();return}build();lookup()});
+$('search').addEventListener('submit',e=>{e.preventDefault();if(!$('q').value.trim()){feedback('Enter a song title. Artist is optional.');$('q').focus();return}build();if($('artist').value.trim()){++catalogueRun;investigate()}else lookup()});
 candidateField.addEventListener('input',()=>{
  const next=key(candidateField.value);
  if(next!==boundCandidate){boundCandidate=next;clearPairFiles('candidate');}
