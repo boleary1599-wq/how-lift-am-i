@@ -2190,3 +2190,7 @@ Commit 4d1fe9b19504cdbb6f99bff099f6edf4be1a6896 clarifies zero documentary leads
 
 ## 26 December — H0lmes live research connection
 Owner terminal two HTTP 200 responses, 11/11 queries successful each, 12 retained sources each; candidate extraction inconsistent and source linkage absent. UI commit 098565a5167e8c4d161a46da28374a261e187003 connects catalogue selection to existing Worker POST, displays linked comparisons and raw retrieved sources separately, handles stale results and failures. Source readback and syntax verified; browser deployment, quota and live integration not verified. Editor challenge: backend extraction remains unreliable, raw source list is transient on rerender, no musical measurement or legal classification. No live API calls or expenditure in this change.
+
+
+## 26 December — automatic Search correction
+Commit 1d14dffd0b03f16b1e7777587c0f0ce0b1a5a4b1 starts research directly for title plus artist, or automatically resolves the first exact normalized title catalogue match. Alternatives remain selectable. Syntax and exact source readback verified. Editor challenge: first exact title can select wrong artist; live browser, Pages deployment, quota and end-to-end results remain unverified. No live API test or expenditure.
