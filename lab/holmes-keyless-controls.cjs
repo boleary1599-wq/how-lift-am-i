@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict');
+const H=require('../holmes-search.js'),V=require('../candidate-report.js');
+const target={title:'Paper Harbour!',artist:'Original Ensemble'};
+const source={url:'https://example.org/music-comparisons/paper-harbour',title:'Original Ensemble: Paper Harbour sounds like Lantern Group: Silver Window | Comparison archive',description:'A music comparison.'};
+const other={url:'https://example.net/music-review',title:'A comparison of two bands',description:'Original Ensemble’s “Paper Harbour” resembles Lantern Group’s “Silver Window” guitar riff.'};
+const unrelated={url:'https://example.com/album-review',title:'Album review with several songs',description:'Original Ensemble recorded “Paper Harbour” alongside Lantern Group’s “Silver Window”.'};
+const lookup=async t=>[{title:t,artist:'Lantern Group'},{title:t,artist:'Unmentioned artist'}];
+const resp=(rows,status=200)=>({ok:status===200,status,json:async()=>({success:true,data:{web:rows}})});
+(async()=>{
+ let calls=0;
+ const result=await H.search(target,{fetcher:async(url,opts)=>{
+  calls++;assert.equal(url,'https://api.firecrawl.dev/v2/search');
+  assert.equal(opts.credentials,'omit');assert.equal(opts.headers.Authorization,undefined);
+  const body=JSON.parse(opts.body);assert.equal(body.limit,10);assert.equal(body.lane,'instant');
+  assert.match(body.query,/Paper Harbour/);assert.match(body.query,/Original Ensemble/);assert.doesNotMatch(body.query,/Silver Window|Lantern Group/);
+  return resp([source,other,unrelated,source,{url:'http://localhost/private',title:'Hidden content'},{url:'https://127.0.0.1/x',title:'Invalid source'}]);
+ },lookup,validator:V});
+ assert.equal(calls,1);assert.equal(result.sources.length,3);
+ assert.equal(result.leads.length,2);assert.ok(result.leads.every(x=>x.title==='Silver Window'&&x.artist==='Lantern Group'));
+ assert.ok(result.leads.every(x=>x.kind==='Comparison lead'));assert.ok(!result.leads.some(x=>x.source.url===unrelated.url));
+ console.log('PASS target-only bounded request, heading and quoted extraction, URL safety, deduplication, rejection of unrelated catalogue identity');
+ const reverse=await H.extract(H.normalizeResults({data:{web:[source]}}),{title:'Silver Window',artist:'Lantern Group'},lookup,V);
+ assert.equal(reverse.leads[0].title,'Paper Harbour');console.log('PASS reverse comparison');
+ const different=await H.extract(H.normalizeResults({data:{web:[source]}}),{title:'Paper Harbour',artist:'Different Ensemble'},lookup,V);
+ assert.equal(different.leads.length,0);console.log('PASS wrong-artist exclusion');
+ for(const status of [403,429,432])await assert.rejects(H.search(target,{fetcher:async()=>resp([],status),lookup,validator:V}),new RegExp('HTTP '+status));
+ console.log('PASS access/quota errors remain failures');
+ const empty=await H.search(target,{fetcher:async()=>resp([unrelated]),lookup,validator:V});
+ assert.equal(empty.leads.length,0);console.log('PASS irrelevant results stay raw');
+ const stale=await H.search(target,{fetcher:async()=>resp([source]),lookup,validator:V,stillCurrent:()=>false});
+ assert.equal(stale.leads.length,0);assert.equal(stale.sources.length,0);console.log('PASS stale response ignored');
+ const failed=await H.search(target,{fetcher:async()=>resp([source,other]),lookup:async()=>{throw Error('unavailable')},validator:V});
+ assert.equal(failed.leads.length,1);assert.equal(failed.catalogueFailures,1);console.log('PASS retained heading lead during catalogue failure');
+})().catch(e=>{console.error(e);process.exitCode=1});
