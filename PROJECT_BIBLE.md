@@ -2166,3 +2166,7 @@ Index commit 61209ac64b65a7a8054eb860fc86909a64fa4fc9 adds original/comparison l
 
 ## 26 December — restarted preparation round 04: arbitrary passage offsets
 local-audio.js commit c13493e2ff77d2b0ee76492bfbb9eda5523a3e4c adds bounded start offset, four controls executed against fetched implementation passed (default, later, partial end, beyond end). index.html commit 38de61fe08b3530ad4c39a781f124bfd625f3944 exposes independent original/comparison offsets, triggers existing analysis and preserves absolute event timestamps. Exact readbacks and inline JS syntax verified. Editor challenge: this is manual 15-second passage selection, not automated full-song search; browser execution, pitch accuracy and full-song coverage remain unverified. Zero expenditure, no verdict.
+
+
+## 26 December — restarted preparation round 05: automatic passage search
+Workbench commit e443ecd1076dfff6661b27f2b736b52a74efc27b adds cross-passage ranking and counts. Five controls against fetched implementation passed, recovering transposed synthetic match at 30s versus 90s over distractor. Index commit 1f6c05bb07e6023573848edd2dc217f7d37e553f adds default automatic 15s windows at 10s stride, absolute timestamps and window count; exact readback and syntax checked. Editor challenge: browser execution and runtime cost unverified; exhaustive pair comparisons can be slow, window boundaries and 192-note cap may miss patterns, no percussion/polyphonic validation or calibrated verdict. Zero expenditure.
