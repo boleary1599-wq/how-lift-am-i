@@ -2186,3 +2186,7 @@ Commit 9240d895fb96f3d059aa47b31a3941abb5d2c96e transfers structured stem/type, 
 
 ## 26 December — round 09 manual continuation integration
 Commit 4d1fe9b19504cdbb6f99bff099f6edf4be1a6896 clarifies zero documentary leads do not block manually entered comparison pair. Executed existing simulated DOM harness with added zero-lead manual-pair assertion against fetched current source using JS runtime shims: 14/14 passed. Exact source readback verified. Editor challenge: wording change exposes existing manual route, does not automate H0lmes research or audio acquisition; no live browser, actual stem-to-report run or full acceptance. CEO test may proceed as exploratory manual workflow only. Zero expenditure.
+
+
+## 26 December — H0lmes live research connection
+Owner terminal two HTTP 200 responses, 11/11 queries successful each, 12 retained sources each; candidate extraction inconsistent and source linkage absent. UI commit 098565a5167e8c4d161a46da28374a261e187003 connects catalogue selection to existing Worker POST, displays linked comparisons and raw retrieved sources separately, handles stale results and failures. Source readback and syntax verified; browser deployment, quota and live integration not verified. Editor challenge: backend extraction remains unreliable, raw source list is transient on rerender, no musical measurement or legal classification. No live API calls or expenditure in this change.
