@@ -2178,3 +2178,7 @@ Commit ae1f070bcaa18bccebf4cf208750742513a1fee7 rejects invalid/out-of-range pit
 
 ## 26 December — round 07 pattern caution controls
 Engine 373eb56510dcb01698855e64dffefdcfd90f4a6a and UI 7cbd7f43e48ba653965ff7b225ed2b7d53c6682f add advisory flags for limited interval vocabulary, unidirectional contour and normalized rhythm distance >0.25. Four executed synthetic controls passed; exact source readback verified. Editor challenge: thresholds heuristic, flags do not change ranking or establish false-positive reduction; real audio and browser acceptance pending. Zero expenditure.
+
+
+## 26 December — round 08 Datab%se evidence integration
+Commit 9240d895fb96f3d059aa47b31a3941abb5d2c96e transfers structured stem/type, timestamps, interval error, contour, normalized rhythm distance, window counts and pattern cautions from Sp0ck plots into Datab%se summary. Documentary leads remain separate; independent scientific validation and verdict explicitly outstanding. Both inline scripts syntax parsed and exact source readback verified. Editor challenge: no live DOM integration test, no independent scientific channel yet, no formal verdict. Zero expenditure.
