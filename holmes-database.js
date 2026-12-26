@@ -2,8 +2,38 @@
 'use strict';
 const $=id=>document.getElementById(id),W=window.LiftedWorkbench, leads=[];
 let report=null, importState='idle', catalogueRun=0;
-const label=()=>$('q').value.trim()+($('artist').value.trim()?' — '+$('artist').value.trim():'');
+const label=()=>{const title=$('q').value.trim(),artist=$('artist').value.trim();return title?title+(artist?' — '+artist:''):''};
 const key=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+// Pair labels are user-supplied, never proof of recording identity.
+const candidateField=$('merlin-candidate-name');
+let boundTarget=key(label()),boundCandidate=key(candidateField.value);
+const comparable=l=>l.kind!=='Personnel / cultural connection';
+function clearPairFiles(side){
+ for(const input of document.querySelectorAll('[data-merlin-audio],[data-merlin-midi]')){
+  const id=input.dataset.merlinAudio||input.dataset.merlinMidi;
+  if(id?.startsWith('merlin-'+side+'-')&&input.files.length){
+   input.value='';
+   input.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+ }
+}
+function syncTarget(){
+ const next=key(label());
+ if(next===boundTarget)return;
+ boundTarget=next;
+ // Changing target invalidates both recordings, including old comparison files.
+ clearPairFiles('target');
+ clearPairFiles('candidate');
+ candidateField.value='';
+ candidateField.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function selectCandidate(lead){
+ if(!comparable(lead)||key(lead.target)!==key(label()))return;
+ if(key(candidateField.value)!==key(lead.candidate)){
+  candidateField.value=lead.candidate;
+  candidateField.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+}
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
 function add(parent,tag,text){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
 function recordingCard(parent,name,description,cover){
@@ -20,22 +50,33 @@ function update(){
  const directionGroups=[['earlier','LIFTED FROM? — Earlier possible sources'],['later','LIFTED BY? — Later possible comparisons'],['unknown','COMPARISONS — Direction unknown']];
  for(const [direction,heading] of directionGroups){add(box,'h4',heading);const rows=active.filter(l=>window.HowLiftDirection.chronological(l.targetRelease,l.candidateRelease)===direction);if(!rows.length)add(box,'p','No submitted comparisons in this category.');for(const l of rows)add(box,'p',l.candidate+' — '+(direction==='unknown'?'Release chronology missing or overlapping.':'User-supplied release dates: '+l.candidateRelease+' / target '+l.targetRelease+'.')+' Not proof of borrowing.');}
  const findings=$('holmes-findings');if(findings)findings.replaceChildren();
+ const shownCandidates=new Set();
  const groups=[['SUED',['Legal dispute / settlement / judgment']],['COPPED',['Documented influence claim','Borrowing claim']],['LIFTED',['Comparison lead','Fan theory / rumour']],['OTHER CONTEXT',['Personnel / cultural connection']]];
  for(const [heading,kinds] of groups){
   const rows=active.filter(l=>kinds.includes(l.kind));if(heading==='OTHER CONTEXT'&&!rows.length)continue;
   const panel=findings||box;
   add(panel,'h3',heading);
   if(!rows.length&&target)add(panel,'p','No findings yet — research not completed.');
-  for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);}
+  for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);
+   const candidateKey=key(l.candidate);
+   if(comparable(l)&&!shownCandidates.has(candidateKey)){
+    shownCandidates.add(candidateKey);
+    const selected=candidateKey===key(candidateField.value);
+    const b=add(panel,'button',selected?'Selected in Merl1n':'Send to Merl1n');
+    b.type='button';b.disabled=selected;
+    b.addEventListener('click',()=>selectCandidate(l));
+   }
+  }
  }
  if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
  const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
  const progress=$('department-progress');progress.replaceChildren();
- const states=[['H0lmes',!target?'Waiting for song':active.length?'Sources submitted (unverified)':'Manual research pending'],['Merl1n','Separate workbench — status not connected'],['Sp0ck',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['Datab%se',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
+ const states=[['H0lmes',!target?'Waiting for song':active.length?'Sources submitted (unverified)':'Manual research pending'],['Merl1n',candidateField.value.trim()?'Comparison selected — local workflow':'Awaiting comparison selection'],['Sp0ck',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['Datab%se',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
  for(const [name,state] of states)add(progress,'li',name+' — '+state);
  $('db-synthesis').textContent=aligned?'Matching song labels in both reports. Copying, direction, rarity and infringement remain unestablished; no calibrated lift rating.':report?'No matching source lead for the imported song pair. No combined finding or calibrated lift rating.':'Awaiting paired evidence. No legal conclusion or calibrated lift rating.';
 }
 function build(){
+ syncTarget();
  const links=$('google-links');links.replaceChildren();const title=$('q').value.trim(),artist=$('artist').value.trim();if(!title){update();return}
  const query=[title,artist].filter(Boolean).join(' ');
  const searches=[['Broad Google search',query],['Comparisons',query+' sounds like comparison'],['Influence / borrowing',query+' influenced borrowed sample interpolation'],['Credits / personnel',query+' credits musicians influences']];
@@ -71,13 +112,23 @@ async function lookup(){
  }catch(err){if(run===catalogueRun){status.textContent='Recording search is unavailable. Try again later.';feedback(status.textContent)}}
 }
 $('search').addEventListener('submit',e=>{e.preventDefault();if(!$('q').value.trim()){feedback('Enter a song title. Artist is optional.');$('q').focus();return}build();lookup()});
+candidateField.addEventListener('input',()=>{
+ const next=key(candidateField.value);
+ if(next!==boundCandidate){boundCandidate=next;clearPairFiles('candidate');}
+ update();
+});
 for(const id of ['q','artist'])$(id).addEventListener('input',()=>{syncClear();++catalogueRun;$('catalogue-options').replaceChildren();$('catalogue-status').textContent='';if(!$('q').value.trim())$('status').textContent='Enter a song title. Artist is optional.';build()});
 $('holmes-intake').addEventListener('submit',e=>{
  e.preventDefault();const url=safeUrl($('lead-url').value),target=label();
  if(!$('q').value.trim()||!url||!$('lead-candidate').value.trim()||!$('lead-note').value.trim()){ $('lead-status').textContent='Enter a target, candidate, valid public HTTP(S) URL and relevant passage.';return }
  if(leads.length>=100){$('lead-status').textContent='Session lead limit reached.';return}
  let tc,cc;try{tc=localCover('target-cover');cc=localCover('candidate-cover')}catch(err){$('lead-status').textContent=err.message;return}
- leads.push({target,targetRelease:$('target-release').value.trim(),candidateRelease:$('candidate-release').value.trim(),targetDescription:$('target-description').value.trim(),candidateDescription:$('candidate-description').value.trim(),targetCover:tc?URL.createObjectURL(tc):null,candidateCover:cc?URL.createObjectURL(cc):null,candidate:$('lead-candidate').value.trim(),url,note:$('lead-note').value.trim(),kind:$('lead-kind').value});$('lead-status').textContent='Added to Database for this browser session only.';e.currentTarget.reset();update()
+ const lead={target,targetRelease:$('target-release').value.trim(),candidateRelease:$('candidate-release').value.trim(),targetDescription:$('target-description').value.trim(),candidateDescription:$('candidate-description').value.trim(),targetCover:tc?URL.createObjectURL(tc):null,candidateCover:cc?URL.createObjectURL(cc):null,candidate:$('lead-candidate').value.trim(),url,note:$('lead-note').value.trim(),kind:$('lead-kind').value};
+ leads.push(lead);
+ // A first eligible lead fills an empty comparison label; later leads never
+ // silently replace the selected recording or its files.
+ if(!candidateField.value.trim()&&comparable(lead))selectCandidate(lead);
+ $('lead-status').textContent='Added to Database for this browser session only.';e.currentTarget.reset();update()
 });
 $('db-import').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
