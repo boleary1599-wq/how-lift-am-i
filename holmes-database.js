@@ -96,7 +96,7 @@ function feedback(message,showResults=false){
  }
 }
 const clear=$('clear-search');
-function syncClear(){if(clear)clear.disabled=!$('q').value&&!$('artist').value}
+function syncClear(){document.getElementById('holmes-diagnostics')?.remove();if(clear)clear.disabled=!$('q').value&&!$('artist').value}
 clear?.addEventListener('click',()=>{
  $('artist').value='';$('q').value='';
  $('q').dispatchEvent(new Event('input',{bubbles:true}));
@@ -107,12 +107,16 @@ syncClear();
 async function investigate(){
  const title=$('q').value.trim(),artist=$('artist').value.trim(),target=label();
  if(!title||!artist)return;
+ document.getElementById('holmes-diagnostics')?.remove();
  const run=++researchRun;researchState='running';retrievedSources=[];update();feedback('H0lmes is searching documentary sources…');
  try{
  const current=()=>run===researchRun&&key(target)===key(label());
  const data=await window.HowLiftSearch.search({title,artist},{lookup:findRecordings,validator:window.HowLiftCandidates,stillCurrent:current,localSearch:location.origin==='http://127.0.0.1:8890'||new URLSearchParams(location.search).get('localSearch')==='1'});
  if(!current())return;
  retrievedSources=data.sources;
+ const diagnosticPanel=document.createElement('details');diagnosticPanel.id='holmes-diagnostics';
+ const summary=document.createElement('summary');summary.textContent='Search diagnostics (technical)';diagnosticPanel.append(summary);
+ const pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.textContent=JSON.stringify({proposedTitles:data.proposedTitles||[],diagnostics:data.diagnostics||[],followupTitles:data.followupTitles||[]},null,2);diagnosticPanel.append(pre);
  for(const x of data.leads){
   const url=safeUrl(x.source.url),candidate=x.title+' — '+x.artist;
   if(!url||!x.source.content||leads.length>=100)continue;
@@ -120,6 +124,7 @@ async function investigate(){
   leads.push({target,candidate,url,note:x.source.content,kind:x.kind,automatic:true});
  }
  researchState=(data.providers.wikipedia.state==='failed'&&['failed','off'].includes(data.providers.searxng.state))?'failed':(data.catalogueFailures||data.searchFailures)?'partial':'done';update();
+ $('status').after(diagnosticPanel);
  const active=leads.filter(l=>key(l.target)===key(target)&&comparable(l));
  if(!candidateField.value.trim()&&active.length)selectCandidate(active[0]);
  feedback(((data.catalogueFailures||data.searchFailures)?'Some source or candidate lookups failed. ':'')+'Wikipedia: '+data.providers.wikipedia.count+' ('+data.providers.wikipedia.state+'); SearXNG: '+data.providers.searxng.count+' ('+data.providers.searxng.state+(data.providers.searxng.upstreamFailures?.length?'; unavailable engines: '+data.providers.searxng.upstreamFailures.join(', '):'')+'); unique retrieved sources: '+retrievedSources.length+'; linked comparison leads: '+active.length+'.'+(!active.length?' No song-specific evidence passed the checks. Broad web search links are available; enter a candidate manually if needed.':''));
