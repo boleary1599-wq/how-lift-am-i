@@ -27,7 +27,7 @@ const extract=async(src,t=target)=>H.extract([src],t,async()=>[],V);
  assert.ok(V.confirmedExcerpt(liveSource,target,candidate),'actual owner-visible Wikipedia snippet recognised');
  assert.equal((await extract(liveSource)).leads.length,1,'actual owner-visible source produces Joe lead');
  const ids=[2368343,5036865,2913028,1949728,4906414,38770317];
- const names=['Grotesque (After the Gramme)','Live in London 1980','50,000 Fall Fans Can\\'t Be Wrong','Totale\\'s Turns','The Complete Peel Sessions 1978–2004','Joe (Inspiral Carpets song)'];
+ const names=["Grotesque (After the Gramme)","Live in London 1980","50,000 Fall Fans Can't Be Wrong","Totale's Turns","The Complete Peel Sessions 1978–2004","Joe (Inspiral Carpets song)"];
  const fakeApi=async url=>{
   const u=new URL(url),action=u.searchParams.get('list')||u.searchParams.get('prop');
   if(action==='search')return {ok:true,json:async()=>({query:{search:ids.map((pageid,i)=>({pageid,title:names[i],snippet:i===5?liveSnippet:'A record by The Fall includes New Face in Hell.'}))}})};
