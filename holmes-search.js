@@ -32,9 +32,9 @@ function headingPair(source,target){
 // article heading, e.g. "Song Title (Band song)". This merely proposes a
 // candidate; confirmedExcerpt must independently qualify an actual sentence.
 function articleSubject(source){
- const match=String(source.title||'').match(/^(.{2,110}?)\\s+\\((.{2,100}?) song\\)$/i);
+ const match=String(source.title||'').match(/^(.{2,110}?)\s+\((.{2,100}?) song\)$/i);
  if(!match)return null;
- const title=match[1].trim(),artist=match[2].replace(/^the song by\\s+/i,'').trim();
+ const title=match[1].trim(),artist=match[2].replace(/^the song by\s+/i,'').trim();
  if(!title||!artist||/^(?:song|single|album|film|television)$/i.test(artist))return null;
  return {title,artist};
 }
