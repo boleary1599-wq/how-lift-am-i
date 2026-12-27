@@ -2259,3 +2259,7 @@ Editor challenge: generic title-case parser and missing-artist follow-up can ove
 
 ### H0lmes diagnostic checkpoint — 2026-12-27
 Commit `141ea5934e29f75a48136c3f9309bbd4e448a611`: bounded extraction diagnostics and proposed title selection metadata added to holmes-search.js. Exact source readback verified. No evidence filters intentionally changed; no song-specific answers added. Editor challenge: generic evidence rejection does not identify the validator's internal reason; diagnostics not yet surfaced in UI; runtime and live regressions pending. No claim of improved discovery or acceptance. Next: test diagnostic output and inspect missed candidates before changing validation.
+
+
+### Validator diagnostic extension — 2026-12-27
+Commits dd135f483a31f4cf9d1e7ed580cdfe632dcb13ab and 12599a6f172ff21617c3d58f6585ed8776759c0d add optional rejection callback and wire it into extraction diagnostics. Both files exact readback verified. No intended acceptance changes. Editor challenge: sentence-level rejection remains aggregate; UI and runtime controls still pending. No live discovery improvement claimed.
