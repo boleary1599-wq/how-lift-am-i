@@ -69,8 +69,9 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
  function accept(src,candidate,heading=false){
   if(!candidate?.title||!candidate?.artist||pairKey(candidate)===pairKey(target))return;
   const evidence=heading?{...src,content:src.title}:src;
-  const passage=validator.confirmedExcerpt(evidence,target,candidate);
-  if(!passage){record('evidence_rejected',{candidate,source:src.url});return;}
+  let reason='UNSPECIFIED';
+  const passage=validator.confirmedExcerpt(evidence,target,candidate,r=>{reason=r;});
+  if(!passage){record('evidence_rejected',{candidate,source:src.url,reason});return;}
   // A parenthetical attached to one song cannot establish a comparison
   // with a different song listed elsewhere in the same sentence.
   for(const m of passage.matchAll(/\(([^()]*)\)/g)){
