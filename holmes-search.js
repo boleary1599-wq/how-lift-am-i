@@ -64,12 +64,13 @@ function candidatesFromQuotes(source,target){
  return [...names.values()];
 }
 async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
- const found=new Map(), proposals=new Map();
+ const found=new Map(), proposals=new Map(), diagnostics=[];
+ const record=(stage,details)=>{if(diagnostics.length<1000)diagnostics.push({stage,...details});};
  function accept(src,candidate,heading=false){
   if(!candidate?.title||!candidate?.artist||pairKey(candidate)===pairKey(target))return;
   const evidence=heading?{...src,content:src.title}:src;
   const passage=validator.confirmedExcerpt(evidence,target,candidate);
-  if(!passage)return;
+  if(!passage){record('evidence_rejected',{candidate,source:src.url});return;}
   // A parenthetical attached to one song cannot establish a comparison
   // with a different song listed elsewhere in the same sentence.
   for(const m of passage.matchAll(/\(([^()]*)\)/g)){
@@ -77,7 +78,7 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
    const before=passage.slice(0,m.index).trim();
    const attached=norm(before).endsWith(norm(target.title))?target:norm(before).endsWith(norm(candidate.title))?candidate:null;
    const other=attached===target?candidate:target;
-   if(attached&&!has(m[1],other.title)&&!cue.test(before))return;
+   if(attached&&!has(m[1],other.title)&&!cue.test(before)){record('adjacent_title_rejected',{candidate,source:src.url});return;}
   }
   const k=pairKey(candidate)+'|'+src.url;
   if(found.has(k))return;
@@ -105,16 +106,18 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
  for(const p of [...wiki,...web]){
   if(!stillCurrent())break;
   try{
+   record('lookup_started',{title:p.name,sources:p.sources.map(s=>s.url)});
    const rows=await lookup(p.name,'');
+   record('lookup_result',{title:p.name,count:(rows||[]).length,exactMatches:(rows||[]).slice(0,30).filter(r=>norm(r.title)===norm(p.name)).map(r=>({title:r.title,artist:r.artist}))});
    for(const row of (rows||[]).slice(0,30)){
     if(norm(row.title)!==norm(p.name))continue;
     for(const src of p.sources)accept(src,row);
    }
-  }catch{failures++}
+  }catch{failures++;record('lookup_failed',{title:p.name});}
  }
  const leads=[...found.values()];
  const unresolved=all.filter(p=>p.score>=2&&!leads.some(l=>norm(l.title)===norm(p.name))).map(p=>p.name);
- return {leads,catalogueFailures:failures,unresolved};
+ return {leads,catalogueFailures:failures,unresolved,diagnostics,proposedTitles:all.map(p=>({title:p.name,score:p.score,selected:wiki.includes(p)||web.includes(p)}))};
 }
 async function wikipedia(target,{fetcher,stillCurrent}){
  // Public MediaWiki text retrieval; no key, billing, audio or scraping.
