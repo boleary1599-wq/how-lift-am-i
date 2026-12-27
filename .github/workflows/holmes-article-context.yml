@@ -1,0 +1,27 @@
+name: H0lmes encyclopedia article discovery controls
+on:
+  push:
+    paths:
+      - 'holmes-search.js'
+      - 'candidate-report.js'
+      - 'lab/holmes-article-context-controls.cjs'
+      - '.github/workflows/holmes-article-context.yml'
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JavaScript syntax
+        run: |
+          node --check holmes-search.js
+          node --check candidate-report.js
+          node --check holmes-database.js
+          node --check lab/holmes-article-context-controls.cjs
+      - name: Article-subject evidence and false positives
+        run: node lab/holmes-article-context-controls.cjs
+      - name: Preserve existing candidate evidence controls
+        run: node lab/test-candidate-report.cjs
