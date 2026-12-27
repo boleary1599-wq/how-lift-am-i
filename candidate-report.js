@@ -31,6 +31,7 @@
   }
   return [...out];
  };
+ const artistMention=(text,artist)=>containsPhrase(text,artist)||(/^the\s+/i.test(artist)&&norm(artist.replace(/^the\s+/i,'')).length>=4&&containsPhrase(text,artist.replace(/^the\s+/i,'')));
  const titleMention=(text,title,source)=>{
   const context=" "+norm(text)+" ";
   return sourceTitleForms(source,title).some(form=>context.includes(" "+form+" "));
@@ -40,15 +41,18 @@
  const key=x=>norm(x.title)+"|"+norm(x.artist);
  const genericPageTitle=/^(home|homepage|search|search results|lyrics|song lyrics|untitled|page not found|404)$/i;
  function sourceQuality(src){
-  if(!src||typeof src.title!=="string"||src.title.trim().length<8||genericPageTitle.test(src.title.trim()))return "INSUFFICIENT_METADATA";
+  if(!src||typeof src.title!=="string"||genericPageTitle.test(src.title.trim()))return "INSUFFICIENT_METADATA";
   let u;try{u=new URL(src.url)}catch{return "INVALID_URL"}
   if(u.protocol!=="https:"||u.username||u.password)return "UNSAFE_URL";
+  // A short encyclopedia song title (e.g. a one-word article) is legitimate
+  // when the result has a specific article locator and substantial text.
+  if(src.title.trim().length<8&&!(src.title.trim().length>=3&&u.hostname==="en.wikipedia.org"&&(u.searchParams.has("curid")||u.pathname.startsWith("/wiki/"))&&String(src.content||src.snippet||"").length>=45))return "INSUFFICIENT_METADATA";
   return "PUBLIC_SOURCE_UNVERIFIED";
  }
  const hostKey=url=>{const h=new URL(url).hostname.toLowerCase().replace(/^www\\./,"");const parts=h.split(".");const twoLevel=new Set(["co.uk","org.uk","ac.uk","gov.uk","com.au","net.au","org.au","co.jp","co.nz","com.br","com.cn","com.sg"]);const suffix=parts.slice(-2).join(".");return parts.length>2&&twoLevel.has(suffix)?parts.slice(-3).join("."):parts.length>2?parts.slice(-2).join("."):h;};
  const contextualDomains=/(^|\.)(genius\.com|azlyrics\.com|musixmatch\.com|lyrics\.com|songlyrics\.com|reddit\.com|quora\.com)$/i;
  const relation=/\b(sounds? like|rip(?:s|ped)?(?: off)?|stole|stolen|steals|cop(?:y|ied|ies)|borrow(?:ed|s)?|lift(?:ed|s)?|resembl(?:es|ance)?|similar(?:ity)?|compar(?:e|es|ed|ison)|influenc(?:e|ed|es)?|inspir(?:e|ed|es)?|structur(?:e|al)|riff|interpolat(?:ed|ion)|sampl(?:e|ed|es|ing)|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
- const comparativeLink=/\b(?:sounds? like|similar to|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm)|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
+ const comparativeLink=/\b(?:sounds? like|similar to|similarity to|adapt(?:ed|s)? (?:the |its )?(?:riff|melody|rhythm|bassline)(?: and (?:riff|melody|rhythm|bassline))? from|resembl(?:es|ed)?|copies|copied|borrow(?:s|ed)? from|lift(?:s|ed)? from|based on|influenc(?:ed|es)? by|inspir(?:ed|es)? by|shares? (?:the |a )?(?:same )?(?:riff|melody|bassline|structure|chord|rhythm)|same (?:riff|melody|bassline|structure|chord|rhythm)|identical (?:riff|melody|bassline|structure|chord|rhythm)|had a lot to do with|had much to do with|owes? (?:a lot|much|something) to|shaped by|informed by)\b/i;
  const contextualMention=/\b(?:b-side|a-side|double a-side|follow(?:ed|ing)? single|previous single|next single|released before|released after|track listing|on the album|featured alongside|recorded alongside)\b/i;
  const negation=/\b(not|never|denied|no evidence|unrelated|coincidence|alleged|allegedly|rumou?r|might|could|may)\b/i;
 function explicitResemblanceAfterDispute(s){
@@ -64,7 +68,7 @@ function explicitResemblanceAfterDispute(s){
   const privateHost=host==="localhost"||host.endsWith(".localhost")||host.endsWith(".local")||host.endsWith(".internal")||host==="::1"||host.includes(":")||/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
   if(url.protocol!=="https:"||url.username||url.password||privateHost||contextualDomains.test(host))return null;
   const all=[src.title,src.content,src.snippet].filter(Boolean).join(" ");
-  if(!containsPhrase(all,target.artist)||!containsPhrase(all,candidate.artist)||!titleMention(all,target.title,src)||!titleMention(all,candidate.title,src))return null;
+  if(!artistMention(all,target.artist)||!artistMention(all,candidate.artist)||!titleMention(all,target.title,src)||!titleMention(all,candidate.title,src))return null;
   const body=String(src.content||src.snippet||"");
   // A named song article may refer to its subject as "the track" in a sample statement.
   const candidateArticle=norm(src.title).startsWith(norm(candidate.title)+" ")&&containsPhrase(src.title,candidate.artist);

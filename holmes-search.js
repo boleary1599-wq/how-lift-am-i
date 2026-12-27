@@ -4,7 +4,7 @@ const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N
 const has=(s,p)=>!!norm(p)&&(' '+norm(s)+' ').includes(' '+norm(p)+' ');
 const clean=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/&(?:quot|#34);/g,'"').replace(/&(?:apos|#39|#039);/g,"'").replace(/&amp;/g,'&').trim();
 const pairKey=x=>norm(x.title)+'|'+norm(x.artist);
-const cue=/\b(?:sounds? like|similar to|resembles?|borrow(?:s|ed)?|lift(?:s|ed)?|copied|stole|rip(?:s|ped)?(?: off)?|influenced by|inspired by|same riff|same melody|sampled|interpolated)\b/i;
+const cue=/\b(?:sounds? like|similar to|similarity to|adapt(?:ed|s)? (?:the |its )?(?:riff|melody|rhythm|bassline)|resembles?|borrow(?:s|ed)?|lift(?:s|ed)?|copied|stole|rip(?:s|ped)?(?: off)?|influenced by|inspired by|same riff|same melody|sampled|interpolated)\b/i;
 function publicUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!/^(localhost|\d+\.\d+\.\d+\.\d+|\[)/i.test(u.hostname)&&!/\.(?:local|internal|localhost)$/i.test(u.hostname)?u.href:null}catch{return null}}
 function normalizeResults(data){
  const rows=Array.isArray(data?.data?.web)?data.data.web:Array.isArray(data?.data)?data.data:null;
@@ -38,15 +38,30 @@ function articleSubject(source){
  if(!title||!artist||/^(?:song|single|album|film|television)$/i.test(artist))return null;
  return {title,artist};
 }
+// Propose titles, not artist identities. Prefer a direct relational sentence;
+// quoted non-comparison mentions remain low priority. No song-specific rules.
 function candidatesFromQuotes(source,target){
  const corpus=source.title+'\n'+source.content;
  if(!has(corpus,target.title)||!has(corpus,target.artist)||!cue.test(corpus))return [];
- const names=[];
- for(const m of corpus.matchAll(/["“]([^"”\n]{2,90})["”]|‘([^’\n]{2,90})’/g)){
-  const name=(m[1]||m[2]).trim(),n=norm(name);
-  if(n&&n!==norm(target.title)&&n!==norm(target.artist)&&name.split(/\s+/).length<=10&&!names.some(x=>norm(x)===n))names.push(name);
+ const names=new Map();
+ function add(raw,score){
+  const name=String(raw||'').trim().replace(/^[“”‘’"']+|[“”‘’"']+$/g,''),n=norm(name);
+  if(!n||n===norm(target.title)||n===norm(target.artist)||name.length>90||name.split(/\s+/).length>10)return;
+  if(!names.has(n)||names.get(n).score<score)names.set(n,{name,score});
  }
- return names;
+ for(const sentence of corpus.split(/\n+|(?<=[.!?])\s+(?=[A-Z])/)){
+  if(!has(sentence,target.title)||!cue.test(sentence))continue;
+  for(const m of sentence.matchAll(/["“]([^"”\n]{2,90})["”]|‘([^’\n]{2,90})’|(?:^|[\s(])'([^'\n]{2,90})'(?=$|[\s.,;:!?)])/g)){
+   const name=m[1]||m[2]||m[3];
+   // A direct-title comparison must have a relation in the same sentence.
+   add(name,2);
+  }
+  // Unquoted, title-cased phrase following an explicit musical comparison.
+  // Stop at lowercase prose, punctuation, or a new clause.
+  const relationTitle=/\b(?:similarity to|similar to|sounds? like|resembles?|adapt(?:ed|s)? (?:the |its )?(?:riff|melody|rhythm|bassline)(?: and (?:rhythm|riff|melody|bassline))? from)\s+(?:the (?:melody|riff|rhythm|bassline) of\s+)?((?:[A-Z][\p{L}\p{N}'’!-]*)(?:\s+(?:[A-Z][\p{L}\p{N}'’!-]*|to|be|a|an|the|of|in|and)){0,9})/gu;
+  for(const m of sentence.matchAll(relationTitle))add(m[1],3);
+ }
+ return [...names.values()];
 }
 async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
  const found=new Map(), proposals=new Map();
@@ -75,16 +90,16 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
   if(article)accept(src,article);
   const p=headingPair(src,target);
   if(p)accept(src,p,true);
-  for(const name of candidatesFromQuotes(src,target)){
+  for(const {name,score} of candidatesFromQuotes(src,target)){
    const k=norm(name);
-   if(!proposals.has(k))proposals.set(k,{name,sources:[]});
-   proposals.get(k).sources.push(src);
+   if(!proposals.has(k))proposals.set(k,{name,sources:[],score});
+   const p=proposals.get(k);p.score=Math.max(p.score,score);p.sources.push(src);
   }
  }
  // Look up at most four proposed titles per provider, never arbitrary phrases from unrelated pages.
  // Catalogue matches must also pass the existing strict documentary evidence check.
  let failures=0;
- const all=[...proposals.values()];
+ const all=[...proposals.values()].sort((a,b)=>b.score-a.score||b.sources.length-a.sources.length);
  const wiki=all.filter(p=>p.sources.some(s=>!s.providers||s.providers.includes('Wikipedia'))).slice(0,4);
  const web=all.filter(p=>p.sources.some(s=>s.providers?.includes('SearXNG'))&&!wiki.includes(p)).slice(0,4);
  for(const p of [...wiki,...web]){
@@ -97,7 +112,9 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
    }
   }catch{failures++}
  }
- return {leads:[...found.values()],catalogueFailures:failures};
+ const leads=[...found.values()];
+ const unresolved=all.filter(p=>p.score>=2&&!leads.some(l=>norm(l.title)===norm(p.name))).map(p=>p.name);
+ return {leads,catalogueFailures:failures,unresolved};
 }
 async function wikipedia(target,{fetcher,stillCurrent}){
  // Public MediaWiki text retrieval; no key, billing, audio or scraping.
@@ -173,9 +190,9 @@ function mergeSources(wiki,web){
  }
  return [...map.values()];
 }
-async function searxng(target,{fetcher,stillCurrent}){
+async function searxng(target,{fetcher,stillCurrent,followup=[]}){
  const title=String(target.title).replace(/["“”]/g,'').trim(),artist=String(target.artist).replace(/["“”]/g,'').trim();
- const queries=['"'+title+'" "'+artist+'"','"'+title+'" "'+artist+'" (riff OR melody OR similar OR borrowed OR inspired OR sampled)'];
+ const queries=followup.length?followup.map(name=>'"'+title+'" "'+artist+'" "'+name.replace(/["“”]/g,'')+'"'):['"'+title+'" "'+artist+'"','"'+title+'" "'+artist+'" (riff OR melody OR similar OR borrowed OR inspired OR sampled)'];
  const rows=[],engines=new Set(),upstreamFailures=new Set();let searchFailures=0;
  for(const q of queries){
   if(!stillCurrent())break;
@@ -202,11 +219,29 @@ async function search(target,{fetcher=fetch,lookup,validator,stillCurrent=()=>tr
  const status=(r,enabled)=>!enabled?{state:'off',count:0}:r.status==='rejected'?{state:'failed',count:0,failures:1}:{state:r.value.searchFailures||r.value.upstreamFailures?.length?'partial':'ok',count:r.value.sources.length,failures:r.value.searchFailures,engines:r.value.engines||[],upstreamFailures:r.value.upstreamFailures||[]};
  const providers={wikipedia:status(w,true),searxng:status(s,localSearch)};
  const wiki=w.status==='fulfilled'?w.value.sources:[],web=localSearch&&s.status==='fulfilled'?s.value.sources:[];
- const sources=stillCurrent()?mergeSources(wiki,web):[];
+ let sources=stillCurrent()?mergeSources(wiki,web):[];
  providers.searxng.count=mergeSources([],web).length;
- const searchFailures=(providers.wikipedia.failures||0)+(providers.searxng.failures||0)+(providers.searxng.upstreamFailures?.length||0);
+ let searchFailures=(providers.wikipedia.failures||0)+(providers.searxng.failures||0)+(providers.searxng.upstreamFailures?.length||0);
  if(!stillCurrent())return {sources:[],leads:[],catalogueFailures:0,searchFailures,providers};
- return {sources,...await extract(sources,target,lookup,validator,stillCurrent),searchFailures,providers};
+ // Ask the web provider only about song names actually observed in an
+ // explicit comparison, not a preselected benchmark answer or guessed artist.
+ const lookupCache=new Map();
+ const cachedLookup=(title,artist)=>{const k=norm(title)+'|'+norm(artist);if(!lookupCache.has(k))lookupCache.set(k,Promise.resolve().then(()=>lookup(title,artist)));return lookupCache.get(k);};
+ let result=await extract(sources,target,cachedLookup,validator,stillCurrent);
+ const observed=result.unresolved.slice(0,2);
+ if(localSearch&&providers.searxng.state!=='failed'&&observed.length&&stillCurrent()){
+  try{
+   const followup=await searxng(target,{...opts,followup:observed});
+   sources=mergeSources(wiki,[...web,...followup.sources]);
+   providers.searxng.count=mergeSources([], [...web,...followup.sources]).length;
+   providers.searxng.engines=[...new Set([...providers.searxng.engines,...followup.engines])];
+   providers.searxng.upstreamFailures=[...new Set([...providers.searxng.upstreamFailures,...followup.upstreamFailures])];
+   if(followup.searchFailures||followup.upstreamFailures.length)providers.searxng.state='partial';
+   searchFailures+=followup.searchFailures+followup.upstreamFailures.length;
+   if(stillCurrent())result=await extract(sources,target,cachedLookup,validator,stillCurrent);
+  }catch{searchFailures++;providers.searxng.state='partial';}
+ }
+ return {sources,...result,searchFailures,providers,followupTitles:observed};
 }
 const api={search,extract,normalizeResults,headingPair,mergeSources};
 root.HowLiftSearch=api;

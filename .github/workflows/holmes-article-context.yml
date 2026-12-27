@@ -6,6 +6,7 @@ on:
       - 'candidate-report.js'
       - 'lab/holmes-article-context-controls.cjs'
       - 'lab/holmes-parallel-controls.cjs'
+      - 'lab/holmes-context-controls.cjs'
       - 'lab/holmes-local-bridge.py'
       - '.github/workflows/holmes-article-context.yml'
   workflow_dispatch:
@@ -27,5 +28,7 @@ jobs:
         run: node lab/holmes-article-context-controls.cjs
       - name: Parallel provider and failure controls
         run: node lab/holmes-parallel-controls.cjs
+      - name: Contextual comparison recovery controls
+        run: node lab/holmes-context-controls.cjs
       - name: Preserve existing candidate evidence controls
         run: node lab/test-candidate-report.cjs

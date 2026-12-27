@@ -85,7 +85,7 @@ function build(){
  $('status').textContent='Research links ready. Enter a comparison song in Merl1n to continue even without documentary findings. Select the recording to run H0lmes research.';update()
 }
 function feedback(message,showResults=false){
- const status=$('status');status.textContent=message?'H0lmes build 2026.12.27d · '+message:'';
+ const status=$('status');status.textContent=message?'H0lmes build 2026.12.27e · '+message:'';
  if(showResults){
   const link=add(status,'a','View recordings');link.href='#catalogue-options';
   link.addEventListener('click',e=>{
