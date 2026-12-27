@@ -56,7 +56,7 @@ function update(){
   const rows=active.filter(l=>kinds.includes(l.kind));if(heading==='OTHER CONTEXT'&&!rows.length)continue;
   const panel=findings||box;
   add(panel,'h3',heading);
-  if(!rows.length&&target)add(panel,'p',researchState==='running'?'Searching documentary sources…':researchState==='done'?'No supported findings in this category.':researchState==='failed'?'Research unavailable — not a negative finding.':'No findings yet — research not completed.');
+  if(!rows.length&&target)add(panel,'p',researchState==='running'?'Searching documentary sources…':researchState==='done'?'No supported findings in this category.':researchState==='partial'?'Partial research — no supported findings in this category; not a negative finding.':researchState==='failed'?'Research unavailable — not a negative finding.':'No findings yet — research not completed.');
   for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);
    const candidateKey=key(l.candidate);
    if(comparable(l)&&!shownCandidates.has(candidateKey)){
@@ -68,11 +68,11 @@ function update(){
    }
   }
  }
- if(retrievedSources.length){const panel=findings||box;add(panel,'h3','Retrieved sources — not verified comparisons');for(const s of retrievedSources){const url=safeUrl(s.url);if(!url)continue;const p=add(panel,'p','');const a=add(p,'a',String(s.title||url));a.href=url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',String(s.content||'').slice(0,160));}}
+ if(retrievedSources.length){const panel=findings||box;add(panel,'h3','Retrieved sources — not verified comparisons');for(const s of retrievedSources){const url=safeUrl(s.url);if(!url)continue;const p=add(panel,'p','');const a=add(p,'a',String(s.title||url)+(s.providers?.length?' ['+s.providers.join(' + ')+']':''));a.href=url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',String(s.content||'').slice(0,160));}}
  if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
  const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
  const progress=$('department-progress');progress.replaceChildren();
- const states=[['H0lmes',!target?'Waiting for song':active.length?'Sources submitted (unverified)':researchState==='running'?'Searching sources…':researchState==='done'?'Research returned; no supported comparison leads':researchState==='failed'?'Research unavailable':'No documentary leads submitted — musical investigation can continue'],['Merl1n',candidateField.value.trim()?'Comparison selected — local workflow':'Enter comparison song in Merl1n; documentary lead not required'],['Sp0ck',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['Datab%se',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
+ const states=[['H0lmes',!target?'Waiting for song':active.length?'Sources submitted (unverified)':researchState==='running'?'Searching sources…':researchState==='done'?'Research returned; no supported comparison leads':researchState==='partial'?'Partial documentary research — no supported leads':researchState==='failed'?'Research unavailable':'No documentary leads submitted — musical investigation can continue'],['Merl1n',candidateField.value.trim()?'Comparison selected — local workflow':'Enter comparison song in Merl1n; documentary lead not required'],['Sp0ck',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['Datab%se',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
  for(const [name,state] of states)add(progress,'li',name+' — '+state);
  $('db-synthesis').textContent=aligned?'Matching song labels in both reports. Copying, direction, rarity and infringement remain unestablished; no calibrated lift rating.':report?'No matching source lead for the imported song pair. No combined finding or calibrated lift rating.':'Musical investigation can proceed without documentary leads. No legal conclusion or calibrated lift rating.';
 }
@@ -85,7 +85,7 @@ function build(){
  $('status').textContent='Research links ready. Enter a comparison song in Merl1n to continue even without documentary findings. Select the recording to run H0lmes research.';update()
 }
 function feedback(message,showResults=false){
- const status=$('status');status.textContent=message?'H0lmes build 2026.12.27b · '+message:'';
+ const status=$('status');status.textContent=message?'H0lmes build 2026.12.27c · '+message:'';
  if(showResults){
   const link=add(status,'a','View recordings');link.href='#catalogue-options';
   link.addEventListener('click',e=>{
@@ -110,7 +110,7 @@ async function investigate(){
  const run=++researchRun;researchState='running';retrievedSources=[];update();feedback('H0lmes is searching documentary sources…');
  try{
  const current=()=>run===researchRun&&key(target)===key(label());
- const data=await window.HowLiftSearch.search({title,artist},{lookup:findRecordings,validator:window.HowLiftCandidates,stillCurrent:current});
+ const data=await window.HowLiftSearch.search({title,artist},{lookup:findRecordings,validator:window.HowLiftCandidates,stillCurrent:current,localSearch:location.origin==='http://127.0.0.1:8890'||new URLSearchParams(location.search).get('localSearch')==='1'});
  if(!current())return;
  retrievedSources=data.sources;
  for(const x of data.leads){
@@ -119,10 +119,10 @@ async function investigate(){
   if(leads.some(l=>key(l.target)===key(target)&&key(l.candidate)===key(candidate)&&l.url===url))continue;
   leads.push({target,candidate,url,note:x.source.content,kind:x.kind});
  }
- researchState=(data.catalogueFailures||data.searchFailures)?'failed':'done';update();
+ researchState=(data.providers.wikipedia.state==='failed'&&['failed','off'].includes(data.providers.searxng.state))?'failed':(data.catalogueFailures||data.searchFailures)?'partial':'done';update();
  const active=leads.filter(l=>key(l.target)===key(target)&&comparable(l));
  if(!candidateField.value.trim()&&active.length)selectCandidate(active[0]);
- feedback(((data.catalogueFailures||data.searchFailures)?'Some source or candidate lookups failed. ':'')+'Retrieved encyclopedia sources: '+retrievedSources.length+'; linked comparison leads: '+active.length+'.'+(!active.length?' No song-specific evidence passed the checks. Broad web search links are available; enter a candidate manually if needed.':''));
+ feedback(((data.catalogueFailures||data.searchFailures)?'Some source or candidate lookups failed. ':'')+'Wikipedia: '+data.providers.wikipedia.count+' ('+data.providers.wikipedia.state+'); SearXNG: '+data.providers.searxng.count+' ('+data.providers.searxng.state+(data.providers.searxng.upstreamFailures?.length?'; unavailable engines: '+data.providers.searxng.upstreamFailures.join(', '):'')+'); unique retrieved sources: '+retrievedSources.length+'; linked comparison leads: '+active.length+'.'+(!active.length?' No song-specific evidence passed the checks. Broad web search links are available; enter a candidate manually if needed.':''));
  }catch(err){if(run!==researchRun)return;researchState='failed';update();feedback('H0lmes research unavailable: '+err.message+'. The free manual research links remain available.');}
 }
 

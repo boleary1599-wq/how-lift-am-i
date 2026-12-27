@@ -4,7 +4,7 @@ const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N
 const has=(s,p)=>!!norm(p)&&(' '+norm(s)+' ').includes(' '+norm(p)+' ');
 const clean=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/&(?:quot|#34);/g,'"').replace(/&(?:apos|#39|#039);/g,"'").replace(/&amp;/g,'&').trim();
 const pairKey=x=>norm(x.title)+'|'+norm(x.artist);
-const cue=/\b(?:sounds? like|similar to|resembles?|borrow(?:s|ed)?|lift(?:s|ed)?|copied|stole|ripped off|influenced by|inspired by|same riff|same melody|sampled|interpolated)\b/i;
+const cue=/\b(?:sounds? like|similar to|resembles?|borrow(?:s|ed)?|lift(?:s|ed)?|copied|stole|rip(?:s|ped)?(?: off)?|influenced by|inspired by|same riff|same melody|sampled|interpolated)\b/i;
 function publicUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!/^(localhost|\d+\.\d+\.\d+\.\d+|\[)/i.test(u.hostname)&&!/\.(?:local|internal|localhost)$/i.test(u.hostname)?u.href:null}catch{return null}}
 function normalizeResults(data){
  const rows=Array.isArray(data?.data?.web)?data.data.web:Array.isArray(data?.data)?data.data:null;
@@ -87,7 +87,7 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
  }
  return {leads:[...found.values()],catalogueFailures:failures};
 }
-async function search(target,{fetcher=fetch,lookup,validator,stillCurrent=()=>true}={}){
+async function wikipedia(target,{fetcher,stillCurrent}){
  // Public MediaWiki text retrieval; no key, billing, audio or scraping.
  const title=String(target.title||'').replace(/["“”]/g,'').trim(),artist=String(target.artist||'').replace(/["“”]/g,'').trim();
  if(!title||!artist)throw Error('Enter a song and artist');
@@ -101,7 +101,7 @@ async function search(target,{fetcher=fetch,lookup,validator,stillCurrent=()=>tr
  const sources=new Map();
  let searchFailures=0;
  for(const query of ['"'+title+'" "'+artist+'"','"'+title+'" "'+artist+'" (riff OR melody OR similar OR borrowed OR sampled)']){
-  if(!stillCurrent())return {sources:[],leads:[],catalogueFailures:0,searchFailures};
+  if(!stillCurrent())return {sources:[],searchFailures};
   try{
    const data=await request({action:'query',list:'search',srsearch:query,srlimit:'6',srprop:'snippet'});
    if(!Array.isArray(data.query?.search))throw Error('Invalid Wikipedia response');
@@ -133,11 +133,70 @@ async function search(target,{fetcher=fetch,lookup,validator,stillCurrent=()=>tr
   }));
   searchFailures+=settled.filter(x=>x.status==='rejected').length;
  }
- if(!stillCurrent())return {sources:[],leads:[],catalogueFailures:0,searchFailures};
+ if(!stillCurrent())return {sources:[],searchFailures};
  const rows=[...sources.values()];
- return {sources:rows,...await extract(rows,target,lookup,validator,stillCurrent),searchFailures};
+ return {sources:rows,searchFailures};
 }
-const api={search,extract,normalizeResults,headingPair};
+// The loopback adapter is explicitly enabled on the local app or by the owner.
+const localEndpoint='http://127.0.0.1:8890/api/search';
+function canonicalUrl(value){
+ const u=new URL(value);u.hash='';
+ for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k)||/^(fbclid|gclid|msclkid)$/i.test(k))u.searchParams.delete(k);
+ u.searchParams.sort();return u.href;
+}
+function mergeSources(wiki,web){
+ const map=new Map(),wikiTitles=new Map();
+ for(const s of wiki){const key=canonicalUrl(s.url);map.set(key,{...s,providers:['Wikipedia']});wikiTitles.set(norm(s.title),key);}
+ for(const s of web){
+  let key=canonicalUrl(s.url);
+  const u=new URL(key);
+  if(u.hostname==='en.wikipedia.org'&&u.pathname.startsWith('/wiki/')){
+   try{const title=decodeURIComponent(u.pathname.slice(6)).replace(/_/g,' ');key=wikiTitles.get(norm(title))||key}catch{}
+  }
+  const old=map.get(key);
+  if(old){if(!old.providers.includes('SearXNG'))old.providers.push('SearXNG');
+   // Retain the Wikipedia article title and evidence; add distinct snippets.
+   if(s.content&&!old.content.includes(s.content))old.content=(old.content+'\n'+s.content).slice(0,6000);
+  }else map.set(key,{...s,url:key,providers:['SearXNG']});
+ }
+ return [...map.values()];
+}
+async function searxng(target,{fetcher,stillCurrent}){
+ const title=String(target.title).replace(/["“”]/g,'').trim(),artist=String(target.artist).replace(/["“”]/g,'').trim();
+ const queries=['"'+title+'" "'+artist+'"','"'+title+'" "'+artist+'" (riff OR melody OR similar OR borrowed OR inspired OR sampled)'];
+ const rows=[],engines=new Set(),upstreamFailures=new Set();let searchFailures=0;
+ for(const q of queries){
+  if(!stillCurrent())break;
+  try{
+   const res=await fetcher(localEndpoint+'?'+new URLSearchParams({q}),{credentials:'omit',headers:{'X-Lifted-Search':'1'},signal:AbortSignal.timeout(12000)});
+   if(!res.ok)throw Error('SearXNG HTTP '+res.status);
+   const d=await res.json();if(!Array.isArray(d.results))throw Error('Invalid SearXNG response');
+   for(const e of d.engines||[])if(typeof e==='string')engines.add(e);
+   for(const e of d.unresponsive_engines||[])if(Array.isArray(e)&&typeof e[0]==='string')upstreamFailures.add(e[0]);
+   for(const r of d.results.slice(0,20)){
+    const url=publicUrl(r.url);if(!url)continue;
+    const title=clean(r.title).slice(0,300),content=clean(r.content).slice(0,1800);
+    if(title||content)rows.push({url,title,content});
+   }
+  }catch{searchFailures++}
+ }
+ if(searchFailures===queries.length)throw Error('Local SearXNG unavailable');
+ return {sources:rows,searchFailures,engines:[...engines],upstreamFailures:[...upstreamFailures]};
+}
+async function search(target,{fetcher=fetch,lookup,validator,stillCurrent=()=>true,localSearch=false}={}){
+ if(!String(target.title||'').trim()||!String(target.artist||'').trim())throw Error('Enter a song and artist');
+ const opts={fetcher,stillCurrent};
+ const [w,s]=await Promise.allSettled([wikipedia(target,opts),localSearch?searxng(target,opts):Promise.resolve(null)]);
+ const status=(r,enabled)=>!enabled?{state:'off',count:0}:r.status==='rejected'?{state:'failed',count:0,failures:1}:{state:r.value.searchFailures||r.value.upstreamFailures?.length?'partial':'ok',count:r.value.sources.length,failures:r.value.searchFailures,engines:r.value.engines||[],upstreamFailures:r.value.upstreamFailures||[]};
+ const providers={wikipedia:status(w,true),searxng:status(s,localSearch)};
+ const wiki=w.status==='fulfilled'?w.value.sources:[],web=localSearch&&s.status==='fulfilled'?s.value.sources:[];
+ const sources=stillCurrent()?mergeSources(wiki,web):[];
+ providers.searxng.count=mergeSources([],web).length;
+ const searchFailures=(providers.wikipedia.failures||0)+(providers.searxng.failures||0)+(providers.searxng.upstreamFailures?.length||0);
+ if(!stillCurrent())return {sources:[],leads:[],catalogueFailures:0,searchFailures,providers};
+ return {sources,...await extract(sources,target,lookup,validator,stillCurrent),searchFailures,providers};
+}
+const api={search,extract,normalizeResults,headingPair,mergeSources};
 root.HowLiftSearch=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
