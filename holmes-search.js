@@ -28,6 +28,16 @@ function headingPair(source,target){
  if(pairKey(b)===pairKey(target)&&pairKey(a)!==pairKey(target))return a;
  return null;
 }
+// Infer the subject recording only from a source's explicit encyclopaedia
+// article heading, e.g. "Song Title (Band song)". This merely proposes a
+// candidate; confirmedExcerpt must independently qualify an actual sentence.
+function articleSubject(source){
+ const match=String(source.title||'').match(/^(.{2,110}?)\\s+\\((.{2,100}?) song\\)$/i);
+ if(!match)return null;
+ const title=match[1].trim(),artist=match[2].replace(/^the song by\\s+/i,'').trim();
+ if(!title||!artist||/^(?:song|single|album|film|television)$/i.test(artist))return null;
+ return {title,artist};
+}
 function candidatesFromQuotes(source,target){
  const corpus=source.title+'\n'+source.content;
  if(!has(corpus,target.title)||!has(corpus,target.artist)||!cue.test(corpus))return [];
@@ -52,6 +62,8 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
   found.set(k,{...candidate,source:{...src,content:passage.slice(0,500)},kind,heading});
  }
  for(const src of sources){
+  const article=articleSubject(src);
+  if(article)accept(src,article);
   const p=headingPair(src,target);
   if(p)accept(src,p,true);
   for(const name of candidatesFromQuotes(src,target)){
