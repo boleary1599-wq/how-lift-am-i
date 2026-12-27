@@ -2263,3 +2263,7 @@ Commit `141ea5934e29f75a48136c3f9309bbd4e448a611`: bounded extraction diagnostic
 
 ### Validator diagnostic extension — 2026-12-27
 Commits dd135f483a31f4cf9d1e7ed580cdfe632dcb13ab and 12599a6f172ff21617c3d58f6585ed8776759c0d add optional rejection callback and wire it into extraction diagnostics. Both files exact readback verified. No intended acceptance changes. Editor challenge: sentence-level rejection remains aggregate; UI and runtime controls still pending. No live discovery improvement claimed.
+
+
+### H0lmes diagnostics UI — 2026-12-27
+Commit 8c1a89577cb22aebf372236f14d886fef324afa0 adds collapsible technical diagnostics below search status, rendered as text, cleared on input/new investigation. Exact source readback verified. Editor challenge: raw JSON is technical, only final extraction pass displayed, browser/cache and runtime controls not verified. No live improvement claimed.
