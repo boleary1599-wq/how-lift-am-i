@@ -36,10 +36,10 @@ function selectCandidate(lead){
 }
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
 function add(parent,tag,text){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
-function recordingCard(parent,name,description,cover){
+function recordingCard(parent,name,description,cover,automatic=false){
  const card=add(parent,'article','');card.className='evidence-panel';
  add(card,'h4',name);if(cover){const img=document.createElement('img');img.src=cover;img.alt='User-supplied cover for '+name;img.width=96;img.height=96;img.style.objectFit='contain';card.append(img);}else add(card,'p','Cover unavailable.');
- add(card,'p',description||'Description unavailable.');add(card,'small','User-supplied recording details; identity not independently verified.');
+ add(card,'p',description||'Description unavailable.');add(card,'small',automatic?'Automatically proposed recording; identity not independently verified.':'User-supplied recording details; identity not independently verified.');
 }
 function localCover(id){const f=$(id).files[0];if(!f)return null;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>2097152)throw Error('Cover must be PNG, JPEG or WebP, up to 2 MB.');return f;}
 function update(){
@@ -57,7 +57,7 @@ function update(){
   const panel=findings||box;
   add(panel,'h3',heading);
   if(!rows.length&&target)add(panel,'p',researchState==='running'?'Searching documentary sources…':researchState==='done'?'No supported findings in this category.':researchState==='partial'?'Partial research — no supported findings in this category; not a negative finding.':researchState==='failed'?'Research unavailable — not a negative finding.':'No findings yet — research not completed.');
-  for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);
+  for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover,l.automatic);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);
    const candidateKey=key(l.candidate);
    if(comparable(l)&&!shownCandidates.has(candidateKey)){
     shownCandidates.add(candidateKey);
@@ -85,7 +85,7 @@ function build(){
  $('status').textContent='Research links ready. Enter a comparison song in Merl1n to continue even without documentary findings. Select the recording to run H0lmes research.';update()
 }
 function feedback(message,showResults=false){
- const status=$('status');status.textContent=message?'H0lmes build 2026.12.27c · '+message:'';
+ const status=$('status');status.textContent=message?'H0lmes build 2026.12.27d · '+message:'';
  if(showResults){
   const link=add(status,'a','View recordings');link.href='#catalogue-options';
   link.addEventListener('click',e=>{
@@ -117,7 +117,7 @@ async function investigate(){
   const url=safeUrl(x.source.url),candidate=x.title+' — '+x.artist;
   if(!url||!x.source.content||leads.length>=100)continue;
   if(leads.some(l=>key(l.target)===key(target)&&key(l.candidate)===key(candidate)&&l.url===url))continue;
-  leads.push({target,candidate,url,note:x.source.content,kind:x.kind});
+  leads.push({target,candidate,url,note:x.source.content,kind:x.kind,automatic:true});
  }
  researchState=(data.providers.wikipedia.state==='failed'&&['failed','off'].includes(data.providers.searxng.state))?'failed':(data.catalogueFailures||data.searchFailures)?'partial':'done';update();
  const active=leads.filter(l=>key(l.target)===key(target)&&comparable(l));

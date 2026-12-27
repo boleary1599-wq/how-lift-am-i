@@ -55,6 +55,15 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
   const evidence=heading?{...src,content:src.title}:src;
   const passage=validator.confirmedExcerpt(evidence,target,candidate);
   if(!passage)return;
+  // A parenthetical attached to one song cannot establish a comparison
+  // with a different song listed elsewhere in the same sentence.
+  for(const m of passage.matchAll(/\(([^()]*)\)/g)){
+   if(!cue.test(m[1]))continue;
+   const before=passage.slice(0,m.index).trim();
+   const attached=norm(before).endsWith(norm(target.title))?target:norm(before).endsWith(norm(candidate.title))?candidate:null;
+   const other=attached===target?candidate:target;
+   if(attached&&!has(m[1],other.title)&&!cue.test(before))return;
+  }
   const k=pairKey(candidate)+'|'+src.url;
   if(found.has(k))return;
   // A headline is an attributed comparison, not measured similarity.
@@ -72,10 +81,13 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
    proposals.get(k).sources.push(src);
   }
  }
- // Look up at most four proposed titles, never arbitrary phrases from unrelated pages.
+ // Look up at most four proposed titles per provider, never arbitrary phrases from unrelated pages.
  // Catalogue matches must also pass the existing strict documentary evidence check.
  let failures=0;
- for(const p of [...proposals.values()].slice(0,4)){
+ const all=[...proposals.values()];
+ const wiki=all.filter(p=>p.sources.some(s=>!s.providers||s.providers.includes('Wikipedia'))).slice(0,4);
+ const web=all.filter(p=>p.sources.some(s=>s.providers?.includes('SearXNG'))&&!wiki.includes(p)).slice(0,4);
+ for(const p of [...wiki,...web]){
   if(!stillCurrent())break;
   try{
    const rows=await lookup(p.name,'');

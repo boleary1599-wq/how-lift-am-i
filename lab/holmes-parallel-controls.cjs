@@ -46,5 +46,11 @@ const options={lookup:async t=>[{title:t,artist:'Pavement'}],validator:V,localSe
    started=true;resolveWiki();return {ok:true,json:async()=>({results:[]})};
  }});
  assert.ok(started);assert.equal(r.sources.length,0);
+ // Actual live false-positive shape: adjacent song in a list, not a named comparison.
+ const listing={url:'https://example.org/review',title:'The Fall album guide',content:'The guitar riffs of opener "Pay Your Rates," the urgent dissonance of "New Face In Hell" (whose riff was borrowed a decade later by Pavement), or the closing song.'};
+ assert.ok(V.confirmedExcerpt(listing,target,{title:'Pay Your Rates',artist:'The Fall'}),'fixture reproduces earlier permissive validator');
+ const falsePair=await H.extract([listing],target,async t=>[{title:'Pay Your Rates',artist:'The Fall'}],V);
+ assert.equal(falsePair.leads.length,0,'unrelated adjacent song rejected');
+ console.log('PASS: observed adjacent-song false-positive regression');
  console.log('PASS: parallel start, merge/tracking dedup, provenance, both documentary fixture leads, independent provider failures, upstream partial, opt-out.');
 })().catch(e=>{console.error(e);process.exitCode=1});
