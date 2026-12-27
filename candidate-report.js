@@ -61,14 +61,20 @@ function explicitResemblanceAfterDispute(s){
  const [dispute,affirmation]=parts;
  return /\b(?:denied|denies|disputed|disputes)\b/i.test(dispute)&&/\b(?:copying|borrowing|plagiarism|theft)\b/i.test(dispute)&&!/\b(?:not|never|no|denied|denies|might|could|may|alleged|unrelated|coincidence)\b/i.test(affirmation)&&/\b(?:same|identical|similar)\s+(?:guitar\s+)?(?:riff|melody|bassline|rhythm|chord progression)\b/i.test(affirmation);
 }
- function confirmedExcerpt(src,target,candidate){
-  if(sourceQuality(src)!=="PUBLIC_SOURCE_UNVERIFIED")return null;
+ function confirmedExcerpt(src,target,candidate,diagnostic){
+  const reject=reason=>{if(typeof diagnostic==='function')diagnostic(reason);return null;};
+  if(sourceQuality(src)!=="PUBLIC_SOURCE_UNVERIFIED")return reject(sourceQuality(src));
   let url;try{url=new URL(src.url)}catch{return null}
   const host=url.hostname.toLowerCase().replace(/^\[|\]$/g,"");
   const privateHost=host==="localhost"||host.endsWith(".localhost")||host.endsWith(".local")||host.endsWith(".internal")||host==="::1"||host.includes(":")||/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
-  if(url.protocol!=="https:"||url.username||url.password||privateHost||contextualDomains.test(host))return null;
+  if(url.protocol!=="https:"||url.username||url.password||privateHost||contextualDomains.test(host))return reject("SOURCE_EXCLUDED");
   const all=[src.title,src.content,src.snippet].filter(Boolean).join(" ");
-  if(!artistMention(all,target.artist)||!artistMention(all,candidate.artist)||!titleMention(all,target.title,src)||!titleMention(all,candidate.title,src))return null;
+  const missing=[];
+  if(!artistMention(all,target.artist))missing.push("TARGET_ARTIST_MISSING");
+  if(!artistMention(all,candidate.artist))missing.push("CANDIDATE_ARTIST_MISSING");
+  if(!titleMention(all,target.title,src))missing.push("TARGET_TITLE_MISSING");
+  if(!titleMention(all,candidate.title,src))missing.push("CANDIDATE_TITLE_MISSING");
+  if(missing.length)return reject(missing.join(","));
   const body=String(src.content||src.snippet||"");
   // A named song article may refer to its subject as "the track" in a sample statement.
   const candidateArticle=norm(src.title).startsWith(norm(candidate.title)+" ")&&containsPhrase(src.title,candidate.artist);
@@ -101,7 +107,7 @@ function explicitResemblanceAfterDispute(s){
    if(influence&&!/\b(?:time signatures?|metres?|meters?|rhythm|rhythmic|chords?|melody|melodic|riff|bassline|harmon(?:y|ic)|structure|syncopation)\b/i.test(nearby))continue;
    return influence?nearby:sentence;
   }
-  return null;
+  return reject("NO_QUALIFYING_COMPARISON_SENTENCE");
  }
  // Source-supported specificity is not the same as the model's claimed feature.
  // A bass-line article cannot be evidence of a vocal-melody match.
