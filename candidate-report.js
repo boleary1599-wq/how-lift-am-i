@@ -73,7 +73,12 @@ function explicitResemblanceAfterDispute(s){
    const sentence=sentences[i],nearby=sentence+" "+(sentences[i+1]||"");
    const n=norm(sentence);
    const articlePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(sentence.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(sentence);
-   if(!titleMention(n,target.title,src)||!(titleMention(n,candidate.title,src)||articlePronoun)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
+   // An explicitly named musical feature in a song-specific article can refer to
+   // that article's subject without repeating its title in the sentence.
+   // This is only source-attributed context, never a measured match.
+   const articleFeature=candidateArticle&&titleMention(sentence,target.title,src)&&containsPhrase(sentence,target.artist)&&/\b(?:the|its|this song'?s)\s+(?:opening\s+|main\s+)?(?:riff|melody|bassline|rhythm|chord progression)\b/i.test(sentence)&&/\b(?:inspired by|borrowed from|based on|similar to|sounds like|resembles)\b/i.test(sentence);
+
+   if(!titleMention(n,target.title,src)||!(titleMention(n,candidate.title,src)||articlePronoun||articleFeature)||!relation.test(sentence)||(negation.test(sentence)&&!explicitResemblanceAfterDispute(sentence)))continue;
    // The two recordings may share a title. Require BOTH artist names in
    // the comparative sentence, not merely somewhere on the same page.
    if(norm(target.title)===norm(candidate.title)&&(!containsPhrase(n,target.artist)||!containsPhrase(n,candidate.artist)))continue;
