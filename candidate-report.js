@@ -61,7 +61,50 @@ function explicitResemblanceAfterDispute(s){
  const [dispute,affirmation]=parts;
  return /\b(?:denied|denies|disputed|disputes)\b/i.test(dispute)&&/\b(?:copying|borrowing|plagiarism|theft)\b/i.test(dispute)&&!/\b(?:not|never|no|denied|denies|might|could|may|alleged|unrelated|coincidence)\b/i.test(affirmation)&&/\b(?:same|identical|similar)\s+(?:guitar\s+)?(?:riff|melody|bassline|rhythm|chord progression)\b/i.test(affirmation);
 }
- function confirmedExcerpt(src,target,candidate,diagnostic){
+ // An interview may identify a particular recording by explicitly naming
+ // its album and song, while omitting the recording artist from the excerpt.
+ // Accept context only when an independent public source explicitly identifies
+ // that exact album as an album by the catalogue artist.
+ const albumNorm=s=>norm(String(s||"").replace(/&/g," and "));
+ function albumAnchor(src,candidate){
+  const album=String(candidate?.album||"").trim();
+  const base=album.split(/:\s*(?=[^:]*\b(?:deluxe|expanded|remaster(?:ed)?|anniversary|edition|redux|reduxe|luxe)\b)/i)[0].trim();
+  if(!base||albumNorm(base).length<4)return null;
+  const body=String(src?.content||src?.snippet||"");
+  for(const m of body.matchAll(/\b(?:song|track)\s+(?:on|from)\s+(?:the album\s+)?([^"'“”‘’\n.;:]{2,100}?)\s+(?:called|titled)\s+["“‘']([^"”’'\n]{2,100})["”’']/gi)){
+   if(albumNorm(m[1])===albumNorm(base)&&norm(m[2])===norm(candidate.title))return m[1].trim();
+  }
+  return null;
+ }
+ function contextSourceAllowed(src){
+  if(sourceQuality(src)!=="PUBLIC_SOURCE_UNVERIFIED")return false;
+  try{const h=new URL(src.url).hostname.toLowerCase();
+   return !contextualDomains.test(h)&&!/(^|\.)(tvtropes\.org|facebook\.com|x\.com|twitter\.com|youtube\.com|everything2\.com)$/i.test(h)&&!/(?:^|\.)(?:localhost|local|internal)$/.test(h)&&!/[0-9]:|^\d{1,3}(?:\.\d{1,3}){3}$|^\[/.test(h)&&!/\b(?:lyrics|forum|fan wiki|discussion board)\b/i.test(src.title);
+  }catch{return false}
+ }
+ function recordingContext(src,candidate,otherSources){
+  if(!contextSourceAllowed(src))return null;
+  const album=albumAnchor(src,candidate);if(!album)return null;
+  const al=albumNorm(album),art=albumNorm(candidate.artist);
+  if(!art)return null;
+  for(const s of otherSources||[]){
+   if(!contextSourceAllowed(s)||hostKey(src.url)===hostKey(s.url))continue;
+   const body=String(s.content||s.snippet||"");
+   for(const sentence of body.split(/\n+|\.\s+/)){
+    if(negation.test(sentence))continue;
+    const n=albumNorm(sentence);
+    const esc=s=>s.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&");
+    // Require the named album itself to be the grammatical subject, not a
+    // nearby title in a list, review, comparison or another artist's credit.
+    const re=new RegExp("^"+esc(al)+" (?:is|was) (?:a |an |the )?(?:(?:studio|debut|live|first|second|third|fourth|fifth|sixth|full length|original) ){0,5}album by (?:the )?(?:(?:american|english|british|canadian|australian|irish|scottish|indie|alternative|rock|pop|punk|music|musical|band|group|artist|singer|songwriter) ){0,8}"+esc(art)+"(?: |$)","i");
+    const match=re.exec(n);
+    if(match&&!/^(?:and|with|featuring|or|versus|vs)\b/.test(n.slice(match[0].length).trim()))
+     return {album,artist:candidate.artist,url:s.url,title:s.title};
+   }
+  }
+  return null;
+ }
+ function confirmedExcerpt(src,target,candidate,diagnostic,contextSources=[]){
   const reject=reason=>{if(typeof diagnostic==='function')diagnostic(reason);return null;};
   if(sourceQuality(src)!=="PUBLIC_SOURCE_UNVERIFIED")return reject(sourceQuality(src));
   let url;try{url=new URL(src.url)}catch{return null}
@@ -71,7 +114,8 @@ function explicitResemblanceAfterDispute(s){
   const all=[src.title,src.content,src.snippet].filter(Boolean).join(" ");
   const missing=[];
   if(!artistMention(all,target.artist))missing.push("TARGET_ARTIST_MISSING");
-  if(!artistMention(all,candidate.artist))missing.push("CANDIDATE_ARTIST_MISSING");
+  const requiresContext=!artistMention(all,candidate.artist);
+  if(requiresContext&&!recordingContext(src,candidate,contextSources))missing.push("CANDIDATE_ARTIST_MISSING");
   if(!titleMention(all,target.title,src))missing.push("TARGET_TITLE_MISSING");
   if(!titleMention(all,candidate.title,src))missing.push("CANDIDATE_TITLE_MISSING");
   if(missing.length)return reject(missing.join(","));
@@ -82,6 +126,7 @@ function explicitResemblanceAfterDispute(s){
   for(let i=0;i<sentences.length;i++){
    const sentence=sentences[i],nearby=sentence+" "+(sentences[i+1]||"");
    const n=norm(sentence);
+   if(requiresContext&&!albumAnchor({...src,content:sentence},candidate))continue;
    const articlePronoun=candidateArticle&&/^(?:the|this|that) (?:track|song|recording)\b/i.test(sentence.trim())&&/\bsampl(?:e|ed|es|ing)\b/i.test(sentence);
    // An explicitly named musical feature in a song-specific article can refer to
    // that article's subject without repeating its title in the sentence.
@@ -261,7 +306,7 @@ function explicitResemblanceAfterDispute(s){
   if(entries.some(x=>!x.documented))return {label:"LISTENING HYPOTHESIS",explanation:"An AI-generated comparison to investigate; neither published evidence nor audio measurements establish a match."};
   return {label:"INCONCLUSIVE — NO QUALIFIED COMPARISON",explanation:"No proposed song-to-song comparison passed the source or musical-specificity checks. This does not establish originality; no recording-to-recording audio comparison was performed."};
  }
- const api={hypothesisRejectionReasons,excerptQuality,selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,supportedMusicalPriority,documentaryFinding};
+ const api={hypothesisRejectionReasons,excerptQuality,selectReportCandidates,confirmedExcerpt,sourceQuality,musicalPriority,evidenceSpecificity,sourceMusicalDimension,supportedMusicalPriority,documentaryFinding,albumAnchor,recordingContext};
  root.HowLiftCandidates=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
