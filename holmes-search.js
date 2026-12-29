@@ -64,14 +64,21 @@ function candidatesFromQuotes(source,target){
  return [...names.values()];
 }
 async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
- const found=new Map(), proposals=new Map(), diagnostics=[];
+ const found=new Map(), proposals=new Map(), diagnostics=[], contextRequests=new Map();
  const record=(stage,details)=>{if(diagnostics.length<1000)diagnostics.push({stage,...details});};
  function accept(src,candidate,heading=false){
   if(!candidate?.title||!candidate?.artist||pairKey(candidate)===pairKey(target))return;
   const evidence=heading?{...src,content:src.title}:src;
   let reason='UNSPECIFIED';
-  const passage=validator.confirmedExcerpt(evidence,target,candidate,r=>{reason=r;});
-  if(!passage){record('evidence_rejected',{candidate,source:src.url,reason});return;}
+  const context=validator.recordingContext?.(evidence,candidate,sources)||null;
+  const passage=validator.confirmedExcerpt(evidence,target,candidate,r=>{reason=r;},sources);
+  if(!passage){
+   if(reason==='CANDIDATE_ARTIST_MISSING'){
+    const album=validator.albumAnchor?.(evidence,candidate);
+    if(album&&!contextRequests.has(norm(candidate.title)))contextRequests.set(norm(candidate.title),{album,artist:candidate.artist});
+   }
+   record('evidence_rejected',{candidate,source:src.url,reason});return;
+  }
   // A parenthetical attached to one song cannot establish a comparison
   // with a different song listed elsewhere in the same sentence.
   for(const m of passage.matchAll(/\(([^()]*)\)/g)){
@@ -85,7 +92,8 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
   if(found.has(k))return;
   // A headline is an attributed comparison, not measured similarity.
   const kind='Comparison lead';
-  found.set(k,{...candidate,source:{...src,content:passage.slice(0,500)},kind,heading});
+  found.set(k,{...candidate,source:{...src,content:passage.slice(0,500)},kind,heading,...(context?{identityContext:context}:{})});
+  if(context)record("identity_context_accepted",{candidate,source:src.url,context});
  }
  for(const src of sources){
   const article=articleSubject(src);
@@ -118,7 +126,7 @@ async function extract(sources,target,lookup,validator,stillCurrent=()=>true){
  }
  const leads=[...found.values()];
  const unresolved=all.filter(p=>p.score>=2&&!leads.some(l=>norm(l.title)===norm(p.name))).map(p=>p.name);
- return {leads,catalogueFailures:failures,unresolved,diagnostics,proposedTitles:all.map(p=>({title:p.name,score:p.score,selected:wiki.includes(p)||web.includes(p)}))};
+ return {leads,catalogueFailures:failures,unresolved,diagnostics,contextRequests:Object.fromEntries(contextRequests),proposedTitles:all.map(p=>({title:p.name,score:p.score,selected:wiki.includes(p)||web.includes(p)}))};
 }
 async function wikipedia(target,{fetcher,stillCurrent}){
  // Public MediaWiki text retrieval; no key, billing, audio or scraping.
@@ -194,9 +202,9 @@ function mergeSources(wiki,web){
  }
  return [...map.values()];
 }
-async function searxng(target,{fetcher,stillCurrent,followup=[]}){
+async function searxng(target,{fetcher,stillCurrent,followup=[],contextRequests={}}){
  const title=String(target.title).replace(/["“”]/g,'').trim(),artist=String(target.artist).replace(/["“”]/g,'').trim();
- const queries=followup.length?followup.map(name=>'"'+title+'" "'+artist+'" "'+name.replace(/["“”]/g,'')+'"'):['"'+title+'" "'+artist+'"','"'+title+'" "'+artist+'" (riff OR melody OR similar OR borrowed OR inspired OR sampled)'];
+ const queries=followup.length?followup.map(name=>{const c=contextRequests[norm(name)];const quote=s=>'"'+String(s).replace(/["“”]/g,'').slice(0,100)+'"';return c?quote(c.album)+' '+quote(c.artist)+' album':quote(title)+' '+quote(artist)+' '+quote(name);}):['"'+title+'" "'+artist+'"','"'+title+'" "'+artist+'" (riff OR melody OR similar OR borrowed OR inspired OR sampled)'];
  const rows=[],engines=new Set(),upstreamFailures=new Set();let searchFailures=0;
  for(const q of queries){
   if(!stillCurrent())break;
@@ -235,7 +243,7 @@ async function search(target,{fetcher=fetch,lookup,validator,stillCurrent=()=>tr
  const observed=result.unresolved.slice(0,2);
  if(localSearch&&providers.searxng.state!=='failed'&&observed.length&&stillCurrent()){
   try{
-   const followup=await searxng(target,{...opts,followup:observed});
+   const followup=await searxng(target,{...opts,followup:observed,contextRequests:result.contextRequests});
    sources=mergeSources(wiki,[...web,...followup.sources]);
    providers.searxng.count=mergeSources([], [...web,...followup.sources]).length;
    providers.searxng.engines=[...new Set([...providers.searxng.engines,...followup.engines])];
