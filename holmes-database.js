@@ -57,7 +57,7 @@ function update(){
   const panel=findings||box;
   add(panel,'h3',heading);
   if(!rows.length&&target)add(panel,'p',researchState==='running'?'Searching documentary sources…':researchState==='done'?'No supported findings in this category.':researchState==='partial'?'Partial research — no supported findings in this category; not a negative finding.':researchState==='failed'?'Research unavailable — not a negative finding.':'No findings yet — research not completed.');
-  for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover,l.automatic);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);
+  for(const l of rows){recordingCard(panel,l.candidate,l.candidateDescription,l.candidateCover,l.automatic);const p=add(panel,'p',l.candidate+' — '+l.kind+' (unverified)');const a=add(p,'a',' · Source');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',l.note);if(l.identityUrl){const p=add(panel,'p','Recording identity context: ');const a=add(p,'a','Album/artist source (unverified)');a.href=l.identityUrl;a.target='_blank';a.rel='noopener noreferrer';}
    const candidateKey=key(l.candidate);
    if(comparable(l)&&!shownCandidates.has(candidateKey)){
     shownCandidates.add(candidateKey);
@@ -85,7 +85,7 @@ function build(){
  $('status').textContent='Research links ready. Enter a comparison song in Merl1n to continue even without documentary findings. Select the recording to run H0lmes research.';update()
 }
 function feedback(message,showResults=false){
- const status=$('status');status.textContent=message?'H0lmes build 2026.12.27e · '+message:'';
+ const status=$('status');status.textContent=message?'H0lmes build 2026.12.29a · '+message:'';
  if(showResults){
   const link=add(status,'a','View recordings');link.href='#catalogue-options';
   link.addEventListener('click',e=>{
@@ -121,7 +121,7 @@ async function investigate(){
   const url=safeUrl(x.source.url),candidate=x.title+' — '+x.artist;
   if(!url||!x.source.content||leads.length>=100)continue;
   if(leads.some(l=>key(l.target)===key(target)&&key(l.candidate)===key(candidate)&&l.url===url))continue;
-  leads.push({target,candidate,url,note:x.source.content,kind:x.kind,automatic:true});
+  leads.push({target,candidate,url,note:x.source.content,kind:x.kind,automatic:true,identityUrl:safeUrl(x.identityContext?.url||"")});
  }
  researchState=(data.providers.wikipedia.state==='failed'&&['failed','off'].includes(data.providers.searxng.state))?'failed':(data.catalogueFailures||data.searchFailures)?'partial':'done';update();
  $('status').after(diagnosticPanel);
