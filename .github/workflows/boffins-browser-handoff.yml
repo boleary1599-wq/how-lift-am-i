@@ -1,0 +1,29 @@
+name: Boffins browser handoff
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/boffins-browser-controls.cjs'
+      - '.github/workflows/boffins-browser-handoff.yml'
+      - 'index.html'
+      - 'holmes-database.js'
+      - 'lifted-workbench.js'
+      - 'local-audio.js'
+      - 'local-pitch.js'
+permissions:
+  contents: read
+jobs:
+  controlled-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependency
+        run: npm install --no-save --ignore-scripts playwright@1.55.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run actual browser handoff controls
+        run: node lab/boffins-browser-controls.cjs
