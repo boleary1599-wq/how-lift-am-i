@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),W=window.LiftedWorkbench, leads=[];
-let report=null, importState='idle', catalogueRun=0, researchRun=0, researchState='idle', retrievedSources=[];
+let report=null, importState='idle', importRun=0, catalogueRun=0, researchRun=0, researchState='idle', retrievedSources=[];
 const label=()=>{const title=$('q').value.trim(),artist=$('artist').value.trim();return title?title+(artist?' — '+artist:''):''};
 const key=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 // Pair labels are user-supplied, never proof of recording identity.
@@ -17,10 +17,13 @@ function clearPairFiles(side){
   }
  }
 }
+function invalidateReport(){
+ ++importRun; report=null; importState='idle'; $('db-import').value='';
+}
 function syncTarget(){
  const next=key(label());
  if(next===boundTarget)return;
- boundTarget=next; ++researchRun; researchState='idle'; retrievedSources=[];
+ boundTarget=next; invalidateReport(); ++researchRun; researchState='idle'; retrievedSources=[];
  // Changing target invalidates both recordings, including old comparison files.
  clearPairFiles('target');
  clearPairFiles('candidate');
@@ -70,7 +73,8 @@ function update(){
  }
  if(retrievedSources.length){const panel=findings||box;add(panel,'h3','Retrieved sources — not verified comparisons');for(const s of retrievedSources){const url=safeUrl(s.url);if(!url)continue;const p=add(panel,'p','');const a=add(p,'a',String(s.title||url)+(s.providers?.length?' ['+s.providers.join(' + ')+']':''));a.href=url;a.target='_blank';a.rel='noopener noreferrer';add(panel,'p',String(s.content||'').slice(0,160));}}
  if(report){add(sp,'p',report.target+' ↔ '+report.candidate);add(sp,'p',W.summary(report));add(sp,'p','Imported, unverified exploratory measurement.');}
- const aligned=report&&key(report.target)===key(target)&&active.some(l=>key(l.candidate)===key(report.candidate));
+ const selectedPair=report&&key(report.target)===key(target)&&key(report.candidate)===key(candidateField.value);
+ const aligned=selectedPair&&active.some(l=>comparable(l)&&key(l.candidate)===key(report.candidate));
  const progress=$('department-progress');progress.replaceChildren();
  const states=[['H0lmes',!target?'Waiting for song':active.length?'Sources submitted (unverified)':researchState==='running'?'Searching sources…':researchState==='done'?'Research returned; no supported comparison leads':researchState==='partial'?'Partial documentary research — no supported leads':researchState==='failed'?'Research unavailable':'No documentary leads submitted — musical investigation can continue'],['Merl1n',candidateField.value.trim()?'Comparison selected — local workflow':'Enter comparison song in Merl1n; documentary lead not required'],['Sp0ck',importState==='reading'?'Importing report':importState==='failed'?'Report import failed':report?(key(report.target)===key(target)?'Exploratory report imported':'Report for another target'):'Awaiting report'],['Datab%se',aligned?'Paired evidence displayed':target?'Partial report — awaiting paired evidence':'Waiting for song']];
  for(const [name,state] of states)add(progress,'li',name+' — '+state);
@@ -85,7 +89,7 @@ function build(){
  $('status').textContent='Research links ready. Enter a comparison song in Merl1n to continue even without documentary findings. Select the recording to run H0lmes research.';update()
 }
 function feedback(message,showResults=false){
- const status=$('status');status.textContent=message?'H0lmes build 2026.12.29a · '+message:'';
+ const status=$('status');status.textContent=message?'H0lmes build 2027.01.01a · '+message:'';
  if(showResults){
   const link=add(status,'a','View recordings');link.href='#catalogue-options';
   link.addEventListener('click',e=>{
@@ -146,7 +150,7 @@ async function lookup(){
 $('search').addEventListener('submit',e=>{e.preventDefault();if(!$('q').value.trim()){feedback('Enter a song title. Artist is optional.');$('q').focus();return}build();if($('artist').value.trim()){++catalogueRun;investigate()}else lookup()});
 candidateField.addEventListener('input',()=>{
  const next=key(candidateField.value);
- if(next!==boundCandidate){boundCandidate=next;clearPairFiles('candidate');}
+ if(next!==boundCandidate){boundCandidate=next;invalidateReport();clearPairFiles('candidate');}
  update();
 });
 for(const id of ['q','artist'])$(id).addEventListener('input',()=>{syncClear();++catalogueRun;$('catalogue-options').replaceChildren();$('catalogue-status').textContent='';if(!$('q').value.trim())$('status').textContent='Enter a song title. Artist is optional.';build()});
@@ -164,9 +168,15 @@ $('holmes-intake').addEventListener('submit',e=>{
 });
 $('db-import').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
- importState='reading';report=null;update();
- try{if(f.size>65536)throw Error('Report exceeds 64 KB');report=W.validateReport(JSON.parse(await f.text()));importState='idle';update()}
- catch(err){report=null;importState='failed';update();$('db-spock').textContent=err.message}
+ const run=++importRun; importState='reading';report=null;update();
+ try{
+  if(f.size>65536)throw Error('Report exceeds 64 KB');
+  const incoming=W.validateReport(JSON.parse(await f.text()));
+  if(run!==importRun)return;
+  if(key(incoming.target)!==key(label())||key(incoming.candidate)!==key(candidateField.value))throw Error('Report labels do not match the currently selected target and comparison.');
+  report=incoming;importState='idle';update();
+ }catch(err){if(run!==importRun)return;report=null;importState='failed';update();$('db-spock').textContent=err.message;}
+ finally{if(run===importRun)e.target.value='';}
 });
 update()
 })();
