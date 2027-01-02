@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Private, zero-cost H0lmes bridge. Run in a dedicated public-repo clone."""
 import json
+import http.client
+import shutil
 import mimetypes
 import pathlib
 import threading
@@ -13,6 +15,12 @@ HOST = "127.0.0.1:8890"
 ORIGINS = {"http://" + HOST, "https://boleary1599-wq.github.io"}
 UPSTREAM = "http://127.0.0.1:8888/search"
 SLOTS = threading.BoundedSemaphore(2)
+MERLIN_HOST = "127.0.0.1"
+MERLIN_PORT = 8765
+MERLIN_ORIGIN = f"http://{MERLIN_HOST}:{MERLIN_PORT}"
+LOCAL_ORIGIN = "http://" + HOST
+MERLIN_MAX_BYTES = 100 * 1024 * 1024
+MERLIN_SLOT = threading.BoundedSemaphore(1)
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
@@ -52,6 +60,21 @@ class Handler(BaseHTTPRequestHandler):
             self.send_payload(403, b'{}')
             return
         path = urlsplit(self.path)
+        if path.path == "/api/merlin/session":
+            if (self.headers.get("Origin") not in (None, LOCAL_ORIGIN)
+                    or self.headers.get("X-Lifted-Session") != "1"):
+                return self.send_payload(403, b'{}')
+            conn = http.client.HTTPConnection(MERLIN_HOST, MERLIN_PORT, timeout=10)
+            try:
+                conn.request("GET", "/api/merlin/session",
+                             headers={"X-Lifted-Session": "1"})
+                response = conn.getresponse()
+                status, payload = response.status, response.read(4096)
+            except (OSError, http.client.HTTPException):
+                status, payload = 502, b'{"error":"Merl1n unavailable"}'
+            finally:
+                conn.close()
+            return self.send_payload(status, payload)
         if path.path == "/api/search":
             if self.headers.get("X-Lifted-Search") != "1":
                 self.send_payload(403, b'{}', cors=True)
@@ -93,6 +116,58 @@ class Handler(BaseHTTPRequestHandler):
             self.send_payload(404, b'{}')
             return
         self.send_payload(200, file.read_bytes(), mimetypes.guess_type(file)[0] or "application/octet-stream")
+
+    def do_POST(self):
+        if (not self.allowed() or self.path != "/split"
+                or self.headers.get("Origin") != LOCAL_ORIGIN):
+            return self.send_payload(403, b'{}')
+        if self.headers.get("Content-Type") != "application/octet-stream":
+            return self.send_payload(415, b'{}')
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            size = 0
+        if not 0 < size <= MERLIN_MAX_BYTES:
+            return self.send_payload(413, b'{}')
+        token = self.headers.get("X-Lifted-Token", "")
+        if not token:
+            return self.send_payload(403, b'{}')
+        if not MERLIN_SLOT.acquire(blocking=False):
+            return self.send_payload(409, b'{"error":"Merl1n busy"}')
+        conn = http.client.HTTPConnection(MERLIN_HOST, MERLIN_PORT, timeout=2100)
+        started = False
+        try:
+            self.connection.settimeout(60)
+            audio = self.rfile.read(size)
+            if len(audio) != size:
+                return self.send_payload(400, b'{}')
+            conn.request("POST", "/split", body=audio, headers={
+                "Origin": MERLIN_ORIGIN,
+                "X-Lifted-Token": token,
+                "Content-Type": "application/octet-stream"
+            })
+            response = conn.getresponse()
+            started = True
+            self.send_response(response.status)
+            self.send_header("Content-Type", response.getheader(
+                "Content-Type", "application/octet-stream"))
+            length = response.getheader("Content-Length")
+            if length:
+                self.send_header("Content-Length", length)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            shutil.copyfileobj(response, self.wfile)
+        except (OSError, http.client.HTTPException):
+            if not started:
+                try:
+                    self.send_payload(502, b'{"error":"Merl1n transfer failed"}')
+                except OSError:
+                    pass
+            self.close_connection = True
+        finally:
+            conn.close()
+            MERLIN_SLOT.release()
 
 if __name__ == "__main__":
     print("Private H0lmes: http://" + HOST, flush=True)
