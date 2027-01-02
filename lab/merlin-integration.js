@@ -73,3 +73,17 @@ export function deliverToSpock(zipBlob, side, isCurrent) {
 
     return true;
 }
+
+export async function processRecording(recording, files, side, isCurrent) {
+    if (location.origin !== "http://127.0.0.1:8890") {
+        throw new Error("Local LIFTED required.");
+    }
+    return await runMerlin(recording, files, async audio => {
+        if (!isCurrent()) return false;
+        const token = await getMerlinToken();
+        if (!isCurrent()) return false;
+        const stems = await splitAudio(audio, token);
+        if (!isCurrent()) return false;
+        return deliverToSpock(stems, side, isCurrent);
+    });
+}
