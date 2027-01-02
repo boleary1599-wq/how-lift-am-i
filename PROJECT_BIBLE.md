@@ -2313,3 +2313,7 @@ CEO approved controller and H0lmes trigger. Commits cf835bf3abb9ae8e1499ad2b73ec
 
 ## 2 January 2027 — Original recording trigger
 CEO approved target processRecording call in holmes-database.js, commit fc6d455d51b58a4a36da7dbc25364fe29b3cd936. Exact source readback verified. Candidate-first existing call retained, target uses current q/artist and same selection guard. Editor challenge: awaited processing currently confirms dispatch only, not ZIP import; shared importer generation may interrupt first import, missing artist/file or candidate failure can prevent target processing. Next add import acknowledgement and verify both sides sequentially. No runtime or Mac update verified, no spend or rating changes.
+
+
+## 2 January 2027 — Sequential stem import acknowledgement
+CEO approved both existing file changes. Commits a3a44cd9d8ce258206cd2c8fdbd9669f6f49d23c and 607b99f0cb5535f1f97658fd5a84608b1ecee2ae exact source readback verified. ZIP importer emits success/failure/cancellation in finally; connector awaits matching submitted File and side, cleans listener and times out after 60 seconds. Editor refinements: cancellation acknowledgement and actual input File identity; dispatch error cleanup. Candidate then target awaits import, not downstream audio decoding or analysis. Timeout does not abort importer; folder changes during unpack and missing recordings remain runtime edge cases. No Mac/browser runtime verified. Good enough for source wiring checkpoint, not MVP acceptance. No expenditure or rating changes.
