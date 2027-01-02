@@ -46,3 +46,30 @@ export async function getMerlinToken() {
     const session = await response.json();
     return session.token;
 }
+
+export function deliverToSpock(zipBlob, side, isCurrent) {
+    if (!["target", "candidate"].includes(side)) {
+        throw new Error("Invalid recording side.");
+    }
+
+    if (!isCurrent()) return false;
+
+    const input = document.getElementById("stem-zip-" + side);
+
+    if (!input) {
+        throw new Error("Sp0ck input unavailable.");
+    }
+
+    const file = new File(
+        [zipBlob],
+        "merlin-" + side + "-stems.zip",
+        { type: "application/zip" }
+    );
+
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    input.files = transfer.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+
+    return true;
+}
