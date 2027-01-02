@@ -80,6 +80,15 @@ function parseMidi(bytes){
  }
  if(active||!done)throw Error('Incomplete MIDI track');return normalize(notes);
 }
+// Interpret actual isolated-stem samples, serialize the inferred notes as MIDI,
+// then read the MIDI back before comparison. Never inject fixture reference notes.
+function transcribeMidi(samples,sr){
+ if(!Number.isFinite(sr)||sr<=0)throw Error('Invalid sample rate');
+ const hop=256*Math.max(1,Math.round(sr/8000))/sr;
+ const estimated=framesToEvents(root.HowLiftPitch.extractPitch(samples,sr),hop);
+ const midi=encodeMidi(estimated);
+ return {midi,events:parseMidi(midi)};
+}
 function compare(a,b,n=8){
  a=normalize(a);b=normalize(b);
  if(!Number.isInteger(n)||n<6||n>12||a.length<n||b.length<n)throw Error('Both passages need at least '+n+' notes.');
@@ -151,12 +160,13 @@ function demoPair(){
 }
 function comparePassages(a,b,n=8){
  let best=null,windows=0,eligible=0;
- for(const x of a)for(const y of b){
+ for(let passageIndexA=0;passageIndexA<a.length;passageIndexA++)for(let passageIndexB=0;passageIndexB<b.length;passageIndexB++){
+  const x=a[passageIndexA],y=b[passageIndexB];
   if(x.length<n||y.length<n)continue;
   let m;try{m=compare(x,y,n)}catch(e){if(e.message.startsWith('No eligible windows'))continue;throw e}
   eligible++;windows+=m.windowsCompared;
   const rank=m.intervalError/12+1-m.contourAgreement+m.rhythmDistance;
-  if(!best||rank<best.rank)best={rank,...m};
+  if(!best||rank<best.rank)best={rank,...m,passageIndexA,passageIndexB};
  }
  if(!best)throw Error('No eligible passage pairs');
  const {rank,...result}=best;return {...result,windowsCompared:windows,passagePairsCompared:eligible};
@@ -168,6 +178,6 @@ function validateReport(r){
  return r;
 }
 function summary(r){const x=validateReport(r).result;return x.notes+'-note windows · mean interval difference '+x.intervalError.toFixed(2)+' semitones · contour agreement '+(100*x.contourAgreement).toFixed(0)+'% · normalized onset-rhythm distance '+x.rhythmDistance.toFixed(3)+' (0 = identical) · '+x.windowsCompared+' windows checked.'}
-root.LiftedWorkbench={framesToEvents,encodeMidi,parseMidi,compare,compareGap,demoPair,comparePassages,validateReport,summary,MAX_SECONDS};
+root.LiftedWorkbench={transcribeMidi,framesToEvents,encodeMidi,parseMidi,compare,compareGap,demoPair,comparePassages,validateReport,summary,MAX_SECONDS};
 if(typeof module!=='undefined')module.exports=root.LiftedWorkbench;
 })(typeof window!=='undefined'?window:globalThis);
