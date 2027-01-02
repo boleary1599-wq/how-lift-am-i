@@ -1,5 +1,14 @@
 # LIFTED — CURRENT OPERATING INDEX (2026-12-14 JST)
 
+## 2 January 2027 JST — H0lmes → Merl1n bridge, step 1: isolated resolver
+
+Owner approved the three-stage bridge (resolver, local folder provider, connection to existing Merl1n input), one step at a time. Current priority is the authorized audio lookup gap rather than repeating the controlled downstream demo. Master Bible Index, Universal Project Protocol, this Bible's combined musicological/scientific evidence framework, Techman 2 January checkpoint, rights register and frozen extraction protocol consulted. Existing root index.html uses classic script tags; new `lab/audio-resolver.js` is a standalone ES module, not yet loaded by that page.
+
+Commit [cf0a5ad](https://github.com/boleary1599-wq/how-lift-am-i/commit/cf0a5ad7fcc3346807b29c29576d16dcba6b757b) adds only [lab/audio-resolver.js](lab/audio-resolver.js), ten lines. `resolveAudio(recording, audioProviders = [])` asks caller-supplied authorized providers in order and returns the first File or null; no provider is installed, no audio is fetched, and no local file access or UI handoff is implemented. Explicit provider injection avoids an undefined global and enables future adapters without changing the resolver. Node 24.24.0 exact module loaded and tested: empty list, ordered fallback, same recording identity, first hit short-circuit, all misses, and provider error propagation PASS. Exact main source readback matched; commit file list confirms one addition and zero deletions. Technical challenge: provider authorization, actual File validity and recording provenance are not inferred by the resolver; a provider error propagates instead of being disguised as a miss. No independent human review, actual provider or browser integration acceptance. Good enough for isolated resolver step only; no change to existing engines, comparison thresholds, ratings, rights or spending. Commercial HOLD / G–5 UNRATED.
+
+Next, only on owner approval: implement the local folder adapter for authorized files, verify identity and ambiguity handling, then separately wire the resolver into the existing H0lmes/Merl1n handler and test. The seven local recordings have not been accessed here; the folder is an initial provider, not a catalogue limit.
+
+
 ## Standing priority check — 15 December 2026 JST
 
 Before recommending or starting each next step, ask **“Is this the most vital thing to do for Lifted right now?”** Compare it with the strongest alternative against the goal of finding shared melodic passages across popular music. Name the biggest unresolved question or blocker, explain what the proposed work will establish, and state what would change the priority. Reconsider the previous queue at every checkpoint. If the priority is blocked, advance the most useful available work and keep permitted catalogue access moving in parallel.
