@@ -55,6 +55,11 @@ async function selectCandidate(lead){
    input.dispatchEvent(new Event('change',{bubbles:true}));
    return audio;
   });
+  if(location.origin==="http://127.0.0.1:8890"){
+   const {processRecording}=await import('./lab/merlin-integration.js');
+   const isCurrent=()=>run===merlinHandoffRun&&key(label())===targetKey&&key(candidateField.value)===candidateKey&&$('merlin-folder')?.files===files;
+   if(isCurrent())await processRecording({title:parts[0].trim(),artist:parts[1].trim()},files,"candidate",isCurrent);
+  }
  }catch(error){console.warn('Merl1n local audio handoff:',error.message);}
 }
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
