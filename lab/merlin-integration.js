@@ -13,3 +13,20 @@ export async function runMerlin(recording, files, processAudio) {
 
     return await processAudio(audio);
 }
+
+export async function splitAudio(audio, token) {
+    const response = await fetch("/split", {
+        method: "POST",
+        headers: {
+            "X-Lifted-Token": token,
+            "Content-Type": "application/octet-stream"
+        },
+        body: audio
+    });
+
+    if (!response.ok) {
+        throw new Error("Stem separation failed.");
+    }
+
+    return await response.blob();
+}
