@@ -2309,3 +2309,7 @@ CEO approved deliverToSpock addition to lab/merlin-integration.js, commit 0a0d02
 
 ## 2 January 2027 — Candidate processing activation
 CEO approved controller and H0lmes trigger. Commits cf835bf3abb9ae8e1499ad2b73ecc9a4438dfa79 and fbb2f48095f2a8c9c2dafe1b89aa2403539eeabb exact source readback verified. Existing full mix handoff retained; local origin only, stale selection and folder identity guards before dispatch. Editor challenge: candidate only, repeated resolution, asynchronous ZIP import not acknowledged, concurrent selection may encounter busy response, errors console-only; target processing and sequential import completion outstanding. No browser/runtime or Mac update verified. No expenditure or scoring changes.
+
+
+## 2 January 2027 — Original recording trigger
+CEO approved target processRecording call in holmes-database.js, commit fc6d455d51b58a4a36da7dbc25364fe29b3cd936. Exact source readback verified. Candidate-first existing call retained, target uses current q/artist and same selection guard. Editor challenge: awaited processing currently confirms dispatch only, not ZIP import; shared importer generation may interrupt first import, missing artist/file or candidate failure can prevent target processing. Next add import acknowledgement and verify both sides sequentially. No runtime or Mac update verified, no spend or rating changes.
