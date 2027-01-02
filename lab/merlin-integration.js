@@ -30,3 +30,19 @@ export async function splitAudio(audio, token) {
 
     return await response.blob();
 }
+
+export async function getMerlinToken() {
+    const response = await fetch("/api/merlin/session", {
+        headers: {
+            "X-Lifted-Session": "1"
+        },
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error("Merl1n authentication failed.");
+    }
+
+    const session = await response.json();
+    return session.token;
+}
