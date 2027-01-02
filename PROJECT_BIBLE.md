@@ -2283,3 +2283,7 @@ Commits dd135f483a31f4cf9d1e7ed580cdfe632dcb13ab and 12599a6f172ff21617c3d58f658
 
 ### H0lmes diagnostics UI — 2026-12-27
 Commit 8c1a89577cb22aebf372236f14d886fef324afa0 adds collapsible technical diagnostics below search status, rendered as text, cleared on input/new investigation. Exact source readback verified. Editor challenge: raw JSON is technical, only final extraction pass displayed, browser/cache and runtime controls not verified. No live improvement claimed.
+
+
+## 2 January 2027 — H0lmes optional local audio handoff
+CEO authorised H0lmes-first incremental integration. Commit b08a7e1ae78ed43b2a26ea101291990b93e2722b changes holmes-database.js only; exact source readback verified. Existing named candidate selection preserved; optional folder files passed to lab/merlin-integration.js, strict title — artist parsing, asynchronous selection guard, matched full mix loaded into existing experimental audio-candidate input. Independent challenge: missing folder selector means dormant path; selection guards do not establish recording identity or clear all previously loaded full mixes; runtime/browser regression not executed. No stem separation, server permission change, Sp0ck measurement or G–5 claim. Next add folder selector and test matching/stale selection before server integration. No expenditure.
