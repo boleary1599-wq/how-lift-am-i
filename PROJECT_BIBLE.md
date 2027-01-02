@@ -2305,3 +2305,7 @@ CEO approved three routing additions to lab/holmes-local-bridge.py, commit 9ac7f
 
 ## 2 January 2027 — Merl1n to Sp0ck delivery helper
 CEO approved deliverToSpock addition to lab/merlin-integration.js, commit 0a0d020f540f6f08628adc5b60ec622c3a09b4ee. Exact source readback verified. Existing target/candidate ZIP inputs and change listeners inspected; helper sets selected ZIP via DataTransfer and dispatches change, retaining existing importer. Editor challenge: true means dispatch only, not successful asynchronous import or comparison; caller must supply current-selection guard, sequence target/candidate imports because existing importer shares generation counter, and verify completion. No caller wiring, browser runtime, Mac update or deployment verified. Next connect processing callback and await actual import completion for each side. No expenditure or rating changes.
+
+
+## 2 January 2027 — Candidate processing activation
+CEO approved controller and H0lmes trigger. Commits cf835bf3abb9ae8e1499ad2b73ecc9a4438dfa79 and fbb2f48095f2a8c9c2dafe1b89aa2403539eeabb exact source readback verified. Existing full mix handoff retained; local origin only, stale selection and folder identity guards before dispatch. Editor challenge: candidate only, repeated resolution, asynchronous ZIP import not acknowledged, concurrent selection may encounter busy response, errors console-only; target processing and sequential import completion outstanding. No browser/runtime or Mac update verified. No expenditure or scoring changes.
