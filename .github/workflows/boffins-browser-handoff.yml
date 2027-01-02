@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'lab/boffins-browser-controls.cjs'
+      - 'lab/audio-midi-*-controls.cjs'
+      - 'controlled-fixture.js'
       - '.github/workflows/boffins-browser-handoff.yml'
       - 'index.html'
       - 'holmes-database.js'
@@ -21,9 +23,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Run deterministic audio and handoff controls
+        run: node lab/audio-midi-handoff-controls.cjs && node lab/pair-handoff-controls.cjs
       - name: Install pinned browser test dependency
         run: npm install --no-save --ignore-scripts playwright@1.55.0
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run actual browser handoff controls
         run: node lab/boffins-browser-controls.cjs
+      - name: Run actual controlled audio-to-MIDI demo
+        run: |
+          python3 -m http.server 8768 --bind 127.0.0.1 > /tmp/lifted-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8768/ >/dev/null && break; sleep 1; done
+          node lab/audio-midi-browser-controls.cjs
