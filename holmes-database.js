@@ -30,12 +30,32 @@ function syncTarget(){
  candidateField.value='';
  candidateField.dispatchEvent(new Event('input',{bubbles:true}));
 }
-function selectCandidate(lead){
+let merlinHandoffRun=0;
+async function selectCandidate(lead){
  if(!comparable(lead)||key(lead.target)!==key(label()))return;
+ const run=++merlinHandoffRun;
  if(key(candidateField.value)!==key(lead.candidate)){
   candidateField.value=lead.candidate;
   candidateField.dispatchEvent(new Event('input',{bubbles:true}));
  }
+ const files=$('merlin-folder')?.files;
+ if(!files?.length)return;
+ const parts=lead.candidate.split(' — ');
+ if(parts.length!==2||!parts.every(p=>p.trim()))return;
+ const targetKey=key(label()),candidateKey=key(lead.candidate);
+ try{
+  const {runMerlin}=await import('./lab/merlin-integration.js');
+  await runMerlin({title:parts[0].trim(),artist:parts[1].trim()},files,async audio=>{
+   if(run!==merlinHandoffRun||key(label())!==targetKey||key(candidateField.value)!==candidateKey)return null;
+   const input=$('audio-candidate');
+   if(!input)throw Error('Audio input unavailable');
+   const transfer=new DataTransfer();
+   transfer.items.add(audio);
+   input.files=transfer.files;
+   input.dispatchEvent(new Event('change',{bubbles:true}));
+   return audio;
+  });
+ }catch(error){console.warn('Merl1n local audio handoff:',error.message);}
 }
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
 function add(parent,tag,text){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
