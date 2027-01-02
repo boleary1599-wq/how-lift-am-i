@@ -59,6 +59,7 @@ async function selectCandidate(lead){
    const {processRecording}=await import('./lab/merlin-integration.js');
    const isCurrent=()=>run===merlinHandoffRun&&key(label())===targetKey&&key(candidateField.value)===candidateKey&&$('merlin-folder')?.files===files;
    if(isCurrent())await processRecording({title:parts[0].trim(),artist:parts[1].trim()},files,"candidate",isCurrent);
+   if(isCurrent())await processRecording({title:$("q").value.trim(),artist:$("artist").value.trim()},files,"target",isCurrent);
   }
  }catch(error){console.warn('Merl1n local audio handoff:',error.message);}
 }
