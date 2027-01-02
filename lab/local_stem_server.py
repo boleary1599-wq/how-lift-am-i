@@ -137,6 +137,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(403, b"Invalid host.")
         if self.path == "/":
             return self.reply(200, PAGE.replace("__TOKEN__", TOKEN).encode(), "text/html; charset=utf-8")
+        if self.path == "/api/merlin/session":
+            if self.headers.get("X-Lifted-Session") != "1":
+                return self.reply(403, b"Forbidden")
+            return self.reply(
+                200,
+                json.dumps({"token": TOKEN}).encode(),
+                "application/json"
+            )
         if self.path == "/health":
             return self.reply(200, b'{"status":"ready"}', "application/json")
         self.reply(404, b"Not found.")
