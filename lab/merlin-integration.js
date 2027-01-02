@@ -69,9 +69,31 @@ export function deliverToSpock(zipBlob, side, isCurrent) {
     const transfer = new DataTransfer();
     transfer.items.add(file);
     input.files = transfer.files;
-    input.dispatchEvent(new Event("change", { bubbles: true }));
-
-    return true;
+    const submitted = input.files[0];
+    return new Promise((resolve, reject) => {
+        const cleanup = () => {
+            clearTimeout(timer);
+            input.removeEventListener("merlin-import-complete", complete);
+        };
+        const complete = event => {
+            if (event.detail?.file !== submitted || event.detail.side !== side) return;
+            cleanup();
+            if (!isCurrent()) resolve(false);
+            else if (event.detail.success) resolve(true);
+            else reject(new Error(event.detail.error));
+        };
+        const timer = setTimeout(() => {
+            cleanup();
+            reject(new Error("Stem import timed out."));
+        }, 60000);
+        input.addEventListener("merlin-import-complete", complete);
+        try {
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+        } catch (error) {
+            cleanup();
+            reject(error);
+        }
+    });
 }
 
 export async function processRecording(recording, files, side, isCurrent) {
